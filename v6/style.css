@@ -887,3 +887,35 @@ html.pm .pw-row.rev{animation-direction:reverse}
 .pw-head .stat{align-items:center}
 @media (max-width:640px){.pw-head h2{font-size:clamp(44px,7.6vw,128px)}.pw-head .nums{gap:24px}.pw-head .stat dd{font-size:clamp(28px,8.4vw,44px)}}
 .pw-head{justify-content:stretch;grid-template-columns:minmax(0,1fr)}
+
+/* =====================================================================================
+   Stan Store and Stanley copy, one quiet pattern for both: product name, headline at the same
+   size, a plain ruled list in the text face where only the current row is lit and shows its
+   detail under a purple line, then one button. No numbers, no play circles, no extra lines.
+   ===================================================================================== */
+.jcopy.a,.jcopy.b{width:46%;display:grid;gap:clamp(20px,3vh,32px);justify-items:start;padding-top:0}
+.jcopy h2,.jcopy.a h2,.jcopy.b h2{font-size:clamp(40px,min(4.8vw,8.6vh),80px)}
+.jcopy.b .lead,.jcopy.b .try{display:none}
+.jcopy .feat,.jcopy .picks{justify-self:stretch;width:100%;max-width:none;margin:0}
+.jcopy .feat li,.jcopy .pick{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start;padding:clamp(14px,2vh,20px) 0;border-top:1px solid var(--rule);border-bottom:0}
+.jcopy .feat li:last-child,.jcopy .pick:last-child{border-bottom:1px solid var(--rule)}
+.jcopy .feat .n,.jcopy .pick .go{display:none}
+.jcopy .feat b,.jcopy .pick b{font-family:var(--font-body);font-weight:500;font-stretch:normal;text-transform:none;letter-spacing:0;line-height:1.3;font-size:clamp(18px,1.6vw,24px);color:rgba(244,242,238,.42);-webkit-text-stroke:0;transition:color .5s var(--e-out)}
+.jcopy .feat li.on b,.jcopy .pick[aria-selected="true"] b,.jcopy .pick:hover b{color:var(--bone)}
+.jcopy .feat .more{grid-column:1}
+.jcopy .feat .more>span,.jcopy .pick small{font-size:16px;line-height:1.45;color:var(--mute)}
+.jcopy .feat .more>span::before{height:6px}
+.jcopy .pick .t{gap:0}
+.jcopy .pick small{display:grid;grid-template-rows:0fr;overflow:hidden;max-height:0;opacity:0;transition:max-height .7s var(--e-out),opacity .5s var(--e-out),margin .7s var(--e-out)}
+.jcopy .pick[aria-selected="true"] small{max-height:3em;opacity:1;margin-top:6px}
+.jcopy .feat li::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--purple-brand);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--e-out)}
+.jcopy .feat li.on::after{transform:scaleX(1)}
+.jcopy.a>.btn{margin-top:4px}
+@media (max-width:900px){
+  .jcopy.a,.jcopy.b{width:auto;gap:14px}
+  .jcopy h2,.jcopy.a h2,.jcopy.b h2{font-size:clamp(30px,8.4vw,56px)}
+  .jcopy .feat b{font-size:19px}
+  .jcopy.a .feat li{border:0;padding:0}
+  .jcopy.a .feat li::after{display:none}
+  .jcopy.a>.btn{display:none}
+}
