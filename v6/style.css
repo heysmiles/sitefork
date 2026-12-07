@@ -724,3 +724,21 @@ html.pm .hero .btn.glassy{animation:in-rise 1.4s var(--e-out) .95s backwards}
   .foot .base>span:last-child{justify-self:start}
   .foot-mark svg{margin-bottom:-11%}
 }
+
+/* =====================================================================================
+   No gradients. Every colour blend, glow and fade added in V4 to V6 is replaced by a flat fill.
+   (Left alone: the hero artwork from V3, the legibility shade behind the hero headline, and the
+   metal and glass shading that makes the phone read as a real object.)
+   ===================================================================================== */
+.card.glow{background:var(--purple-brand);border-color:transparent}
+.card.glow p{color:rgba(255,255,255,.82)}
+.card::after,.card.glow::after,.stack::before,.rig::before,.foot-mark::before,.pc i::before{display:none}
+.cta .wrap{background:var(--purple-brand)}
+.tryv .count{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--bone)}
+.pc .t1,.th.t1,.st-top .av{background:var(--purple-brand)}
+.pc .t2,.th.t2{background:var(--ink)}
+.pc .t3,.th.t3{background:var(--purple)}
+.store2 .sb{background:#fff}
+.cwin{background:rgba(11,11,11,.62)}
+.foot-mark svg{margin-bottom:0}
+.foot-mark{padding-bottom:var(--pad)}
