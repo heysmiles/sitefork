@@ -130,7 +130,26 @@ h1 .l1{display:block;white-space:nowrap}
 .stage-ph::before{content:"";position:absolute;inset:2% -12%;border-radius:50%;background:radial-gradient(closest-side,rgba(99,85,255,.6),rgba(99,85,255,0))}
 html.pm .stage-ph::before{animation:breathe 7s ease-in-out infinite}
 @keyframes breathe{50%{scale:1.1;opacity:.75}}
-.stage-ph .iphone{--ph:min(72vh,660px);rotate:y var(--ry,0deg)}
+.stage-ph .iphone{--ph:min(72vh,660px);will-change:transform}
+/* Product cards lift out of the screen, one per step, and hang beside the phone */
+.float{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;min-width:216px;padding:12px 16px 12px 12px;border-radius:20px;background:#fff;color:#0B0B0B;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--font-body);letter-spacing:-.01em;
+  box-shadow:0 0 0 1px rgba(11,11,11,.06),0 0 0 6px rgba(99,85,255,.16),0 28px 56px -14px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(30px) scale(.84);transition:opacity .45s var(--e-out),transform .9s cubic-bezier(.34,1.45,.64,1)}
+.float i{flex:none;width:44px;height:44px;border-radius:13px;background:var(--purple-brand)}
+.float.paid i{border-radius:50%;background:var(--purple-brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M13 22.500l6 6L31 16.500' fill='none' stroke='%23fff' stroke-width='3.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.float div{display:grid;gap:1px}
+.float b{font-size:14.5px;font-weight:600}
+.float small{font-size:12px;color:#8A8A92}
+.float em{margin-left:auto;padding-left:14px;font-style:normal;font-weight:600;font-size:15px}
+.float[data-k="1"]{left:-44px;top:25%}
+.float[data-k="2"]{right:-44px;top:39%}
+.float[data-k="3"]{left:-44px;top:53%}
+.float[data-k="4"]{right:-44px;bottom:15%}
+#store[data-step="1"] .float[data-k="1"],#store[data-step="2"] .float[data-k="2"],#store[data-step="3"] .float[data-k="3"],#store[data-step="4"] .float[data-k="4"]{opacity:1;transform:none}
+html.pm .float,html.pm .fb{animation:bob 5.5s ease-in-out infinite}
+html.pm .float[data-k="2"],html.pm .float[data-k="4"],html.pm .fb.st{animation-delay:-2.7s}
+@keyframes bob{50%{translate:0 -9px}}
 .store-prog{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,3.4vh,36px);display:flex;align-items:center;gap:16px;font-size:13px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
 .store-prog i{flex:1;height:1px;background:var(--rule);position:relative}
 .store-prog i::after{content:"";position:absolute;inset:-.5px 0;height:2px;background:var(--purple-brand);transform:scaleX(var(--p,0));transform-origin:0 50%}
@@ -144,8 +163,13 @@ html.pm .stage-ph::before{animation:breathe 7s ease-in-out infinite}
 .stan-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,120px);align-items:center}
 .stan-copy{display:grid;gap:26px;justify-items:start}
 .stan-copy h2{font-size:clamp(40px,5.4vw,96px)}
-.stan-ph{display:grid;place-items:center}
-.stan-ph .iphone{--ph:min(78vh,680px);translate:0 var(--py,0px);
+.stan-ph{position:relative;display:grid;place-items:center;perspective:1600px}
+/* Two messages hang outside the phone at different depths and drift past it as you scroll */
+.fb{position:absolute;z-index:3;max-width:15em;padding:10px 16px;border-radius:22px;color:#fff;font:500 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--font-body);letter-spacing:-.012em;
+  box-shadow:0 24px 48px -16px rgba(11,11,11,.5);margin-top:var(--fy,0px)}
+.fb.me{right:-56px;top:12%;background:var(--purple-brand);border-bottom-right-radius:6px}
+.fb.st{left:-56px;bottom:20%;background:#1F1F22;border-bottom-left-radius:6px}
+.stan-ph .iphone{--ph:min(78vh,680px);will-change:transform;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),inset 0 0 0 2px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.9),0 2px 3px rgba(11,11,11,.3),0 30px 50px -14px rgba(11,11,11,.34),0 70px 110px -30px rgba(11,11,11,.3)}
 
 /* ---- Proof: pinned. The headline and the two numbers hold; the portraits travel sideways. ---- */
@@ -253,6 +277,13 @@ html.pm .sp.in .w>span{transform:none}
   .stage-ph{margin-top:56px}
   .stage-ph .iphone,.stan-ph .iphone{--ph:600px}
   .store-prog{display:none}
+  .float{min-width:0}
+  .float[data-k="1"],.float[data-k="3"]{left:0;top:-26px}
+  .float[data-k="2"],.float[data-k="4"]{right:0;top:auto;bottom:-26px}
+  .stage-ph{margin-top:72px}
+  .stan-ph{margin-top:40px}
+  .fb.me{right:0;top:-18px}
+  .fb.st{left:0;bottom:-16px}
   .stan-copy{order:-1}
   .proof-pin{padding-top:var(--space)}
   .proof-top{margin-bottom:40px}

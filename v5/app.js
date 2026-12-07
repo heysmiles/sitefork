@@ -44,7 +44,7 @@
     blocks=$$('.eyebrow,.lead,.try,.pick,.stat,.big2 article,.rows li,.faq details,.stan-copy>.btn,.cta .acts,.mani-foot,.foot .cols>*,.foot .base')
       .filter(function(e){return !e.closest('.hero')});
     blocks.forEach(function(e){e.classList.add('rv')});
-    phones=$$('.iphone');phones.forEach(function(e){e.classList.add('rv','rv-ph')});
+    blocks=blocks.concat($$('.fb'));$$('.fb').forEach(function(e){e.classList.add('rv')});
   }
   fit();addEventListener('resize',fit);addEventListener('load',fit);
   if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
@@ -115,6 +115,8 @@
   var mark=$('.foot-mark'),markSvg=$('svg',mark);
   function through(sec){var r=sec.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-innerHeight))}
   function passing(el){var r=el.getBoundingClientRect();return cl((innerHeight-r.top)/(r.height+innerHeight))}
+  var sstage=$('.stage-ph',store),ststage=$('.stan-ph',stanley),fbs=$$('.fb',stanley);
+  function arrive(el){var r=el.getBoundingClientRect(),p=cl((innerHeight-r.top)/(innerHeight*.78));return 1-Math.pow(1-p,3)}
   function setStep(n){if(n===step)return;step=n;store.dataset.step=n;feats.forEach(function(l,i){l.classList.toggle('on',i===n-1)});scount.textContent='0'+n}
   setStep(1);
   /* phones and tablets: the store is not pinned, so it steps through the four by itself */
@@ -139,14 +141,21 @@
     if(w){
       var sp=through(store);setStep(Math.min(4,Math.floor(sp*4)+1));
       sprog.style.setProperty('--p',sp.toFixed(4));
-      if(motion){sphone.style.setProperty('--ry',((.5-sp)*-22).toFixed(2)+'deg');
-        stphone.style.setProperty('--py',((.5-passing(stanley))*90).toFixed(1)+'px')}
       var pp=through(proof),travel=Math.max(0,rail.scrollWidth-innerWidth);
       rail.style.transform='translate3d('+(-pp*travel).toFixed(1)+'px,0,0)';
     }else{
-      rail.style.transform='';sphone.style.removeProperty('--ry');stphone.style.removeProperty('--py');
+      rail.style.transform='';
     }
 
+    /* phones: each arrives tipped back and turned, and stands up as it reaches the middle of the screen */
+    if(motion){
+      var a1=arrive(sstage),t1=1-a1,ry=w?(.5-through(store))*-24:0;
+      sphone.style.transform='translate3d(0,'+(t1*14).toFixed(2)+'vh,0) rotateX('+(t1*44).toFixed(2)+'deg) rotateZ('+(t1*-13).toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) scale('+(1+t1*.2).toFixed(4)+')';
+      var a2=arrive(ststage),t2=1-a2,sp2=passing(stanley);
+      stphone.style.transform='translate3d(0,'+(t2*12+(.5-sp2)*5).toFixed(2)+'vh,0) rotateX('+(t2*40).toFixed(2)+'deg) rotateZ('+(t2*12).toFixed(2)+'deg) rotateY('+(t2*-18).toFixed(2)+'deg) scale('+(1+t2*.16).toFixed(4)+')';
+      fbs[0].style.setProperty('--fy',((.5-sp2)*190).toFixed(1)+'px');
+      fbs[1].style.setProperty('--fy',((.5-sp2)*-130).toFixed(1)+'px');
+    }
     if(motion){var mr=mark.getBoundingClientRect();
       if(mr.top<vh)markSvg.style.transform='translate3d(0,'+((1-outExpo(cl((vh-mr.top)/mr.height)*.7)/outExpo(.7))*55).toFixed(2)+'%,0)'}
   }
