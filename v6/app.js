@@ -138,10 +138,7 @@
 
 
     if(w){
-      var pp=through(proof),travel=Math.max(0,rail.scrollWidth-innerWidth);
-      rail.style.transform='translate3d('+(-pp*travel).toFixed(1)+'px,0,0)';
     }else{
-      rail.style.transform='';
     }
 
     /* One phone, two products. jp is how far through the pinned scene you are:
