@@ -689,3 +689,4 @@ html.pm .hero .btn.glassy{animation:in-rise 1.4s var(--e-out) .95s backwards}
   .hero .scrim{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.7) 80%,var(--ink) 100%)}
 }
 .eyebrow::before{display:none}
+.cta{background:var(--ink)}
