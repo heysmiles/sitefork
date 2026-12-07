@@ -440,3 +440,49 @@ html.pm .wk b{animation:sweep 7s linear infinite}
   .b-voice,.b-code{grid-column:1/-1}
   .card.tall .viz{min-height:360px}
 }
+
+/* =====================================================================================
+   One phone, two products. The Stan Store and Stanley sections are a single pinned scene.
+   ===================================================================================== */
+#store.journey{height:660vh}
+#store.journey .pin{position:sticky;top:0;height:100vh;height:100svh;display:block;padding:0;overflow:hidden;background:var(--ink)}
+.jwrap{position:relative;height:100%;perspective:1600px}
+.jcopy{position:absolute;top:50%;translate:0 -50%;will-change:transform,opacity}
+.jcopy.a{left:var(--pad);width:54%;padding-top:0}
+.jcopy.b{right:var(--pad);width:50%;color:var(--ink);opacity:0;pointer-events:none}
+.jcopy.b .eyebrow,.jcopy.b .lead{color:var(--ink-2)}
+#store.is-b .jcopy.b{pointer-events:auto}
+#store.is-b .jcopy.a{pointer-events:none}
+.rig{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);will-change:transform}
+.rig::before{content:"";position:absolute;z-index:-1;inset:2% -45%;border-radius:50%;background:radial-gradient(closest-side,rgba(99,85,255,.6),rgba(99,85,255,0));transition:opacity .7s}
+html.pm .rig::before{animation:breathe 7s ease-in-out infinite}
+#store.is-b .rig::before{opacity:0}
+.rig .iphone{--ph:min(72vh,660px);z-index:1;isolation:isolate}
+.rig .screen.dark{position:absolute;z-index:10;inset:calc(var(--bezel) + 3px);height:auto;opacity:0}
+#store:not(.is-b) .rig .screen.dark{pointer-events:none}
+.rig .float[data-k="1"],.rig .float[data-k="3"]{left:-150px}
+.rig .float[data-k="2"],.rig .float[data-k="4"]{right:-150px}
+#store.is-b .float{opacity:0!important}
+.rig .fb{opacity:0;white-space:nowrap;max-width:none;transition:opacity .5s}
+.rig .fb.me{right:-170px;top:12%}
+.rig .fb.st{left:-150px;bottom:20%}
+#store.is-b .rig .fb{opacity:1;transition:opacity .7s .35s}
+.janchor{position:absolute;left:0;top:84%;width:1px;height:1px}
+@media (max-width:900px){
+  #store.journey{height:560vh}
+  .jcopy{top:96px;translate:none}
+  .jcopy.a,.jcopy.b{left:var(--pad);right:var(--pad);width:auto}
+  .jcopy.a h2{font-size:clamp(24px,6.4vw,44px)}
+  .jcopy.a{gap:14px}
+  .jcopy.a .feat li{border:0;padding:0}
+  .jcopy.a .feat li:not(.on){display:none}
+  .jcopy.b{gap:14px}
+  .jcopy.b h2{font-size:clamp(36px,10vw,72px)}
+  .jcopy.b .try,.jcopy.b .picks,.jcopy.b>.btn{display:none}
+  .rig{top:calc(50% + 31svh)}
+  .rig .iphone{--ph:min(78svh,640px)}
+  .rig .float[data-k]{top:5%;bottom:auto}
+  .rig .float[data-k="1"],.rig .float[data-k="3"]{left:-34px}
+  .rig .float[data-k="2"],.rig .float[data-k="4"]{right:-34px}
+  .rig .fb{display:none}
+}

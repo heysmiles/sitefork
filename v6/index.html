@@ -115,11 +115,14 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
   </div>
 </section>
 
-<!-- ============ STAN STORE: pinned; data-step (1 to 4) is set by app.js ============ -->
-<section class="sec pinned" id="store" data-step="1" aria-labelledby="store-h">
+<!-- ============ STAN STORE into STANLEY: one pinned scene, one iPhone ============
+     Scrolling runs the four Stan Store steps, then the same phone crosses the screen, the ground
+     turns from ink to bone and its screen becomes the Stanley conversation. app.js drives all of it
+     from how far through this section you are. -->
+<section class="sec pinned journey" id="store" data-step="1" aria-label="Stan Store and Stanley">
   <div class="pin">
-    <div class="wrap store-grid">
-      <div class="store-copy">
+    <div class="wrap jwrap">
+      <div class="jcopy a store-copy">
         <span class="eyebrow">Stan Store</span>
         <h2 id="store-h">Your all-in-one <em>digital store.</em></h2>
         <ol class="feat">
@@ -129,8 +132,21 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
           <li><span class="n">04</span><b class="d">1-tap checkout</b><div class="more"><span>No hurdles between your audience and your product.</span></div></li>
         </ol>
       </div>
-      <div class="stage-ph" aria-hidden="true">
-      <div class="iphone"><div class="screen">
+      <div class="jcopy b stan-copy">
+        <span class="eyebrow">Stanley</span>
+        <h2 id="stanley-h">Grow your audience with <em>Stanley.</em></h2>
+        <p class="lead">Your AI Head of Content.</p>
+        <p class="try"><b>Try it.</b> Tap a question and watch Stanley answer on the phone.</p>
+      <div class="picks" id="picks" role="tablist" aria-label="Questions to try">
+        <button class="pick" type="button" role="tab" aria-selected="true" data-i="0"><span class="go" aria-hidden="true"></span><span class="t"><b>You&rsquo;re never staring at a blank page.</b><small>Ask &ldquo;What should I post today?&rdquo;</small></span></button>
+        <button class="pick" type="button" role="tab" aria-selected="false" data-i="1"><span class="go" aria-hidden="true"></span><span class="t"><b>Every draft reads like you wrote it.</b><small>Send a voice note</small></span></button>
+        <button class="pick" type="button" role="tab" aria-selected="false" data-i="2"><span class="go" aria-hidden="true"></span><span class="t"><b>You create. He keeps you posting.</b><small>Ask &ldquo;Can you post about the launch?&rdquo;</small></span></button>
+      </div>
+        <a class="btn dark" href="#">Message Stanley <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+      </div>
+      <div class="rig">
+        <div class="iphone">
+      <div class="screen">
         <span class="isle"></span><div class="sb"><span>9:41</span><span><svg width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><rect y="7" width="3" height="4" rx=".7"/><rect x="4.6" y="5" width="3" height="6" rx=".7"/><rect x="9.2" y="2.5" width="3" height="8.5" rx=".7"/><rect x="13.8" width="3" height="11" rx=".7"/></svg><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.3c2.2 0 4.300.900 5.800 2.300l1.100-1.200A10.300 10.300 0 0 0 8 .600C5.400.600 3 1.600 1.100 3.400l1.100 1.200A8.500 8.500 0 0 1 8 2.300Zm0 3.400c1.300 0 2.500.500 3.400 1.300l1.100-1.200A6.900 6.900 0 0 0 8 4c-1.700 0-3.300.600-4.500 1.800l1.100 1.200c.900-.800 2.100-1.300 3.400-1.300Zm0 3.300c.600 0 1.200.200 1.600.600L8 11.500 6.400 9.600c.400-.400 1-.600 1.600-.600Z"/></svg><svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2"/><rect x="23" y="4" width="1.6" height="4" rx=".8" opacity=".45"/></svg></span></div>
         <span class="url">stan.store/yourname</span>
         <div class="ph-body">
@@ -141,24 +157,8 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
         </div>
         <div class="sheet"><div class="row"><span>7-Day Reset</span><b>$29</b></div><div class="pay">Pay $29</div></div>
         <span class="hbar"></span>
-      </div></div>
-              <div class="float" data-k="1"><i></i><div><b>Morning Flow</b><small>12-lesson course</small></div><em>$89</em></div>
-        <div class="float" data-k="2"><i></i><div><b>7-Day Reset</b><small>Digital guide</small></div><em>$29</em></div>
-        <div class="float" data-k="3"><i></i><div><b>1:1 Coaching</b><small>Booking &middot; 45 min</small></div><em>$150</em></div>
-        <div class="float paid" data-k="4"><i></i><div><b>Paid</b><small>7-Day Reset</small></div><em>$29</em></div>
       </div>
-    </div>
-    <div class="store-prog" aria-hidden="true"><b>01</b><i></i><span>04</span></div>
-  </div>
-</section>
-
-<!-- ============ STANLEY ============ -->
-<section class="sec bone pad" id="stanley" aria-labelledby="stanley-h">
-  <div class="wrap stan-grid">
-    <div class="stan-ph">
-      <span class="fb me" aria-hidden="true">What should I post today?</span>
-      <span class="fb st" aria-hidden="true">Scheduled for 6pm. Better window for you.</span>
-    <div class="iphone"><div class="screen dark">
+    <div class="screen dark">
       <span class="isle"></span><div class="sb"><span>9:41</span><span><svg width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><rect y="7" width="3" height="4" rx=".7"/><rect x="4.6" y="5" width="3" height="6" rx=".7"/><rect x="9.2" y="2.5" width="3" height="8.5" rx=".7"/><rect x="13.8" width="3" height="11" rx=".7"/></svg><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.3c2.2 0 4.300.900 5.800 2.300l1.100-1.200A10.300 10.300 0 0 0 8 .600C5.400.600 3 1.600 1.100 3.400l1.100 1.200A8.500 8.500 0 0 1 8 2.300Zm0 3.400c1.300 0 2.500.500 3.400 1.300l1.100-1.200A6.900 6.900 0 0 0 8 4c-1.700 0-3.300.600-4.500 1.800l1.100 1.200c.900-.800 2.100-1.300 3.400-1.300Zm0 3.300c.600 0 1.200.200 1.600.600L8 11.500 6.400 9.600c.400-.400 1-.600 1.600-.600Z"/></svg><svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2"/><rect x="23" y="4" width="1.6" height="4" rx=".8" opacity=".45"/></svg></span></div>
       <div class="hd" aria-hidden="true"><i>S</i>Stanley</div>
       <!-- The thread is filled by the site script from the three conversations in STANLEY_TALKS.
@@ -177,21 +177,19 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
       </div>
       <div class="composer" aria-hidden="true">Tap a prompt above<i></i></div>
       <span class="hbar"></span>
-    </div></div>
     </div>
-    <div class="stan-copy">
-      <span class="eyebrow">Stanley</span>
-      <h2 id="stanley-h">Grow your audience with <em>Stanley.</em></h2>
-      <p class="lead">Your AI Head of Content.</p>
-      <p class="try"><b>Try it.</b> Tap a question and watch Stanley answer on the phone.</p>
-      <div class="picks" id="picks" role="tablist" aria-label="Questions to try">
-        <button class="pick" type="button" role="tab" aria-selected="true" data-i="0"><span class="go" aria-hidden="true"></span><span class="t"><b>You&rsquo;re never staring at a blank page.</b><small>Ask &ldquo;What should I post today?&rdquo;</small></span></button>
-        <button class="pick" type="button" role="tab" aria-selected="false" data-i="1"><span class="go" aria-hidden="true"></span><span class="t"><b>Every draft reads like you wrote it.</b><small>Send a voice note</small></span></button>
-        <button class="pick" type="button" role="tab" aria-selected="false" data-i="2"><span class="go" aria-hidden="true"></span><span class="t"><b>You create. He keeps you posting.</b><small>Ask &ldquo;Can you post about the launch?&rdquo;</small></span></button>
+        </div>
+        <div class="float" data-k="1" aria-hidden="true"><i></i><div><b>Morning Flow</b><small>12-lesson course</small></div><em>$89</em></div>
+        <div class="float" data-k="2" aria-hidden="true"><i></i><div><b>7-Day Reset</b><small>Digital guide</small></div><em>$29</em></div>
+        <div class="float" data-k="3" aria-hidden="true"><i></i><div><b>1:1 Coaching</b><small>Booking &middot; 45 min</small></div><em>$150</em></div>
+        <div class="float paid" data-k="4" aria-hidden="true"><i></i><div><b>Paid</b><small>7-Day Reset</small></div><em>$29</em></div>
+        <span class="fb me" aria-hidden="true">What should I post today?</span>
+        <span class="fb st" aria-hidden="true">Scheduled for 6pm. Better window for you.</span>
       </div>
-      <a class="btn dark" href="#">Message Stanley <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
     </div>
+    <div class="store-prog" aria-hidden="true"><b>01</b><i></i><span>04</span></div>
   </div>
+  <div class="janchor" id="stanley"></div>
 </section>
 
 <!-- ============ PROOF: pinned; the row travels sideways as you scroll ============ -->

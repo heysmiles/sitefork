@@ -44,7 +44,6 @@
     blocks=$$('.eyebrow,.lead,.try,.pick,.stat,.card,.faq details,.stan-copy>.btn,.cta .acts,.mani-foot,.foot .cols>*,.foot .base')
       .filter(function(e){return !e.closest('.hero')});
     blocks.forEach(function(e){e.classList.add('rv')});
-    blocks=blocks.concat($$('.fb'));$$('.fb').forEach(function(e){e.classList.add('rv')});
   }
   fit();addEventListener('resize',fit);addEventListener('load',fit);
   if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
@@ -109,18 +108,15 @@
   /* ---- Everything that follows the scroll, in one frame loop ---- */
   var hero=d.getElementById('hero'),world=$('.world',hero),copy=$('.copy',hero),bw=d.getElementById('bigword');
   var statement=d.getElementById('statement');
-  var store=d.getElementById('store'),feats=$$('.feat li',store),sprog=$('.store-prog',store),scount=$('.store-prog b',store),sphone=$('.iphone',store),step=0;
+  var store=d.getElementById('store'),feats=$$('.feat li',store),sprog=$('.store-prog',store),scount=$('.store-prog b',store),step=0;
   var proof=d.getElementById('proof'),rail=$('.rail',proof);
-  var stanley=d.getElementById('stanley'),stphone=$('.iphone',stanley);
+  var jpin=$('.pin',store),jwrap=$('.jwrap',store),rig=$('.rig',store),scopy=$('.jcopy.a',store),stcopy=$('.jcopy.b',store),dark=$('.screen.dark',store),jlast=-1,jstarted=false;
   var mark=$('.foot-mark'),markSvg=$('svg',mark);
   function through(sec){var r=sec.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-innerHeight))}
   function passing(el){var r=el.getBoundingClientRect();return cl((innerHeight-r.top)/(r.height+innerHeight))}
-  var sstage=$('.stage-ph',store),ststage=$('.stan-ph',stanley),fbs=$$('.fb',stanley);
   function arrive(el){var r=el.getBoundingClientRect(),p=cl((innerHeight-r.top)/(innerHeight*.78));return 1-Math.pow(1-p,3)}
   function setStep(n){if(n===step)return;step=n;store.dataset.step=n;feats.forEach(function(l,i){l.classList.toggle('on',i===n-1)});scount.textContent='0'+n}
   setStep(1);
-  /* phones and tablets: the store is not pinned, so it steps through the four by itself */
-  setInterval(function(){if(wide()||d.hidden)return;var r=store.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)setStep(step%4+1)},2600);
 
   function loop(now){
     requestAnimationFrame(loop);
@@ -139,22 +135,28 @@
     if(lit!==maniLast){maniLast=lit;mws.forEach(function(el,i){el.style.opacity=(.14+.86*cl(lit-i)).toFixed(2)})}
 
     if(w){
-      var sp=through(store);setStep(Math.min(4,Math.floor(sp*4)+1));
-      sprog.style.setProperty('--p',sp.toFixed(4));
       var pp=through(proof),travel=Math.max(0,rail.scrollWidth-innerWidth);
       rail.style.transform='translate3d('+(-pp*travel).toFixed(1)+'px,0,0)';
     }else{
       rail.style.transform='';
     }
 
-    /* phones: each arrives tipped back and turned, and stands up as it reaches the middle of the screen */
-    if(motion){
-      var a1=arrive(sstage),t1=1-a1,ry=w?(.5-through(store))*-24:0;
-      sphone.style.transform='translate3d(0,'+(t1*14).toFixed(2)+'vh,0) rotateX('+(t1*44).toFixed(2)+'deg) rotateZ('+(t1*-13).toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) scale('+(1+t1*.2).toFixed(4)+')';
-      var a2=arrive(ststage),t2=1-a2,sp2=passing(stanley);
-      stphone.style.transform='translate3d(0,'+(t2*12+(.5-sp2)*5).toFixed(2)+'vh,0) rotateX('+(t2*40).toFixed(2)+'deg) rotateZ('+(t2*12).toFixed(2)+'deg) rotateY('+(t2*-18).toFixed(2)+'deg) scale('+(1+t2*.16).toFixed(4)+')';
-      fbs[0].style.setProperty('--fy',((.5-sp2)*190).toFixed(1)+'px');
-      fbs[1].style.setProperty('--fy',((.5-sp2)*-130).toFixed(1)+'px');
+    /* One phone, two products. jp is how far through the pinned scene you are:
+       0 to .52 the four Stan Store steps, .52 to .72 the crossing, after that Stanley. */
+    var jp=through(store),sp=cl(jp/.52),t=cl((jp-.52)/.2),te=t*t*(3-2*t),swing=Math.sin(Math.PI*t);
+    setStep(Math.min(4,Math.floor(sp*4)+1));
+    var t1=motion?1-arrive(jpin):0,dx=w?(.27-.54*te)*jwrap.clientWidth:0;
+    var ry=motion?(1-te)*(.5-sp)*-24+swing*-44+te*8:0;
+    rig.style.transform='translate(-50%,-50%) translate3d('+dx.toFixed(1)+'px,'+(t1*14).toFixed(2)+'vh,0) rotateX('+(t1*44).toFixed(2)+'deg) rotateZ('+(t1*-13).toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) scale('+(1+t1*.2-swing*.07).toFixed(4)+')';
+    if(t!==jlast||sp<1){jlast=t;
+      var k=cl((t-.12)/.5),m=function(a,b){return Math.round(a+(b-a)*k)};
+      jpin.style.backgroundColor='rgb('+m(11,244)+','+m(11,242)+','+m(11,238)+')';
+      var oa=cl(1-t*2.6);scopy.style.opacity=sprog.style.opacity=oa.toFixed(3);scopy.style.transform='translate3d('+(-t*80).toFixed(1)+'px,0,0)';
+      stcopy.style.opacity=cl((t-.6)/.4).toFixed(3);stcopy.style.transform='translate3d('+((1-te)*80).toFixed(1)+'px,0,0)';
+      dark.style.opacity=cl((t-.4)/.2).toFixed(3);
+      sprog.style.setProperty('--p',sp.toFixed(4));
+      store.classList.toggle('is-b',t>.5);
+      if(t>=1&&!jstarted){jstarted=true;if(window.__stanleyStart)window.__stanleyStart()}
     }
     if(motion){var mr=mark.getBoundingClientRect();
       if(mr.top<vh)markSvg.style.transform='translate3d(0,'+((1-outExpo(cl((vh-mr.top)/mr.height)*.7)/outExpo(.7))*55).toFixed(2)+'%,0)'}

@@ -40,6 +40,5 @@
        sent and answered. Before that the first conversation sits there complete. */
     function start(){if(still||auto)return;picks.style.setProperty('--turn',TURN+'ms');picks.classList.add('auto');play(0);
       auto=setInterval(function(){if(!document.hidden)play((cur+1)%STANLEY_TALKS.length)},TURN)}
-    if('IntersectionObserver' in window){var seen=new IntersectionObserver(function(es){if(es[0].isIntersecting){seen.disconnect();start()}},{threshold:.45});seen.observe(document.getElementById('stanley'))}
-    else start();
+    window.__stanleyStart=start;   /* app.js starts it when the phone arrives at Stanley */
   })();
