@@ -934,3 +934,12 @@ html.pm .pw-row.rev{animation-direction:reverse}
 .pw-head{justify-items:start;text-align:left}
 .pw-head .nums{justify-content:flex-start}
 .pw-head .stat{align-items:flex-start}
+/* Every button has square corners */
+.btn,.btn.glassy,.btn.sm,.btn.lg,.btn.dark{border-radius:0}
+/* Button hover, calmer: the purple fill slides up as one flat sheet and the label colour follows it;
+   the button no longer leans toward the pointer */
+.btn{transform:none!important;transition:color .5s cubic-bezier(.22,1,.36,1) .04s,scale .25s var(--e-out)}
+.btn::before{left:0;top:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;transform:translateY(101%);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.btn:hover::before{transform:translateY(0)}}
+.btn svg{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.btn.glassy{transition:background .6s ease,scale .25s var(--e-out)}
