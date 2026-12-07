@@ -115,6 +115,11 @@
   function through(sec){var r=sec.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-innerHeight))}
   function passing(el){var r=el.getBoundingClientRect();return cl((innerHeight-r.top)/(r.height+innerHeight))}
   function arrive(el){var r=el.getBoundingClientRect(),p=cl((innerHeight-r.top)/(innerHeight*.78));return 1-Math.pow(1-p,3)}
+  /* The phone as an object: a light ground layer for the crossing, and a stack of thin slices
+     behind the frame so the body has real thickness when it turns. */
+  var jbg=d.createElement('div');jbg.className='jbg';jpin.insertBefore(jbg,jpin.firstChild);
+  (function(){var ph=$('.iphone.real',rig),first=ph.firstChild;
+    for(var i=1;i<=13;i++){var e=d.createElement('i');e.className='edge'+(i===13?' back':'');e.style.transform='translateZ('+(-i*2.1).toFixed(1)+'px)';ph.insertBefore(e,first)}})();
   function setStep(n){if(n===step)return;step=n;store.dataset.step=n;feats.forEach(function(l,i){l.classList.toggle('on',i===n-1)});scount.textContent='0'+n}
   setStep(1);
 
@@ -147,15 +152,16 @@
     setStep(Math.min(4,Math.floor(sp*4)+1));
     var t1=motion?1-arrive(jpin):0,dx=w?(.27-.54*te)*jwrap.clientWidth:0;
     var ry=motion?(1-te)*(.5-sp)*-24+swing*-44+te*8:0;
+    rig.style.setProperty('--gl',ry.toFixed(2));
     rig.style.transform='translate(-50%,-50%) translate3d('+dx.toFixed(1)+'px,'+(t1*14).toFixed(2)+'vh,0) rotateX('+(t1*44).toFixed(2)+'deg) rotateZ('+(t1*-13).toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) scale('+(1+t1*.2-swing*.07).toFixed(4)+')';
     if(t!==jlast||sp<1){jlast=t;
-      var k=cl((t-.12)/.5),m=function(a,b){return Math.round(a+(b-a)*k)};
-      jpin.style.backgroundColor='rgb('+m(11,244)+','+m(11,242)+','+m(11,238)+')';
+      /* the light ground opens as a circle from wherever the phone is */
+      jbg.style.clipPath='circle('+(cl((t-.16)/.62)*150).toFixed(2)+'vmax at calc(50% + '+dx.toFixed(0)+'px) '+(w?'50%':'81%')+')';
       var oa=cl(1-t*2.6);scopy.style.opacity=sprog.style.opacity=oa.toFixed(3);scopy.style.transform='translate3d('+(-t*80).toFixed(1)+'px,0,0)';
       stcopy.style.opacity=cl((t-.6)/.4).toFixed(3);stcopy.style.transform='translate3d('+((1-te)*80).toFixed(1)+'px,0,0)';
-      dark.style.opacity=cl((t-.4)/.2).toFixed(3);
+      dark.style.opacity=cl((t-.46)/.08).toFixed(3);
       sprog.style.setProperty('--p',sp.toFixed(4));
-      store.classList.toggle('is-b',t>.5);
+      store.classList.toggle('is-b',t>.5);store.classList.toggle('is-x',t>.1);
       if(t>=1&&!jstarted){jstarted=true;if(window.__stanleyStart)window.__stanleyStart()}
     }
     if(motion){var mr=mark.getBoundingClientRect();

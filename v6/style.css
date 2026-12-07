@@ -643,3 +643,29 @@ html.pm .toast.tb{animation-delay:-2.700s}
 .cwin .chat{display:grid;justify-items:start;align-content:end;gap:8px}
 .chatv{padding-top:clamp(64px,6vw,84px)!important}
 @media (max-width:640px){.chatv .toast.ta{top:12px;left:10px}.chatv .toast.tb{right:6px;bottom:-4px}}
+
+/* =====================================================================================
+   The phone as an object. The rig is a real 3D group: slices behind the frame give the body
+   thickness, the cards hang in front of the glass, the shadow sits behind on the ground.
+   ===================================================================================== */
+.jbg{position:absolute;inset:0;background:var(--bone);clip-path:circle(0 at 50% 50%);will-change:clip-path}
+.rig{transform-style:preserve-3d}
+.rig .iphone.real{isolation:auto;z-index:auto;filter:none;transform-style:preserve-3d}
+.rig .scr-wrap{isolation:isolate;transform:translateZ(.5px)}
+.rig .frame{transform:translateZ(1px)}
+.edge{position:absolute;inset:.35% .7%;border-radius:17.500%/8.600%;
+  background:linear-gradient(90deg,#B4B4BA 0%,#6C6C73 3%,#38383D 9%,#252528 50%,#38383D 91%,#6C6C73 97%,#B4B4BA 100%)}
+.edge.back{background:linear-gradient(135deg,#3A3A3F,#1B1B1E 55%,#2B2B2F)}
+/* glass: a soft diagonal sheen that slides as the phone turns */
+.rig .scr-wrap::after{content:"";position:absolute;z-index:30;inset:0 -60%;pointer-events:none;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.16) 47%,rgba(255,255,255,.05) 53%,rgba(255,255,255,0) 62%);
+  transform:translateX(calc(var(--gl,0)*1.600%))}
+/* ground shadow, and things that float in front of the glass */
+.rig::after{content:"";position:absolute;z-index:-1;inset:8% 2% -7%;border-radius:22%;background:rgba(0,0,0,.6);filter:blur(38px);transform:translateZ(-90px) translateY(5%)}
+.rig::before{transform:translateZ(-140px)}
+.rig .float,.rig .fb{transform-style:flat}
+.rig .float{translate:0 0 46px}
+.rig .fb{translate:0 0 60px}
+html.pm .rig .float,html.pm .rig .fb{animation-name:bob3}
+@keyframes bob3{50%{translate:0 -9px 46px}}
+#store.is-x .rig::before{opacity:0;animation:none}
