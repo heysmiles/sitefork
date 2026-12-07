@@ -24,6 +24,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="im.css">
 <link rel="stylesheet" href="style.css">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pm');setTimeout(function(){if(!window.__pmReady)document.documentElement.classList.remove('pm')},4000)}</script>
 </head>
@@ -178,26 +179,19 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
           <div class="sheet"><div class="row"><span>7-Day Reset</span><b>$29</b></div><div class="fld">you@email.com</div><div class="pay">Pay $29</div><small class="tap">1-tap checkout</small></div>
           <span class="hbar"></span>
         </div>
-<div class="screen dark">
-      <div class="sb"><span>9:41</span><span><svg width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><rect y="7" width="3" height="4" rx=".7"/><rect x="4.6" y="5" width="3" height="6" rx=".7"/><rect x="9.2" y="2.5" width="3" height="8.5" rx=".7"/><rect x="13.8" width="3" height="11" rx=".7"/></svg><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.3c2.2 0 4.300.900 5.800 2.300l1.100-1.200A10.300 10.300 0 0 0 8 .600C5.400.600 3 1.600 1.100 3.400l1.100 1.200A8.500 8.500 0 0 1 8 2.300Zm0 3.400c1.300 0 2.500.500 3.400 1.300l1.100-1.200A6.900 6.900 0 0 0 8 4c-1.700 0-3.300.600-4.500 1.800l1.100 1.200c.900-.800 2.100-1.300 3.400-1.300Zm0 3.300c.600 0 1.200.200 1.600.600L8 11.500 6.400 9.600c.400-.400 1-.600 1.600-.600Z"/></svg><svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2"/><rect x="23" y="4" width="1.6" height="4" rx=".8" opacity=".45"/></svg></span></div>
-      <div class="hd" aria-hidden="true"><img src="stanley-avatar.webp" alt="" width="192" height="192"><b>Stanley</b><small>Your AI Head of Content</small></div>
-      <!-- The thread is filled by the site script from the three conversations in STANLEY_TALKS.
-           The markup below is the first one, so the phone is never empty without the script. -->
-      <div class="thread" id="thread" aria-live="polite">
-        <span class="msg me">What should I post today?</span>
-        <span class="msg st">Three ideas from your week:</span>
-        <span class="msg st card"><b>Ideas</b><span>The launch, behind the scenes</span><span>What you&rsquo;d do differently</span><span>One lesson from this week</span></span>
-        <span class="msg st">Want a draft of the first one?</span>
-      </div>
-      <div class="taphint" aria-hidden="true">Tap to ask</div>
-      <div class="chips nudge" id="chips" aria-label="Try a prompt">
-        <button class="chip" type="button" aria-pressed="true" data-i="0">What should I post?</button>
-        <button class="chip" type="button" aria-pressed="false" data-i="1">Send a voice note</button>
-        <button class="chip" type="button" aria-pressed="false" data-i="2">Post about the launch</button>
-      </div>
-      <div class="composer" aria-hidden="true">Tap a prompt above<i></i></div>
-      <span class="hbar"></span>
-    </div>
+<div class="screen dark stan-im">
+          <div class="im-app">
+            <div class="im-msglist"><div class="im-msglist__inner" id="thread" aria-live="polite"></div></div>
+            <span class="im-fade-top" aria-hidden="true"></span><span class="im-fade-bot" aria-hidden="true"></span>
+            <div class="im-statusbar" aria-hidden="true"><div class="im-statusbar__time">9:41</div><div class="im-statusbar__right"><span class="im-sb-levels"></span></div></div>
+            <div class="im-header" aria-hidden="true">
+              <span class="im-gbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 4 7 12 15 20"></polyline></svg></span>
+              <div class="im-contact"><div class="im-avatar"><img src="chat/avatar.webp" alt="" draggable="false"></div><div class="im-namepill"><span class="im-namepill__nm">Stanley</span><span class="im-namepill__chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"></polyline></svg></span></div></div>
+              <span class="im-gbtn im-gbtn--video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="5.2" width="14.2" height="13.6" rx="3.6"></rect><path d="M17.2 10.3l5.3-3.2v9.8l-5.3-3.2z"></path></svg></span>
+            </div>
+            <div class="im-inputbar" aria-hidden="true"><span class="im-plusbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="6" x2="12" y2="18"></line><line x1="6" y1="12" x2="18" y2="12"></line></svg></span><span class="im-field"><span class="im-field__ph">iMessage</span><span class="im-mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"></path><line x1="12" y1="18" x2="12" y2="21.5"></line></svg></span></span></div>
+          </div>
+        </div>
         </div>
           <img class="frame" src="phone-frame.webp" alt="" width="1170" height="2392">
         </div>
