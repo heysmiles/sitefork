@@ -742,3 +742,12 @@ html.pm .hero .btn.glassy{animation:in-rise 1.4s var(--e-out) .95s backwards}
 .cwin{background:rgba(11,11,11,.62)}
 .foot-mark svg{margin-bottom:0}
 .foot-mark{padding-bottom:var(--pad)}
+
+/* The remaining gradients, removed on request: hero wordmark is solid white (in the markup), the
+   atmosphere glow and vignette are off, the shade behind the headline is one flat tint, and the
+   phone's edge and glass are flat. */
+#atmo,.vignette,.rig .scr-wrap::after{display:none}
+.hero .scrim{background:rgba(0,0,0,.3)}
+.edge{background:#303034}
+.edge.back{background:#1E1E21}
+.thread,.rig .thread{-webkit-mask-image:none;mask-image:none}
