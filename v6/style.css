@@ -919,3 +919,6 @@ html.pm .pw-row.rev{animation-direction:reverse}
   .jcopy.a .feat li::after{display:none}
   .jcopy.a>.btn{display:none}
 }
+/* The phone scene's own black background was cutting across the loop as it rose; it is clear now,
+   and the loop fades out fully before its pinned screen lets go */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){#store.journey{background:transparent}}

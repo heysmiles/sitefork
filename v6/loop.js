@@ -77,7 +77,7 @@
       var r=sec.getBoundingClientRect(),vh=innerHeight,arrive=cl(1-r.top/vh),leave=cl(-r.top/Math.max(1,r.height-vh));
       var a=arrive*arrive*(3-2*arrive),scale=(.72+.28*a)*(1+9*Math.pow(leave,2.3));
       stage.style.transform='scale('+scale.toFixed(4)+')';window.__loopZ=scale;   /* the canvas redraws the loop at this zoom */
-      cvs.style.opacity=(1-.9*cl((leave-.7)/.3)).toFixed(3);   /* still faintly there when the pin lets go; the next section's fade covers it */
+      cvs.style.opacity=(1-cl((leave-.6)/.38)).toFixed(3);   /* still faintly there when the pin lets go; the next section's fade covers it */
       var txt=(1-cl(leave/.28)).toFixed(3);
       halves.forEach(function(h){h.style.opacity=txt;h.style.pointerEvents=leave>.2?'none':''});
       head.style.opacity=txt;head.style.transform='translateY('+(-60*cl(leave/.28)).toFixed(1)+'px)';
