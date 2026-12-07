@@ -808,3 +808,7 @@ html.pm .hero .btn.glassy{animation:in-rise 1.4s var(--e-out) .95s backwards}
 .jcopy.b .eyebrow,.jcopy.b .lead{color:rgba(244,242,238,.62)}
 .jcopy.b .pick:hover .go{background:rgba(255,255,255,.1)}
 .jcopy.b>.btn{background:#F4F2EE;color:#0B0B0B}
+/* 0% card: both rings sit further out, clear of the number; no soft shadow under the number */
+.dial{top:3%;width:min(98%,900px)}
+.dial.d2{top:9%;width:min(86%,790px)}
+.dialv .count{text-shadow:none}
