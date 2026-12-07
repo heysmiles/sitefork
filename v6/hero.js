@@ -64,20 +64,17 @@
   for(var i=0;i<700;i++){var big=rnd()<.06;
     starList.push({x:rnd()*1920,y:rnd()*1080,r:big?.9+rnd()*.9:.35+rnd()*.6,b:.5+rnd()*.5,tw:rnd()<.45,
       sp:(1+Math.floor(rnd()*3))*6.2832/(LOOP/1000),ph:rnd()*6.28,hue:rnd()<.25?'209,205,255':'255,255,255'})} /* twinkle speeds divide the loop evenly */
-  /* Pointer: stars near it are pushed aside and ease back, and the whole field drifts a little against
-     it, nearer (larger) stars more than far ones. */
-  var ptr={x:-9999,y:-9999,on:false,px:0,py:0},starCv=document.getElementById('stars');
+  /* Pointer: the star field drifts gently against it as one flat sheet, larger stars a touch more
+     than small ones. Nothing is pushed, bulged or brightened around the cursor. */
+  var ptr={x:960,y:540,on:false,px:0,py:0},starCv=document.getElementById('stars');
   addEventListener('pointermove',function(e){var r=starCv.getBoundingClientRect();if(!r.width)return;
     ptr.x=(e.clientX-r.left)/r.width*1920;ptr.y=(e.clientY-r.top)/r.height*1080;ptr.on=e.clientY<hero.getBoundingClientRect().bottom},{passive:true});
   document.addEventListener('pointerleave',function(){ptr.on=false});
   function stars(t){sg.clearRect(0,0,1920,1080);
-    var R=260,tx=ptr.on?(ptr.x-960)/960:0,ty=ptr.on?(ptr.y-540)/540:0;ptr.px+=(tx-ptr.px)*.05;ptr.py+=(ty-ptr.py)*.05;
+    var tx=ptr.on?(ptr.x-960)/960:0,ty=ptr.on?(ptr.y-540)/540:0;ptr.px+=(tx-ptr.px)*.035;ptr.py+=(ty-ptr.py)*.035;
     starList.forEach(function(s){var a=s.tw?s.b*(.55+.45*Math.sin(t/1000*s.sp+s.ph)):s.b;
-      var gx=0,gy=0,dx=s.x-ptr.x,dy=s.y-ptr.y,d=Math.sqrt(dx*dx+dy*dy);
-      if(ptr.on&&d<R&&d>.01){var f=1-d/R;f=f*f*90;gx=dx/d*f;gy=dy/d*f}
-      s.ox=(s.ox||0)+(gx-(s.ox||0))*.09;s.oy=(s.oy||0)+(gy-(s.oy||0))*.09;
-      var depth=s.r*s.r*14,X=s.x+s.ox-ptr.px*depth,Y=s.y+s.oy-ptr.py*depth,near=ptr.on&&d<R?(1-d/R)*.5:0;
-      sg.fillStyle='rgba('+s.hue+','+Math.min(1,a+near)+')';sg.beginPath();sg.arc(X,Y,s.r*(1+near),0,6.283);sg.fill();
+      var depth=10+s.r*8,X=s.x-ptr.px*depth,Y=s.y-ptr.py*depth;
+      sg.fillStyle='rgba('+s.hue+','+a+')';sg.beginPath();sg.arc(X,Y,s.r,0,6.283);sg.fill();
       if(s.r>1.1){sg.fillStyle='rgba('+s.hue+','+a*.12+')';sg.beginPath();sg.arc(X,Y,s.r*3.2,0,6.283);sg.fill()}})}
   var gg=document.getElementById('grain').getContext('2d'),grains=[],gs=11,gk=-1;
   for(var f=0;f<8;f++){var im=gg.createImageData(960,540),dd=im.data;
