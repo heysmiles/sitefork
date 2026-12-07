@@ -922,3 +922,15 @@ html.pm .pw-row.rev{animation-direction:reverse}
 /* The phone scene's own black background was cutting across the loop as it rose; it is clear now,
    and the loop fades out fully before its pinned screen lets go */
 @media (min-width:761px) and (prefers-reduced-motion:no-preference){#store.journey{background:transparent}}
+
+/* Phone scene: Stanley's three rows are scroll steps like the store's four, each the same length.
+   The purple progress bar along the bottom is gone. */
+#store.journey{height:735vh}
+.janchor{top:61%}
+.store-prog{display:none!important}
+.jcopy .pick::after{transition:width .7s var(--e-out)}
+@media (max-width:900px){#store.journey{height:735vh}}
+/* Proof text left-aligned: headline, numbers and their labels all start at the left edge */
+.pw-head{justify-items:start;text-align:left}
+.pw-head .nums{justify-content:flex-start}
+.pw-head .stat{align-items:flex-start}

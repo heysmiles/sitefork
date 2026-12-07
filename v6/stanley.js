@@ -1,6 +1,6 @@
 /* Stanley conversations on the phone, in the iMessage UI from getstanley.ai.
    The three lines beside the phone pick a conversation; untouched, it steps through all three.
-   app.js calls window.__stanleyStart() when the phone arrives at Stanley. */
+   Scroll drives it: app.js calls window.__stanleyPlay(i) as you pass each of the three rows. */
 (function(){
   var TALKS=[
     [{me:'What should I post today?'},{st:'Three ideas from your week:'},{st:'The launch, behind the scenes'},{st:'What you’d do differently'},{st:'One lesson from this week'},{st:'Want a draft of the first one?'}],
@@ -36,10 +36,7 @@
       timers.push(setTimeout(function(){if(typing){typing.remove();typing=null}thread.appendChild(row(m,tail))},at));
     });
   }
-  function choose(i){if(auto){clearInterval(auto);auto=null}picks.classList.remove('auto');play(i)}
-  lines.forEach(function(l,i){l.addEventListener('click',function(){choose(i)})});
   play(0,true);
-  function start(){if(still||auto)return;picks.style.setProperty('--turn',TURN+'ms');picks.classList.add('auto');play(0);
-    auto=setInterval(function(){if(!document.hidden)play((cur+1)%TALKS.length)},TURN)}
-  window.__stanleyStart=start;
+  var begun=false;
+  window.__stanleyPlay=function(i){if(begun&&i===cur)return;begun=true;play(i)};
 })();

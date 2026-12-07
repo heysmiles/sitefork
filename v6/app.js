@@ -117,6 +117,12 @@
   var jbg=d.createElement('div');jbg.className='jbg';jpin.insertBefore(jbg,jpin.firstChild);
   (function(){var ph=$('.iphone.real',rig),first=ph.firstChild;
     for(var i=1;i<=13;i++){var e=d.createElement('i');e.className='edge'+(i===13?' back':'');e.style.transform='translateZ('+(-i*2.1).toFixed(1)+'px)';ph.insertBefore(e,first)}})();
+  /* Scene timing as shares of the pinned scroll: four store steps, the crossing, three Stanley steps.
+     Every step, store or Stanley, is the same length of scroll. */
+  var J1=.472,J2=.646;
+  $$('.pick',store).forEach(function(b,i){b.addEventListener('click',function(){
+    var y=store.offsetTop+(store.offsetHeight-innerHeight)*(J2+(1-J2)*(i+.5)/3);
+    if(lenis)lenis.scrollTo(y,{duration:1.2});else scrollTo({top:y,behavior:motion?'smooth':'auto'})})});
   function setStep(n){if(n===step)return;step=n;store.dataset.step=n;feats.forEach(function(l,i){l.classList.toggle('on',i===n-1)});scount.textContent='0'+n}
   setStep(1);
 
@@ -143,8 +149,9 @@
 
     /* One phone, two products. jp is how far through the pinned scene you are:
        0 to .52 the four Stan Store steps, .52 to .72 the crossing, after that Stanley. */
-    var jp=through(store),sp=cl(jp/.52),t=cl((jp-.52)/.2),te=t*t*(3-2*t),swing=Math.sin(Math.PI*t);
+    var jp=through(store),sp=cl(jp/J1),t=cl((jp-J1)/(J2-J1)),te=t*t*(3-2*t),swing=Math.sin(Math.PI*t);
     setStep(Math.min(4,Math.floor(sp*4)+1));
+    if(t>=1&&window.__stanleyPlay)window.__stanleyPlay(Math.min(2,Math.floor(cl((jp-J2)/(1-J2))*3)));
     var t1=motion?1-arrive(jpin):0,dx=w?(.27-.54*te)*jwrap.clientWidth:0;
     var ry=motion?(1-te)*(.5-sp)*-24+swing*-44+te*8:0;
     rig.style.setProperty('--gl',ry.toFixed(2));
@@ -157,7 +164,8 @@
       dark.style.opacity=cl((t-.46)/.08).toFixed(3);
       sprog.style.setProperty('--p',sp.toFixed(4));
       store.classList.toggle('is-b',t>.5);store.classList.toggle('is-x',t>.1);
-      if(t>=1&&!jstarted){jstarted=true;if(window.__stanleyStart)window.__stanleyStart()}
+      /* Stanley works the same way as the store: each of its three rows is a stretch of scroll */
+
     }
     if(motion){var mr=mark.getBoundingClientRect();
       if(mr.top<vh)markSvg.style.transform='translate3d(0,'+((1-outExpo(cl((vh-mr.top)/mr.height)*.7)/outExpo(.7))*55).toFixed(2)+'%,0)'}
