@@ -9,7 +9,7 @@
     s.textContent=w;
     rot.appendChild(s);return s});
   function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
-  function place(el,deg,o){el.style.opacity=o;el.style.transform='perspective(900px) translateZ(-.44em) rotateX('+deg+'deg) translateZ(.44em)'}
+  function place(el,deg,o){el.style.opacity=o;el.style.transform='perspective(900px) translateX(-50%) translateZ(-.44em) rotateX('+deg+'deg) translateZ(.44em)'}
   function render(t){
     var k=Math.floor(t/PERIOD),u=t-k*PERIOD,p=u<PERIOD-ROLL?0:ease((u-(PERIOD-ROLL))/ROLL);
     var cur=k%WORDS.length,nxt=(k+1)%WORDS.length;
