@@ -850,3 +850,4 @@ html.pm .pw-row.rev{animation-direction:reverse}
   .pw-plate .stat dd{font-size:clamp(28px,8.4vw,44px)}
 }
 .dialv .count{translate:0 12%}
+.live::before{display:none}
