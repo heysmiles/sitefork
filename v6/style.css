@@ -880,3 +880,9 @@ html.pm .pw-row.rev{animation-direction:reverse}
 /* Why choose Stan: square corners on the cards themselves */
 .bento .card{border-radius:0}
 @media (max-width:640px){.pw-head h2{font-size:clamp(56px,17vw,120px)}}
+/* Proof text keeps the plate's style: centred, same sizes, numbers centred under the headline */
+.pw-head{display:grid;justify-items:center;gap:clamp(14px,1.8vw,26px);text-align:center}
+.pw-head h2{font-size:clamp(44px,7.6vw,128px)}
+.pw-head .nums{padding:0;justify-content:center}
+.pw-head .stat{align-items:center}
+@media (max-width:640px){.pw-head h2{font-size:clamp(44px,7.6vw,128px)}.pw-head .nums{gap:24px}.pw-head .stat dd{font-size:clamp(28px,8.4vw,44px)}}
