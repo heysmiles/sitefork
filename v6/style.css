@@ -751,3 +751,4 @@ html.pm .hero .btn.glassy{animation:in-rise 1.4s var(--e-out) .95s backwards}
 .edge{background:#303034}
 .edge.back{background:#1E1E21}
 .thread,.rig .thread{-webkit-mask-image:none;mask-image:none}
+.hero .scrim{background:rgba(0,0,0,.16)}
