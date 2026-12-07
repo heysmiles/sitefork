@@ -770,3 +770,34 @@ html.pm .hero .btn.glassy{animation:in-rise 1.4s var(--e-out) .95s backwards}
   .im-fade-bot,.im-app>.im-inputbar{display:none}
 }
 .rig .fb{display:none}
+
+/* =====================================================================================
+   The figure-eight loop section, back from V3 (it replaces the word-by-word statement, which
+   carried the same headline).
+   ===================================================================================== */
+#loop{height:200vh;padding:0;overflow-x:clip}
+.duo-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:64px var(--pad) 0;overflow:hidden}
+.duo-pin>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lwrap{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;container-type:inline-size}
+.duo-pin .head{display:grid;justify-items:center;text-align:center;max-width:1040px;margin:0 auto clamp(8px,2vh,28px);will-change:transform,opacity}
+.duo-pin .head h2{font-size:clamp(36px,5.8cqw,88px);line-height:.84}
+.duo{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));transform-origin:50% 50%;will-change:transform,opacity}
+.duo>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.duo.lit>svg{visibility:hidden}
+.half{min-height:clamp(300px,min(46cqw,56vh),620px);display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;padding:48px 24px}
+.half>*{position:relative;z-index:1}
+.half h3{font-size:clamp(24px,3.7cqw,52px);line-height:.84;white-space:nowrap}
+.half .eyebrow{margin:0;color:var(--mute)}
+.half .btn.glassy{min-height:52px;padding:0 28px;font-size:16px;animation:none}
+@media (max-width:760px){
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .duo>svg,.duo-pin>canvas{display:none}
+  #loop{height:auto;padding:var(--space) var(--pad)}
+  .duo-pin{position:static;height:auto;display:block;padding:0;overflow:visible}
+  .duo-pin .head{margin-bottom:clamp(44px,6vw,88px)}
+  .half{min-height:0;padding:56px 24px}
+  .half+.half{border-top:1px solid var(--rule)}
+}
+@media (prefers-reduced-motion:reduce){#loop{height:auto;padding:var(--space) 0}.duo-pin{position:relative;height:auto;display:block;padding:0 var(--pad);overflow:visible}}
+/* The product cards rise through the loop while it is still zooming, as the next section did in V3 */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){#duo{z-index:2;margin-top:-64vh;background:transparent}}

@@ -34,8 +34,6 @@
       }else if(n.nodeType===1&&n.tagName!=='BR')split(n,cls);
     });
   }
-  var mani=$('.mani');mani.setAttribute('aria-label',mani.textContent.replace(/\s+/g,' ').trim());
-  split(mani,'mw');var mws=$$('.mw',mani),maniLast=-1;
 
   var heads=[],blocks=[],phones=[];
   if(motion){
@@ -107,7 +105,6 @@
 
   /* ---- Everything that follows the scroll, in one frame loop ---- */
   var hero=d.getElementById('hero'),world=$('.world',hero),copy=$('.copy',hero),bw=d.getElementById('bigword');
-  var statement=d.getElementById('statement');
   var store=d.getElementById('store'),feats=$$('.feat li',store),sprog=$('.store-prog',store),scount=$('.store-prog b',store),step=0;
   var proof=d.getElementById('proof'),rail=$('.rail',proof);
   var jpin=$('.pin',store),jwrap=$('.jwrap',store),rig=$('.rig',store),scopy=$('.jcopy.a',store),stcopy=$('.jcopy.b',store),dark=$('.screen.dark',store),jlast=-1,jstarted=false;
@@ -136,8 +133,6 @@
       copy.style.opacity=cl(1-p*1.9).toFixed(3);
     }
 
-    var mp=through(statement),lit=Math.round(cl(mp/.82)*mws.length*10)/10;
-    if(lit!==maniLast){maniLast=lit;mws.forEach(function(el,i){el.style.opacity=(.14+.86*cl(lit-i)).toFixed(2)})}
 
     if(w){
       var pp=through(proof),travel=Math.max(0,rail.scrollWidth-innerWidth);

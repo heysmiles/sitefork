@@ -74,15 +74,20 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
   </div></div>
 </section>
 
-<!-- ============ STATEMENT: lit word by word on scroll ============ -->
-<section class="sec pinned" id="statement" aria-label="What Stan is">
-  <div class="pin"><div class="wrap">
-    <p class="mani d">Everything you need to build online, all in one place. Grow your audience with <em>Stanley.</em> Make money online with <em>Stan Store.</em></p>
-    <div class="mani-foot">
-      <a class="tl" href="#store">See Stan Store <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 9 8 13.500 12.500 9"/></svg></a>
-      <a class="tl" href="#stanley">See Stanley <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 9 8 13.500 12.500 9"/></svg></a>
+<!-- ============ THE LOOP (from V3): the two products as one figure-eight, neither first ============
+     Pinned: the loop grows as you arrive, then the view pushes in through it as you leave. loop.js. -->
+<section class="sec pinned" id="loop" aria-labelledby="loop-h">
+  <div class="duo-pin">
+    <canvas id="loop-cv" aria-hidden="true"></canvas>
+    <div class="lwrap">
+      <div class="head"><h2 id="loop-h">Everything you need to build online, <em>all in one place.</em></h2></div>
+      <div class="duo">
+        <article class="half a"><span class="eyebrow">Stanley</span><h3>Grow your<br>audience</h3><a class="btn glassy" href="#stanley">See Stanley</a></article>
+        <article class="half b"><span class="eyebrow">Stan Store</span><h3>Make money<br>online</h3><a class="btn glassy" href="#store">See Stan Store</a></article>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="loop-path" d="M50 50 C38 6 4 6 4 50 C4 94 38 94 50 50 C62 6 96 6 96 50 C96 94 62 94 50 50Z" fill="none" stroke="#8a8890" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+      </div>
     </div>
-  </div></div>
+  </div>
 </section>
 
 <!-- ============ TWO PRODUCTS: a pair of large cards, each with a live miniature of the product ============ -->
@@ -304,6 +309,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 
 <script src="hero.js"></script>
 <script src="stanley.js"></script>
+<script src="loop.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
