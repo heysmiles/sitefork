@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stan Home – Milestone prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="body">
+
+  <aside class="sidebar">
+    <a class="logo-wrap" href="#" aria-label="Stan home">
+      <span class="logo">
+        <span class="logo-word"><img alt="" src="assets/d76ec.svg"></span>
+        <span class="logo-mark"><img alt="" src="assets/f4409.svg"></span>
+      </span>
+    </a>
+    <div class="side-main">
+      <div class="search-wrap">
+        <label class="search">
+          <img class="search-icon" alt="" src="assets/bcdc9.svg">
+          <input type="search" placeholder="Search" aria-label="Search">
+        </label>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link is-active" href="#" aria-current="page"><img alt="" src="assets/2f6d0.svg">Home</a>
+        <a class="nav-link" href="#" data-soon="My Store"><img alt="" src="assets/212dd.svg">My Store</a>
+        <a class="nav-link" href="#" data-soon="Success"><img alt="" src="assets/11288.svg">Success</a>
+        <a class="nav-link" href="#" data-soon="Income"><img alt="" src="assets/64aee.svg">Income</a>
+        <a class="nav-link" href="#" data-soon="Analytics"><img alt="" src="assets/47bea.svg">Analytics</a>
+        <a class="nav-link" href="#" data-soon="Customers"><img alt="" src="assets/b4570.svg">Customers</a>
+        <a class="nav-link" href="#" data-soon="Community"><img alt="" src="assets/dbed8.svg">Community</a>
+      </nav>
+      <p class="side-heading">Shortcuts</p>
+      <a class="nav-link" href="#" data-soon="AutoDM"><img alt="" src="assets/320c2.svg">AutoDM</a>
+      <div class="side-spacer"></div>
+      <a class="nav-link" href="#" data-soon="Share &amp; earn"><img alt="" src="assets/bd60f.svg">Share &amp; earn</a>
+      <a class="nav-link" href="#" data-soon="Your account"><span class="avatar" aria-hidden="true"></span>localcreator</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="header">
+      <span class="header-title">Home</span>
+      <button class="store-link" type="button" id="copyLink" aria-label="Copy store link stan.store/juniperbakes">
+        <span>stan.store/juniperbakes</span>
+        <img alt="" src="assets/5aa28.svg">
+      </button>
+    </header>
+
+    <div class="content">
+
+      <section class="hero" aria-label="Your milestone">
+        <div class="hero-copy">
+          <p class="greeting">Hey Juniper Bakes — welcome back!</p>
+          <p class="eyebrow eyebrow--gold">Year 2 on Stan.</p>
+          <h1 class="hero-number" id="heroNumber">$10,000</h1>
+          <p class="hero-line">You just passed $10,000 in lifetime sales. <span class="hero-sub">At your usual pace, you pass $25,000 in about 14 months.</span></p>
+          <a class="text-link" href="#" data-soon="Your numbers">See the numbers <img alt="" src="assets/8a7e8.svg"></a>
+        </div>
+        <div class="peek" aria-hidden="true">
+          <div class="peek-phone-wrap">
+            <div class="peek-phone">
+              <img class="peek-avatar" alt="" src="assets/07045.svg">
+              <p>Juniper Bakes</p>
+            </div>
+          </div>
+          <div class="peek-overlay"><img alt="" src="assets/a401c.png"></div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="stepTitle">
+        <div class="step-copy">
+          <p class="eyebrow eyebrow--gold">Your next step · Pricing</p>
+          <h2 class="step-title" id="stepTitle">You've outgrown your prices</h2>
+          <p class="step-body" id="stepBody">A $30 raise would still sell out.</p>
+          <div class="step-action">
+            <button class="btn" type="button" id="openPrice">Update my price</button>
+          </div>
+        </div>
+        <div class="proof">
+          <div class="proof-head">
+            <p class="proof-number">$10,000</p>
+            <p class="proof-caption">lifetime sales</p>
+          </div>
+          <div class="bars" role="img" aria-label="Lifetime sales growing from February to December">
+            <span class="bar" style="--h: 8px" data-tip="Feb · $1,100"></span>
+            <span class="bar" style="--h: 16px" data-tip="Apr · $2,200"></span>
+            <span class="bar" style="--h: 26px" data-tip="Jun · $3,600"></span>
+            <span class="bar" style="--h: 38px" data-tip="Aug · $5,300"></span>
+            <span class="bar" style="--h: 54px" data-tip="Oct · $7,500"></span>
+            <span class="bar bar--gold" style="--h: 72px" data-tip="Dec · $10,000"></span>
+          </div>
+          <div class="bar-labels" aria-hidden="true">
+            <p>Feb</p><p>Apr</p><p>Jun</p><p>Aug</p><p>Oct</p><p>Dec</p>
+          </div>
+          <p class="proof-note">Calls sell out every week at $120.</p>
+        </div>
+      </section>
+
+      <section class="alts" aria-labelledby="altsTitle">
+        <p class="alts-title" id="altsTitle">Or, instead</p>
+        <div class="alts-row">
+          <a class="alt" href="#" data-soon="Start a waitlist">
+            <span class="alt-text">
+              <span class="alt-eyebrow">Calendar</span>
+              <span class="alt-title">Start a waitlist</span>
+            </span>
+            <img alt="" src="assets/7ea4f.svg">
+          </a>
+          <a class="alt" href="#" data-soon="Turn your calls into a course">
+            <span class="alt-text">
+              <span class="alt-eyebrow">Product</span>
+              <span class="alt-title">Turn your calls into a course</span>
+            </span>
+            <img alt="" src="assets/7ea4f.svg">
+          </a>
+          <a class="alt" href="#" data-soon="Raise calls to $150">
+            <span class="alt-text">
+              <span class="alt-eyebrow">Pricing <span class="alt-tag">Trending</span></span>
+              <span class="alt-title">Raise calls to $150</span>
+            </span>
+            <img alt="" src="assets/7ea4f.svg">
+          </a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-left">
+          <img alt="Instagram" src="assets/cf3c0.svg">
+          <p><strong>26.5K</strong><span class="f-grey"> reach this week </span><span class="f-up">+10%</span><span class="f-sep">&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span><span class="f-note">Your coaching Reel filled the calendar again this week.</span></p>
+        </div>
+        <a class="footer-link" href="#" data-soon="Full analytics">See full analytics</a>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<dialog class="modal" id="priceModal" aria-labelledby="priceTitle">
+  <form method="dialog" class="modal-body">
+    <p class="eyebrow eyebrow--gold">1:1 coaching call</p>
+    <h2 id="priceTitle">Update your price</h2>
+    <p class="modal-sub">Calls sell out every week at $120.</p>
+    <div class="stepper">
+      <button type="button" class="stepper-btn" id="priceDown" aria-label="Lower price by $10">−</button>
+      <output class="stepper-value" id="priceValue" aria-live="polite">$150</output>
+      <button type="button" class="stepper-btn" id="priceUp" aria-label="Raise price by $10">+</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn--ghost" value="cancel">Cancel</button>
+      <button class="btn" value="save" id="savePrice">Save price</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
