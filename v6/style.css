@@ -801,3 +801,10 @@ html.pm .hero .btn.glassy{animation:in-rise 1.4s var(--e-out) .95s backwards}
 @media (prefers-reduced-motion:reduce){#loop{height:auto;padding:var(--space) 0}.duo-pin{position:relative;height:auto;display:block;padding:0 var(--pad);overflow:visible}}
 /* The product cards rise through the loop while it is still zooming, as the next section did in V3 */
 @media (min-width:761px) and (prefers-reduced-motion:no-preference){#duo{z-index:2;margin-top:-64vh;background:transparent}}
+/* The phone scene stays black the whole way: no light ground opens for Stanley, and the Stanley
+   copy is set in light type on ink. */
+.jbg{display:none}
+.jcopy.b{--ink:#F4F2EE;--ink-2:rgba(244,242,238,.62);--rule-ink:rgba(244,242,238,.2);color:#F4F2EE}
+.jcopy.b .eyebrow,.jcopy.b .lead{color:rgba(244,242,238,.62)}
+.jcopy.b .pick:hover .go{background:rgba(255,255,255,.1)}
+.jcopy.b>.btn{background:#F4F2EE;color:#0B0B0B}
