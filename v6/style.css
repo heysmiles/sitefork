@@ -557,3 +557,9 @@ html.pm .grainfx{animation:grain .5s steps(1) infinite}
   /* the phone is cropped at the bottom here, so the conversation fills from the top */
   .rig .thread{align-content:start;-webkit-mask-image:none;mask-image:none;padding-top:14px}
 }
+/* Grain, second pass: sharper (tile drawn at double density) and clearly visible. The blend has to
+   sit on the layer itself: inside an animated parent it would only blend with that parent.
+   .grainfx is hard black-and-white noise overlaid on the lit areas; .hero::before adds faint bright
+   specks so the grain also reads on the black sky. */
+.grainfx{opacity:.8;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.100' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.900 0 0 0 -.450 1.900 0 0 0 -.450 1.900 0 0 0 -.450 0 0 0 0 1'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/150px 150px}
+.hero::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:.14;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.300' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 4 0 0 0 -2.100'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/150px 150px}
