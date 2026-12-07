@@ -854,3 +854,9 @@ html.pm .pw-row.rev{animation-direction:reverse}
 /* Proof wall: square photo corners, no purple wash on hover */
 .pw-row .ph{border-radius:0}
 .pw-row .ph::after{display:none}
+
+/* With the two-product cards gone, the phone scene is what rises through the loop */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  #store.journey{position:relative;z-index:2;margin-top:-64vh}
+  #store.journey .pin{background:transparent}
+}
