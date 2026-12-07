@@ -190,4 +190,9 @@
   var pcs=$$('.swap .pc');
   if(motion&&pcs.length)setInterval(function(){if(d.hidden)return;var r=pcs[0].parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
     pcs.forEach(function(c){c.dataset.pos=(+c.dataset.pos+2)%3})},2600);
+  /* ---- Phone clock: both screens show the current time in New York (US Eastern), as iOS writes it ---- */
+  (function(){var els=$$('.im-statusbar__time');if(!els.length)return;
+    var f;try{f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hour12:true})}catch(e){return}
+    function tick(){var t=f.format(new Date()).split(' ')[0];els.forEach(function(e){e.textContent=t})}
+    tick();setInterval(tick,15000)})();
 })();
