@@ -1,0 +1,442 @@
+/* =====================================================================================
+   STAN.COM HOMEPAGE V5: a full redesign on V3's theme.
+   Kept from V3: ink / bone / one purple, Archivo capitals (width 62%, weight 850) over
+   DM Sans, the rotating-world hero, the six portraits, the two phones and all the copy.
+   New: every layout, the header, the buttons, and the way each section moves.
+   Motion that plays by itself is keyed to html.pm (not set under reduced motion).
+   ===================================================================================== */
+:root{
+  --ink:#0B0B0B; --bone:#F4F2EE; --paper:#fff;
+  --purple-brand:#6355FF; --purple:#9188FF;
+  --mute:rgba(244,242,238,.62); --ink-2:#5A5860;
+  --rule:rgba(244,242,238,.2); --rule-ink:rgba(11,11,11,.16);
+  --font-display:'Archivo','Arial Narrow',Impact,sans-serif;
+  --font-body:'DM Sans',Arial,sans-serif;
+  --pad:clamp(20px,4vw,64px); --maxw:1440px;
+  --t-h2:clamp(40px,6vw,104px);
+  --t-lead:clamp(17px,1.35vw,21px); --type-lead:var(--t-lead);
+  --space:clamp(96px,11vw,176px);
+  --e-out:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink)}
+html{overflow-x:clip}
+html.pm{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+body{color:var(--bone);font-family:var(--font-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+h1,h2,h3,.d{font-family:var(--font-display);font-weight:850;font-stretch:62%;text-transform:uppercase;letter-spacing:0;line-height:.86}
+h2{font-size:var(--t-h2);text-wrap:balance}
+h2 em,.mani em{font-style:normal;color:var(--purple-brand)}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.sec{position:relative;background:var(--ink);color:var(--bone);scroll-margin-top:72px}
+.sec.bone{background:var(--bone);color:var(--ink)}
+.pad{padding:var(--space) 0}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--mute)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--purple-brand)}
+.bone .eyebrow{color:var(--ink-2)}
+.lead{font-size:var(--t-lead);line-height:1.5;color:var(--mute);max-width:26em}
+.bone .lead{color:var(--ink-2)}
+
+/* ---- Buttons: one solid pill. On hover a purple disc rises through it and the arrow steps. ---- */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;border:0;border-radius:999px;
+  background:var(--bone);color:var(--ink);font:700 16px/1 var(--font-body);white-space:nowrap;cursor:pointer;
+  transition:color .45s var(--e-out),transform .5s var(--e-out),scale .25s var(--e-out)}
+.btn::before{content:"";position:absolute;z-index:-1;left:50%;top:100%;width:150%;aspect-ratio:1;border-radius:50%;background:var(--purple-brand);transform:translate(-50%,0) scale(0);transition:transform .65s var(--e-out)}
+.btn svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--e-out)}
+.btn:active{scale:.97}
+@media (hover:hover){
+  .btn:hover{color:#fff}
+  .btn:hover::before{transform:translate(-50%,-50%) scale(1.25)}
+  .btn:hover svg{transform:translateX(4px)}
+}
+.btn.sm{min-height:44px;padding:0 20px;font-size:15px}
+.btn.lg{min-height:68px;padding:0 38px;font-size:19px}
+.btn.dark{background:var(--ink);color:var(--bone)}
+.tl{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
+.tl::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--e-out)}
+.tl:hover::after{transform:scaleX(1);transform-origin:0 50%}
+.tl svg{width:14px;height:14px;fill:none;stroke:var(--purple);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- Header: open bar over the hero; once you scroll it gathers into a floating glass pill ---- */
+.nav{position:fixed;z-index:50;top:0;left:0;right:0;padding:14px var(--pad);pointer-events:none}
+.nav .bar{pointer-events:auto;max-width:calc(var(--maxw) - 2*var(--pad));margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 0;border:1px solid transparent;border-radius:999px;color:#fff;
+  transition:max-width .9s var(--e-out),padding .9s var(--e-out),background .5s,border-color .5s}
+.nav.pill .bar{max-width:780px;padding:6px 6px 6px 24px;background:rgba(11,11,11,.66);border-color:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.logo svg{height:26px;width:auto;display:block}
+.nav .links{display:flex;gap:4px;margin:0 auto}
+.nav .link{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:15px;font-weight:500}
+.nav .link::after{content:"";position:absolute;left:14px;right:14px;bottom:10px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--e-out)}
+.nav .link:hover::after{transform:scaleX(1);transform-origin:0 50%}
+.nav .acts{display:flex;align-items:center;gap:6px}
+.menu-btn{display:none;background:rgba(255,255,255,.12);color:#fff}
+#menu{position:fixed;z-index:49;inset:0;background:var(--ink);display:grid;align-content:center;gap:6px;padding:96px var(--pad) 40px;
+  opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+#menu.open{opacity:1;visibility:visible;transition:opacity .4s}
+#menu a{font-size:clamp(44px,13vw,72px);padding:6px 0;border-bottom:1px solid var(--rule)}
+
+/* ---- Hero: V3's rotating world, recomposed. The line sits bottom-left at full size. ---- */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;background:#000}
+.world{position:absolute;inset:0;overflow:hidden;background:#000;will-change:transform}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:#000}
+.layer{position:absolute;left:0;top:0;pointer-events:none}
+#stars,#atmo,#grain{width:1920px;height:1080px}
+#grain{opacity:.16;mix-blend-mode:overlay}
+#bigword{will-change:transform}
+#bigword svg{width:100%;height:auto;display:block}
+#earth{width:1920px;height:1080px;overflow:hidden;filter:hue-rotate(-32deg)}
+#earth .plate{position:absolute;display:block}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.hero .scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,11,0) 40%,rgba(11,11,11,.5) 68%,rgba(11,11,11,.92) 92%,var(--ink) 100%)}
+.hero .copy{position:relative;z-index:2;width:100%;padding-bottom:clamp(32px,6vh,72px);will-change:transform}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px clamp(32px,5vw,80px);align-items:end}
+h1{font-size:clamp(54px,min(8.8vw,17vh),152px)}
+h1 .l1{display:block;white-space:nowrap}
+#rot{display:block;position:relative;height:.9em}
+#rot .face{position:absolute;left:0;top:0;white-space:nowrap;transform-origin:50% 55%;backface-visibility:hidden;opacity:0;will-change:transform,opacity}
+.hero .side{display:grid;gap:22px;justify-items:start;max-width:19em;padding-bottom:.5vw}
+.hero .side p{font-size:var(--t-lead);line-height:1.45;color:rgba(255,255,255,.86)}
+.hero .side small{font-size:14px;color:var(--mute)}
+
+/* ---- Statement: one sentence, lit word by word as you scroll through it ---- */
+#statement{height:240vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.mani{font-size:clamp(38px,min(6.5vw,11.5vh),118px);line-height:.9;max-width:14em}
+.mani .mw{display:inline-block;transition:opacity .35s linear}
+.mani-foot{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:clamp(28px,5vh,56px)}
+
+/* ---- Stan Store: pinned. Four product types set as a list of large outlined lines; the one
+   you are on fills in, and the phone beside it shows that product being bought. ---- */
+#store{height:420vh}
+.store-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,96px);align-items:center}
+.store-copy{display:grid;gap:clamp(18px,3vh,34px);padding-top:56px}
+.store-copy h2{font-size:clamp(30px,min(3.4vw,6.4vh),56px)}
+.feat li{display:grid;grid-template-columns:3.4em minmax(0,1fr);align-items:baseline;padding:clamp(8px,1.5vh,16px) 0;border-top:1px solid var(--rule)}
+.feat li:last-child{border-bottom:1px solid var(--rule)}
+.feat .n{font-size:14px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums;transition:color .6s}
+.feat li.on .n{color:var(--purple)}
+.feat b{display:block;font-size:clamp(36px,min(5.4vw,9.4vh),92px);color:rgba(244,242,238,.16);transition:color .7s var(--e-out)}
+.feat li.on b{color:var(--bone)}
+.feat .more{grid-column:2;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .8s var(--e-out),opacity .6s var(--e-out)}
+.feat .more>span{min-height:0;overflow:hidden;font-size:var(--t-lead);color:var(--mute)}
+.feat .more>span::before{content:"";display:block;height:8px}
+.feat li.on .more{grid-template-rows:1fr;opacity:1}
+.stage-ph{position:relative;display:grid;place-items:center;perspective:1600px}
+.stage-ph::before{content:"";position:absolute;inset:2% -12%;border-radius:50%;background:radial-gradient(closest-side,rgba(99,85,255,.6),rgba(99,85,255,0))}
+html.pm .stage-ph::before{animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{scale:1.1;opacity:.75}}
+.stage-ph .iphone{--ph:min(72vh,660px);will-change:transform}
+/* Product cards lift out of the screen, one per step, and hang beside the phone */
+.float{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;min-width:216px;padding:12px 16px 12px 12px;border-radius:20px;background:#fff;color:#0B0B0B;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--font-body);letter-spacing:-.01em;
+  box-shadow:0 0 0 1px rgba(11,11,11,.06),0 0 0 6px rgba(99,85,255,.16),0 28px 56px -14px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(30px) scale(.84);transition:opacity .45s var(--e-out),transform .9s cubic-bezier(.34,1.45,.64,1)}
+.float i{flex:none;width:44px;height:44px;border-radius:13px;background:var(--purple-brand)}
+.float.paid i{border-radius:50%;background:var(--purple-brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M13 22.500l6 6L31 16.500' fill='none' stroke='%23fff' stroke-width='3.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.float div{display:grid;gap:1px}
+.float b{font-size:14.5px;font-weight:600}
+.float small{font-size:12px;color:#8A8A92}
+.float em{margin-left:auto;padding-left:14px;font-style:normal;font-weight:600;font-size:15px}
+.float[data-k="1"]{left:-44px;top:25%}
+.float[data-k="2"]{right:-44px;top:39%}
+.float[data-k="3"]{left:-44px;top:53%}
+.float[data-k="4"]{right:-44px;bottom:15%}
+#store[data-step="1"] .float[data-k="1"],#store[data-step="2"] .float[data-k="2"],#store[data-step="3"] .float[data-k="3"],#store[data-step="4"] .float[data-k="4"]{opacity:1;transform:none}
+html.pm .float,html.pm .fb{animation:bob 5.5s ease-in-out infinite}
+html.pm .float[data-k="2"],html.pm .float[data-k="4"],html.pm .fb.st{animation-delay:-2.7s}
+@keyframes bob{50%{translate:0 -9px}}
+.store-prog{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,3.4vh,36px);display:flex;align-items:center;gap:16px;font-size:13px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.store-prog i{flex:1;height:1px;background:var(--rule);position:relative}
+.store-prog i::after{content:"";position:absolute;inset:-.5px 0;height:2px;background:var(--purple-brand);transform:scaleX(var(--p,0));transform-origin:0 50%}
+#store .ph-item{opacity:.5;transition-duration:.6s;transition-timing-function:var(--e-out)}
+#store[data-step="1"] .ph-item[data-k="1"],#store[data-step="2"] .ph-item[data-k="2"],#store[data-step="3"] .ph-item[data-k="3"]{opacity:1;transform:scale(1.03);background:#fff;border-color:rgba(99,85,255,.55);box-shadow:0 0 0 4px rgba(99,85,255,.12),0 16px 34px -8px rgba(99,85,255,.35)}
+#store[data-step="1"] .ph-item[data-k="1"] i,#store[data-step="2"] .ph-item[data-k="2"] i,#store[data-step="3"] .ph-item[data-k="3"] i{background:var(--purple-brand)}
+#store .sheet{transition:transform .9s var(--e-out)}
+#store[data-step="4"] .sheet{transform:none}
+
+/* ---- Stanley: bone. The phone you can talk to on the left, the three questions on the right. ---- */
+.stan-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,120px);align-items:center}
+.stan-copy{display:grid;gap:26px;justify-items:start}
+.stan-copy h2{font-size:clamp(40px,5.4vw,96px)}
+.stan-ph{position:relative;display:grid;place-items:center;perspective:1600px}
+/* Two messages hang outside the phone at different depths and drift past it as you scroll */
+.fb{position:absolute;z-index:3;max-width:15em;padding:10px 16px;border-radius:22px;color:#fff;font:500 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--font-body);letter-spacing:-.012em;
+  box-shadow:0 24px 48px -16px rgba(11,11,11,.5);margin-top:var(--fy,0px)}
+.fb.me{right:-56px;top:12%;background:var(--purple-brand);border-bottom-right-radius:6px}
+.fb.st{left:-56px;bottom:20%;background:#1F1F22;border-bottom-left-radius:6px}
+.stan-ph .iphone{--ph:min(78vh,680px);will-change:transform;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),inset 0 0 0 2px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.9),0 2px 3px rgba(11,11,11,.3),0 30px 50px -14px rgba(11,11,11,.34),0 70px 110px -30px rgba(11,11,11,.3)}
+
+/* ---- Proof: pinned. The headline and the two numbers hold; the portraits travel sideways. ---- */
+#proof{height:320vh}
+.proof-pin{flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(22px,4vh,48px);padding-top:64px}
+.proof-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px}
+.proof-top h2{font-size:clamp(60px,min(11.5vw,18vh),190px);white-space:nowrap}
+.nums{display:flex;gap:clamp(28px,4vw,72px);padding-bottom:.6vw}
+.stat{display:flex;flex-direction:column-reverse;gap:8px}
+.stat dd{font-size:clamp(36px,4.4vw,76px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat dt{font-size:14px;color:var(--mute)}
+.rail{display:flex;gap:clamp(12px,1.6vw,24px);width:max-content;padding:0 var(--pad);will-change:transform}
+.rail figure{flex:none;width:calc(min(50vh,560px)*.75)}
+.rail .ph{aspect-ratio:3/4;overflow:hidden;background:#1a1a1d}
+.rail img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);transition:filter .9s var(--e-out),transform 1.4s var(--e-out)}
+.rail figure:hover img{filter:none;transform:scale(1.03)}
+.rail figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-size:clamp(20px,2vw,30px)}
+.rail .you .ph{display:grid;align-content:space-between;justify-items:start;padding:clamp(18px,2vw,28px);background:var(--purple-brand);color:#fff}
+.rail .you .d{font-size:clamp(40px,5.2vh,64px)}
+
+/* ---- Why choose Stan: bone. Two numbers at full size, then three ruled rows that invert on hover. ---- */
+.why-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(40px,6vw,88px)}
+.why-head .lead{justify-self:end}
+.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule-ink);border-bottom:1px solid var(--rule-ink)}
+.big2 article{display:grid;gap:10px;padding:clamp(28px,3.4vw,52px) 0}
+.big2 article+article{padding-left:clamp(24px,4vw,64px);border-left:1px solid var(--rule-ink)}
+.big2 .num{font-size:clamp(120px,19vw,310px);line-height:.8;font-variant-numeric:tabular-nums;margin-bottom:clamp(8px,1.4vw,20px)}
+.big2 h3,.rows h3{font-size:clamp(24px,2.5vw,40px)}
+.big2 p{color:var(--ink-2);font-size:var(--t-lead)}
+.rows li{position:relative;isolation:isolate;display:grid;grid-template-columns:3.4em minmax(0,1.25fr) minmax(0,1fr);gap:8px 24px;align-items:center;padding:clamp(22px,2.6vw,36px) 0;border-bottom:1px solid var(--rule-ink);
+  transition:color .5s var(--e-out),padding .7s var(--e-out)}
+.rows li::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:50% 100%;transition:transform .65s var(--e-out)}
+.rows .n{font-size:14px;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums;transition:color .5s}
+.rows p{color:var(--ink-2);font-size:var(--t-lead);transition:color .5s}
+@media (hover:hover){
+  .rows li:hover{color:var(--bone);padding-left:24px;padding-right:24px}
+  .rows li:hover::before{transform:scaleY(1);transform-origin:50% 0}
+  .rows li:hover .n{color:var(--purple)}
+  .rows li:hover p{color:var(--mute)}
+}
+
+/* ---- Questions: ink. Headline holds on the left while the rows scroll. ---- */
+.faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,96px);align-items:start}
+.faq-grid h2{position:sticky;top:120px}
+.faq{counter-reset:q}
+.faq details{overflow:hidden;border-top:1px solid var(--rule);counter-increment:q}
+.faq details:last-child{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:3.4em minmax(0,1fr) 16px;align-items:center;min-height:88px;padding:16px 0;font-size:clamp(18px,1.6vw,24px);font-weight:500;transition:padding .5s var(--e-out)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:counter(q,decimal-leading-zero);font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.faq summary::after{content:"";width:16px;height:16px;background:linear-gradient(var(--purple),var(--purple)) center/100% 2px no-repeat,linear-gradient(var(--purple),var(--purple)) center/2px 100% no-repeat;transition:background-size .5s var(--e-out),rotate .5s var(--e-out)}
+.faq details[open] summary::after{background-size:100% 2px,2px 0%;rotate:180deg}
+.faq details.closing summary::after{background-size:100% 2px,2px 100%;rotate:0deg}
+@media (hover:hover){.faq summary:hover{padding-left:10px}}
+.faq details p{padding:0 40px 30px 3.4em;font-size:var(--t-lead);line-height:1.55;color:var(--mute);max-width:36em}
+
+/* ---- Closing: the one band of solid purple. The line is fitted to the full width. ---- */
+.cta{background:var(--purple-brand);color:#fff;padding:clamp(80px,10vw,160px) 0 clamp(72px,9vw,140px);text-align:center;overflow:hidden}
+.cta h2{font-size:18vw;white-space:nowrap;line-height:.8;text-wrap:nowrap}
+.cta .acts{display:grid;justify-items:center;gap:18px;margin-top:clamp(32px,4vw,64px)}
+.cta small{font-size:14px;color:rgba(255,255,255,.82)}
+.cta .btn::before{background:var(--bone)}
+@media (hover:hover){.cta .btn:hover{color:var(--ink)}}
+
+/* ---- Footer: columns, then the wordmark across the full width, rising as you reach the end ---- */
+.foot{background:var(--ink);color:var(--bone);padding:clamp(56px,7vw,104px) 0 0;scroll-margin-top:72px;overflow:hidden}
+.foot .cols{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:40px 24px}
+.foot .brand{font-size:var(--t-lead);color:var(--mute);max-width:16em}
+.foot h3{font:500 14px/1.3 var(--font-body);text-transform:none;color:var(--mute);margin-bottom:10px}
+.foot li a{display:inline-flex;align-items:center;min-height:40px;font-size:15px}
+.foot li a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(40px,5vw,72px);padding-top:20px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+.foot-mark{margin-top:clamp(32px,4vw,56px);aspect-ratio:501.77/150;overflow:hidden}
+.foot-mark svg{display:block;width:100%;height:auto;will-change:transform}
+
+/* ---- Entrances ---- */
+html.pm .world{animation:in-world 2.6s var(--e-out) backwards}
+html.pm #bigword{animation:in-word 2s var(--e-out) .25s backwards}
+html.pm .hero h1{animation:in-rise 1.4s var(--e-out) .7s backwards}
+html.pm .hero .side{animation:in-rise 1.4s var(--e-out) .95s backwards}
+html.pm .nav{animation:in-nav 1.1s var(--e-out) .5s backwards}
+@keyframes in-world{from{opacity:0;scale:1.16}}
+@keyframes in-word{from{opacity:0;translate:0 150px}}
+@keyframes in-rise{from{opacity:0;translate:0 48px;filter:blur(14px)}}
+@keyframes in-nav{from{opacity:0;translate:0 -100%}}
+html.pm .rv{opacity:0;transform:translateY(36px);transition:opacity 1.1s var(--e-out) var(--d,0ms),transform 1.3s var(--e-out) var(--d,0ms)}
+html.pm .rv.rv-ph{transform:translateY(90px) scale(.93);transition-duration:1.4s,1.7s}
+html.pm .rv.in{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .03em 0;margin:-.1em -.03em 0}
+.w>span{display:inline-block}
+html.pm .sp .w>span{transform:translateY(112%);transition:transform 1.15s var(--e-out) calc(var(--i)*60ms)}
+html.pm .sp.in .w>span{transform:none}
+
+/* ---- Tablet and phone: nothing is pinned; each section stacks, words first ---- */
+@media (max-width:900px){
+  #store,#proof{height:auto}
+  #store .pin,#proof .pin{position:static;height:auto;display:block;padding:var(--space) 0;overflow:visible}
+  .store-grid,.stan-grid,.faq-grid,.why-head{grid-template-columns:minmax(0,1fr)}
+  .hero .grid{grid-template-columns:minmax(0,1fr)}
+  .hero .side{gap:16px}
+  h1{font-size:clamp(44px,13.6vw,132px)}
+  .store-copy{padding-top:0}
+  .store-copy h2{font-size:var(--t-h2)}
+  .feat b{font-size:clamp(40px,11vw,84px)}
+  .stage-ph{margin-top:56px}
+  .stage-ph .iphone,.stan-ph .iphone{--ph:600px}
+  .store-prog{display:none}
+  .float{min-width:0}
+  .float[data-k="1"],.float[data-k="3"]{left:0;top:-26px}
+  .float[data-k="2"],.float[data-k="4"]{right:0;top:auto;bottom:-26px}
+  .stage-ph{margin-top:72px}
+  .stan-ph{margin-top:40px}
+  .fb.me{right:0;top:-18px}
+  .fb.st{left:0;bottom:-16px}
+  .stan-copy{order:-1}
+  .proof-pin{padding-top:var(--space)}
+  .proof-top{margin-bottom:40px}
+  .rail-wrap{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .rail-wrap::-webkit-scrollbar{display:none}
+  .rail figure{width:min(64vw,340px);scroll-snap-align:center}
+  .rail .you .d{font-size:clamp(36px,9vw,56px)}
+  .why-head .lead{justify-self:start}
+  .faq-grid h2{position:static}
+  .foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot .brand{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .nav .links,.nav .acts .link,.nav .acts .start{display:none}
+  .nav .acts{margin-left:auto}
+  .menu-btn{display:inline-flex}
+  .nav.pill .bar{padding:4px 4px 4px 18px}
+  #statement{height:200vh}
+  .mani{font-size:clamp(38px,11vw,72px)}
+  .big2{grid-template-columns:minmax(0,1fr)}
+  .big2 article+article{padding-left:0;border-left:0;border-top:1px solid var(--rule-ink)}
+  .big2 .num{font-size:clamp(120px,42vw,220px)}
+  .rows li{grid-template-columns:3.4em minmax(0,1fr)}
+  .rows p{grid-column:2}
+  .faq summary{min-height:72px}
+  .faq details p{padding:0 0 26px 3.4em}
+  .stage-ph .iphone,.stan-ph .iphone{--ph:560px}
+  .proof-top h2{font-size:clamp(56px,17vw,120px)}
+  .cta .btn{width:100%;max-width:340px}
+}
+
+/* =====================================================================================
+   V6: the card system. Rounded panels, each holding a small working picture of the product
+   above its words. Colours and type are unchanged; purple light is used as a card ground.
+   ===================================================================================== */
+:root{--r-card:32px;--card:#141416;--card-line:rgba(244,242,238,.09)}
+h2.center{text-align:center;margin-bottom:clamp(40px,5vw,72px)}
+.card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;border-radius:var(--r-card);background:var(--card);border:1px solid var(--card-line);color:var(--bone)}
+.card::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(145,136,255,.16),rgba(145,136,255,0) 60%)}
+@media (hover:hover){.card:hover::after{opacity:1}}
+.card.glow{border-color:rgba(145,136,255,.28);background:radial-gradient(130% 78% at 50% 0%,#7468FF 0%,#5646E8 26%,#2E2690 52%,#17152B 76%,var(--card) 100%)}
+.card.glow::after{background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),rgba(255,255,255,0) 60%)}
+.card .viz{position:relative;flex:1;min-height:clamp(220px,22vw,320px);display:grid;place-items:center;padding:clamp(24px,3vw,44px)}
+.card .txt{position:relative;z-index:2;display:grid;gap:10px;justify-items:start;padding:0 clamp(24px,2.8vw,44px) clamp(26px,2.8vw,44px)}
+.card h3{font-size:clamp(26px,2.5vw,40px)}
+.card p{color:var(--mute);font-size:var(--t-lead)}
+.card .btn{margin-top:10px}
+.card .eyebrow{color:rgba(244,242,238,.8)}
+.card.glow .eyebrow::before{background:#fff}
+
+/* ---- Two products ---- */
+.duo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.card.tall .viz{min-height:clamp(340px,34vw,480px)}
+.card.tall h3{font-size:clamp(38px,4.6vw,76px)}
+/* Stanley: a conversation that writes itself, then starts again */
+.chat{align-content:center;justify-items:start;gap:8px;max-width:440px;width:100%;margin:0 auto;font:500 16px/1.32 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--font-body);letter-spacing:-.012em}
+.cb{max-width:82%;padding:10px 16px;border-radius:22px;box-shadow:0 18px 36px -16px rgba(11,11,11,.55)}
+.cb.me{justify-self:end;background:var(--bone);color:var(--ink);border-bottom-right-radius:6px}
+.cb.st{background:rgba(11,11,11,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border-bottom-left-radius:6px}
+.cb.list{display:grid;gap:8px;width:82%;font-size:15px}
+.cb.list b{font-size:12px;font-weight:600;color:var(--purple)}
+.cb.list span+span{padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}
+html.pm .cb{animation:chat 8s var(--e-out) infinite both}
+html.pm .cb:nth-child(2){animation-delay:.9s}
+html.pm .cb:nth-child(3){animation-delay:1.6s}
+html.pm .cb:nth-child(4){animation-delay:2.6s}
+@keyframes chat{0%{opacity:0;transform:translateY(16px) scale(.94)}7%,84%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-8px)}}
+/* Stan Store: three products as a stack in space; the front one is dealt to the back */
+.stack{perspective:1400px}
+.stack::before{content:"";position:absolute;inset:6% 10%;border-radius:50%;background:radial-gradient(closest-side,rgba(99,85,255,.5),rgba(99,85,255,0))}
+.swap{position:relative;width:min(250px,52vw);aspect-ratio:23/30;margin-right:110px;transform:rotateX(10deg) rotateY(-24deg) rotateZ(3deg);transform-style:preserve-3d}
+.pc{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:12px 8px;align-items:center;padding:12px 12px 14px;border-radius:26px;background:#fff;color:#0B0B0B;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--font-body);letter-spacing:-.01em;
+  box-shadow:0 0 0 1px rgba(11,11,11,.06),0 34px 60px -22px rgba(0,0,0,.7);transition:transform 1.1s var(--e-out),filter .9s var(--e-out)}
+.pc i{grid-column:1/-1;align-self:stretch;border-radius:16px}
+.pc .t1{background:linear-gradient(150deg,#8E84FF,#6355FF 55%,#4033C9)}
+.pc .t2{background:linear-gradient(150deg,#2A2A30,#0B0B0B)}
+.pc .t3{background:linear-gradient(150deg,#F4F2EE,#D9D5CC)}
+.pc div{display:grid;gap:1px;padding-left:4px}
+.pc b{font-size:15px;font-weight:600}
+.pc small{font-size:12px;color:#8A8A92}
+.pc em{padding:6px 12px;border-radius:999px;background:#0B0B0B;color:#fff;font-style:normal;font-weight:600;font-size:13px}
+.pc[data-pos="0"]{transform:translate3d(0,0,0);z-index:3}
+.pc[data-pos="1"]{transform:translate3d(72px,-22px,-90px);z-index:2;filter:brightness(.8)}
+.pc[data-pos="2"]{transform:translate3d(144px,-44px,-180px);z-index:1;filter:brightness(.6)}
+
+/* ---- Why choose Stan: five cards ---- */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.b-fee{grid-column:span 4}.b-try,.b-voice,.b-code,.b-week{grid-column:span 2}
+.count{font-variant-numeric:tabular-nums;line-height:.8}
+/* 0%: a ring of ticks turning slowly behind the number */
+.dialv{overflow:hidden;min-height:clamp(300px,28vw,400px)!important}
+.dialv .count{position:relative;font-size:clamp(130px,17vw,270px);text-shadow:0 20px 60px rgba(11,11,11,.35)}
+.dial{position:absolute;left:50%;top:9%;width:min(86%,700px);aspect-ratio:1;border-radius:50%;translate:-50% 0;
+  background:repeating-conic-gradient(rgba(255,255,255,.7) 0 .5deg,transparent .5deg 5deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 91%,#000 91.500%,#000 97%,transparent 97.500%);mask:radial-gradient(closest-side,transparent 91%,#000 91.500%,#000 97%,transparent 97.500%)}
+.dial.d2{top:21%;width:min(64%,520px);opacity:.45;background:repeating-conic-gradient(rgba(255,255,255,.7) 0 .7deg,transparent .7deg 9deg)}
+html.pm .dial{animation:turn 90s linear infinite}
+html.pm .dial.d2{animation-duration:70s;animation-direction:reverse}
+@keyframes turn{to{rotate:360deg}}
+/* 14 */
+.tryv .count{font-size:clamp(120px,12vw,200px);background:linear-gradient(180deg,var(--bone) 30%,rgba(244,242,238,.25));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* voice note to post */
+.voicev{align-content:center;gap:14px}
+.vpill{display:flex;align-items:center;gap:4px;height:52px;padding:0 20px;border-radius:999px;background:var(--purple-brand);box-shadow:0 18px 36px -14px rgba(99,85,255,.7)}
+.vpill i{width:3px;height:22px;border-radius:2px;background:#fff}
+.vpill i:nth-child(3n){height:30px}.vpill i:nth-child(4n+1){height:12px}
+html.pm .vpill i{animation:eq 1.2s ease-in-out infinite alternate}
+html.pm .vpill i:nth-child(2n){animation-delay:-.4s}html.pm .vpill i:nth-child(3n){animation-delay:-.8s}
+@keyframes eq{to{transform:scaleY(.35)}}
+.post{display:grid;gap:9px;width:min(100%,260px);padding:16px 18px;border-radius:20px;background:#1F1F23;border:1px solid var(--card-line)}
+.post b{font:600 12px/1 var(--font-body);color:var(--purple)}
+.post u{display:block;height:7px;border-radius:4px;background:rgba(244,242,238,.2)}
+/* three steps as pills, lit in turn */
+.pillsv{align-content:center;gap:10px}
+.pillsv span{display:flex;align-items:center;gap:10px;min-width:210px;padding:13px 22px 13px 14px;border-radius:999px;background:#1F1F23;border:1px solid var(--card-line);font-weight:500;font-size:15px}
+.pillsv span::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--purple-brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+html.pm .pillsv span{animation:lit 5.4s var(--e-out) infinite}
+html.pm .pillsv span:nth-child(2){animation-delay:1.8s}
+html.pm .pillsv span:nth-child(3){animation-delay:3.6s}
+@keyframes lit{0%,36%,100%{background:#1F1F23;scale:1}6%,28%{background:#2B2670;scale:1.05}}
+/* the week */
+.wk{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(100%,300px);font-size:12px;font-weight:700;color:var(--mute);text-align:center}
+.wk span{display:grid;gap:8px}
+.wk i{display:block;height:34px;border-radius:10px;background:rgba(244,242,238,.08)}
+.wk i.on{background:var(--purple-brand)}
+.wk i.soft{background:rgba(99,85,255,.38)}
+.wk b{position:absolute;top:18px;bottom:-6px;left:0;width:2px;border-radius:2px;background:var(--bone);box-shadow:0 0 14px rgba(244,242,238,.6)}
+html.pm .wk b{animation:sweep 7s linear infinite}
+@keyframes sweep{to{left:100%}}
+
+/* ---- Portraits, questions and the closing take the same rounded shape ---- */
+.rail .ph{border-radius:24px}
+.rail figcaption{border-top:0;padding-top:4px}
+.sec.bone .faq details,.sec.bone .faq details:last-child{border:0;margin-bottom:10px;padding:0 clamp(16px,2vw,28px);border-radius:24px;background:#fff;box-shadow:0 1px 0 rgba(11,11,11,.04)}
+.sec.bone .faq summary::before,.sec.bone .faq details p{color:var(--ink-2)}
+.sec.bone .faq summary::after{background:linear-gradient(var(--purple-brand),var(--purple-brand)) center/100% 2px no-repeat,linear-gradient(var(--purple-brand),var(--purple-brand)) center/2px 100% no-repeat}
+.sec.bone .faq details[open] summary::after{background-size:100% 2px,2px 0%}
+.sec.bone .faq details.closing summary::after{background-size:100% 2px,2px 100%}
+.cta{background:var(--bone);padding:0 var(--pad) clamp(20px,2.4vw,32px)}
+.cta .wrap{max-width:calc(var(--maxw) - 2*var(--pad));padding:clamp(72px,9vw,140px) clamp(20px,4vw,64px) clamp(64px,8vw,120px);border-radius:clamp(28px,3.4vw,48px);
+  background:radial-gradient(120% 120% at 50% 0%,#7B70FF 0%,var(--purple-brand) 45%,#3F33C4 100%)}
+
+@media (max-width:900px){
+  .duo-grid{grid-template-columns:minmax(0,1fr)}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .b-fee,.b-try,.b-week{grid-column:1/-1}
+  .b-voice,.b-code{grid-column:span 1}
+  .swap{margin-right:100px}
+}
+@media (max-width:640px){
+  :root{--r-card:26px}
+  .b-voice,.b-code{grid-column:1/-1}
+  .card.tall .viz{min-height:360px}
+}
