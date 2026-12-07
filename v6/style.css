@@ -872,3 +872,11 @@ html.pm .pw-row.rev{animation-direction:reverse}
 .st-top b{font-size:6.2cqw;letter-spacing:-.025em}
 /* Header: square corners on the bar and its button */
 .nav .bar,.nav.pill .bar,.nav .btn{border-radius:0}
+
+/* Proof: headline and numbers sit above a single row of portraits */
+.pw-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-bottom:clamp(32px,4.4vw,72px)}
+.pw-head h2{font-size:clamp(60px,min(11.5vw,18vh),190px);white-space:nowrap}
+.pw-row .ph{width:clamp(200px,22vw,360px)}
+/* Why choose Stan: square corners on the cards themselves */
+.bento .card{border-radius:0}
+@media (max-width:640px){.pw-head h2{font-size:clamp(56px,17vw,120px)}}
