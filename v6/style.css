@@ -943,3 +943,7 @@ html.pm .pw-row.rev{animation-direction:reverse}
 @media (hover:hover){.btn:hover::before{transform:translateY(0)}}
 .btn svg{transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .btn.glassy{transition:background .6s ease,scale .25s var(--e-out)}
+/* Footer wordmark: only the top 60% of the letters shows; the rest runs off the bottom of the page */
+.foot-mark{padding-bottom:0}
+.foot-mark svg{margin-bottom:-18.2%}
+@media (max-width:640px){.foot-mark svg{margin-bottom:-18.2%}}
