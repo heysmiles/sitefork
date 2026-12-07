@@ -73,7 +73,13 @@
         el.classList.add('in');
       });
     },{rootMargin:'0px 0px -8% 0px',threshold:.12});
-    heads.concat(blocks,phones).forEach(function(e){io.observe(e)});
+    var pending=heads.concat(blocks,phones);
+    pending.forEach(function(e){io.observe(e)});
+    /* anything a jump (an anchor link, a restored scroll position) carried past unseen is shown at once */
+    setInterval(function(){pending=pending.filter(function(el){
+      if(el.classList.contains('in')||!(el.classList.contains('rv')||el.classList.contains('sp')))return false;
+      if(el.getBoundingClientRect().bottom<0){io.unobserve(el);el.classList.add('in');return false}
+      return true})},400);
     counters.forEach(function(c){c.el.__count=c;io.observe(c.el)});
   }
 

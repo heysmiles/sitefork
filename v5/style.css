@@ -244,6 +244,9 @@ html.pm .sp.in .w>span{transform:none}
   #store,#proof{height:auto}
   #store .pin,#proof .pin{position:static;height:auto;display:block;padding:var(--space) 0;overflow:visible}
   .store-grid,.stan-grid,.faq-grid,.why-head{grid-template-columns:minmax(0,1fr)}
+  .hero .grid{grid-template-columns:minmax(0,1fr)}
+  .hero .side{gap:16px}
+  h1{font-size:clamp(44px,13.6vw,132px)}
   .store-copy{padding-top:0}
   .store-copy h2{font-size:var(--t-h2)}
   .feat b{font-size:clamp(40px,11vw,84px)}
@@ -267,9 +270,6 @@ html.pm .sp.in .w>span{transform:none}
   .nav .acts{margin-left:auto}
   .menu-btn{display:inline-flex}
   .nav.pill .bar{padding:4px 4px 4px 18px}
-  .hero .grid{grid-template-columns:minmax(0,1fr)}
-  .hero .side{gap:16px}
-  h1{font-size:clamp(48px,14.6vw,120px)}
   #statement{height:200vh}
   .mani{font-size:clamp(38px,11vw,72px)}
   .big2{grid-template-columns:minmax(0,1fr)}
