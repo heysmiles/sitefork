@@ -990,3 +990,7 @@ html.pm .pw-row.rev{animation-direction:reverse}
 .gl-note b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--purple-brand);
   color:#fff;font:700 11px/1 var(--font-body)}
 @media (max-width:640px){.gl-note span{font-size:12px;padding:5px 10px 5px 5px}.gl-note b{width:18px;height:18px;font-size:10px}}
+
+/* Statement line sits on one line wherever it fits; on narrow screens it wraps in balanced lines */
+.pw-foot p{max-width:none;text-wrap:balance}
+@media (min-width:760px){.pw-foot p{white-space:nowrap}}
