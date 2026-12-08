@@ -953,3 +953,11 @@ html.pm .pw-row.rev{animation-direction:reverse}
 /* Footer wordmark: about 88% of the letters showing, only the feet run off the page */
 .foot-mark svg{margin-bottom:-7.9%}
 @media (max-width:640px){.foot-mark svg{margin-bottom:-7.9%}}
+
+/* Brand icons (from the guidelines' icon set) in the purple squares: the floating product cards and
+   the product thumbnails on the phone */
+.bic{display:block;fill:#fff}
+.float i{display:grid;place-items:center}
+.float i .bic{width:80%;height:80%}
+.float.paid i{border-radius:13px;background:var(--purple-brand)}
+.th .bic{width:74%;height:74%}
