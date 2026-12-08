@@ -961,3 +961,6 @@ html.pm .pw-row.rev{animation-direction:reverse}
 .float i .bic{width:80%;height:80%}
 .float.paid i{border-radius:13px;background:var(--purple-brand)}
 .th .bic{width:74%;height:74%}
+/* Back to rounded: the header bar is a pill again and every button is a pill */
+.nav .bar,.nav.pill .bar{border-radius:999px}
+.btn,.btn.glassy,.btn.sm,.btn.lg,.btn.dark,.nav .btn{border-radius:999px}
