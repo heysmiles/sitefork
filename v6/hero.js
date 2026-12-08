@@ -23,7 +23,7 @@
 
   /* Rotating world, carried over from the "Stan hero: rotating world" draft. PLATE.limb and LOOK.scale align
      the mask to the rim in earth_draft.mp4: change them only if the video file changes. */
-  var PLATE={src:'earth_hd.mp4',w:854,h:480,limb:{cx:408.5,cy:1490.5,r:1365}};
+  var PLATE={src:'earth.mp4',w:854,h:480,limb:{cx:408.5,cy:1490.5,r:1365}};
   var LOOK={apexY:490,scale:2.385,wordmarkWidth:1240,wordmarkSink:.20,limbFeather:5,crossfade:2.5};
   var LOOP=9541.67; /* video length minus crossfade, in ms: the background repeats on this */
   var hero=document.querySelector('.hero'),stage=document.getElementById('stage');
