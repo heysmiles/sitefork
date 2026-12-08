@@ -950,3 +950,6 @@ html.pm .pw-row.rev{animation-direction:reverse}
 /* Footer wordmark: show about three quarters of the letters so the word still reads */
 .foot-mark svg{margin-bottom:-12.7%}
 @media (max-width:640px){.foot-mark svg{margin-bottom:-12.7%}}
+/* Footer wordmark: about 88% of the letters showing, only the feet run off the page */
+.foot-mark svg{margin-bottom:-7.9%}
+@media (max-width:640px){.foot-mark svg{margin-bottom:-7.9%}}
