@@ -947,3 +947,6 @@ html.pm .pw-row.rev{animation-direction:reverse}
 .foot-mark{padding-bottom:0}
 .foot-mark svg{margin-bottom:-18.2%}
 @media (max-width:640px){.foot-mark svg{margin-bottom:-18.2%}}
+/* Footer wordmark: show about three quarters of the letters so the word still reads */
+.foot-mark svg{margin-bottom:-12.7%}
+@media (max-width:640px){.foot-mark svg{margin-bottom:-12.7%}}
