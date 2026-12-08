@@ -74,11 +74,11 @@
     ptr.x=x;ptr.y=y;ptr.on=e.clientY<hero.getBoundingClientRect().bottom},{passive:true});
   document.addEventListener('pointerleave',function(){ptr.on=false});
   function stars(t){sg.clearRect(0,0,1920,1080);
-    var R=230,vx=Math.max(-60,Math.min(60,ptr.vx)),vy=Math.max(-60,Math.min(60,ptr.vy));ptr.vx*=.78;ptr.vy*=.78;
+    var R=270,vx=Math.max(-60,Math.min(60,ptr.vx)),vy=Math.max(-60,Math.min(60,ptr.vy));ptr.vx*=.78;ptr.vy*=.78;
     starList.forEach(function(s){var a=s.tw?s.b*(.55+.45*Math.sin(t/1000*s.sp+s.ph)):s.b;
       s.ox=s.ox||0;s.oy=s.oy||0;
       if(ptr.on){var dx=s.x+s.ox-ptr.x,dy=s.y+s.oy-ptr.y,d2=dx*dx+dy*dy;
-        if(d2<R*R){var f=1-Math.sqrt(d2)/R;f=f*f*.11;s.ox+=vx*f;s.oy+=vy*f}}
+        if(d2<R*R){var f=1-Math.sqrt(d2)/R;f=f*f*.22;s.ox+=vx*f;s.oy+=vy*f}}
       s.ox*=.955;s.oy*=.955;
       var X=s.x+s.ox,Y=s.y+s.oy;
       sg.fillStyle='rgba('+s.hue+','+a+')';sg.beginPath();sg.arc(X,Y,s.r,0,6.283);sg.fill();
