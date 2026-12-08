@@ -964,3 +964,8 @@ html.pm .pw-row.rev{animation-direction:reverse}
 /* Back to rounded: the header bar is a pill again and every button is a pill */
 .nav .bar,.nav.pill .bar{border-radius:999px}
 .btn,.btn.glassy,.btn.sm,.btn.lg,.btn.dark,.nav .btn{border-radius:999px}
+
+/* Under the portraits: who Stan is for. Left-aligned like the heading above the row. */
+.pw-foot{display:grid;gap:clamp(14px,1.6vw,24px);margin-top:clamp(40px,5vw,84px);text-align:left}
+.pw-foot h2{font-size:clamp(44px,7.6vw,128px)}
+.pw-foot p{max-width:32em;font-size:clamp(17px,1.5vw,22px);line-height:1.45;color:rgba(244,242,238,.72)}
