@@ -64,25 +64,10 @@
   for(var i=0;i<700;i++){var big=rnd()<.06;
     starList.push({x:rnd()*1920,y:rnd()*1080,r:big?.9+rnd()*.9:.35+rnd()*.6,b:.5+rnd()*.5,tw:rnd()<.45,
       sp:(1+Math.floor(rnd()*3))*6.2832/(LOOP/1000),ph:rnd()*6.28,hue:rnd()<.25?'209,205,255':'255,255,255'})} /* twinkle speeds divide the loop evenly */
-  /* Pointer: only the stars near it move. They are carried a short way in the direction the cursor
-     is travelling, as if brushed, then settle back. The rest of the sky stays still, and nothing is
-     pushed outward, enlarged or brightened. */
-  var ptr={x:-9999,y:-9999,vx:0,vy:0,on:false},starCv=document.getElementById('stars');
-  addEventListener('pointermove',function(e){var r=starCv.getBoundingClientRect();if(!r.width)return;
-    var x=(e.clientX-r.left)/r.width*1920,y=(e.clientY-r.top)/r.height*1080;
-    if(ptr.on){ptr.vx+=x-ptr.x;ptr.vy+=y-ptr.y}
-    ptr.x=x;ptr.y=y;ptr.on=e.clientY<hero.getBoundingClientRect().bottom},{passive:true});
-  document.addEventListener('pointerleave',function(){ptr.on=false});
   function stars(t){sg.clearRect(0,0,1920,1080);
-    var R=270,vx=Math.max(-60,Math.min(60,ptr.vx)),vy=Math.max(-60,Math.min(60,ptr.vy));ptr.vx*=.78;ptr.vy*=.78;
     starList.forEach(function(s){var a=s.tw?s.b*(.55+.45*Math.sin(t/1000*s.sp+s.ph)):s.b;
-      s.ox=s.ox||0;s.oy=s.oy||0;
-      if(ptr.on){var dx=s.x+s.ox-ptr.x,dy=s.y+s.oy-ptr.y,d2=dx*dx+dy*dy;
-        if(d2<R*R){var f=1-Math.sqrt(d2)/R;f=f*f*.22;s.ox+=vx*f;s.oy+=vy*f}}
-      s.ox*=.955;s.oy*=.955;
-      var X=s.x+s.ox,Y=s.y+s.oy;
-      sg.fillStyle='rgba('+s.hue+','+a+')';sg.beginPath();sg.arc(X,Y,s.r,0,6.283);sg.fill();
-      if(s.r>1.1){sg.fillStyle='rgba('+s.hue+','+a*.12+')';sg.beginPath();sg.arc(X,Y,s.r*3.2,0,6.283);sg.fill()}})}
+      sg.fillStyle='rgba('+s.hue+','+a+')';sg.beginPath();sg.arc(s.x,s.y,s.r,0,6.283);sg.fill();
+      if(s.r>1.1){sg.fillStyle='rgba('+s.hue+','+a*.12+')';sg.beginPath();sg.arc(s.x,s.y,s.r*3.2,0,6.283);sg.fill()}})}
   var gg=document.getElementById('grain').getContext('2d'),grains=[],gs=11,gk=-1;
   for(var f=0;f<8;f++){var im=gg.createImageData(960,540),dd=im.data;
     for(var j=0;j<dd.length;j+=4){gs=(gs*16807)%2147483647;dd[j]=dd[j+1]=dd[j+2]=gs&255;dd[j+3]=255}grains.push(im)}
