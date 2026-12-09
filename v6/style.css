@@ -994,3 +994,21 @@ html.pm .pw-row.rev{animation-direction:reverse}
 /* Statement line sits on one line wherever it fits; on narrow screens it wraps in balanced lines */
 .pw-foot p{max-width:none;text-wrap:balance}
 @media (min-width:760px){.pw-foot p{white-space:nowrap}}
+
+/* Globe, second pass: a little more of the sphere shows, it can be dragged, and the notes are dark
+   glass pills (like the hero button) on a thin stem, with the amount picked out in white. */
+.globe{height:calc(var(--gd)*.44);cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.globe.drag{cursor:grabbing}
+.gl-note{transition:opacity .6s var(--e-out)}
+.gl-note i{left:-3.5px;top:-3.5px;width:7px;height:7px;box-shadow:0 0 0 4px rgba(99,85,255,.22)}
+html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--purple-brand);
+  animation:gl-ping 2s var(--e-out) infinite}
+@keyframes gl-ping{from{transform:scale(1);opacity:.9}to{transform:scale(4.4);opacity:0}}
+.gl-note span{bottom:22px;gap:9px;padding:6px 14px 6px 6px;background:rgba(22,22,26,.62);color:rgba(244,242,238,.76);
+  font:500 13px/1 var(--font-body);border:1px solid rgba(244,242,238,.16);box-shadow:0 12px 32px rgba(0,0,0,.4);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  transform:translate(-50%,8px);transition:transform .7s var(--e-out)}
+.gl-note span::after{left:50%;bottom:-15px;width:1px;height:14px;background:rgba(244,242,238,.32);transform:none;border-radius:0}
+.gl-note strong{color:#fff;font-weight:700}
+.gl-note b{width:22px;height:22px}
+@media (max-width:640px){.gl-note span{font-size:12px;padding:5px 11px 5px 5px}.gl-note b{width:19px;height:19px}}
