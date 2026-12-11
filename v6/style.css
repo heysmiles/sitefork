@@ -1063,3 +1063,7 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
     inset 0 12px 16px -12px rgba(0,0,0,.42),inset 0 -12px 14px -11px rgba(255,255,255,.3),0 24px 60px -24px rgba(0,0,0,.7)}
 .foot .base{margin-top:clamp(32px,4.4vw,64px)}
 .foot-mark{margin-top:-13vw}
+
+/* Phone glow: wider and softer, fading out gradually instead of ending in a visible edge. */
+.rig::after{inset:-18% -70%;border-radius:50%;filter:blur(40px);
+  background:radial-gradient(closest-side,rgba(99,85,255,.3),rgba(99,85,255,.2) 35%,rgba(99,85,255,.09) 62%,rgba(99,85,255,.025) 84%,rgba(99,85,255,0))}
