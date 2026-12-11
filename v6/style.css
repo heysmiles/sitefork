@@ -1033,3 +1033,6 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
 .jcopy .feat li b{transition:color .4s var(--e-out)}
 @media (hover:hover){.jcopy .feat li:hover b{color:var(--bone)}}
 .jcopy .feat li:focus-visible,.jcopy .pick:focus-visible{outline:2px solid var(--purple-brand);outline-offset:4px}
+
+/* Soft purple glow behind the phone (both the store and Stanley screens share this one phone) */
+.rig::after{inset:4% -10% -4%;border-radius:30%;background:rgba(99,85,255,.4);filter:blur(64px)}
