@@ -1036,3 +1036,19 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
 
 /* Soft purple glow behind the phone (both the store and Stanley screens share this one phone) */
 .rig::after{inset:4% -10% -4%;border-radius:30%;background:rgba(99,85,255,.4);filter:blur(64px)}
+
+/* Liquid glass buttons: a clear pill with a bright rim, a dark inner edge at the top, a bright one at
+   the bottom, a soft drop shadow, and a streak of light that sweeps across on hover. */
+.btn.glassy{color:#fff;background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 42%,rgba(255,255,255,.14));
+  -webkit-backdrop-filter:blur(3px) saturate(1.1);backdrop-filter:blur(3px) saturate(1.1);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -1px 1px rgba(255,255,255,.67),inset 1px 0 .5px rgba(255,255,255,.67),inset -1px 0 .5px rgba(0,0,0,.13),
+    inset 0 9px 12px -8px rgba(0,0,0,.44),inset 0 -9px 9px -7px rgba(255,255,255,.72),inset 5px 0 8px -7px rgba(0,0,0,.42),inset -5px 0 8px -7px rgba(0,0,0,.3),
+    0 1px 1px rgba(0,0,0,.16),0 4px 5px -3px rgba(0,0,0,.22),0 12px 20px -10px rgba(0,0,0,.21);
+  text-shadow:0 1px 2px rgba(0,0,0,.35);transition:scale .25s var(--e-out)}
+.btn.glassy::before{display:block;left:-50%;top:-45%;width:200%;height:190%;border-radius:0;opacity:.5;
+  background:linear-gradient(112deg,rgba(255,255,255,0) 27%,rgba(255,255,255,.01) 32%,rgba(255,255,255,.26) 42%,rgba(255,255,255,.4) 46%,rgba(255,255,255,.09) 53%,rgba(255,255,255,0) 61%);
+  transform:translateX(-62%);transition:transform 1s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+  .btn.glassy:hover{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 42%,rgba(255,255,255,.14));color:#fff}
+  .btn.glassy:hover::before{transform:translateX(62%)}
+}
