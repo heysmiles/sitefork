@@ -54,7 +54,7 @@
   }).filter(Boolean);
   function paint(c,v){v=Math.round(v);c.el.textContent=c.pre+(c.comma?v.toLocaleString('en-US'):v)+c.post}
   function count(c){var t0=performance.now();
-    requestAnimationFrame(function f(now){var p=cl((now-t0)/2000);paint(c,c.from+(c.to-c.from)*outExpo(p));if(p<1)requestAnimationFrame(f)})}
+    requestAnimationFrame(function f(now){var p=cl((now-t0)/1100);paint(c,c.from+(c.to-c.from)*outExpo(p));if(p<1)requestAnimationFrame(f)})}
 
   if(motion){
     var io=new IntersectionObserver(function(es){
