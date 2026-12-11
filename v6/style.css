@@ -1067,3 +1067,5 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
 /* Phone glow: wider and softer, fading out gradually instead of ending in a visible edge. */
 .rig::after{inset:-18% -70%;border-radius:50%;filter:blur(40px);
   background:radial-gradient(closest-side,rgba(99,85,255,.3),rgba(99,85,255,.2) 35%,rgba(99,85,255,.09) 62%,rgba(99,85,255,.025) 84%,rgba(99,85,255,0))}
+/* Phone glow, a bit stronger: same size and falloff, about half again as bright. */
+.rig::after{background:radial-gradient(closest-side,rgba(99,85,255,.46),rgba(99,85,255,.31) 35%,rgba(99,85,255,.14) 62%,rgba(99,85,255,.04) 84%,rgba(99,85,255,0))}
