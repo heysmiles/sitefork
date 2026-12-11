@@ -123,6 +123,13 @@
   $$('.pick',store).forEach(function(b,i){b.addEventListener('click',function(){
     var y=store.offsetTop+(store.offsetHeight-innerHeight)*(J2+(1-J2)*(i+.5)/3);
     if(lenis)lenis.scrollTo(y,{duration:1.2});else scrollTo({top:y,behavior:motion?'smooth':'auto'})})});
+  /* The four store rows are steps you can click too, forwards or back, the same as Stanley's three */
+  feats.forEach(function(l,i){
+    l.tabIndex=0;l.setAttribute('role','button');
+    function go(){var y=store.offsetTop+(store.offsetHeight-innerHeight)*(J1*(i+.5)/4);
+      if(lenis)lenis.scrollTo(y,{duration:1.2});else scrollTo({top:y,behavior:motion?'smooth':'auto'})}
+    l.addEventListener('click',go);
+    l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
   function setStep(n){if(n===step)return;step=n;store.dataset.step=n;feats.forEach(function(l,i){l.classList.toggle('on',i===n-1)});scount.textContent='0'+n}
   setStep(1);
 
