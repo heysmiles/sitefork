@@ -733,7 +733,7 @@ html.pm .hero .btn.glassy{animation:in-rise 1.4s var(--e-out) .95s backwards}
 .card.glow{background:var(--purple-brand);border-color:transparent}
 .card.glow p{color:rgba(255,255,255,.82)}
 .card::after,.card.glow::after,.stack::before,.rig::before,.foot-mark::before,.pc i::before{display:none}
-.cta .wrap{background:var(--purple-brand)}
+.cta .wrap{background:none}
 .tryv .count{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--bone)}
 .pc .t1,.th.t1,.st-top .av{background:var(--purple-brand)}
 .pc .t2,.th.t2{background:var(--ink)}
@@ -1012,3 +1012,18 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
 .gl-note strong{color:#fff;font-weight:700}
 .gl-note b{width:22px;height:22px}
 @media (max-width:640px){.gl-note span{font-size:12px;padding:5px 11px 5px 5px}.gl-note b{width:19px;height:19px}}
+
+/* Dec 9: "Stan is for Entrepreneurs" is its own screen, centred, between the hero and the loop.
+   It takes over the loop's rise into the fading hero; the loop now follows it. The CTA card has no
+   purple plate, so its button goes light to stay visible on ink. */
+.statement{min-height:100vh;display:grid;align-items:center;text-align:center;padding:var(--space) var(--pad)}
+.statement .wrap{display:grid;justify-items:center;gap:clamp(18px,2.4vw,36px)}
+.statement h2{font-size:clamp(44px,12vw,220px);line-height:.84}
+.statement p{max-width:30em;font-size:clamp(17px,1.6vw,24px);line-height:1.45;color:rgba(244,242,238,.72);text-wrap:balance}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  .statement{position:relative;z-index:2;margin-top:-70vh;background:transparent}
+  #loop{margin-top:0}
+}
+.cta .btn.dark{background:var(--bone);color:var(--ink)}
+.cta .btn::before{background:var(--purple-brand)}
+@media (hover:hover){.cta .btn:hover{color:#fff}}
