@@ -1071,3 +1071,15 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
 .rig::after{background:radial-gradient(closest-side,rgba(99,85,255,.46),rgba(99,85,255,.31) 35%,rgba(99,85,255,.14) 62%,rgba(99,85,255,.04) 84%,rgba(99,85,255,0))}
 /* Statement section removed: the next section tucks up under the hero again. */
 @media (min-width:761px) and (prefers-reduced-motion:no-preference){#loop{margin-top:-70vh}}
+
+/* Every button below the header is glass. These keep the normal button size (the hero one stays large). */
+.btn.glassy.gs{min-height:56px;padding:0 30px;font-size:17px;animation:none}
+.btn.glassy.gs.lg{min-height:64px;padding:0 38px;font-size:19px}
+.cta .btn.glassy{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 42%,rgba(255,255,255,.14));color:#fff}
+.cta .btn.glassy::before{background:linear-gradient(112deg,rgba(255,255,255,0) 27%,rgba(255,255,255,.01) 32%,rgba(255,255,255,.26) 42%,rgba(255,255,255,.4) 46%,rgba(255,255,255,.09) 53%,rgba(255,255,255,0) 61%)}
+/* Proof wall is now the second section: it rises over the hero, and the next section no longer does. */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  .proofwall{position:relative;z-index:2;margin-top:-70vh;background:transparent}
+  #loop{margin-top:0}
+}
+.jcopy.b>.btn.glassy{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 42%,rgba(255,255,255,.14));color:#fff}
