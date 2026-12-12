@@ -211,3 +211,22 @@
     function tick(){var t=f.format(new Date()).split(' ')[0];els.forEach(function(e){e.textContent=t})}
     tick();setInterval(tick,15000)})();
 })();
+
+/* Footer wordmark hot-core spotlight */
+(function(){
+  var foot=document.querySelector('.foot'),g=document.getElementById('fh');
+  if(!foot||!g||!matchMedia('(hover:hover)').matches)return;
+  var svg=g.ownerSVGElement,x=0,y=0,tx=0,ty=0,r=0,on=0,raf=0;
+  function tick(){
+    x+=(tx-x)*.16;y+=(ty-y)*.16;r+=((on?210:0)-r)*.12;
+    g.setAttribute('cx',x.toFixed(1));g.setAttribute('cy',y.toFixed(1));g.setAttribute('r',Math.max(r,1).toFixed(1));
+    raf=(on||r>1.5)?requestAnimationFrame(tick):0;
+  }
+  foot.addEventListener('pointermove',function(e){
+    var b=svg.getBoundingClientRect();
+    tx=254.54+(e.clientX-b.left)/b.width*501.77;ty=(e.clientY-b.top)/b.height*220;
+    if(!on){on=1;x=tx;y=ty}
+    if(!raf)raf=requestAnimationFrame(tick);
+  });
+  foot.addEventListener('pointerleave',function(){on=0});
+})();

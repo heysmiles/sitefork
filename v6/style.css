@@ -1100,3 +1100,7 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
 .cta{padding-bottom:0}
 .cta .wrap{padding-bottom:clamp(32px,4vw,64px)}
 .foot{padding-top:clamp(24px,3vw,48px)}
+
+/* Footer wordmark: dim at rest, hot-core spotlight follows the cursor (hover devices only) */
+.fm-hot{display:none}
+@media (hover:hover){.fm-base{fill:#1c1c1c}.fm-hot{display:block}}
