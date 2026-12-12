@@ -1083,3 +1083,15 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
   #loop{margin-top:0}
 }
 .jcopy.b>.btn.glassy{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 42%,rgba(255,255,255,.14));color:#fff}
+
+/* Glass button hover, "purple tint": no streak sweep or arrow step; the glass fades to a light purple. */
+.btn.glassy::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:rgba(99,85,255,.22);opacity:0;transition:opacity .6s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+  .btn.glassy:hover::before{transform:translateX(-62%)}
+  .btn.glassy:hover svg{transform:none}
+  .btn.glassy:hover::after{opacity:1}
+}
+
+/* Store and Stanley feature lists: no grey dividers between the items (the purple line under the open item stays). */
+.jcopy .feat li,.jcopy .pick,.jcopy .feat li:last-child,.jcopy .pick:last-child{border-top:0;border-bottom:0}
