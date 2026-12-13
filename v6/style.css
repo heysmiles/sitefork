@@ -1104,3 +1104,6 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
 /* Footer wordmark: dim at rest, hot-core spotlight follows the cursor (hover devices only) */
 .fm-hot{display:none}
 @media (hover:hover){.fm-base{fill:#1c1c1c}.fm-hot{display:block}}
+
+/* Hero globe drawn live (WebGL): no hue shift, that was only for the video plate */
+#earth.gl{filter:none}
