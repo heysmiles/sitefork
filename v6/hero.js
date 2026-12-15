@@ -51,41 +51,59 @@
 
   /* Live globe: the Iris duotone Earth is drawn on the GPU at screen resolution. The video plate above is
      only the fallback for browsers without WebGL2. GLOBE.r and apexY set the horizon; maps are NASA Blue Marble. */
-  var GLOBE={r:1600,tilt:.384,spin:.02094,sun:[-.5,.45,.75]},drawGlobe=null;
+  var GLOBE={r:3000,spin:.017,sun:[-.5,.45,.75]},drawGlobe=null;
   (function(){
     var cv=document.createElement('canvas'),gl=cv.getContext('webgl2',{premultipliedAlpha:true,antialias:false});if(!gl)return;
     var VS='#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-    var FS=['#version 300 es','precision highp float;',
-    'uniform vec2 uRes;uniform float uT;uniform vec3 uC,uSun;uniform sampler2D uDay,uCloud,uWater;uniform mat3 uB;uniform vec2 uRoll;out vec4 o;',
-    'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
-    'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+1.),f.x),f.y);}',
-    'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*vn(p);p=p*2.03+7.1;a*=.5;}return s/.875;}',
-    'float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}',
-    'void main(){',
-    ' float s=uRes.x/1920.;vec2 p=gl_FragCoord.xy/s;p.y=1080.-p.y;',
-    ' vec2 q=(p-uC.xy)/uC.z;q.y=-q.y;float r=length(q),e=1.2/(uC.z*s),edge=smoothstep(1.+e,1.-e,r);',
-    ' vec2 qq=q*min(1.,.9995/max(r,1e-4));vec3 n=vec3(qq,sqrt(max(1.-dot(qq,qq),0.)));',
-    ' vec3 sun=normalize(uSun);float ndl=dot(n,sun);',
-    ' float ro=uRoll.x+uT*uRoll.y,ct=cos(ro),st=sin(ro);vec3 ws=uB*vec3(n.x,n.y*ct-n.z*st,n.y*st+n.z*ct);',
-    ' vec2 uv=vec2(atan(ws.x,ws.z)/6.28318+.5,.5-asin(clamp(ws.y,-1.,1.))/3.14159);',
-    ' vec2 uvb=vec2(fract(uv.x+.5),uv.y),dx=dFdx(uv),dy=dFdy(uv),dxb=dFdx(uvb),dyb=dFdy(uvb);',
-    ' if(abs(dxb.x)+abs(dyb.x)<abs(dx.x)+abs(dy.x)){dx=dxb;dy=dyb;}',
-    ' vec3 dayT=textureGrad(uDay,uv,dx,dy).rgb;float water=textureGrad(uWater,uv,dx,dy).r;',
-    ' vec2 fp=vec2(dot(ws,vec3(1.,.3,.2)),dot(ws,vec3(-.2,.4,1.)));',
-    ' vec2 wv=uv+(vec2(vn(fp*90.),vn(fp*90.+31.))-.5)*.0018;float cl=smoothstep(.0,1.,textureGrad(uCloud,wv,dx,dy).a);cl=clamp(cl*(.35+1.3*fbm(fp*110.)*vn(fp*45.+3.)*1.6)-.05,0.,1.)*.75;',
-    ' float lit=clamp(ndl,0.,1.);dayT*=.86+.28*fbm(fp*220.)*(.6+.8*vn(fp*900.));',
-    ' float spec=pow(max(dot(n,normalize(sun+vec3(0,0,1))),0.),70.)*water;',
-    ' vec3 col=dayT*(lit*1.25+.015)+vec3(1.,.93,.8)*spec*.9;col=mix(col,vec3(lit*1.05+.02),cl);',
-    ' col*=smoothstep(-.14,.2,ndl);',
-    ' col=mix(vec3(.02,.01,.08),vec3(.74,.68,1.),smoothstep(0.,.85,lum(col)));',
-    ' vec3 at=vec3(.42,.34,1.);float sl=mix(.3,1.,smoothstep(-.5,.35,dot(normalize(vec3(q,.0001)),sun)*.8+sun.z*.2+.25));',
-    ' col+=at*pow(1.-n.z,6.)*(.25+.9*smoothstep(-.3,.4,ndl))*.8;',
-    ' float hgt=max(r-1.,0.)*uC.z;vec3 halo=at*sl*(exp(-hgt/7.)*1.1+exp(-hgt/40.)*.35+exp(-hgt/160.)*.08);',
-    ' col=col*edge+halo*(1.-edge);col=1.-exp(-col*1.7);col=mix(col,col*col*(3.-2.*col),.55);',
-    ' float gr=h21(gl_FragCoord.xy+floor(uT*24.)*17.31)+h21(gl_FragCoord.yx*1.37+floor(uT*24.)*5.7)-1.;',
-    ' col=max(col+gr*.1*edge*(.045+.55*sqrt(max(lum(col),0.))),0.);',
-    ' float a=edge+(1.-edge)*clamp(max(col.r,max(col.g,col.b))*2.,0.,1.);o=vec4(min(col,vec3(a)),a);',
-    '}'].join('\n');
+    var FS=`#version 300 es
+    precision highp float;
+    uniform vec2 uRes;
+    uniform float uAngle, uDetail;
+    uniform vec3 uC,uSun;
+    uniform highp sampler2D uDay,uCloud,uAtlantic;
+    uniform mat3 uB;
+    out vec4 o;
+    void main(){
+      vec2 p=gl_FragCoord.xy*vec2(1920.,1080.)/uRes;
+      p.y=1080.-p.y;
+      vec2 q=(p-uC.xy)/uC.z;
+      q.y=-q.y;
+      float r=length(q), d=(r-1.)*uC.z;
+      float aa=1200./uRes.x;
+      float edge=1.-smoothstep(-aa,aa,d);
+      vec3 sun=normalize(uSun);
+      float light=.72+.28*smoothstep(-.12,.8,dot(q,sun.xy));
+      float h=max(d,0.);
+      // Smooth premultiplied glow with a narrow luminous core and a long tail.
+      float glow=light*(.34*exp(-h/6.)+.39*exp(-h/34.)+.21*exp(-h/112.));
+      vec3 rim=mix(vec3(.31,.22,.94),vec3(.85,.82,1.),exp(-h/10.));
+      vec3 rgb=rim*glow;
+      if(d<aa){
+        vec3 n=vec3(q,sqrt(max(0.,1.-r*r)));
+        float ct=cos(uAngle),st=sin(uAngle);
+        vec3 ws=uB*vec3(n.x,n.y*ct-n.z*st,n.y*st+n.z*ct);
+        vec2 uv=vec2(atan(ws.x,ws.z)/6.28318530718+.5,.5-asin(clamp(ws.y,-1.,1.))/3.14159265359);
+        vec2 dx=dFdx(uv),dy=dFdy(uv);
+        dx.x-=round(dx.x);dy.x-=round(dy.x);
+        float day=textureGrad(uDay,uv,dx,dy).r;
+        // Native 2 km NASA crop, 110°W to 40°W and 70°N to 10°N.
+        vec2 scale=vec2(21600.,10800.)/vec2(4200.,3600.);
+        vec2 tile=uv*scale-vec2(4200.,1200.)/vec2(4200.,3600.);
+        vec2 fade=smoothstep(vec2(0.),vec2(.06),min(tile,1.-tile));
+        if(fade.x*fade.y>0.)
+          day=mix(day,textureGrad(uAtlantic,tile,dx*scale,dy*scale).r,fade.x*fade.y*uDetail);
+        float cloud=textureGrad(uCloud,uv,dx,dy).a;
+        float lit=max(dot(n,sun),0.);
+        float tone=mix(day*1.68,1.,cloud*cloud*.54)*(.12+lit);
+        vec3 ground=mix(vec3(.026,.017,.10),vec3(.86,.81,1.),smoothstep(.0,.84,tone));
+        ground+=vec3(.24,.18,.69)*light*exp(d/42.);
+        ground=mix(ground,rim*light*.94,exp(min(d,0.)/6.));
+        rgb=mix(rgb,ground,edge);
+      }
+      float alpha=mix(glow,1.,edge);
+      float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
+      o=vec4(clamp(rgb+noise/255.,vec3(0.),vec3(alpha)),alpha);
+    }`;
     function sh(t,src){var x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return x}
     var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
@@ -93,26 +111,61 @@
     var al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
     function U(n){return gl.getUniformLocation(pr,n)}
     var an=gl.getExtension('EXT_texture_filter_anisotropic');
-    [['uDay','earth-day.jpg'],['uCloud','earth-clouds.png'],['uWater','earth-water.png']].forEach(function(d,i){
-      var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));gl.uniform1i(U(d[0]),i);
-      var im=new Image();im.onload=function(){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
-        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-        if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);
-        if(!i){cv.style.opacity=1;if(!auto)drawGlobe(0)}};im.src=d[1]});
-    var a=-78*Math.PI/180,k=40*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),ci=Math.cos(k),si=Math.sin(k);
-    gl.uniformMatrix3fv(U('uB'),false,[ci*ca,si,-ci*sa,-si*ca,ci,si*sa,sa,0,ca]);
-    gl.uniform3f(U('uC'),960,LOOK.apexY+GLOBE.r,GLOBE.r);gl.uniform3fv(U('uSun'),GLOBE.sun);gl.uniform2f(U('uRoll'),GLOBE.tilt,GLOBE.spin);
+    // NASA Earth Observatory, Blue Marble Next Generation, September 2004 with topography.
+    // https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/
+    var large=gl.getParameter(gl.MAX_TEXTURE_SIZE)>=8192;
+    var detail=U('uDetail'),ready=false,start;
+    function loadMap(name,unit,file){
+      var texture=gl.createTexture(),im=new Image();
+      function bind(){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,texture)}
+      bind();
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+      gl.uniform1i(U(name),unit);
+      if(!file)return;
+      im.onload=function(){
+        bind();
+        var mono=unit!==1;
+        gl.texImage2D(gl.TEXTURE_2D,0,mono?gl.R8:gl.RGBA,mono?gl.RED:gl.RGBA,gl.UNSIGNED_BYTE,im);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+        if(unit===2)gl.uniform1f(detail,1);
+        if(unit===0){ready=true;cv.style.opacity=1}
+        if(!auto)drawGlobe(0);
+      };
+      if(unit===0&&large)im.onerror=function(){im.onerror=null;im.src='earth-day.jpg'};
+      im.src=file;
+    }
+    loadMap('uDay',0,large?'earth-relief.jpg':'earth-day.jpg');
+    loadMap('uCloud',1,'earth-clouds.png');
+    loadMap('uAtlantic',2,large?'earth-atlantic.jpg':null);
+
+    // Rotate along a great circle through Lower Manhattan, heading northeast.
+    var rad=Math.PI/180,lon=-74.0060*rad,lat=40.7128*rad,bearing=42*rad;
+    var east=[Math.cos(lon),0,-Math.sin(lon)];
+    var north=[-Math.sin(lat)*Math.sin(lon),Math.cos(lat),-Math.sin(lat)*Math.cos(lon)];
+    var city=[Math.cos(lat)*Math.sin(lon),Math.sin(lat),Math.cos(lat)*Math.cos(lon)];
+    function heading(angle){return east.map(function(x,i){return x*Math.sin(angle)+north[i]*Math.cos(angle)})}
+    gl.uniformMatrix3fv(U('uB'),false,heading(bearing+Math.PI/2).concat(heading(bearing),city));
+    var pass=Math.asin(1-113/GLOBE.r);
+    gl.uniform3f(U('uC'),960,LOOK.apexY+GLOBE.r,GLOBE.r);gl.uniform3fv(U('uSun'),GLOBE.sun);
     cv.style.cssText='position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:0;transition:opacity 1.2s';
     earth.classList.add('gl');earth.style.webkitMaskImage=earth.style.maskImage='none';earth.appendChild(cv);
     var seen=true;if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe(hero);
-    var uRes=U('uRes'),uT=U('uT'),gq=1,lt=0,slow=0; /* gq steps resolution down if frames run slow */
-    drawGlobe=function(t){if(!seen){lt=0;return}
-      if(lt&&t>4000){slow=t-lt>42?slow+1:Math.max(0,slow-1);if(slow>40&&gq>.5){gq-=.17;slow=0}}lt=t;
-      var sc=Math.max(hero.clientWidth/1920,hero.clientHeight/1080),w=Math.min(3840,Math.round(1920*sc*Math.min(devicePixelRatio||1,2)*gq)),h=Math.round(w*9/16);
-      if(cv.width!==w){cv.width=w;cv.height=h}
-      gl.viewport(0,0,w,h);gl.uniform2f(uRes,w,h);gl.uniform1f(uT,t/1000);gl.drawArrays(gl.TRIANGLES,0,3)};
+    var uRes=U('uRes'),angle=U('uAngle');
+    drawGlobe=function(t){
+      if(!ready||(!seen&&auto))return;
+      if(start===undefined)start=t;
+      var sc=Math.max(hero.clientWidth/1920,hero.clientHeight/1080);
+      var w=Math.min(3840,Math.round(1920*sc*(devicePixelRatio||1))),h=Math.round(w*9/16);
+      if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+      gl.viewport(0,0,w,h);
+      gl.uniform2f(uRes,w,h);
+      gl.uniform1f(angle,pass-(auto?(t-start)/1000-5:0)*GLOBE.spin);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    };
+    if(!auto)addEventListener('resize',function(){drawGlobe(0)});
   })();
   var bw=document.getElementById('bigword'),bwW=LOOK.wordmarkWidth,bwH=bwW*1426/3849;
   bw.style.width=bwW+'px';bw.style.left=(960-bwW/2)+'px';bw.style.top=(LOOK.apexY+bwH*LOOK.wordmarkSink-bwH)+'px';

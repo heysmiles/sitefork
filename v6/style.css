@@ -1107,3 +1107,6 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
 
 /* Hero globe drawn live (WebGL): no hue shift, that was only for the video plate */
 #earth.gl{filter:none}
+/* Keep the sky smooth and the relief legible under the existing film grain. */
+.hero:has(#earth.gl) .grainfx{opacity:.12}
+.hero:has(#earth.gl)::before{opacity:.035}
