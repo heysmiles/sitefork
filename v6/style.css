@@ -1110,3 +1110,7 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
 /* Keep the sky smooth and the relief legible under the existing film grain. */
 .hero:has(#earth.gl) .grainfx{opacity:.12}
 .hero:has(#earth.gl)::before{opacity:.035}
+
+/* Visible film grain over the globe and the sky (was dialled almost off for the WebGL globe). */
+.hero:has(#earth.gl) .grainfx{opacity:.5}
+.hero:has(#earth.gl)::before{opacity:.13}
