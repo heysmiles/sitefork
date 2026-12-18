@@ -216,18 +216,19 @@
 (function(){
   var foot=document.querySelector('.foot'),g=document.getElementById('fh');
   if(!foot||!g||!matchMedia('(hover:hover)').matches)return;
-  var svg=g.ownerSVGElement,x=0,y=0,tx=0,ty=0,r=0,on=0,raf=0;
+  var svg=g.ownerSVGElement,hot=svg.querySelector('.fm-hot'),x=0,y=0,tx=0,ty=0,on=0,raf=0;
+  g.setAttribute('r',210); /* the spot is always one size; it only fades in and out */
   function tick(){
-    x+=(tx-x)*.16;y+=(ty-y)*.16;r+=((on?210:0)-r)*.12;
-    g.setAttribute('cx',x.toFixed(1));g.setAttribute('cy',y.toFixed(1));g.setAttribute('r',Math.max(r,1).toFixed(1));
-    raf=(on||r>1.5)?requestAnimationFrame(tick):0;
+    x+=(tx-x)*.16;y+=(ty-y)*.16;
+    g.setAttribute('cx',x.toFixed(1));g.setAttribute('cy',y.toFixed(1));
+    raf=on?requestAnimationFrame(tick):0;
   }
   foot.addEventListener('pointermove',function(e){
     var b=svg.getBoundingClientRect();
     /* keep the spot centred on the letters so it stays one size anywhere in the footer */
     tx=Math.min(716,Math.max(295,254.54+(e.clientX-b.left)/b.width*501.77));ty=Math.min(120,Math.max(70,(e.clientY-b.top)/b.height*220));
-    if(!on){on=1;x=tx;y=ty}
+    if(!on){on=1;x=tx;y=ty;hot.style.opacity=1}
     if(!raf)raf=requestAnimationFrame(tick);
   });
-  foot.addEventListener('pointerleave',function(){on=0});
+  foot.addEventListener('pointerleave',function(){on=0;hot.style.opacity=0});
 })();

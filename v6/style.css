@@ -1119,3 +1119,6 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
 .foot::before,.foot::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none}
 .foot::before{opacity:.5;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.100' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.900 0 0 0 -.450 1.900 0 0 0 -.450 1.900 0 0 0 -.450 0 0 0 0 1'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .foot::after{opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.300' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 4 0 0 0 -2.100'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Footer spotlight keeps one size and fades, instead of growing and shrinking. */
+.fm-hot{opacity:0;transition:opacity .25s}
