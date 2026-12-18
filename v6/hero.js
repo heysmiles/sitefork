@@ -51,7 +51,7 @@
 
   /* Live globe: the Iris duotone Earth is drawn on the GPU at screen resolution. The video plate above is
      only the fallback for browsers without WebGL2. GLOBE.r and apexY set the horizon; maps are NASA Blue Marble. */
-  var GLOBE={r:3000,spin:.009,sun:[-.5,.45,.75]},drawGlobe=null;
+  var GLOBE={r:3000,spin:.005,sun:[-.5,.45,.75]},drawGlobe=null;
   (function(){
     var cv=document.createElement('canvas'),gl=cv.getContext('webgl2',{premultipliedAlpha:true,antialias:false});if(!gl)return;
     var VS='#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -158,7 +158,7 @@
     earth.classList.add('gl');earth.style.webkitMaskImage=earth.style.maskImage='none';earth.appendChild(cv);
     var seen=true;if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe(hero);
     var uRes=U('uRes'),angle=U('uAngle');
-    var A0=Math.asin(1-170/GLOBE.r),LOOP=(A0-Math.asin(1-640/GLOBE.r))/GLOBE.spin,shown=1;
+    var A0=Math.asin(1-240/GLOBE.r),LOOP=(A0-Math.asin(1-500/GLOBE.r))/GLOBE.spin,shown=1;
     drawGlobe=function(t){
       if(!ready||(!seen&&auto))return;
       if(start===undefined)start=t;
