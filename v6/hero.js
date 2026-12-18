@@ -158,7 +158,7 @@
     earth.classList.add('gl');earth.style.webkitMaskImage=earth.style.maskImage='none';earth.appendChild(cv);
     var seen=true;if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe(hero);
     var uRes=U('uRes'),angle=U('uAngle');
-    var A0=Math.asin(1-50/GLOBE.r),LOOP=(A0-Math.asin(1-640/GLOBE.r))/GLOBE.spin,shown=1;
+    var A0=Math.asin(1-170/GLOBE.r),LOOP=(A0-Math.asin(1-640/GLOBE.r))/GLOBE.spin,shown=1;
     drawGlobe=function(t){
       if(!ready||(!seen&&auto))return;
       if(start===undefined)start=t;
