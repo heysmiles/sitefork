@@ -98,6 +98,10 @@
         vec3 ground=mix(vec3(.026,.017,.10),vec3(.86,.81,1.),smoothstep(.0,.84,tone));
         ground+=vec3(.24,.18,.69)*light*exp(d/42.);
         ground=mix(ground,rim*light*.94,exp(min(d,0.)/6.));
+        // Film grain baked into the globe itself, re-seeded every frame.
+        vec2 gc=floor(gl_FragCoord.xy/max(1.,uRes.x/2600.));
+        float gr=fract(sin(dot(gc,vec2(12.9898,78.233))+fract(uAngle*913.7)*43.7)*43758.5453)-.5;
+        ground=max(ground+gr*(.11+.5*ground),0.);
         rgb=mix(rgb,ground,edge);
       }
       float alpha=mix(glow,1.,edge);
