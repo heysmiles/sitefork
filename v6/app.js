@@ -224,7 +224,8 @@
   }
   foot.addEventListener('pointermove',function(e){
     var b=svg.getBoundingClientRect();
-    tx=254.54+(e.clientX-b.left)/b.width*501.77;ty=(e.clientY-b.top)/b.height*220;
+    /* keep the spot centred on the letters so it stays one size anywhere in the footer */
+    tx=Math.min(716,Math.max(295,254.54+(e.clientX-b.left)/b.width*501.77));ty=Math.min(120,Math.max(70,(e.clientY-b.top)/b.height*220));
     if(!on){on=1;x=tx;y=ty}
     if(!raf)raf=requestAnimationFrame(tick);
   });

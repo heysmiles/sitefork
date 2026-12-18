@@ -51,7 +51,7 @@
 
   /* Live globe: the Iris duotone Earth is drawn on the GPU at screen resolution. The video plate above is
      only the fallback for browsers without WebGL2. GLOBE.r and apexY set the horizon; maps are NASA Blue Marble. */
-  var GLOBE={r:3000,spin:.017,sun:[-.5,.45,.75]},drawGlobe=null;
+  var GLOBE={r:3000,spin:.009,sun:[-.5,.45,.75]},drawGlobe=null;
   (function(){
     var cv=document.createElement('canvas'),gl=cv.getContext('webgl2',{premultipliedAlpha:true,antialias:false});if(!gl)return;
     var VS='#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -154,6 +154,7 @@
     earth.classList.add('gl');earth.style.webkitMaskImage=earth.style.maskImage='none';earth.appendChild(cv);
     var seen=true;if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe(hero);
     var uRes=U('uRes'),angle=U('uAngle');
+    var A0=Math.asin(1-50/GLOBE.r),LOOP=(A0-Math.asin(1-640/GLOBE.r))/GLOBE.spin,shown=1;
     drawGlobe=function(t){
       if(!ready||(!seen&&auto))return;
       if(start===undefined)start=t;
@@ -162,7 +163,10 @@
       if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
       gl.viewport(0,0,w,h);
       gl.uniform2f(uRes,w,h);
-      gl.uniform1f(angle,pass-(auto?(t-start)/1000-5:0)*GLOBE.spin);
+      /* Stay over New York: the city drifts from the horizon down the frame, then the pass fades and replays. */
+      var u=((t-start)/1000)%LOOP,vis=!auto||(u>.15&&u<LOOP-1.4)?1:0;
+      if(vis!==shown){shown=vis;cv.style.opacity=vis}
+      gl.uniform1f(angle,auto?A0-u*GLOBE.spin:pass);
       gl.drawArrays(gl.TRIANGLES,0,3);
     };
     if(!auto)addEventListener('resize',function(){drawGlobe(0)});
