@@ -202,7 +202,8 @@
       if(free&&pool.length){var w=pool[Math.floor(Math.random()*pool.length)];
         free.busy=true;free.el.textContent=w.text;pings.push({w:w,t0:t,tag:free,row:tags.indexOf(free)});
         recent.push(w);if(recent.length>3)recent.shift();   /* no repeat within the last three */
-        nextPing=t+1900+Math.random()*2300}
+        /* mostly one at a time: usually wait out the current one; about 1 in 4 overlaps */
+        nextPing=t+(Math.random()<.26?2000+Math.random()*1200:4700+Math.random()*2100)}
       else nextPing=t+500;
     }
     for(var i=pings.length-1;i>=0;i--){
