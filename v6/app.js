@@ -146,7 +146,7 @@
       bw.style.transform='translate3d(0,'+(-p*300).toFixed(1)+'px,0)';bw.style.opacity=cl(1-p*2.4).toFixed(3);
       copy.style.transform='translate3d(0,'+(-p*160).toFixed(1)+'px,0)';
       copy.style.opacity=cl(1-p*3).toFixed(3);
-      hfade.style.opacity=cl((p-.34)/.36).toFixed(3);
+      hfade.style.opacity=cl((p-.22)/.34).toFixed(3); /* Dec 20: black a little sooner, under the rising headline */
     }
 
 

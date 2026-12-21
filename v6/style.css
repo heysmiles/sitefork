@@ -1111,10 +1111,11 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
 .hero:has(#earth.gl) .grainfx{opacity:.12}
 .hero:has(#earth.gl)::before{opacity:.035}
 
-/* Dec 20 (Charlie): the products loop follows the hero again and rises over it; the proof wall
+/* Dec 20 (Charlie): the products loop follows the hero again and rises over it, early (-105vh) so its
+   headline arrives while the world is still fading rather than after a stretch of black; the proof wall
    now follows the loop and is what rises through it; the phone scene starts after the proof. */
 @media (min-width:761px) and (prefers-reduced-motion:no-preference){
-  #loop{margin-top:-70vh}
+  #loop{margin-top:-105vh}
   .proofwall{position:relative;z-index:2;margin-top:-64vh;background:transparent}
   #store.journey{margin-top:0}
 }
