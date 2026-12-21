@@ -283,4 +283,10 @@
   (function(){var box=document.getElementById('eco-abc'),eco=document.getElementById('eco');if(!box||!eco)return;var bs=box.querySelectorAll('button');
     function set(v){eco.setAttribute('data-v',v);[].forEach.call(bs,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===v)})}
     [].forEach.call(bs,function(b){b.addEventListener('click',function(){set(b.getAttribute('data-v'))})});set('a')})();
+
+  /* A / B for the hero's world: A the city film, B the live globe wearing a lit city (orbit.js reads data-globe) */
+  (function(){var box=document.getElementById('hero-ab'),hero=document.getElementById('hero');if(!box||!hero)return;var bs=box.querySelectorAll('button');
+    function set(v){hero.setAttribute('data-globe',v);[].forEach.call(bs,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===v)})}
+    [].forEach.call(bs,function(b){b.addEventListener('click',function(){set(b.getAttribute('data-v'))})});
+    var q='a';try{q=new URLSearchParams(location.search).get('globe')==='b'?'b':'a'}catch(e){}set(q)})();
 })();
