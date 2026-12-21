@@ -1360,3 +1360,11 @@ body::after{display:none}
 .eco-side{max-width:none}
 .eco-side dd{font-size:calc(clamp(34px,min(4.5vw,8.2vh),78px)*var(--fit,1));font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:760px){.eco-side{max-width:none}.eco-side dd{font-size:calc(clamp(22px,7vw,32px)*var(--fit,1))}}
+/* Dec 21 (Charlie): the side numbers are odometers. Each digit is a window one line high onto a strip of 0 to 9;
+   the strip slides to roll the digit. The glow moves from text-shadow (which the windows would clip) to a drop-shadow
+   on the whole number. */
+.eco-side dd{line-height:1;text-shadow:none;filter:drop-shadow(0 0 12px rgba(145,136,255,.75)) drop-shadow(0 0 34px rgba(99,85,255,.5))}
+.od{display:inline-block;height:1em;overflow:hidden;vertical-align:top}
+.od-i{display:block;will-change:transform}
+.od-i i{display:block;height:1em;line-height:1;font-style:normal;text-align:center}
+.od-s{display:inline-block;height:1em;line-height:1;vertical-align:top}

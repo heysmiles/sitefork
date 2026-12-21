@@ -285,20 +285,44 @@
      portrait swells as it swings toward you, then shrinks and dims as it goes round the back, where the planet
      hides it. Tap a portrait near the front and the ring holds while that person's card shows. */
   var sideL=d.getElementById('eco-sl'),sideR=d.getElementById('eco-sr');
-  /* THE TWO TICKERS. These are estimates, not live figures: each starts from a stated total on a fixed date and
-     climbs at a steady yearly rate, so every visitor sees the same, always-rising number.
-       Earned on Stan: $825,000,000 on 21 Dec 2026, rising $300M a year (the figure for this year), about $9.50 a second.
-       Impressions with Stanley: 1,223,000,000 on 21 Dec 2026 (a placeholder start), rising about 1.1B a year, about 35 a second.
-     Replace the totals, dates and rates with real ones, or wire them to live data, before this goes public. */
-  var TICKS=[{el:d.getElementById('tick-gmv'),base:825e6,perYear:300e6,pre:'$',shown:0},
-             {el:d.getElementById('tick-imp'),base:1223e6,perYear:1.1e9,pre:'',shown:0}],
-      TICK0=Date.UTC(2026,11,21,20,0,0),YEAR=31557600000,tickOn=false;
+  /* THE TWO TICKERS. Each number is an odometer: every second or two it jumps up by a few thousand and the digits
+     that change roll round to their new value, the lower ones spinning furthest.
+     What it shows is NOT a live figure. On load each starts from an estimate (a stated total on a fixed date plus a
+     steady yearly rate), and from then on the jumps are for show: they are far bigger than the real pace, so the
+     number is only meaningful to the nearest million or so. Replace with real data before this goes public.
+       Earned on Stan: $825,000,000 on 21 Dec 2026, $300M a year. Jumps of $1,000 to $4,800.
+       Impressions with Stanley: 1,223,000,000 on 21 Dec 2026 (placeholder), about 1.1B a year. Jumps of 12,000 to 90,000. */
+  var TICK0=Date.UTC(2026,11,21,20,0,0),YEAR=31557600000,tickOn=false;
+  var TICKS=[{el:d.getElementById('tick-gmv'),base:825e6,perYear:300e6,pre:'$',lo:1000,hi:4800,wait:[1400,3200]},
+             {el:d.getElementById('tick-imp'),base:1223e6,perYear:1.1e9,pre:'',lo:12000,hi:90000,wait:[1000,2400]}];
   function fmt(n){return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
-  function tickNow(g){return g.base+g.perYear*Math.max(0,Date.now()-TICK0)/YEAR}
-  function paintTicks(){TICKS.forEach(function(g){if(!g.el)return;var v=Math.floor(tickNow(g));if(v!==g.shown){g.shown=v;g.el.textContent=g.pre+fmt(v)}})}
-  paintTicks();
-  /* they move in small uneven steps, like sales and views landing, and only while they are on screen */
-  (function loop(){if(tickOn&&!still&&!d.hidden)paintTicks();setTimeout(loop,90+Math.random()*420)})();
+  TICKS.forEach(function(g){
+    if(!g.el)return;
+    g.v=Math.floor(g.base+g.perYear*Math.max(0,Date.now()-TICK0)/YEAR);g.cols=[];g.next=0;
+    var txt=g.pre+fmt(g.v);g.el.textContent='';
+    for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);
+      if(ch<'0'||ch>'9'){var sp=d.createElement('span');sp.className='od-s';sp.textContent=ch;g.el.appendChild(sp);continue}
+      var col=d.createElement('span'),strip=d.createElement('span');col.className='od';strip.className='od-i';
+      for(var k=0;k<20;k++){var c=d.createElement('i');c.textContent=k%10;strip.appendChild(c)}   /* 0 to 9 twice, so a digit can roll on past 9 */
+      col.appendChild(strip);g.el.appendChild(col);
+      var o={strip:strip,at:+ch};strip.style.transform='translateY(-'+o.at+'em)';g.cols.push(o);
+      (function(o){strip.addEventListener('transitionend',function(){if(o.at>=10){o.at-=10;strip.style.transition='none';strip.style.transform='translateY(-'+o.at+'em)'}})})(o);
+    }
+  });
+  function roll(g,v){
+    var ds=String(v);if(ds.length!==g.cols.length)return;            /* (a new digit would need a rebuild; not reachable in a session) */
+    for(var i=0;i<ds.length;i++){var o=g.cols[i],n=+ds.charAt(i),from=o.at%10;if(n===from)continue;
+      var fromRight=ds.length-1-i,to=n>from?n:n+10;o.at=to;
+      o.strip.style.transition='transform '+(520+fromRight*70+Math.random()*120).toFixed(0)+'ms cubic-bezier(.2,.75,.2,1) '+(fromRight*28).toFixed(0)+'ms';
+      o.strip.style.transform='translateY(-'+to+'em)'}
+    g.v=v;
+  }
+  (function loop(){
+    var now=performance.now();
+    if(tickOn&&!still&&!d.hidden)TICKS.forEach(function(g){if(!g.el||now<g.next)return;
+      if(g.next)roll(g,g.v+Math.round(g.lo+Math.random()*(g.hi-g.lo)));
+      g.next=now+g.wait[0]+Math.random()*(g.wait[1]-g.wait[0])});
+    setTimeout(loop,120)})();
   var halo=d.getElementById('halo'),num=d.getElementById('eco-num'),rot=.2,rotT=0,open=null,quads=[];
   var RK=1.6,CAM=1.1;      /* ring radius in planet radii; camera distance in ring radii. The camera is close to the ring's near edge. */
   /* The strip is vast: a couple of hundred small portraits. The few passing the front are magnified, the way icons
