@@ -1409,8 +1409,8 @@ body::after{display:none}
 /* ── Transition line before the phone scene, and the two product tabs over it (21 Dec) ── */
 .jbig{position:fixed;z-index:41;left:0;right:0;top:clamp(88px,12.5vh,132px);padding:0 var(--pad);pointer-events:none;visibility:hidden;will-change:opacity,filter}
 .jhead{margin:0 auto;width:max-content;max-width:100%;font-size:100px;line-height:.84;color:var(--bone);text-align:left}
-.jhead .ln{display:block;width:max-content;white-space:nowrap}
-.jhead .ln+.ln{margin-top:.1em}
+.jhead .ln{display:block;width:max-content;white-space:nowrap;margin-left:auto;margin-right:auto}
+.jhead .ln+.ln{margin-top:.22em}
 .jhead .ph{display:inline-block;will-change:opacity,filter,transform;transform-origin:50% 60%}
 .jhead i.e{font-style:normal;color:var(--purple-brand)}
 .jtop{position:absolute;z-index:6;left:0;right:0;top:clamp(84px,11.5vh,112px);display:grid;justify-items:center;text-align:center;pointer-events:none}
@@ -1437,7 +1437,7 @@ body::after{display:none}
 }
 @media (max-width:900px){
   .jbig{top:88px}
-  .jhead .ln+.ln .ph{display:block;width:max-content;transform-origin:0 60%}
+  .jhead .ln+.ln .ph{display:block;width:max-content;margin:0 auto}
   .jhead .ln+.ln .ph+.ph{margin-top:.08em}
   .jtop{top:78px}
   .jtab{font-size:13.5px;padding:7px 14px 7px 8px}

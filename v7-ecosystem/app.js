@@ -116,14 +116,14 @@
   jtb.forEach(function(b){b.addEventListener('click',function(){
     var r=store.getBoundingClientRect(),top=r.top+window.pageYOffset,y=top+(b.getAttribute('data-to')==='stanley'?.86:.01)*Math.max(1,r.height-innerHeight);
     if(window.__lenis&&window.__lenis.scrollTo)window.__lenis.scrollTo(y,{duration:1.5});else window.scrollTo({top:y,behavior:motion?'smooth':'auto'})})});
-  /* the transition line is one block of two lines set to exactly the same width: the short top line very large, the
-     longer second line smaller. It is as wide as the screen allows, up to a height limit, whatever font has loaded. */
+  /* the transition line is two centred lines: the short top line large, the longer second line much smaller
+     and narrower under it. Sized from the screen, whatever font has loaded. */
   var jh=$('.jhead',jbig),JL=[.98,.74,.52];
   function fitBig(){if(!jh)return;var cs=getComputedStyle(jbig),room=innerWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ls=$$('.ln',jh);
     ls.forEach(function(l){l.style.fontSize='100px'});var w1=Math.max(1,ls[0].getBoundingClientRect().width),w2=Math.max(1,ls[1].getBoundingClientRect().width);
-    var f1=Math.min(100*room/w1,innerHeight*.25,260),wb=w1*f1/100;ls[0].style.fontSize=f1.toFixed(1)+'px';var ps=$$('.ph',ls[1]);
-    /* on phones the second line breaks in two, so the block is three lines, each set to the same width */
-    if(innerWidth<=900)ps.forEach(function(p){p.style.fontSize='';var w=Math.max(1,p.getBoundingClientRect().width);p.style.fontSize=(100*wb/w).toFixed(1)+'px'});
+    var f1=Math.min(100*room*(innerWidth>900?.8:.92)/w1,innerHeight*.2,220),wb=w1*f1/100*(innerWidth>900?.6:.66);   /* the second line is narrower than the first and centred under it */ls[0].style.fontSize=f1.toFixed(1)+'px';var ps=$$('.ph',ls[1]);
+    /* on phones the second line breaks in two, and both halves share one size */
+    if(innerWidth<=900){var pw=1;ps.forEach(function(p){p.style.fontSize='';pw=Math.max(pw,p.getBoundingClientRect().width)});ls[1].style.fontSize=(100*wb/pw).toFixed(1)+'px'}
     else{ps.forEach(function(p){p.style.fontSize=''});ls[1].style.fontSize=(100*wb/w2).toFixed(1)+'px'}}
   fitBig();addEventListener('resize',fitBig);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fitBig);
   function through(sec){var r=sec.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-innerHeight))}
@@ -186,7 +186,8 @@
       else{if(!jbigOn){jbigOn=true;jbig.style.visibility='visible'}
         jbig.style.opacity=po.toFixed(3);jbig.style.filter=motion&&po<.995?'blur('+((1-po)*10).toFixed(1)+'px)':'none';
         jws.forEach(function(w,i){var k=cl((JL[i]-jd)/.24);k=k*k*(3-2*k);w.style.opacity=k.toFixed(3);
-          if(motion){w.style.filter=k<.995?'blur('+((1-k)*14).toFixed(1)+'px)':'none';w.style.transform='scale('+(1.05-.05*k).toFixed(4)+')'}})}}
+          /* the top line comes into focus from soft; the line under it simply fades in, clean */
+          if(motion&&i===0){w.style.filter=k<.995?'blur('+((1-k)*14).toFixed(1)+'px)':'none';w.style.transform='scale('+(1.05-.05*k).toFixed(4)+')'}})}}
     if(sr.bottom>0&&sr.top<vh){jlast=t;
       if(jtabs){jtabs.style.opacity=jlf.toFixed(3);jtabs.style.transform='translate3d(0,'+((jlf-1)*10).toFixed(1)+'px,0)';jtabs.style.pointerEvents=jlf>.9?'auto':'none'}
       if(jtb.length){var onB=t>.5;if(onB!==jtabB){jtabB=onB;jtb[0].setAttribute('aria-pressed',!onB);jtb[1].setAttribute('aria-pressed',onB)}}
