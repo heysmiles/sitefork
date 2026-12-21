@@ -112,16 +112,16 @@
   var jpin=$('.pin',store),jwrap=$('.jwrap',store),rig=$('.rig',store),scopy=$('.jcopy.a',store),stcopy=$('.jcopy.b',store),dark=$('.screen.dark',store),jlast=-1,jstarted=false;
   var mark=$('.foot-mark'),markSvg=$('svg',mark),hscene=d.getElementById('hero-scene'),hfade=$('.hero-fade');
   /* the transition line before the phone scene, and the scene's two tabs; a click on a tab scrolls to that product */
-  var jbig=d.getElementById('jbig'),jbigOn=false,jws=$$('.jhead .jw>i'),jtabs=$('.jtabs',store),jtb=$$('.jtab',store),jtabB=false;
+  var jbig=d.getElementById('jbig'),jbigOn=false,jlf=0,jws=$$('.jhead .jw>i'),jtabs=$('.jtabs',store),jtb=$$('.jtab',store),jtabB=false;
   jtb.forEach(function(b){b.addEventListener('click',function(){
     var r=store.getBoundingClientRect(),top=r.top+window.pageYOffset,y=top+(b.getAttribute('data-to')==='stanley'?.86:.01)*Math.max(1,r.height-innerHeight);
     if(window.__lenis&&window.__lenis.scrollTo)window.__lenis.scrollTo(y,{duration:1.5});else window.scrollTo({top:y,behavior:motion?'smooth':'auto'})})});
-  /* the transition line is three lines, sized so the longest fills about half the width on wide screens (the world
-     travels beside it) and the full width on phones, whatever font has loaded */
+  /* the transition line is three lines, stepping left, middle, right, sized so the longest fills a little over half the width on
+     wide screens and most of it on phones, whatever font has loaded */
   var jh=$('.jhead',jbig),JL=[.98,.77,.56];
   function fitBig(){if(!jh)return;var cs=getComputedStyle(jbig),room=innerWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
     jh.style.fontSize='100px';var mw=1;$$('.ln',jh).forEach(function(l){mw=Math.max(mw,l.getBoundingClientRect().width)});
-    jh.style.fontSize=Math.min(100*(innerWidth>900?room*.56:room)/mw,innerHeight*(innerWidth>900?.155:.1),190).toFixed(1)+'px'}
+    jh.style.fontSize=Math.min(100*(innerWidth>900?room*.6:room*.8)/mw,innerHeight*(innerWidth>900?.19:.1),200).toFixed(1)+'px'}
   fitBig();addEventListener('resize',fitBig);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fitBig);
   function through(sec){var r=sec.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-innerHeight))}
   function passing(el){var r=el.getBoundingClientRect();return cl((innerHeight-r.top)/(r.height+innerHeight))}
@@ -178,18 +178,19 @@
     /* The transition line. jd is how many screens the phone scene still is below the top of the window; the world's
        trip to the profile picture runs from 1 down to 0. Each of the three lines rises in its own stretch of that trip
        (JL holds where each starts), and the whole line lifts away over the last part, as the scene's headline comes up. */
-    if(jbig){var jd=jr.top/vh,po=cl((jd-.14)/.18);po=po*po*(3-2*po);
+    if(jbig){var jd=jr.top/vh,po=cl((jd-.08)/.2);po=po*po*(3-2*po);
       if(jd>=JL[0]||po<=0){if(jbigOn){jbigOn=false;jbig.style.visibility='hidden'}}
       else{if(!jbigOn){jbigOn=true;jbig.style.visibility='visible'}
         jbig.style.opacity=po.toFixed(3);jbig.style.transform='translate3d(0,'+((po-1)*90).toFixed(1)+'px,0)';
         jws.forEach(function(w,i){var li=i/3|0,lp=cl((JL[li]-jd)/.18),k=motion?cl((lp-.42*(i%3)/3)/.58):lp;k=k*k*(3-2*k);w.style.transform='translate3d(0,'+((1-k)*108).toFixed(1)+'%,0)';w.style.opacity=k.toFixed(3)})}}
     if(sr.bottom>0&&sr.top<vh){jlast=t;
-      var hf=motion?cl(1-jr.top/vh):1;
-      if(jtabs){var tk=cl((hf-.8)/.2);tk=tk*tk*(3-2*tk);jtabs.style.opacity=tk.toFixed(3);jtabs.style.transform='translate3d(0,'+((1-tk)*10).toFixed(1)+'px,0)';jtabs.style.pointerEvents=tk>.9?'auto':'none'}
+      if(jtabs){jtabs.style.opacity=jlf.toFixed(3);jtabs.style.transform='translate3d(0,'+((jlf-1)*10).toFixed(1)+'px,0)';jtabs.style.pointerEvents=jlf>.9?'auto':'none'}
       if(jtb.length){var onB=t>.5;if(onB!==jtabB){jtabB=onB;jtb[0].setAttribute('aria-pressed',!onB);jtb[1].setAttribute('aria-pressed',onB)}}
       /* the light ground opens as a circle from wherever the phone is */
       jbg.style.clipPath='circle('+(cl((t-.16)/.62)*150).toFixed(2)+'vmax at calc(50% + '+dx.toFixed(0)+'px) '+(w?'50%':'81%')+')';
-      var oa=cl(1-t*2.6);scopy.style.opacity=sprog.style.opacity=oa.toFixed(3);scopy.style.transform='translate3d('+(-t*80).toFixed(1)+'px,0,0)';
+      /* the scene's own words wait, unseen, until the world has landed and the scene has locked; then they fade in */
+      jlf+=((jr.top<=2?1:0)-jlf)*(motion?Math.min(1,dt/(jr.top<=2?260:110)):1);
+      var oa=cl(1-t*2.6)*jlf;scopy.style.opacity=sprog.style.opacity=oa.toFixed(3);scopy.style.transform='translate3d('+(-t*80).toFixed(1)+'px,'+((1-jlf)*16).toFixed(1)+'px,0)';
       stcopy.style.opacity=cl((t-.6)/.4).toFixed(3);stcopy.style.transform='translate3d('+((1-te)*80).toFixed(1)+'px,0,0)';
       dark.style.opacity=cl((t-.46)/.08).toFixed(3);
       sprog.style.setProperty('--p',sp.toFixed(4));

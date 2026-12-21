@@ -1410,6 +1410,8 @@ body::after{display:none}
 .jbig{position:fixed;z-index:41;left:0;right:0;top:clamp(92px,13.5vh,140px);padding:0 var(--pad);text-align:left;pointer-events:none;visibility:hidden;will-change:transform,opacity}
 .jhead{margin:0;font-size:clamp(40px,min(7.6vw,13.5vh),132px);line-height:.88;color:var(--bone);text-shadow:0 0 40px rgba(11,11,11,.7)}
 .jhead .ln{display:block;width:max-content;white-space:nowrap}
+.jhead .ln:nth-child(2){margin:0 auto}
+.jhead .ln:nth-child(3){margin-left:auto}
 .jhead .jw{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em 0 .04em}
 .jhead .jw>i{display:inline-block;font-style:normal;will-change:transform,opacity}
 .jhead .jw>i.e{color:var(--purple-brand)}
@@ -1426,10 +1428,10 @@ body::after{display:none}
 .jtab:hover{color:var(--bone)}
 .jtab[aria-pressed="true"],.jtab[aria-pressed="true"]:hover{color:var(--ink)}
 .jtab:focus-visible{outline:2px solid var(--purple-brand);outline-offset:3px}
-/* each product's icon sits on its own, straight above the first letter of its headline (the tabs carry the names) */
-#store .jcopy .eyebrow{display:flex;gap:0;font-size:0;line-height:0;margin-bottom:2px}
-#store .jcopy .eyebrow::before{display:none}
-#store .jcopy .eyebrow img{width:clamp(38px,3.2vw,48px);height:auto;aspect-ratio:1;border-radius:50%;display:block}
+/* each product's icon follows the last word of its headline (the small labels over the headlines are gone) */
+#store .jcopy .eyebrow{display:none}
+#store .jcopy h2 em{white-space:nowrap}
+#store .jcopy h2 .hic{display:inline-block;width:.74em;height:.74em;margin-left:.2em;border-radius:50%;vertical-align:-.04em}
 @media (min-width:901px){
   #store .rig{top:calc(50% + 5vh)}
   #store .rig .iphone{--ph:min(66vh,620px)}
@@ -1441,6 +1443,5 @@ body::after{display:none}
   .jtab{font-size:13.5px;padding:7px 14px 7px 8px}
   .jtab img{width:20px;height:20px}
   #store .jcopy{top:132px}
-  #store .jcopy .eyebrow img{width:34px}
   #store .rig{top:calc(50% + 35svh)}
 }
