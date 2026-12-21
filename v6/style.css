@@ -1174,3 +1174,8 @@ html.pm .pw-row.held{animation-play-state:paused}
 .eyebrow.ic{display:inline-flex;align-items:center;gap:10px}
 .eyebrow.ic::before{display:none}
 .eyebrow.ic img{width:28px;height:28px;flex:none;display:block}
+
+/* Dec 20 (Charlie): portraits back to their earlier size; the flip still works the same. Stanley's
+   label uses the whole mascot, so it sits a size up from the coin to stay legible. */
+.pw-row .ph{width:clamp(200px,22vw,360px)}
+.eyebrow.ic img[src^="stanley-robot"]{width:44px;height:44px;margin:-8px -2px -8px -6px}
