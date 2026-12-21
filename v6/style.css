@@ -1111,10 +1111,10 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
 .hero:has(#earth.gl) .grainfx{opacity:.12}
 .hero:has(#earth.gl)::before{opacity:.035}
 
-/* Dec 20 (Charlie): the products loop follows the hero again and rises over it; the proof wall
-   now follows the loop and is what rises through it; the phone scene starts after the proof. */
+/* Dec 20 (Charlie): order is hero, loop, Stan Store/Stanley, proof, closing. The loop rises over the
+   hero again and the phone scene keeps its rise through the loop; the proof wall comes after the
+   phone scene and no longer tucks under anything. */
 @media (min-width:761px) and (prefers-reduced-motion:no-preference){
   #loop{margin-top:-70vh}
-  .proofwall{position:relative;z-index:2;margin-top:-64vh;background:transparent}
-  #store.journey{margin-top:0}
+  .proofwall{margin-top:0}
 }
