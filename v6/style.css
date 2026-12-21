@@ -1168,3 +1168,9 @@ html.pm .pw-row.held{animation-play-state:paused}
   .pf-nums dd{font-size:17px}
   .pf-link{font-size:13px;padding-top:8px}
 }
+
+/* Dec 20 (Charlie): product icons in front of the phone-scene labels (the Stan coin and Stanley's head)
+   in place of the purple dot. */
+.eyebrow.ic{display:inline-flex;align-items:center;gap:10px}
+.eyebrow.ic::before{display:none}
+.eyebrow.ic img{width:28px;height:28px;flex:none;display:block}
