@@ -34,12 +34,18 @@
   ];
   var BOX=[170,110],ICON=58;          /* the icon's centre inside a product's box (see .orb in style.css), and its size */
   var W=1,H=1,dpr=1,fit=1,apex0=0,R0=1,Rend=100,cyEnd=0,orbitK=1;
+  /* the proof (second half of the scene): the world's size and place, the portrait size, the ring they travel */
+  var Rbig=200,cyBig=0,tw=240,th=320,ax=600,N=8,SPLIT=.6;
   function measure(){
     W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(2,devicePixelRatio||1);
     fit=Math.max(W/1920,H/1080);apex0=H/2+(STAGE.apex-540)*fit;R0=STAGE.r*fit;
     Rend=Math.max(52,Math.min(150,Math.min(W*.138,H*.14)));
     ICON=ORBITS[0].el.querySelector('img').offsetWidth||58;headBottom=head.offsetTop+head.offsetHeight;
     cyEnd=H*(W<H?.57:.64);orbitK=Math.min(1,(W/2-72)/(3.2*Rend));   /* the wider orbit, with its label, stays on screen */
+    Rbig=Math.min(H*.3,W*.42);cyBig=H*(W<H?.55:.61);
+    tw=Math.round(Math.min(Math.max(190,Math.min(W*.22,360)),H*.44*.75));th=tw*4/3;   /* the film strip's size, kept inside short screens */
+    ax=Math.max(W*.6,tw*1.6);N=Math.max(6,Math.min(8,Math.floor(6.2832*ax/(tw*1.12))));if(N%PEOPLE.length===1)N--;
+    buildHalo();
     [glc,rc].forEach(function(c){var w=Math.round(W*dpr),h=Math.round(H*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}});
     /* the globe canvas lives in the 1920x1080 stage, sized so that it lands exactly on the viewport */
     glc.style.left=(960-W/(2*fit))+'px';glc.style.top=(540-H/(2*fit))+'px';glc.style.width=W/fit+'px';glc.style.height=H/fit+'px';
@@ -257,6 +263,67 @@
     rg.lineCap='butt';
   }
 
+  /* ---------- the proof: portraits circling the world ---------- */
+  /* name, Instagram handle, follower count (rounded down, public trackers, Dec 2026) and a one-liner.
+     Check each with the person before this goes anywhere public. Add a person here and the ring uses them. */
+  var PEOPLE=[
+    {src:'photos/1.jpg',name:'Joel Roache',ig:'@joelroac',followers:'360K+',about:'Founder of the Creative Minds Creator retreats'},
+    {src:'photos/2.jpg?v=1797042989',name:'Maggie Sellers',ig:'@maggiesellersreum',followers:'100K+',about:'Co\u2011founder of Hot Smart Rich'},
+    {src:'photos/5.jpg',name:'Steven Bartlett',ig:'@steven',followers:'5.2M+',about:'Founder of The Diary of a CEO'},
+    {src:'photos/6.jpg',name:'Abigail Peugh',ig:'@abigailpeugh',followers:'100K+',about:'Over $1M made on Stan Store'}
+  ];
+  var halo=d.getElementById('halo'),num=d.getElementById('eco-num'),tiles=[],rot=.35,rotT=0,openTile=null,TURN=64000;
+  var IG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>';
+  function mk(tag,cls,txt){var e=d.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function setTile(g,on){g.el.classList.toggle('on',on);if(g.el.hasAttribute('aria-pressed'))g.el.setAttribute('aria-pressed',on)}
+  function toggleTile(g){if(openTile===g){setTile(g,false);openTile=null}else{if(openTile)setTile(openTile,false);setTile(g,true);openTile=g}}
+  function closeTile(){if(openTile){setTile(openTile,false);openTile=null}}
+  function buildHalo(){
+    if(!halo)return;
+    if(tiles.length!==N){
+      closeTile();halo.textContent='';tiles=[];
+      for(var i=0;i<N;i++)(function(i){
+        var who=PEOPLE[i%PEOPLE.length],ph=mk('div','ph'),img=new Image();
+        img.src=who.src;img.alt=i<PEOPLE.length?who.name:'';img.decoding='async';img.draggable=false;ph.appendChild(img);
+        var info=mk('div','pi'),top=mk('div','pi-top'),bot=mk('div','pi-bot');
+        top.appendChild(mk('b',null,who.name));if(who.ig)top.appendChild(mk('span','pi-ig',who.ig));
+        if(who.followers){var f=mk('span','pi-f');f.innerHTML=IG;f.appendChild(d.createTextNode(who.followers+' Followers'));bot.appendChild(f)}
+        bot.appendChild(mk('p',null,who.about));info.appendChild(top);info.appendChild(bot);ph.appendChild(info);
+        var g={el:ph,m:''};
+        if(i<PEOPLE.length){ph.tabIndex=0;ph.setAttribute('role','button');ph.setAttribute('aria-pressed','false');ph.setAttribute('aria-label',who.name+': about')}
+        else ph.setAttribute('aria-hidden','true');
+        ph.addEventListener('click',function(e){e.stopPropagation();toggleTile(g)});
+        ph.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleTile(g)}});
+        halo.appendChild(ph);tiles.push(g);
+      })(i);
+    }
+    tiles.forEach(function(g){g.el.style.width=tw+'px'});
+  }
+  d.addEventListener('click',closeTile);
+  addEventListener('keydown',function(e){if(e.key==='Escape')closeTile()});
+  function drawHalo(cx,cy,R,q,t){
+    if(!halo)return;
+    var hs=sm((q-.3)/.4),no=sm((q-.34)/.26);
+    if(num){num.style.opacity=no.toFixed(3);num.style.transform='translate(-50%,'+((1-no)*30).toFixed(1)+'px)'}
+    if(hs<=0){if(halo.style.visibility!=='hidden'){halo.style.visibility='hidden';closeTile()}rotT=t;return}
+    halo.style.visibility='visible';
+    var dt=Math.min(100,t-rotT);rotT=t;
+    if(!openTile&&!still)rot-=dt/TURN*6.2832;                    /* across the front from right to left, like the film strip */
+    var a=ax*(1+.45*(1-hs)),by=cy+R*.1,ay=R*.16;                /* they sweep in from wide; the ring tips toward you */
+    for(var i=0;i<tiles.length;i++){
+      var g=tiles[i],thq=rot+i*6.2832/tiles.length,z=Math.cos(thq),near=(z+1)/2,x=cx+a*Math.sin(thq),y=by+ay*z,sc=.54+.46*near;
+      g.el.style.opacity=hs.toFixed(3);
+      g.el.style.transform='translate3d('+(x-tw/2).toFixed(1)+'px,'+(y-th/2).toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
+      g.el.style.zIndex=z>0?6:2;
+      g.el.style.filter=near>.97?'':'brightness('+(.36+.64*near).toFixed(3)+')';
+      g.el.classList.toggle('can-click',z>.2&&hs>.8);
+      /* behind the world: cut the planet's disc out of the portrait, so it passes out of sight */
+      var m='none';
+      if(z<0&&Math.abs(x-cx)<R+tw)m='radial-gradient(circle at '+(tw/2+(cx-x)/sc).toFixed(1)+'px '+(th/2+(cy-y)/sc).toFixed(1)+'px,transparent '+(R/sc).toFixed(1)+'px,#000 '+(R/sc+1.5).toFixed(1)+'px)';
+      if(g.m!==m){g.m=m;g.el.style.webkitMaskImage=g.el.style.maskImage=m}
+    }
+  }
+
   /* ---------- the scene ---------- */
   var seen=true,last=-1,lastT=0,plateMask='';
   /* One push plays the scene. Scroll a little way down from the top and the page carries itself on to the
@@ -286,12 +353,16 @@
   function frame(t){
     requestAnimationFrame(frame);
     if(!seen)return;
-    var travel=Math.max(1,scene.offsetHeight-H),p=cl((scrollY-scene.offsetTop)/travel);
+    /* the scroll is shared: the first SPLIT of it is the ecosystem (p), the rest is the proof (q) */
+    var all=Math.max(1,scene.offsetHeight-H),travel=all*SPLIT,p=cl((scrollY-scene.offsetTop)/travel),q=cl((scrollY-scene.offsetTop-travel)/(all-travel));
     autoplay(p,travel,t);
     var moving=!still&&p>.02;                    /* the marble and orbits move on their own */
-    if(p===last&&!moving&&t-lastT<400)return;
-    last=p;lastT=t;
+    if(p+q===last&&!moving&&t-lastT<400)return;
+    last=p+q;lastT=t;
     var u=sm(p/PULL),R=R0*Math.pow(Rend/R0,u),apex=apex0+(cyEnd-Rend-apex0)*u,cx=W/2,cy=apex+R,s=R/R0;
+    /* the proof: the ecosystem lets go, then the marble grows into a world again and settles a little lower */
+    var out=1-sm(q/.2),grow=sm((q-.06)/.5);
+    if(q>0){R=Rend+(Rbig-Rend)*grow;cy=cyEnd+(cyBig-cyEnd)*grow}
 
     /* the video plate shrinks about the planet's top point; its outer edges soften as they come into view */
     if(s>.7){earth.style.visibility='';earth.style.transformOrigin='960px '+STAGE.apex+'px';
@@ -316,7 +387,7 @@
       /* each ring breathes: it tips and swings a few degrees on its own slow clock */
       var w=still?0:t/1000;
       o.f=o.flat+.045*Math.sin(w/o.sway+o.phase);o.tn=o.turn+4.5*Math.sin(w/(o.sway*1.37)+o.phase*2.1);
-      var show=sm((p-o.from)/.16),a=o.a*R*orbitK,th=o.phase+(still?0:t/o.period*6.2832),pt=orbitPoint(o,th,a);
+      var show=sm((p-o.from)/.16)*out,a=o.a*R*orbitK,th=o.phase+(still?0:t/o.period*6.2832),pt=orbitPoint(o,th,a);
       drawOrbit(o,cx,cy,R,a,th,show);
       var front=pt[2]>=0,near=(pt[2]+1)/2,sc=(.72+.4*near)*(.6+.4*show);   /* nearer is larger and brighter */
       o.el.style.filter='brightness('+(.62+.38*near).toFixed(3)+')';
@@ -329,13 +400,14 @@
       if(!front&&Math.hypot(pt[0],pt[1])<R+260)m='radial-gradient(circle at '+(BOX[0]-pt[0]/sc).toFixed(1)+'px '+(BOX[1]-pt[1]/sc).toFixed(1)+'px,transparent '+(R/sc).toFixed(1)+'px,#000 '+(R/sc+1).toFixed(1)+'px)';
       if(o.m!==m){o.m=m;o.el.style.webkitMaskImage=o.el.style.maskImage=m}
     });
-    drawPings(cx,cy,R,p,t);
+    drawPings(cx,cy,R,q>.01?0:p,t);
+    drawHalo(cx,cy,R,q,t);
     /* no orbit line is drawn across a product's icon, whichever side of the planet it is on */
     rg.globalCompositeOperation='destination-out';
     spots.forEach(function(c){rg.beginPath();rg.arc(c[0],c[1],c[2],0,6.2832);rg.fill()});
     rg.globalCompositeOperation='source-over';
     eco.style.setProperty('--end',sm((p-.6)/.2).toFixed(3));
-    var ho=sm((p-.58)/.15);
+    var ho=sm((p-.58)/.15)*out;
     head.style.opacity=ho.toFixed(3);head.style.transform='translate(-50%,'+((1-ho)*34).toFixed(1)+'px)';
   }
   function resize(){measure();last=-1}
