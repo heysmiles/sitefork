@@ -1258,3 +1258,10 @@ html.pm .pw-row.held{animation-play-state:paused}
 /* V7 has no film grain over the page: the black is clean. */
 body::after{display:none}
 .hero::before{opacity:calc(.14*(1 - var(--clean,0)))}   /* the hero's own speckle clears with the rest of its grain as the marble forms */
+/* the icons read as small spheres: a soft sheen top-left, a shaded lower edge, and a shadow that lifts them off the ring */
+.orb i{position:absolute;left:141px;top:81px;width:58px;height:58px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.42),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 50%,rgba(8,5,40,0) 58%,rgba(8,5,40,.5) 100%);
+  box-shadow:inset -5px -7px 12px rgba(8,5,40,.5),inset 2px 3px 5px rgba(255,255,255,.3)}
+.orb img{box-shadow:0 0 0 1px rgba(255,255,255,.3),0 10px 18px rgba(0,0,0,.55),0 0 22px rgba(99,85,255,.75),0 0 52px rgba(99,85,255,.3)}
+.orb:hover i,.orb:focus-visible i{scale:1.12}.orb i{transition:scale .4s var(--e-out)}
+@media (max-width:640px){.orb i{left:147px;top:87px;width:46px;height:46px}}

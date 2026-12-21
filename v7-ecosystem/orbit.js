@@ -5,7 +5,7 @@
                  horizon-filling world (3255 stage px) to a marble, rolling as it goes. The electric-city
                  video plate shrinks with it and hands over to a live globe drawn on the GPU, which is
                  lined up on the same centre and radius so the two read as one object.
-     .50  - .74  the two orbits draw in around the marble, Stan Store then Stanley, and the headline rises.
+     .50  - .74  the two orbits fade in around the marble, Stan Store then Stanley, and the headline rises.
      .74  - 1    hold: the marble turns, the two products keep orbiting.
 
    Layers inside .eco, back to front: a product when it is behind the planet, the globe canvas (WebGL2),
@@ -29,8 +29,8 @@
   var PULL=.56;                        /* share of the scroll spent pulling back */
   /* Both products take the same time to go round and start on opposite sides, so they never cross. */
   var ORBITS=[
-    {el:d.getElementById('sat-store'),  a:2.3, flat:.30,turn:-17,period:24000,phase:2.6,from:.50},
-    {el:d.getElementById('sat-stanley'),a:3.2,flat:.42,turn:21, period:24000,phase:5.9,from:.56}
+    {el:d.getElementById('sat-store'),  a:2.3, flat:.30,turn:-17,period:24000,phase:2.6,from:.50,sway:3.1},
+    {el:d.getElementById('sat-stanley'),a:3.2,flat:.42,turn:21, period:24000,phase:5.9,from:.56,sway:4.3}
   ];
   var BOX=[170,110],ICON=58;          /* the icon's centre inside a product's box (see .orb in style.css), and its size */
   var W=1,H=1,dpr=1,fit=1,apex0=0,R0=1,Rend=100,cyEnd=0,orbitK=1;
@@ -159,29 +159,30 @@
 
   /* ---------- the orbits ---------- */
   function orbitPoint(o,th,a){   /* a tilted circle seen from slightly above: x across, y down, z toward you */
-    var x=a*Math.cos(th),y=a*Math.sin(th)*o.flat,z=Math.sin(th),c=Math.cos(o.turn*Math.PI/180),s=Math.sin(o.turn*Math.PI/180);
+    var x=a*Math.cos(th),y=a*Math.sin(th)*o.f,z=Math.sin(th),c=Math.cos(o.tn*Math.PI/180),s=Math.sin(o.tn*Math.PI/180);
     return [x*c-y*s,x*s+y*c,z];
   }
   function drawOrbit(o,cx,cy,R,a,th,show){
     if(show<=0)return;
-    var N=240,i,span=6.2832*show;
-    function path(frontOnly){
-      rg.beginPath();var pen=false;
-      for(i=0;i<=N;i++){var p=orbitPoint(o,th-span*i/N,a);
-        if(frontOnly&&p[2]<0){pen=false;continue}
-        if(pen)rg.lineTo(cx+p[0],cy+p[1]);else{rg.moveTo(cx+p[0],cy+p[1]);pen=true}}
-      rg.stroke();
+    /* The whole ring fades in. It is drawn in short pieces so the near side can be brighter and a touch
+       heavier than the far side, which is what makes it read as a hoop in space and not a flat ellipse. */
+    var N=168,i,pts=[];
+    for(i=0;i<=N;i++)pts.push(orbitPoint(o,i/N*6.2832,a));
+    function pass(frontOnly){
+      for(i=0;i<N;i++){var p0=pts[i],p1=pts[i+1],z=(p0[2]+p1[2])/2;
+        if(frontOnly&&z<0)continue;
+        var near=(z+1)/2;
+        rg.strokeStyle='rgba(205,200,255,'+(show*(.16+.44*near*near)).toFixed(3)+')';rg.lineWidth=.8+.9*near;
+        rg.beginPath();rg.moveTo(cx+p0[0],cy+p0[1]);rg.lineTo(cx+p1[0],cy+p1[1]);rg.stroke()}
     }
-    rg.lineWidth=1.25;rg.strokeStyle='rgba(205,200,255,'+(.42*show).toFixed(3)+')';
-    /* everything outside the planet's disc is one unbroken line; over the disc, only the near half shows */
-    rg.save();rg.beginPath();rg.rect(0,0,W,H);rg.arc(cx,cy,R+.5,0,6.2832,true);rg.clip();path(false);rg.restore();
-    rg.save();rg.beginPath();rg.arc(cx,cy,R+.5,0,6.2832);rg.clip();path(true);rg.restore();
+    rg.save();rg.beginPath();rg.rect(0,0,W,H);rg.arc(cx,cy,R+.5,0,6.2832,true);rg.clip();pass(false);rg.restore();
+    rg.save();rg.beginPath();rg.arc(cx,cy,R+.5,0,6.2832);rg.clip();pass(true);rg.restore();
     /* a brighter wake behind the product, fading over a third of the way round */
     var T=60,wake=2.1;rg.lineCap='round';
-    for(i=0;i<T;i++){var p0=orbitPoint(o,th-wake*i/T,a),p1=orbitPoint(o,th-wake*(i+1)/T,a);
-      if(p0[2]<0&&Math.hypot(p0[0],p0[1])<R)continue;
-      rg.strokeStyle='rgba(226,222,255,'+(.8*show*Math.pow(1-i/T,1.7)).toFixed(3)+')';rg.lineWidth=1.6;
-      rg.beginPath();rg.moveTo(cx+p0[0],cy+p0[1]);rg.lineTo(cx+p1[0],cy+p1[1]);rg.stroke()}
+    for(i=0;i<T;i++){var q0=orbitPoint(o,th-wake*i/T,a),q1=orbitPoint(o,th-wake*(i+1)/T,a);
+      if(q0[2]<0&&Math.hypot(q0[0],q0[1])<R)continue;
+      rg.strokeStyle='rgba(226,222,255,'+(.8*show*Math.pow(1-i/T,1.7)*(.55+.45*(q0[2]+1)/2)).toFixed(3)+')';rg.lineWidth=1.2+.8*(q0[2]+1)/2;
+      rg.beginPath();rg.moveTo(cx+q0[0],cy+q0[1]);rg.lineTo(cx+q1[0],cy+q1[1]);rg.stroke()}
     rg.lineCap='butt';
   }
 
@@ -241,11 +242,15 @@
 
     var spots=[];
     ORBITS.forEach(function(o){
+      /* each ring breathes: it tips and swings a few degrees on its own slow clock */
+      var w=still?0:t/1000;
+      o.f=o.flat+.045*Math.sin(w/o.sway+o.phase);o.tn=o.turn+4.5*Math.sin(w/(o.sway*1.37)+o.phase*2.1);
       var show=sm((p-o.from)/.16),a=o.a*R*orbitK,th=o.phase+(still?0:t/o.period*6.2832),pt=orbitPoint(o,th,a);
       drawOrbit(o,cx,cy,R,a,th,show);
-      var front=pt[2]>=0,sc=(.84+.2*(pt[2]+1)/2)*(.6+.4*show);
+      var front=pt[2]>=0,near=(pt[2]+1)/2,sc=(.72+.4*near)*(.6+.4*show);   /* nearer is larger and brighter */
+      o.el.style.filter='brightness('+(.62+.38*near).toFixed(3)+')';
       if(show>0&&(front||Math.hypot(pt[0],pt[1])>R))spots.push([cx+pt[0],cy+pt[1],ICON/2*sc+1]);
-      o.el.style.opacity=(show*(front?1:.8)).toFixed(3);
+      o.el.style.opacity=show.toFixed(3);
       o.el.style.transform='translate3d('+(cx+pt[0]).toFixed(1)+'px,'+(cy+pt[1]).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
       o.el.classList.toggle('front',front);o.el.classList.toggle('can-click',show>.6);
       /* behind the planet: cut the planet's disc out of the product, so it passes out of sight */
