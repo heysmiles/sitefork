@@ -36,14 +36,14 @@
   var W=1,H=1,dpr=1,fit=1,apex0=0,R0=1,Rend=100,cyEnd=0,orbitK=1;
   /* the proof (second half of the scene): the world's size and place, the portrait size, the ring they travel */
   var Rbig=200,cyBig=0;
-  var VH=[300,133,120];              /* scroll given to each act, in vh: the ecosystem (p), the proof (q), the hand-off to the phone (r) */
+  var VH=[300,133,70];              /* scroll given to each act, in vh: the ecosystem (p), the proof (q), the hand-off to the phone (r) */
   function measure(){
     W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(2,devicePixelRatio||1);
     fit=Math.max(W/1920,H/1080);apex0=H/2+(STAGE.apex-540)*fit;R0=STAGE.r*fit;
     Rend=Math.max(52,Math.min(150,Math.min(W*.138,H*.14)));
     ICON=ORBITS[0].el.querySelector('img').offsetWidth||58;headBottom=head.offsetTop+head.offsetHeight;
     cyEnd=H*(W<H?.57:.64);orbitK=Math.min(1,(W/2-72)/(3.2*Rend));   /* the wider orbit, with its label, stays on screen */
-    Rbig=Math.min(H*.24,W*.4);cyBig=H*(W<H?.5:.52);
+    Rbig=Math.min(H*.205,W*.36);cyBig=H*(W<H?.47:.5);
     [glc,rc].forEach(function(c){var w=Math.round(W*dpr),h=Math.round(H*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}});
     /* the globe canvas lives in the 1920x1080 stage, sized so that it lands exactly on the viewport */
     glc.style.left=(960-W/(2*fit))+'px';glc.style.top=(540-H/(2*fit))+'px';glc.style.width=W/fit+'px';glc.style.height=H/fit+'px';
@@ -276,7 +276,7 @@
      portrait swells as it swings toward you, then shrinks and dims as it goes round the back, where the planet
      hides it. Tap a portrait near the front and the ring holds while that person's card shows. */
   var halo=d.getElementById('halo'),num=d.getElementById('eco-num'),rot=.2,rotT=0,TURN=120000,open=null,quads=[];
-  var RK=1.4,CAM=1.2;      /* ring radius in planet radii; camera distance in ring radii. The camera sits close to the ring. */
+  var RK=1.25,CAM=1.4;     /* ring radius in planet radii; camera distance in ring radii. The camera sits close to the ring. */
   var IG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>';
   function mk(tag,cls,txt){var e=d.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   /* each portrait once, cropped 3:4 and in black and white, ready to be stamped round the ring */
@@ -330,9 +330,11 @@
     var who=PEOPLE[k];if(!who.c)return null;
     var c=d.createElement('canvas'),x=c.getContext('2d'),Wc=600,Hc=800,y;c.width=Wc;c.height=Hc;
     x.imageSmoothingQuality='high';
-    x.drawImage(who.c[Math.min(3,who.c.length-1)],-18,-24,Wc+36,Hc+48);      /* a tiny copy blown up: a soft blur */
-    var g=x.createLinearGradient(0,0,0,Hc);g.addColorStop(0,'rgba(244,242,238,.93)');g.addColorStop(.3,'rgba(244,242,238,.6)');
-    g.addColorStop(.52,'rgba(244,242,238,.6)');g.addColorStop(.72,'rgba(244,242,238,.95)');g.addColorStop(1,'rgba(244,242,238,.97)');x.fillStyle=g;x.fillRect(0,0,Wc,Hc);
+    x.drawImage(who.c[Math.min(2,who.c.length-1)],-12,-16,Wc+24,Hc+32);      /* a small copy blown up: a slight blur */
+    var g=x.createLinearGradient(0,0,0,Hc);g.addColorStop(0,'rgba(244,242,238,.9)');g.addColorStop(.32,'rgba(244,242,238,.42)');
+    g.addColorStop(.55,'rgba(244,242,238,.42)');g.addColorStop(.74,'rgba(244,242,238,.92)');g.addColorStop(1,'rgba(244,242,238,.95)');x.fillStyle=g;x.fillRect(0,0,Wc,Hc);
+    /* the words go on their own clear layer: the softened photo bends with the strip, the words are laid flat over it so they stay crisp */
+    var bg=c;c=d.createElement('canvas');x=c.getContext('2d');c.width=Wc;c.height=Hc;
     x.textAlign='center';x.textBaseline='alphabetic';
     x.fillStyle='#6355FF';x.font='850 extra-condensed 96px '+FD;if(x.font.indexOf('96px')<0)x.font='800 86px '+FD;
     y=122;wrap(x,who.name.toUpperCase(),Wc-70).forEach(function(l){x.fillText(l,Wc/2,y);y+=84});
@@ -344,7 +346,7 @@
       x.beginPath();x.arc(ix+19,iy+19,9,0,6.2832);x.stroke();x.beginPath();x.arc(ix+29.5,iy+8.5,2.2,0,6.2832);x.fill();
       x.textAlign='left';x.fillText(txt,ix+50,iy+32);x.textAlign='center';x.font='600 44px '+FB}
     lines.forEach(function(l){x.fillText(l,Wc/2,y);y+=54});
-    return CARDS[k]=c;
+    return CARDS[k]={bg:bg,tx:c};
   }
   if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){CARDS=[]});
   function hit(e){
@@ -360,37 +362,36 @@
   });
   hero.addEventListener('mousemove',function(e){hero.style.cursor=quads.length&&hit(e)?'pointer':''});
   addEventListener('keydown',function(e){if(e.key==='Escape')closeCard()});
-  var fullT=0;
   function drawHalo(cx,cy,R,q,t,r){
     var rv=cl((q-.26)/.6),no=sm((q-.34)/.26);
     if(num){num.style.opacity=no.toFixed(3);num.style.transform='translate(-50%,'+((1-no)*30).toFixed(1)+'px)';num.style.visibility=no>0?'visible':'hidden'}
     quads.length=0;
-    var leave=1-sm((r-.15)/.3);                                  /* the hand-off to the phone: the strip and the numbers let go */
+    /* leaving: the strip goes the way it came, the right side first and on round to the left; the numbers follow */
+    var gone=cl(r/.8),leave=1-sm((r-.35)/.55);
     if(num&&leave<1){num.style.opacity=(no*leave).toFixed(3)}
-    rc.style.opacity=leave<1?leave.toFixed(3):'';
-    if(rv<=0||leave<=0){open=null;rotT=t;fullT=0;return}
+    rc.style.opacity='';
+    if(rv<=0||gone>=1){open=null;rotT=t;return}
+    if(gone>0&&open)closeCard();
     var dt=Math.min(100,t-rotT);rotT=t;
-    /* it stands still while it arrives, then eases into its glide once the whole strip is there */
-    if(rv<1)fullT=0;else if(!fullT)fullT=t;
-    if(!open&&!still&&fullT)rot-=dt/TURN*6.2832*sm((t-fullT)/1600);                       /* across the front from right to left, like the film strip */
+    if(!open&&!still)rot-=dt/TURN*6.2832;                       /* it glides the whole time, arriving included */                       /* across the front from right to left, like the film strip */
     /* First-person: the camera sits close to the ring, so the few portraits passing it fill the view and the
        rest fall away fast as the strip curves off round the world. */
-    var Rr=RK*R,D=CAM*Rr,kn=1/(CAM-1),Hn=Math.min(H*.31,W*.62),hh=Hn/kn/2,sn=(.12*R+Hn/2)/(Rr*kn);
-    var n=Math.max(24,Math.round(6.2832*Rr/(hh*1.5))),step=6.2832/n,list=[];
+    var Rr=RK*R,D=CAM*Rr,kn=CAM/(CAM-1),Hn=Math.min(H*.36,W*.7),hh=Hn/kn/2,sn=(.3*R+Hn/2)/(Rr*kn);
+    var n=Math.max(12,Math.round(6.2832*Rr/(hh*1.5))),step=6.2832/n,list=[];
     order(n);
-    function proj(a,out){var Ro=Rr*(out||1),Z=Ro*Math.cos(a),den=D-Z;if(den<D*.03)return null;var k=D/den;return [cx+Ro*Math.sin(a)*k,cy+Z*sn*k,hh*k,k]}
+    /* true perspective takes a portrait to under a third of its size at the sides; round the back it is pressed on down to about a tenth */
+    function proj(a){var c=Math.cos(a),Z=Rr*c,k=D/(D-Z)*(1-.4*sm(-c));return [cx+Rr*Math.sin(a)*k,cy+Z*sn*k,hh*k,k]}
     for(var i=0;i<n;i++){var a=rot+i*step,z=Math.cos(a);
       /* the strip arrives a portrait at a time: from the world's right side, across the front, and on round the back */
       var f=(((1.5708-a)%6.2832)+6.2832)%6.2832/6.2832;
-      list.push({i:i,a:a,z:z,k:ORDER[i],al:cl((rv*1.14-f)/.12)})}
+      list.push({i:i,a:a,z:z,k:ORDER[i],al:cl((rv*1.14-f)/.12)*cl((f+.12-gone*1.14)/.12)})}
     list.sort(function(u,v){return u.z-v.z});                     /* far ones first */
     rg.imageSmoothingEnabled=true;rg.imageSmoothingQuality='high';
-    /* out: how far the portrait stands forward of the strip (1 = in the strip) */
-    function points(g,out){
-      var a0=g.a-step*.492,a1=g.a+step*.492,L=proj(a0,out),Rt=proj(a1,out),C=proj(g.a,out);if(!L||!Rt||!C)return null;
+    function points(g){
+      var a0=g.a-step*.492,a1=g.a+step*.492,L=proj(a0),Rt=proj(a1),C=proj(g.a);
       var w=Math.abs(Rt[0]-L[0]);if(w<.5||Math.max(L[0],Rt[0])<-40||Math.min(L[0],Rt[0])>W+40)return null;
       var m=w>=30?8:2,pts=[L];          /* always the same number of strips, so a portrait never re-cuts itself as it moves */
-      for(var j=1;j<m;j++)pts.push(proj(a0+(a1-a0)*j/m,out));pts.push(Rt);
+      for(var j=1;j<m;j++)pts.push(proj(a0+(a1-a0)*j/m));pts.push(Rt);
       pts.C=C;pts.w=w;return pts;
     }
     /* a portrait's true outline, curved along the ring: everything is drawn inside it, so edges are clean */
@@ -403,17 +404,23 @@
         rg.setTransform(dx/sw*dpr,((r[1]-r[2])-(l[1]-l[2]))/sw*dpr,0,h/ih*dpr,l[0]*dpr,(l[1]-l[2]-.5)*dpr);
         rg.drawImage(img,j*sw,0,sw+ex,ih,0,0,sw+ex,ih)}
       rg.setTransform(dpr,0,0,dpr,0,0);rg.globalAlpha=1}
-    function pick(set,w){var lv=0;while(lv<set.length-1&&set[lv+1].width>=w*dpr)lv++;return set[lv]}
+    function pick(set,w,soft){var lv=0,need=w*dpr*(soft||1);while(lv<set.length-1&&set[lv+1].width>=need)lv++;return set[lv]}
     function pass(back){
-      for(var i=0;i<list.length;i++){var g=list[i];if((g.z<0)!==back||g.al<=0||(open&&g.i===open.i))continue;
+      for(var i=0;i<list.length;i++){var g=list[i];if((g.z<0)!==back||g.al<=0)continue;
         var pts=points(g);if(!pts)continue;
-        /* bright only while they are close; round the back they fade out to the black of the sky */
-        var set=PEOPLE[g.k].c,C=pts.C,vis=sm((C[3]-.8)/(kn*.5)),lit=.04+.96*vis,solid=cl(vis*5+.1)*g.al;
+        /* full and sharp only in the middle: to the sides they dim and soften, and round the back they are gone to black */
+        var set=PEOPLE[g.k].c,C=pts.C,sz=C[3]/kn,vis=Math.pow(cl((sz-.1)/.62),1.25),lit=.03+.97*vis,solid=cl(vis*6+.08)*g.al;
         rg.save();outline(pts);rg.clip();
         rg.globalAlpha=solid;rg.fillStyle=set?'#040408':'#1a1a1d';rg.fillRect(0,0,W,H);rg.globalAlpha=1;
-        if(set)stamp(pts,pick(set,pts.w),lit*g.al,lit>=.995&&g.al>=1);
+        if(set){var img=open&&g.i===open.i?null:pick(set,pts.w,.3+.7*sm((sz-.3)/.5));
+          if(img)stamp(pts,img,lit*g.al,lit>=.995&&g.al>=1);
+          else{   /* the one you tapped: the photo softens a little and its card comes up over it, nothing more */
+            var kk=open.closing?1-sm((t-open.t1)/240):sm((t-open.t0)/320),cd=cardFor(g.k);
+            if(open.closing&&kk<=0)open=null;
+            stamp(pts,pick(set,pts.w),lit,true);
+            if(cd&&kk>0){stamp(pts,cd.bg,kk*lit,kk>=1);rg.globalAlpha=kk;rg.drawImage(cd.tx,C[0]-pts.w/2,C[1]-C[2],pts.w,C[2]*2);rg.globalAlpha=1}}}
         rg.restore();
-        if(!back&&C[3]>kn*.62&&rv>=1)quads.push({x:C[0],y:C[1],w:pts.w,h:C[2]*2,k:g.k,i:g.i});
+        if(!back&&sz>.84&&rv>=1&&gone<=0)quads.push({x:C[0],y:C[1],w:pts.w,h:C[2]*2,k:g.k,i:g.i});
       }
     }
     /* The far half passes behind the world, almost gone to black, with only a faint, even trace of the world's glow on it. */
@@ -426,52 +433,29 @@
     rg.restore();
     /* the near half passes in front of it */
     pass(false);
-    /* The portrait you tapped steps forward out of the strip, toward you, and shows its card. It is a slab with a
-       little thickness: its edge is built from thin layers between the strip and the card's face. */
-    if(open){
-      var k=open.closing?1-sm((t-open.t1)/260):sm((t-open.t0)/360),g=null;
-      if(open.closing&&k<=0){open=null;return}
-      for(i=0;i<list.length;i++)if(list[i].i===open.i)g=list[i];
-      var STEP=.021,set=g&&PEOPLE[open.k].c,face=g&&points(g,1+STEP*k);
-      if(face&&set){
-        var base=points(g,1);
-        if(base){rg.save();outline(base);rg.shadowColor='rgba(0,0,0,'+(.75*k).toFixed(3)+')';rg.shadowBlur=30*dpr*k;rg.shadowOffsetY=10*dpr*k;rg.fillStyle='#000';rg.fill();rg.restore()}
-        for(var L2=0;L2<=10&&k>0;L2++){var e=points(g,1+STEP*k*L2/10);if(!e)continue;
-          var sh=Math.round(96+110*L2/10);outline(e);rg.fillStyle='rgb('+sh+','+(sh-3)+','+(sh-10)+')';rg.fill()}
-        rg.save();outline(face);rg.clip();stamp(face,pick(set,face.w),1,true);
-        var cd=cardFor(open.k);if(cd)stamp(face,cd,k,k>=1);
-        rg.restore();
-        /* a thin light edge where the face meets its side */
-        outline(face);rg.strokeStyle='rgba(255,255,255,'+(.5*k).toFixed(3)+')';rg.lineWidth=1;rg.stroke();
-        quads.push({x:face.C[0],y:face.C[1],w:face.w,h:face.C[2]*2,k:open.k,i:open.i});
-      }
-    }
   }
 
-  /* ---------- the hand-off: the world drops into the phone ---------- */
-  /* On the last stretch the Stan Store phone fades in over the scene, the world shrinks, rolls once more and
-     lands on the profile picture in the phone, with a small bounce. From there it is the store's picture: a copy
-     of the globe is left in the phone when the hero scrolls away. */
-  var store=d.getElementById('store'),av=store&&store.querySelector('.st-top .av'),pinS=store&&store.querySelector('.pin');
-  var fl=null,flx=null,avc=null,avx=null,landT=0,landed=false,snapDone=false,FPAD=1.5;
+  /* ---------- the hand-off: the world travels down into the phone ---------- */
+  /* Once the strip has gone, the page scrolls on to the Stan Store screen in the ordinary way. The world comes
+     with you: it stays on screen, shrinking and drifting right as the phone rises, and drops onto the store's
+     profile picture as the phone screen locks into place. From there it is the store's picture: a copy of the
+     globe is left in the phone when the hero has scrolled away. */
+  var store=d.getElementById('store'),av=store&&store.querySelector('.st-top .av');
+  var fl=null,flx=null,avc=null,avx=null,landT=0,landed=false,snapDone=false,prevF=1,FPAD=1.5;
   if(av&&gl){
     fl=d.createElement('canvas');fl.className='flyer';fl.setAttribute('aria-hidden','true');d.body.appendChild(fl);flx=fl.getContext('2d');
     avc=d.createElement('canvas');avc.setAttribute('aria-hidden','true');av.appendChild(avc);avx=avc.getContext('2d');
   }
-  function needSnap(){return !!avc&&ready&&!snapDone&&scrollY>scene.offsetTop+scene.offsetHeight-H*1.5}
-  function handoff(r,t){
-    if(!store)return 0;
-    var sIn=sm((r-.2)/.45);
-    store.style.opacity=sIn.toFixed(3);store.style.visibility=sIn>0?'':'hidden';store.style.pointerEvents=sIn>.6?'':'none';
-    if(pinS)pinS.style.backgroundColor=sIn>0?'rgba(11,11,11,'+sm((r-.5)/.5).toFixed(3)+')':'';
-    return sm((r-.2)/.68);
-  }
-  function flyer(cx,cy,R,r,f,t){
+  function needSnap(){return !!avc&&ready&&((!snapDone&&scrollY>=scene.offsetTop+scene.offsetHeight-2)||(landT&&!landed))}
+  /* how far the phone screen has risen into place: 0 as it first shows at the bottom, 1 when it is pinned */
+  function handoff(){if(!fl)return 0;var st=store.getBoundingClientRect();return cl((innerHeight-st.top)/innerHeight)}
+  function flyer(cx,cy,R,f,t){
     if(!fl)return;
-    if(f<=0){fl.style.display='none';glc.style.visibility='';av.classList.remove('has-globe');landT=0;landed=false;return}
-    var a=av.getBoundingClientRect(),hr=hero.getBoundingClientRect(),ar=a.width/2,ax=a.left+ar,ay=a.top+ar;
-    if(f<1){landT=0;landed=false}else if(!landT)landT=r>=1?t-2000:t;
-    var x=landT?(t-landT)/420:0;if(landT&&x>1.5)landed=true;
+    if(f<=0){fl.style.display='none';glc.style.visibility='';av.classList.remove('has-globe');landT=0;landed=false;prevF=0;return}
+    var a=av.getBoundingClientRect(),ar=a.width/2,ax=a.left+ar,ay=a.top+ar;
+    if(f<1){landT=0;landed=false}else if(!landT)landT=prevF<1?t:t-5000;      /* arriving gets the bounce; a jump straight here does not */
+    prevF=f;
+    var x=landT?(t-landT)/460:0;if(landT&&x>1.5)landed=true;
     /* the live globe keeps being drawn at full size, out of sight; what you see is a copy of it, moved and scaled */
     var half=R*FPAD,S=Math.round(half*2*dpr);if(fl.width!==S){fl.width=fl.height=S}
     flx.clearRect(0,0,S,S);flx.drawImage(glc,(cx-half)*dpr,(cy-half)*dpr,half*2*dpr,half*2*dpr,0,0,S,S);
@@ -483,12 +467,14 @@
       av.classList.add('has-globe');fl.style.display='none';snapDone=true;return;
     }
     av.classList.remove('has-globe');
-    var e=f,bx=cx+hr.left,by=cy+hr.top,fx=bx+(ax-bx)*e,fy=by+(ay-by)*e-Math.sin(Math.PI*e)*H*.05,
-        Rf=(R+(ar-R)*e)*(landT?1+.2*Math.sin(x*6.2832)*Math.exp(-3*x):1),sc=Rf/R,edge=100-32.5*sm(f/.7);
+    /* it gets small and moves over early, so it is never a big thing in the middle of the phone screen */
+    var es=1-Math.pow(1-f,2.6),ex=1-Math.pow(1-f,2),ey=f*f*(3-2*f),
+        fx=cx+(ax-cx)*ex,fy=cy+(ay-cy)*ey,
+        Rf=(R+(ar-R)*es)*(landT?1+.22*Math.sin(x*6.2832)*Math.exp(-3*x):1),sc=Rf/R,edge=100-32.5*sm(f/.6);
     fl.style.display='block';fl.style.width=fl.style.height=(half*2)+'px';
     fl.style.transform='translate3d('+(fx-half).toFixed(2)+'px,'+(fy-half).toFixed(2)+'px,0) scale('+sc.toFixed(5)+')';
     /* the glow round the world is trimmed away as it comes in to land, so it sits cleanly in the circle */
-    fl.style.webkitMaskImage=fl.style.maskImage='radial-gradient(circle closest-side,#000 '+(100/FPAD/1.0*.995).toFixed(2)+'%,transparent '+edge.toFixed(2)+'%)';
+    fl.style.webkitMaskImage=fl.style.maskImage='radial-gradient(circle closest-side,#000 '+(100/FPAD*.995).toFixed(2)+'%,transparent '+edge.toFixed(2)+'%)';
   }
 
   /* ---------- the scene ---------- */
@@ -519,11 +505,7 @@
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe(hero);
   function frame(t){
     requestAnimationFrame(frame);
-    if(!seen){
-      /* the hero is off screen: if you are past it (a jump down the page), make sure the phone scene is fully there */
-      if(store&&store.style.visibility&&scrollY>scene.offsetTop+scene.offsetHeight-H){store.style.opacity='';store.style.visibility='';store.style.pointerEvents='';if(pinS)pinS.style.backgroundColor='rgb(11,11,11)'}
-      if(!needSnap())return;
-    }
+    if(!seen&&!needSnap())return;
     /* the scroll is shared between the three acts (see VH) */
     var all=Math.max(1,scene.offsetHeight-H),sum=VH[0]+VH[1]+VH[2],travel=all*VH[0]/sum,y=scrollY-scene.offsetTop,
         p=cl(y/travel),q=cl((y-travel)/(all*VH[1]/sum)),r=cl((y-travel-all*VH[1]/sum)/(all*VH[2]/sum));
@@ -535,7 +517,7 @@
     /* the proof: the ecosystem lets go, then the marble grows into a world again and settles a little lower */
     var out=1-sm(q/.2),grow=sm((q-.06)/.5);
     if(q>0){R=Rend+(Rbig-Rend)*grow;cy=cyEnd+(cyBig-cyEnd)*grow}
-    var fly=handoff(r,t);
+    var fly=handoff();
     fwd=still?0:sm(q/.66)*12.5664+fly*6.2832;               /* and rolls toward you, twice round, as it comes */
 
     /* the video plate shrinks about the planet's top point; its outer edges soften as they come into view */
@@ -576,7 +558,7 @@
     });
     drawPings(cx,cy,R,q>.01?0:p,t);
     drawHalo(cx,cy,R,q,t,r);
-    flyer(cx,cy,R,r,fly,t);
+    flyer(cx,cy,R,fly,t);
     /* no orbit line is drawn across a product's icon, whichever side of the planet it is on */
     rg.globalCompositeOperation='destination-out';
     spots.forEach(function(c){rg.beginPath();rg.arc(c[0],c[1],c[2],0,6.2832);rg.fill()});
