@@ -458,7 +458,7 @@
     if(sideL&&sideR){var so=no*leave,narrow=W<760,gap=Math.max(26,Math.min(72,W*.045)),hb=num?num.offsetTop+num.offsetHeight:0,room=narrow?W/2-14:cx-R-gap-18;tickOn=so>0;
       [sideL,sideR].forEach(function(e,i){e.style.opacity=so.toFixed(3);e.style.visibility=so>0?'visible':'hidden';
         /* written out, the numbers are long: if one is wider than the room beside the world, its type steps down to fit */
-        var dd=e.lastElementChild,fitNow=+e.dataset.fit||1,nat=dd.scrollWidth/fitNow,fit=Math.max(.45,Math.min(1,room/Math.max(1,nat)));
+        var dd=[].filter.call(e.querySelectorAll('dd'),function(x){return x.offsetWidth})[0]||e.lastElementChild,fitNow=+e.dataset.fit||1,nat=dd.scrollWidth/fitNow,fit=Math.max(.45,Math.min(1,room/Math.max(1,nat)));
         if(Math.abs(fit-fitNow)>.01){e.dataset.fit=fit;e.style.setProperty('--fit',fit.toFixed(3))}
         var bw=e.offsetWidth,bh=e.offsetHeight,x,y;
         if(narrow){x=i?W*.75-bw/2:W*.25-bw/2;y=hb+14}

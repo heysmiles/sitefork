@@ -1462,12 +1462,13 @@ body::after{display:none}
 @media (max-width:760px){.eco-abc{position:static;display:flex;width:max-content;margin:8px auto 0}}
 /* B: the two side numbers short and still */
 .eco-side dd.alt{display:none}
-#eco[data-v="b"] .eco-side dd.alt{display:block}
-#eco[data-v="b"] .eco-side dd:not(.alt){display:none}
+#eco[data-v="b"] .eco-side dd.alt:not(.full),#eco[data-v="d"] .eco-side dd.full{display:block}
+#eco[data-v="b"] .eco-side dd:not(.alt),#eco[data-v="d"] .eco-side dd:not(.alt){display:none}
+/* D is C with the side numbers written out but still. */
 /* C: the number on its own on top, glowing like the side numbers, over "Entrepreneurs on Stan" */
 .eco-c{display:none;text-align:center}
-#eco[data-v="c"] .eco-c{display:block}
-#eco[data-v="c"] .eco-join{display:none}
+#eco[data-v="c"] .eco-c,#eco[data-v="d"] .eco-c{display:block}
+#eco[data-v="c"] .eco-join,#eco[data-v="d"] .eco-join{display:none}
 .eco-c-n{font-size:clamp(46px,min(6.4vw,11vh),96px);line-height:1;color:#fff;font-variant-numeric:tabular-nums;filter:drop-shadow(0 0 12px rgba(145,136,255,.75)) drop-shadow(0 0 34px rgba(99,85,255,.5))}
 .eco-c-l{margin:10px 0 0;display:flex;align-items:center;justify-content:center;gap:.42em;font-size:clamp(14px,1.35vw,20px);font-weight:500;color:rgba(244,242,238,.86)}
 .eco-c-l img{height:1.02em;width:auto;display:block;filter:brightness(0) invert(1);position:relative;top:-.02em}
