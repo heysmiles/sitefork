@@ -285,6 +285,20 @@
      portrait swells as it swings toward you, then shrinks and dims as it goes round the back, where the planet
      hides it. Tap a portrait near the front and the ring holds while that person's card shows. */
   var sideL=d.getElementById('eco-sl'),sideR=d.getElementById('eco-sr');
+  /* THE TWO TICKERS. These are estimates, not live figures: each starts from a stated total on a fixed date and
+     climbs at a steady yearly rate, so every visitor sees the same, always-rising number.
+       Earned on Stan: $825,000,000 on 21 Dec 2026, rising $300M a year (the figure for this year), about $9.50 a second.
+       Impressions with Stanley: 1,223,000,000 on 21 Dec 2026 (a placeholder start), rising about 1.1B a year, about 35 a second.
+     Replace the totals, dates and rates with real ones, or wire them to live data, before this goes public. */
+  var TICKS=[{el:d.getElementById('tick-gmv'),base:825e6,perYear:300e6,pre:'$',shown:0},
+             {el:d.getElementById('tick-imp'),base:1223e6,perYear:1.1e9,pre:'',shown:0}],
+      TICK0=Date.UTC(2026,11,21,20,0,0),YEAR=31557600000,tickOn=false;
+  function fmt(n){return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  function tickNow(g){return g.base+g.perYear*Math.max(0,Date.now()-TICK0)/YEAR}
+  function paintTicks(){TICKS.forEach(function(g){if(!g.el)return;var v=Math.floor(tickNow(g));if(v!==g.shown){g.shown=v;g.el.textContent=g.pre+fmt(v)}})}
+  paintTicks();
+  /* they move in small uneven steps, like sales and views landing, and only while they are on screen */
+  (function loop(){if(tickOn&&!still&&!d.hidden)paintTicks();setTimeout(loop,90+Math.random()*420)})();
   var halo=d.getElementById('halo'),num=d.getElementById('eco-num'),rot=.2,rotT=0,open=null,quads=[];
   var RK=1.6,CAM=1.1;      /* ring radius in planet radii; camera distance in ring radii. The camera is close to the ring's near edge. */
   /* The strip is vast: a couple of hundred small portraits. The few passing the front are magnified, the way icons
@@ -373,8 +387,11 @@
     var gone=cl(r/.8),leave=1-sm((r-.35)/.55);
     if(num&&leave<1){num.style.opacity=(no*leave).toFixed(3)}
     /* the two side numbers: either side of the world on a wide screen, in a row under the headline on a phone */
-    if(sideL&&sideR){var so=no*leave,narrow=W<760,gap=Math.max(26,Math.min(72,W*.045)),hb=num?num.offsetTop+num.offsetHeight:0;
+    if(sideL&&sideR){var so=no*leave,narrow=W<760,gap=Math.max(26,Math.min(72,W*.045)),hb=num?num.offsetTop+num.offsetHeight:0,room=narrow?W/2-14:cx-R-gap-18;tickOn=so>0;
       [sideL,sideR].forEach(function(e,i){e.style.opacity=so.toFixed(3);e.style.visibility=so>0?'visible':'hidden';
+        /* written out, the numbers are long: if one is wider than the room beside the world, its type steps down to fit */
+        var dd=e.lastElementChild,fitNow=+e.dataset.fit||1,nat=dd.scrollWidth/fitNow,fit=Math.max(.45,Math.min(1,room/Math.max(1,nat)));
+        if(Math.abs(fit-fitNow)>.01){e.dataset.fit=fit;e.style.setProperty('--fit',fit.toFixed(3))}
         var bw=e.offsetWidth,bh=e.offsetHeight,x,y;
         if(narrow){x=i?W*.75-bw/2:W*.25-bw/2;y=hb+14}
         else{x=i?cx+R+gap:cx-R-gap-bw;y=cy-R*.62-Math.min(sideL.offsetHeight,sideR.offsetHeight)/2}   /* same top, so the two numbers line up */
