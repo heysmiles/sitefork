@@ -179,10 +179,13 @@
     [37.6,127,"Hana\u2019s post just hit 80K likes"],
     [14.6,121,"Bea just sold a template for $49"],
     [25.2,55.3,"Layla just opened her store"],
-    [-33.9,18.4,"Sipho just sold a course for $149"],
+    [-33.9,18.4,"Noah just sold a course for $149"],
     [-34.6,-58.4,"Mateo just sold a membership"],
     [-6.2,106.8,"Maya just hit 5K email subscribers"],
-    [59.3,18.1,"Astrid just sold the last seat in her class"]
+    [59.3,18.1,"Astrid just sold the last seat in her class"],
+    [1.35,103.8,"Zoe\u2019s video just went viral"],
+    [41.9,12.5,"Marco\u2019s reel just hit 2M views"],
+    [33.75,-84.4,"Jade just hit 100K followers"]
   ].map(function(w){var la=w[0]*Math.PI/180,lo=w[1]*Math.PI/180;
     return {v:[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)],text:w[2]}});
   var Mcur=null,pings=[],recent=[],nextPing=0,LIFE=4800,headBottom=0;
