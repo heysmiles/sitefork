@@ -33,7 +33,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <link rel="stylesheet" href="fonts.css?v=1797206012">
 <link rel="stylesheet" href="phone.css?v=1797206012">
 <link rel="stylesheet" href="im.css?v=1797206012">
-<link rel="stylesheet" href="style.css?v=1797866000">
+<link rel="stylesheet" href="style.css?v=1797866200">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pm');setTimeout(function(){if(!window.__pmReady)document.documentElement.classList.remove('pm')},4000)}</script>
 </head>
 <body>
@@ -117,6 +117,16 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <section class="sec pinned journey" id="store" data-step="1" aria-label="Stan Store and Stanley">
   <div class="pin">
     <div class="wrap jwrap">
+      <!-- The line over the phone scene. It rides in with the page while the world flies down to the profile picture,
+           its words rising one after another (app.js drives that from the scroll), and it stays put once the scene locks.
+           Under it, the two products: the marker follows the scroll, and a click takes you to that product. -->
+      <div class="jtop" id="jtop">
+        <p class="jhead d" role="heading" aria-level="2" aria-label="The whole world in the palm of your hands."><span class="jw"><i>The</i></span> <span class="jw"><i class="e">whole</i></span> <span class="jw"><i class="e">world</i></span> <span class="jw"><i>in</i></span> <span class="jw"><i>the</i></span> <span class="jw"><i>palm</i></span> <span class="jw"><i>of</i></span> <span class="jw"><i>your</i></span> <span class="jw"><i>hands.</i></span></p>
+        <div class="jtabs" role="group" aria-label="Jump to a product">
+          <button type="button" class="jtab" data-to="store" aria-pressed="true"><img src="stan-coin.png" alt="" width="22" height="22">Stan Store</button>
+          <button type="button" class="jtab" data-to="stanley" aria-pressed="false"><img src="chat/avatar.webp" alt="" width="22" height="22">Stanley</button>
+        </div>
+      </div>
       <div class="jcopy a store-copy">
         <span class="eyebrow ic"><img src="stan-coin.png" alt="" width="28" height="28">Stan Store</span>
         <h2 id="store-h">Your all-in-one <em>digital store</em></h2>
@@ -236,6 +246,6 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <script src="hero.js?v=1797613900"></script>
 <script src="stanley.js?v=1797206012"></script>
 <script src="orbit.js?v=1797866000"></script>
-<script src="app.js?v=1797864200"></script>
+<script src="app.js?v=1797866200"></script>
 </body>
 </html>
