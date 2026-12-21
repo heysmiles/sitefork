@@ -101,8 +101,8 @@
       float r=length(nd.xy),h=1.-r;
       float Z=14./(h+.06),X=atan(nd.x,nd.y)*Z*1.2;
       float cover=smoothstep(0.,.12,nd.z)*(1.-smoothstep(.42,.72,h));
-      Z+=uT*.9;X+=Z*.085-9.;                                                    // drifting forward over it
-      float wob=5.*sin(Z*.021)+7.*(vnoise(vec2(Z*.035,3.))-.5);
+      Z+=uT*2.4;X+=Z*.085-9.;                                                    // drifting forward over it
+      float wob=2.6*sin(Z*.017)+3.4*(vnoise(vec2(Z*.03,3.))-.5);
       float xi=X-wob;                                                           // across the island
       float wl=7.6+3.*vnoise(vec2(Z*.027,9.)),wr=6.8+2.4*vnoise(vec2(Z*.023,17.));
       float rivL=smoothstep(-wl-6.5-4.*vnoise(vec2(Z*.018,5.)),-wl-5.6,xi)*(1.-smoothstep(-wl-.5,-wl+.3,xi));
@@ -112,23 +112,29 @@
       float zc=mod(Z,260.);
       float pe=min(2.4-abs(xi+.4),min(zc-66.,108.-zc)),park=island*step(0.,pe);
       // the island keeps one straight grid; the land either side has its own, turned
-      vec2 p=mix(mat2(.82,.57,-.57,.82)*vec2(X,Z*.5)*vec2(1.,2.)+vec2(0.,xi<0.?31.:67.),vec2(X,Z),island);
+      // (the switch between the two grids is made out in the rivers, where it cannot be seen)
+      float onI=step(-wl-1.2,xi)*step(xi,wr+1.2);
+      vec2 p=mix(mat2(.82,.57,-.57,.82)*vec2(X,Z*.5)*vec2(1.,2.)+vec2(0.,xi<0.?31.:67.),vec2(X,Z),onI);
       vec2 fw=fwidth(vec2(X,Z));float px=max(fw.x,fw.y*.5);
       float dn=vnoise(p*vec2(.07,.03)+5.),dn2=vnoise(p*vec2(.23,.1)+9.);
       float dens=mix(.10+.62*dn*dn2,.42+.58*dn,island);
       float core=island*smoothstep(.4,.75,vnoise(vec2(Z*.016,41.)))*(1.-smoothstep(2.,6.5,abs(xi+.2)));
-      float av=1.-smoothstep(0.,.05+px,.5-abs(fract(p.x)-.5));
-      float st=1.-smoothstep(0.,.07+px*2.,.5-abs(fract(p.y*.5)-.5));
+      // each street is a thin bright line with a soft spill of light either side; both are widened by the size of
+      // a pixel, so a street never gets thinner than the screen can draw and nothing shimmers as it drifts
+      float da=.5-abs(fract(p.x)-.5),ds=.5-abs(fract(p.y*.5)-.5);
+      float av=1.-smoothstep(0.,.05+px*1.15,da)+.10*(1.-smoothstep(0.,.2+px,da));
+      float st=1.-smoothstep(0.,.07+px*2.3,ds)+.07*(1.-smoothstep(0.,.2+px*2.,ds));
       float sa=hash(floor(vec2(p.x+.5,p.y*.06))),ss=hash(floor(vec2(p.x*.35,p.y*.5+.5))+31.);
       float lines=av*(.16+1.35*sa*sa)+st*(.05+.8*ss*ss*ss);
       vec2 b=p*vec2(2.,1.);float bh=hash(floor(b)+77.);vec2 bf=fract(b);
-      float lit=smoothstep(.8,.99,bh)*step(.14,bf.x)*step(bf.x,.86)*step(.12,bf.y)*step(bf.y,.88)*(.25+.75*hash(floor(b)+3.))*(.82+.18*sin(uT*1.4+bh*60.));
+      float lit=smoothstep(.8,.99,bh)*step(.14,bf.x)*step(bf.x,.86)*step(.12,bf.y)*step(bf.y,.88)*(.25+.75*hash(floor(b)+3.));
+      lit*=1.-smoothstep(.2,.6,px);
       float warm=step(.988,hash(floor(b*1.7)+211.))*smoothstep(.5,.2,length(fract(b*1.7)-.5));
       // towers: narrow bars that stand up from the densest blocks (toward the horizon is up)
       vec2 tw=vec2(X,Z)*vec2(1.5,.16);vec2 tf=fract(tw);float th=hash(floor(tw)+131.);
       float tower=core*step(.7,th)*step(.38,tf.x)*step(tf.x,.62)*(1.-smoothstep(0.,.3+.7*hash(floor(tw)+7.),tf.y))*(1.-tf.y*.5);
-      float fine=1.-smoothstep(.28,1.,px);
-      float L=mix(.26*dens+.5*core,(lines+lit)*(dens+core*1.2)+tower*2.2,fine);
+      float fine=1.-smoothstep(.26,.95,px);
+      float L=mix(.2*dens+.5*core,(lines+lit)*(dens+core*1.2)+tower*2.2,fine);
       L*=1.-.94*park;L+=park*fine*.45*(1.-smoothstep(0.,.14,pe));               // the park is dark, with a lit edge
       vec3 ground=vec3(.024,.032,.036)+vec3(.022,.016,.045)*dens*(1.-park);
       vec3 c=ground+mix(vec3(.66,.50,1.),vec3(1.,.9,1.),smoothstep(.25,1.3,L))*L;
@@ -666,7 +672,7 @@
     var all=Math.max(1,scene.offsetHeight-H),sum=VH[0]+VH[1]+VH[2],travel=all*VH[0]/sum,y=scrollY-scene.offsetTop,
         p=cl(y/travel),q=cl((y-travel)/(all*VH[1]/sum)),r=cl((y-travel-all*VH[1]/sum)/(all*VH[2]/sum));
     autoplay(p,travel,t);
-    var moving=!still&&p>.02;                    /* the marble and orbits move on their own */
+    var moving=!still&&(p>.02||hero.getAttribute('data-globe')==='b');   /* in version B the city drifts even at the very top, so it is drawn every frame */                    /* the marble and orbits move on their own */
     if(p+q+r===last&&!moving&&t-lastT<400)return;
     last=p+q+r;lastT=t;
     var u=sm(p/PULL),R=R0*Math.pow(Rend/R0,u),apex=apex0+(cyEnd-Rend-apex0)*u,cx=W/2,cy=apex+R,s=R/R0;
