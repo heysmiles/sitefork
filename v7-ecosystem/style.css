@@ -1406,12 +1406,14 @@ body::after{display:none}
 .orb.app .oi{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 14px rgba(40,24,160,.45),0 8px 16px rgba(0,0,0,.6),0 0 14px rgba(99,85,255,.45)}
 .orb .ol{opacity:var(--lv,1)}
 
-/* ── The line over the phone scene, and the two product tabs under it (21 Dec) ── */
-.jtop{position:absolute;z-index:6;left:0;right:0;top:clamp(84px,11.5vh,112px);display:grid;justify-items:center;gap:clamp(12px,1.9vh,18px);text-align:center;pointer-events:none}
-.jhead{margin:0;font-size:clamp(26px,min(3.5vw,6vh),54px);line-height:.92;color:var(--bone);text-wrap:balance}
+/* ── Transition line before the phone scene, and the two product tabs over it (21 Dec) ── */
+.jbig{position:fixed;z-index:41;left:0;right:0;top:clamp(84px,12vh,124px);padding:0 var(--pad);text-align:center;pointer-events:none;visibility:hidden;will-change:transform,opacity}
+.jhead{margin:0;font-size:clamp(40px,min(7.6vw,13.5vh),132px);line-height:.88;color:var(--bone);text-shadow:0 0 40px rgba(11,11,11,.7)}
+.jhead .ln{display:block;width:max-content;margin:0 auto;white-space:nowrap}
 .jhead .jw{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em 0 .04em}
 .jhead .jw>i{display:inline-block;font-style:normal;will-change:transform,opacity}
 .jhead .jw>i.e{color:var(--purple-brand)}
+.jtop{position:absolute;z-index:6;left:0;right:0;top:clamp(84px,11.5vh,112px);display:grid;justify-items:center;text-align:center;pointer-events:none}
 .jtabs{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;pointer-events:auto;will-change:transform,opacity;
   background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 45%,rgba(255,255,255,.09));border:1px solid rgba(255,255,255,.14);
   -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 12px 34px -18px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.16)}
@@ -1424,19 +1426,23 @@ body::after{display:none}
 .jtab:hover{color:var(--bone)}
 .jtab[aria-pressed="true"],.jtab[aria-pressed="true"]:hover{color:var(--ink)}
 .jtab:focus-visible{outline:2px solid var(--purple-brand);outline-offset:3px}
-/* room for it: the phone and the copy beside it sit a little lower and the phone a little smaller; the small product
-   labels over each headline go, since the tabs now say which product you are on */
-#store .jcopy .eyebrow{display:none}
+/* each product's icon sits on its own, straight above the first letter of its headline (the tabs carry the names) */
+#store .jcopy .eyebrow{display:flex;gap:0;font-size:0;line-height:0;margin-bottom:2px}
+#store .jcopy .eyebrow::before{display:none}
+#store .jcopy .eyebrow img{width:clamp(38px,3.2vw,48px);height:auto;aspect-ratio:1;border-radius:50%;display:block}
 @media (min-width:901px){
-  #store .rig{top:calc(50% + 9.5vh)}
-  #store .rig .iphone{--ph:min(63vh,600px)}
-  #store .jcopy{top:calc(50% + 9.5vh)}
+  #store .rig{top:calc(50% + 5vh)}
+  #store .rig .iphone{--ph:min(66vh,620px)}
+  #store .jcopy{top:calc(50% + 5vh)}
 }
 @media (max-width:900px){
-  .jtop{top:78px;gap:10px;padding:0 var(--pad)}
-  .jhead{font-size:clamp(21px,6.3vw,34px)}
+  .jbig{top:86px}
+  .jhead{font-size:clamp(38px,11.5vw,72px)}
+  .jhead .ln{display:inline;white-space:normal}
+  .jtop{top:78px}
   .jtab{font-size:13.5px;padding:7px 14px 7px 8px}
   .jtab img{width:20px;height:20px}
-  #store .jcopy{top:calc(78px + 2*clamp(21px,6.3vw,34px) + 78px)}
-  #store .rig{top:calc(50% + 36svh)}
+  #store .jcopy{top:132px}
+  #store .jcopy .eyebrow img{width:34px}
+  #store .rig{top:calc(50% + 35svh)}
 }

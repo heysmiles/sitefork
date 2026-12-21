@@ -111,11 +111,18 @@
   var proof=d.getElementById('proof'),rail=$('.rail',proof);
   var jpin=$('.pin',store),jwrap=$('.jwrap',store),rig=$('.rig',store),scopy=$('.jcopy.a',store),stcopy=$('.jcopy.b',store),dark=$('.screen.dark',store),jlast=-1,jstarted=false;
   var mark=$('.foot-mark'),markSvg=$('svg',mark),hscene=d.getElementById('hero-scene'),hfade=$('.hero-fade');
-  /* the line over the phone scene and its two tabs; a click on a tab scrolls to that product */
-  var jws=$$('.jhead .jw>i',store),jtabs=$('.jtabs',store),jtb=$$('.jtab',store),jtabB=false;
+  /* the transition line before the phone scene, and the scene's two tabs; a click on a tab scrolls to that product */
+  var jbig=d.getElementById('jbig'),jbigOn=false,jws=$$('.jhead .jw>i'),jtabs=$('.jtabs',store),jtb=$$('.jtab',store),jtabB=false;
   jtb.forEach(function(b){b.addEventListener('click',function(){
     var r=store.getBoundingClientRect(),top=r.top+window.pageYOffset,y=top+(b.getAttribute('data-to')==='stanley'?.86:.01)*Math.max(1,r.height-innerHeight);
     if(window.__lenis&&window.__lenis.scrollTo)window.__lenis.scrollTo(y,{duration:1.5});else window.scrollTo({top:y,behavior:motion?'smooth':'auto'})})});
+  /* on wide screens the transition line is two lines, sized so the longer one fills most of the width whatever
+     font has loaded; on phones the stylesheet sizes it and it wraps on its own */
+  var jh=$('.jhead',jbig);
+  function fitBig(){if(!jh)return;if(innerWidth<=900){jh.style.fontSize='';return}
+    jh.style.fontSize='100px';var mw=1;$$('.ln',jh).forEach(function(l){mw=Math.max(mw,l.getBoundingClientRect().width)});
+    jh.style.fontSize=Math.min(100*(innerWidth-2*48)*.9/mw,innerHeight*.17,150).toFixed(1)+'px'}
+  fitBig();addEventListener('resize',fitBig);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fitBig);
   function through(sec){var r=sec.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-innerHeight))}
   function passing(el){var r=el.getBoundingClientRect();return cl((innerHeight-r.top)/(r.height+innerHeight))}
   function arrive(el){var r=el.getBoundingClientRect(),p=cl((innerHeight-r.top)/(innerHeight*.78));return 1-Math.pow(1-p,3)}
@@ -168,11 +175,16 @@
     var ry=motion?(1-te)*(.5-spSmooth)*-24+swing*-44+te*8:0;
     rig.style.setProperty('--gl',ry.toFixed(2));
     rig.style.transform='translate(-50%,-50%) translate3d('+dx.toFixed(1)+'px,'+(t1*14).toFixed(2)+'vh,0) rotateX('+(t1*44).toFixed(2)+'deg) rotateZ('+(t1*-13).toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) scale('+(1+t1*.2-swing*.07).toFixed(4)+')';
+    /* The transition line. jd is how many screens the phone scene still is below the top of the window: the words
+       rise in from 1.26 (the photo ring is leaving) to about .9, hold while the world travels, and the whole line
+       lifts away between .62 and .36, before the phone scene's own headline is up. */
+    if(jbig){var jd=jr.top/vh,pin=cl((1.26-jd)/.36),po=cl((jd-.36)/.26);po=po*po*(3-2*po);
+      if(pin<=0||po<=0){if(jbigOn){jbigOn=false;jbig.style.visibility='hidden'}}
+      else{if(!jbigOn){jbigOn=true;jbig.style.visibility='visible'}
+        jbig.style.opacity=po.toFixed(3);jbig.style.transform='translate3d(0,'+((po-1)*46).toFixed(1)+'px,0)';
+        jws.forEach(function(w,i){var k=motion?cl((pin-.62*i/jws.length)/.38):pin;k=k*k*(3-2*k);w.style.transform='translate3d(0,'+((1-k)*108).toFixed(1)+'%,0)';w.style.opacity=k.toFixed(3)})}}
     if(sr.bottom>0&&sr.top<vh){jlast=t;
-      /* the line over the scene: its words rise one after another while the scene comes up the screen (the world is
-         flying down to the profile picture at the same time), then the two tabs settle in; all still once it locks */
       var hf=motion?cl(1-jr.top/vh):1;
-      jws.forEach(function(w,i){var k=cl((hf-(.16+.5*i/jws.length))/.24);k=k*k*(3-2*k);w.style.transform='translate3d(0,'+((1-k)*108).toFixed(1)+'%,0)';w.style.opacity=k.toFixed(3)});
       if(jtabs){var tk=cl((hf-.8)/.2);tk=tk*tk*(3-2*tk);jtabs.style.opacity=tk.toFixed(3);jtabs.style.transform='translate3d(0,'+((1-tk)*10).toFixed(1)+'px,0)';jtabs.style.pointerEvents=tk>.9?'auto':'none'}
       if(jtb.length){var onB=t>.5;if(onB!==jtabB){jtabB=onB;jtb[0].setAttribute('aria-pressed',!onB);jtb[1].setAttribute('aria-pressed',onB)}}
       /* the light ground opens as a circle from wherever the phone is */
