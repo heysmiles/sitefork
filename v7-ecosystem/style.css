@@ -1270,3 +1270,5 @@ body::after{display:none}
   font-size:14px;font-weight:500;line-height:1.3;color:var(--bone);background:rgba(18,15,44,.72);border:1px solid rgba(190,184,255,.22);will-change:transform,opacity}
 .ping::before{content:"";position:absolute;left:10px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--purple-brand);box-shadow:0 0 8px var(--purple-brand)}
 @media (max-width:640px){.ping{font-size:12px;padding:4px 10px 4px 21px}.ping::before{left:9px}}
+.ping{padding:5px 13px}.ping::before{display:none}   /* no dot before the text */
+@media (max-width:640px){.ping{padding:4px 11px}}
