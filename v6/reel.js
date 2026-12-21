@@ -3,16 +3,16 @@
    switch. Each tile is built here as a front (the photo) and a back (the card), so the HTML keeps its
    plain list of photos.
 
-   PEOPLE is keyed by the photo file. Everything below the name is PLACEHOLDER copy to be replaced with
-   each person's real details (cleared with them) before this goes anywhere public. */
+   PEOPLE is keyed by the photo file: a name, and an about line for the bottom of the card. Until an about
+   line is filled in, the card shows PLACEHOLDER copy; clear each person's details before this goes public. */
 (function(){
   var row=document.querySelector('.pw-row');if(!row)return;
   var PEOPLE={
-    '1':{name:'Joel Roache'},
-    '2':{name:'Maggie Sellers'},
-    '4':{name:'Michael Smoak'},
-    '5':{name:'Steven Bartlett'},
-    '6':{name:'Abigail Peugh'}
+    '1':{name:'Joel Roache',about:''},
+    '2':{name:'Maggie Sellers',about:''},
+    '4':{name:'Michael Smoak',about:''},
+    '5':{name:'Steven Bartlett',about:''},
+    '6':{name:'Abigail Peugh',about:''}
   };
   var tiles=[].slice.call(row.querySelectorAll('.ph')),open=null;
 
@@ -25,16 +25,8 @@
 
     var flip=el('div','pf'),front=el('div','pf-front'),back=el('div','pf-back');
     front.appendChild(img);
-    back.appendChild(el('span','pf-tag','Placeholder card'));
-    var body=el('div','pf-body');
-    body.appendChild(el('span','pf-niche','Niche · City'));
-    body.appendChild(el('strong','pf-name',name));
-    body.appendChild(el('p','pf-story','One or two lines on what they make, who it is for, and how Stan fits in.'));
-    var nums=el('dl','pf-nums');
-    [['Earned on Stan','$—'],['Audience','—']].forEach(function(n){var d=el('div');d.appendChild(el('dt',null,n[0]));d.appendChild(el('dd',null,n[1]));nums.appendChild(d)});
-    body.appendChild(nums);
-    back.appendChild(body);
-    back.appendChild(el('span','pf-link','Visit their store →'));
+    back.appendChild(el('strong','pf-name',name));
+    back.appendChild(el('p','pf-story',who.about||'A line or two on who they are and what they make. Placeholder until their details are cleared.'));
     flip.appendChild(front);flip.appendChild(back);ph.appendChild(flip);
 
     var real=ph.getAttribute('aria-hidden')!=='true';
