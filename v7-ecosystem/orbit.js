@@ -311,28 +311,10 @@
     };
     img.src=who.src;
   });
-  /* who stands where: shuffled, but spread evenly. Everyone appears the same number of times (give or take one)
-     and nobody stands within two places of themselves. */
+  /* who stands where: everyone in the same order, round and round, so you always see all of them before anyone
+     comes by again. The strip holds a whole number of rounds, so the order has no break where it joins up. */
   var ORDER=[];
-  function order(n){
-    if(ORDER.length===n)return;
-    var P=PEOPLE.length,seed=20261221,gap=Math.min(2,P-1);
-    function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff}
-    for(var tries=0;tries<60;tries++){
-      var out=[],used=[],ok=true,i,k;for(k=0;k<P;k++)used.push(0);
-      for(i=0;i<n&&ok;i++){
-        var least=Math.min.apply(null,used),pool=[];
-        for(k=0;k<P;k++){var near=false;for(var j=1;j<=gap;j++)if(out[i-j]===k)near=true;
-          for(j=1;j<=gap;j++)if(i+j>=n&&out[(i+j)%n]===k)near=true;            /* the strip is a loop: mind the join */
-          if(!near&&used[k]<=least+1)pool.push(k)}
-        var few=pool.filter(function(k){return used[k]===least});if(few.length)pool=few;
-        if(!pool.length){ok=false;break}
-        k=pool[Math.floor(rnd()*pool.length)];out.push(k);used[k]++;
-      }
-      if(ok){ORDER=out;return}
-    }
-    ORDER=[];for(i=0;i<n;i++)ORDER.push(i%P);
-  }
+  function order(n){if(ORDER.length===n)return;ORDER=[];for(var i=0;i<n;i++)ORDER.push(i%PEOPLE.length)}
   /* The back of a portrait's card: the photo softened, the name and handle at the top, followers and the line
      about them at the bottom. Painted once per person, then stamped onto the ring like any portrait, so it sits
      in the strip's own perspective. */
@@ -391,7 +373,7 @@
     /* The camera sits close to the near edge of a wide ring, so the strip sweeps in from far off, small, swells as
        it passes you and falls away again to specks round the back of the world. */
     var Rr=Math.max(1.3*R,Math.min(RK*R,W*.49/2.4)),D=CAM*Rr,kn=CAM/(CAM-1),Hn=Math.min(H*.36,W*.7),hh=Hn/(kn*MAG)/2,sn=(.3*R+Hn/2)/(Rr*kn);
-    var n=Math.max(40,Math.round(2*WU*Rr/(hh*1.5))),step=2*WU/n,list=[];
+    var P=PEOPLE.length,n=Math.max(P*3,Math.round(2*WU*Rr/(hh*1.5)/P)*P),step=2*WU/n,list=[];   /* a whole number of rounds of everyone */
     order(n);
     if(!open&&!still)rot-=dt*.00042*Hn*.75/(MAG*Rr*kn);            /* the front ones pass at about four tenths of a portrait a second */
     function proj(a){var c=Math.cos(a),Z=Rr*c,k=D/(D-Z),m=swell(a);return [cx+Rr*Math.sin(a)*k,cy+Z*sn*k,hh*k*m,k*m/(kn*MAG)]}
