@@ -22,12 +22,12 @@
   [].forEach.call(row.querySelectorAll('.ph'),function(ph){
     var img=ph.querySelector('img');if(!img)return;
     var key=(img.getAttribute('src').match(/photos\/(\d+)/)||[])[1],who=PEOPLE[key]||{name:img.alt||''};
-    /* top: name, Instagram handle, follower count; bottom: the one-liner */
+    /* top: name and Instagram handle; bottom: the follower count, then the one-liner */
     var info=el('div','pi'),top=el('div','pi-top'),bot=el('div','pi-bot');
     top.appendChild(el('b',null,who.name));
     if(who.ig)top.appendChild(el('span','pi-ig',who.ig));
+    if(who.followers){var f=el('span','pi-f');f.innerHTML=IG;f.appendChild(document.createTextNode(who.followers+' Followers'));bot.appendChild(f)}
     bot.appendChild(el('p',null,who.about||PLACEHOLDER));
-    if(who.followers){var f=el('span','pi-f');f.innerHTML=IG;f.appendChild(document.createTextNode(who.followers+' Followers'));top.appendChild(f)}
     info.appendChild(top);info.appendChild(bot);ph.appendChild(info);
     /* the copies that keep the loop seamless stay hidden from screen readers; the five originals are buttons */
     if(ph.getAttribute('aria-hidden')!=='true'){ph.tabIndex=0;ph.setAttribute('role','button');ph.setAttribute('aria-pressed','false');ph.setAttribute('aria-label',who.name+': about')}
