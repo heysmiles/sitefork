@@ -211,7 +211,7 @@
       if(k>=1||!settled&&k<.8){g.t0=Math.min(g.t0,t-LIFE*.86);k=(t-g.t0)/LIFE}      /* leaving the scene: wrap up quickly */
       if(k>=1){g.tag.busy=false;g.tag.el.style.opacity=0;pings.splice(i,1);continue}
       var facing=cl((n[2]-.08)/.25),life=sm(k/.1)*(1-sm((k-.84)/.16))*facing;
-      var x=cx+n[0]*R,y=cy-n[1]*R,ly=headBottom+22+g.row*30,half=g.tag.el.offsetWidth/2+10,lx=Math.max(half,Math.min(W-half,x));
+      var x=cx+n[0]*R,y=cy-n[1]*R,ringTop=cy-R*(1+.7*orbitK),ly=headBottom+Math.max(28,Math.min(64,(ringTop-headBottom)*.5,ringTop-headBottom-30))+g.row*36,half=g.tag.el.offsetWidth/2+10,lx=Math.max(half,Math.min(W-half,x));
       /* the dot and its radar ripple */
       for(var r=0;r<2;r++){var q=((t-g.t0)/1500+r*.5)%1;
         rg.strokeStyle='rgba(222,218,255,'+(life*.75*(1-q)*(1-q)).toFixed(3)+')';rg.lineWidth=1;
