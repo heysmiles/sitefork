@@ -1465,6 +1465,8 @@ body::after{display:none}
 #eco[data-v="b"] .eco-side dd.alt,#eco[data-v="d"] .eco-side dd.alt{display:block}
 #eco[data-v="b"] .eco-side dd:not(.alt),#eco[data-v="d"] .eco-side dd:not(.alt){display:none}
 /* D is C's top with B's short, still side numbers. */
+/* E: the headline alone */
+#eco[data-v="e"] .eco-side{display:none}
 /* C: the number on its own on top, glowing like the side numbers, over "Entrepreneurs on Stan" */
 .eco-c{display:none;text-align:center}
 #eco[data-v="c"] .eco-c,#eco[data-v="d"] .eco-c{display:block}
