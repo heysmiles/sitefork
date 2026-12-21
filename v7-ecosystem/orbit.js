@@ -276,12 +276,12 @@
      portrait swells as it swings toward you, then shrinks and dims as it goes round the back, where the planet
      hides it. Tap a portrait near the front and the ring holds while that person's card shows. */
   var halo=d.getElementById('halo'),num=d.getElementById('eco-num'),rot=.2,rotT=0,open=null,quads=[];
-  var RK=2.1,CAM=1.15;     /* ring radius in planet radii; camera distance in ring radii. A wide ring, the camera close to its near edge. */
+  var RK=1.6,CAM=1.1;      /* ring radius in planet radii; camera distance in ring radii. The camera is close to the ring's near edge. */
   /* The strip is vast: a couple of hundred small portraits. The few passing the front are magnified, the way icons
      swell in a dock, and their neighbours are eased apart to make room, so the strip stays shoulder to shoulder.
      MAG is how much the middle one swells, SPREAD how wide the swell is (radians). WARP turns a place on the strip
      into an angle round the ring with that swell applied. */
-  var MAG=2.7,SPREAD=.085,WARP=[],WU=0;
+  var MAG=1,SPREAD=.085,WARP=[],WU=0;   /* MAG 1: no swell. The portraits grow by perspective alone as they come round to you. */
   function swell(a){return 1+(MAG-1)*Math.exp(-(a*a)/(SPREAD*SPREAD))}
   (function(){var N=2880,u=0,da=3.14159265/N;WARP.push(0);for(var i=0;i<N;i++){u+=da/swell((i+.5)*da);WARP.push(u)}WU=u})();
   function angleAt(v){                      /* v: place on the strip, any real number; returns an angle in -PI..PI */
@@ -386,7 +386,7 @@
     var dt=Math.min(100,t-rotT);rotT=t;
     /* The camera sits close to the near edge of a wide ring, so the strip sweeps in from far off, small, swells as
        it passes you and falls away again to specks round the back of the world. */
-    var Rr=Math.max(1.3*R,Math.min(RK*R,W*.49/2.03)),D=CAM*Rr,kn=CAM/(CAM-1),Hn=Math.min(H*.36,W*.7),hh=Hn/(kn*MAG)/2,sn=(.3*R+Hn/2)/(Rr*kn);
+    var Rr=Math.max(1.3*R,Math.min(RK*R,W*.49/2.4)),D=CAM*Rr,kn=CAM/(CAM-1),Hn=Math.min(H*.36,W*.7),hh=Hn/(kn*MAG)/2,sn=(.3*R+Hn/2)/(Rr*kn);
     var n=Math.max(40,Math.round(2*WU*Rr/(hh*1.5))),step=2*WU/n,list=[];
     order(n);
     if(!open&&!still)rot-=dt*.00042*Hn*.75/(MAG*Rr*kn);            /* the front ones pass at about four tenths of a portrait a second */
