@@ -1208,3 +1208,14 @@ html.pm .pw-row.held{animation-play-state:paused}
 .pi b{color:var(--ink)}
 .pi p{color:var(--purple-brand);font-weight:600;font-size:clamp(15px,1.15vw,19px)}
 .pi{background:linear-gradient(rgba(244,242,238,.66),rgba(244,242,238,.18) 34%,rgba(244,242,238,.18) 58%,rgba(244,242,238,.9))}
+/* Dec 20 (Charlie): overlay = name (headline face, purple) and Instagram handle at the top; the one-liner
+   and an Instagram follower count at the bottom, in ink. */
+.pi-top,.pi-bot{display:grid;justify-items:center;gap:6px}
+.pi-bot{gap:10px}
+.pi b{font-family:var(--font-display);font-weight:850;font-stretch:62%;text-transform:uppercase;letter-spacing:0;
+  font-size:clamp(28px,2.6vw,44px);line-height:.92;color:var(--purple-brand)}
+.pi-ig{font-size:clamp(14px,1vw,16px);font-weight:500;color:rgba(11,11,11,.72)}
+.pi p{color:var(--ink);font-weight:600}
+.pi-f{display:inline-flex;align-items:center;gap:8px;font-size:clamp(14px,1vw,16px);font-weight:500;color:var(--ink)}
+.pi-f svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
+@media (max-width:640px){.pi b{font-size:26px}.pi-ig,.pi-f{font-size:13px}.pi-f svg{width:16px;height:16px}}
