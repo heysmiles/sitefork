@@ -1,10 +1,10 @@
-/* Proof reel: tap a portrait and the reel stops on it, and the portrait turns over to a card about that person.
-   Tap it again, tap outside, or press Escape to turn it back and let the reel run on; tap another to
-   switch. Each tile is built here as a front (the photo) and a back (the card), so the HTML keeps its
-   plain list of photos.
+/* Proof reel: tap a portrait and the reel holds on it. The photo softens and the person's name (purple, at the
+   top) and a line about them (at the bottom) come up over it. Tap it again, tap outside, or press Escape to
+   let the reel run on; tap another portrait to switch. The overlay is built here, so the HTML keeps its plain
+   list of photos.
 
-   PEOPLE is keyed by the photo file: a name, and an about line for the bottom of the card. Until an about
-   line is filled in, the card shows PLACEHOLDER copy; clear each person's details before this goes public. */
+   PEOPLE is keyed by the photo file: a name, and an about line for the bottom. Until an about line is filled
+   in, the overlay shows PLACEHOLDER copy; clear each person's details before this goes anywhere public. */
 (function(){
   var row=document.querySelector('.pw-row');if(!row)return;
   var PEOPLE={
@@ -14,28 +14,22 @@
     '5':{name:'Steven Bartlett',about:''},
     '6':{name:'Abigail Peugh',about:''}
   };
-  var tiles=[].slice.call(row.querySelectorAll('.ph')),open=null;
+  var PLACEHOLDER='A line or two on who they are and what they make. Placeholder until their details are cleared.';
+  var open=null;
 
-  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-
-  tiles.forEach(function(ph){
+  [].forEach.call(row.querySelectorAll('.ph'),function(ph){
     var img=ph.querySelector('img');if(!img)return;
     var key=(img.getAttribute('src').match(/photos\/(\d+)/)||[])[1],who=PEOPLE[key]||{name:img.alt||''};
-    var name=who.name; /* keyed by file, so the loop's duplicate tiles (empty alt text) get the name too */
-
-    var flip=el('div','pf'),front=el('div','pf-front'),back=el('div','pf-back');
-    front.appendChild(img);
-    back.appendChild(el('strong','pf-name',name));
-    back.appendChild(el('p','pf-story',who.about||'A line or two on who they are and what they make. Placeholder until their details are cleared.'));
-    flip.appendChild(front);flip.appendChild(back);ph.appendChild(flip);
-
-    var real=ph.getAttribute('aria-hidden')!=='true';
-    if(real){ph.tabIndex=0;ph.setAttribute('role','button');ph.setAttribute('aria-pressed','false');ph.setAttribute('aria-label',name+': show card')}
+    var info=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p');
+    info.className='pi';b.textContent=who.name;p.textContent=who.about||PLACEHOLDER;
+    info.appendChild(b);info.appendChild(p);ph.appendChild(info);
+    /* the copies that keep the loop seamless stay hidden from screen readers; the five originals are buttons */
+    if(ph.getAttribute('aria-hidden')!=='true'){ph.tabIndex=0;ph.setAttribute('role','button');ph.setAttribute('aria-pressed','false');ph.setAttribute('aria-label',who.name+': about')}
     ph.addEventListener('click',function(e){e.stopPropagation();toggle(ph)});
     ph.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(ph)}});
   });
 
-  function set(ph,on){ph.classList.toggle('flipped',on);if(ph.hasAttribute('aria-pressed'))ph.setAttribute('aria-pressed',on)}
+  function set(ph,on){ph.classList.toggle('on',on);if(ph.hasAttribute('aria-pressed'))ph.setAttribute('aria-pressed',on)}
   function toggle(ph){
     if(open===ph){set(ph,false);open=null}
     else{if(open)set(open,false);set(ph,true);open=ph}
