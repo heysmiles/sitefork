@@ -1137,3 +1137,34 @@ html.pm body::after{animation:sitegrain .9s steps(1) infinite}
    needs scroll for the crossing (about one screen) plus a short hold on each side. */
 #store.journey{height:340vh}
 @media (max-width:900px){#store.journey{height:340vh}}
+
+/* Dec 20 (Charlie): bigger portraits in the proof reel, and each one turns over to a card when tapped.
+   reel.js builds .pf (front photo + back card) inside each tile; .held stops the reel on the open card. */
+.pw-row .ph{width:clamp(240px,27vw,440px);overflow:visible;background:none;perspective:1400px;cursor:pointer;outline:none}
+html.pm .pw-row.held{animation-play-state:paused}
+.pf{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1),scale .6s var(--e-out)}
+.ph.flipped .pf{transform:rotateY(180deg);scale:1.03}
+.pf-front,.pf-back{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pf-front{background:#1a1a1d}
+.pf-back{transform:rotateY(180deg);display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:clamp(18px,2vw,30px);background:var(--purple-brand);color:#fff}
+.pf-tag{justify-self:start;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px;font-weight:500}
+.pf-body{align-self:end;display:grid;gap:10px}
+.pf-niche{font-size:14px;opacity:.72}
+.pf-name{font-family:var(--font-display);font-weight:850;font-stretch:62%;font-size:clamp(28px,2.6vw,44px);line-height:.95;text-transform:uppercase}
+.pf-story{margin:0;font-size:clamp(15px,1.1vw,17px);line-height:1.4;opacity:.86}
+.pf-nums{display:flex;gap:24px;margin:6px 0 0}
+.pf-nums dt{font-size:12px;opacity:.7}
+.pf-nums dd{margin:2px 0 0;font-size:22px;font-weight:600}
+.pf-link{font-size:15px;font-weight:500;padding-top:12px;border-top:1px solid rgba(255,255,255,.28)}
+.ph:focus-visible .pf{box-shadow:0 0 0 3px var(--purple)}
+@media (hover:hover){.pw-row .ph:hover .pf-front img{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.pf{transition:none}}
+@media (max-width:640px){
+  .pf-back{gap:8px;padding:16px}
+  .pf-body{gap:6px}
+  .pf-name{font-size:26px}
+  .pf-story{font-size:13px;line-height:1.35}
+  .pf-nums{gap:16px;margin:2px 0 0}
+  .pf-nums dd{font-size:17px}
+  .pf-link{font-size:13px;padding-top:8px}
+}
