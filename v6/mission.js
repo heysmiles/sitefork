@@ -1,8 +1,9 @@
 /* Our Mission page.
    1. Header: it slides away once you start reading and comes back at the top of the page; the phone menu
       and the Products menu work as on the homepage.
-   2. The letter lights up as you read. Only the first line is lit when the page opens; after that the light
-      runs through the letter in step with the scroll, reaching the last word as you reach the bottom.
+   2. The manifesto lights up as you read. Only its first line is lit to begin with; once that line reaches the
+      middle of the screen the light runs through the rest in step with the scroll, reaching the last word as
+      you reach the bottom.
       A word's place along its line counts too, so the light sweeps left to right through each line.
    3. The signatures draw in, left to right, once the sign-off is on screen. */
 (function(){
@@ -34,7 +35,7 @@
       var s=d.createElement('span');s.className='w';s.textContent=t;p.appendChild(s);words.push({el:s,end:end,first:p===paras[0],at:0});
     });
   });
-  var lineH=40,from=0,to=1;
+  var lineH=40,from=0,to=1,start=0;
   function measure(){
     var col=d.querySelector('.ms-col'),cr=col.getBoundingClientRect(),cx=cr.left,cw=cr.width||1,sy=scrollY;
     words.forEach(function(w){var r=w.el.getBoundingClientRect();w.at=r.top+sy+r.height/2+((r.left-cx)/cw)*r.height*1.4;});
@@ -43,10 +44,12 @@
     var firsts=words.filter(function(w){return w.first});
     var next=words[firsts.length];from=next?next.at-lineH*1.6*.55:0;   /* the band's leading edge sits just short of line 2 */
     to=words.length?words[words.length-1].at+lineH*1.2:1;
+    /* the sweep starts once the manifesto's first line has scrolled up to the middle of the screen */
+    start=words.length?Math.max(0,words[0].at-innerHeight*.5):0;
   }
   var last=-1;
   function paint(){
-    var max=Math.max(1,root.scrollHeight-innerHeight),line=from+(to-from)*cl(scrollY/max),band=lineH*1.6;
+    var max=Math.max(start+1,root.scrollHeight-innerHeight),line=from+(to-from)*cl((scrollY-start)/(max-start)),band=lineH*1.6;
     for(var i=0;i<words.length;i++){
       var w=words[i],t=(still||w.first)?1:cl((line-w.at)/band+.5),a=(w.end?.16:.13)+(1-(w.end?.16:.13))*t;
       if(w.k!==Math.round(a*100)){w.k=Math.round(a*100);w.el.style.color=w.end?'rgba(99,85,255,'+a.toFixed(2)+')':'rgba(11,11,11,'+a.toFixed(2)+')'}
