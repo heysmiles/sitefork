@@ -51,8 +51,8 @@
   function paint(){
     var max=Math.max(start+1,root.scrollHeight-innerHeight),line=from+(to-from)*cl((scrollY-start)/(max-start)),band=lineH*1.6;
     for(var i=0;i<words.length;i++){
-      var w=words[i],t=(still||w.first)?1:cl((line-w.at)/band+.5),a=(w.end?.16:.13)+(1-(w.end?.16:.13))*t;
-      if(w.k!==Math.round(a*100)){w.k=Math.round(a*100);w.el.style.color=w.end?'rgba(99,85,255,'+a.toFixed(2)+')':'rgba(11,11,11,'+a.toFixed(2)+')'}
+      var w=words[i],t=(still||w.first)?1:cl((line-w.at)/band+.5),a=(w.end?.2:.14)+(1-(w.end?.2:.14))*t;
+      if(w.k!==Math.round(a*100)){w.k=Math.round(a*100);w.el.style.color=w.end?'rgba(124,111,255,'+a.toFixed(2)+')':'rgba(244,242,238,'+a.toFixed(2)+')'}
     }
   }
 
