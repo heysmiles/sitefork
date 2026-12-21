@@ -1,5 +1,6 @@
 /* Our Mission page.
-   1. Header: the bar turns into the pill once you scroll; the phone menu and the Products menu work as on the homepage.
+   1. Header: it slides away once you start reading and comes back at the top of the page; the phone menu
+      and the Products menu work as on the homepage.
    2. The letter lights up as you read. Only the first line is lit when the page opens; after that the light
       runs through the letter in step with the scroll, reaching the last word as you reach the bottom.
       A word's place along its line counts too, so the light sweeps left to right through each line.
@@ -61,6 +62,7 @@
 
   function frame(){
     nav.classList.toggle('pill',scrollY>60);
+    nav.classList.toggle('away',scrollY>60&&!menu.classList.contains('open'));   /* hidden while reading, back at the top */
     if(scrollY!==last){last=scrollY;paint()}
   }
   function remeasure(){measure();last=-1;frame()}
