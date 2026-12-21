@@ -87,8 +87,12 @@
     uniform vec3 uSun;
     uniform float uSpark,uSmall,uT,uDpr;
     uniform highp sampler2D uLights,uLand;
+    uniform sampler2D uVid;     // the electric-city film, worn by the planet as a patch of its surface
+    uniform mat3 uP,uHue;       // view normal to the patch's own frame; the film's colour shift
+    uniform float uDecal,uRoll;
     out vec4 o;
     float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+    float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
     void main(){
       vec2 q=(gl_FragCoord.xy-uC.xy)/uC.z;
       float r=length(q),dpx=(r-1.)*uC.z;
@@ -120,6 +124,34 @@
         col+=vec3(.20,.16,.42)*land*big*uSpark*.28;        // a lit haze over the land while it is close
         E=min(E,2.);
         col+=mix(vec3(.43,.36,1.),vec3(.97,.95,1.),clamp(E*.75,0.,1.))*E*(1.2-.4*day);
+        // The city. The film is pinned to the planet where the hero frames it (at the start this draws the film
+        // exactly where the film plate sits, so the plate can let go unseen), and it stays on the surface as the
+        // planet rolls and shrinks. Around it, streets of the same light run on over the land and thin out.
+        if(uDecal>0.){
+          vec3 nd=uP*n;
+          const vec3 c0=vec3(.0158,.872,.4893);
+          vec2 vuv=vec2((408.5+nd.x*1365.)/854.,(1490.5-nd.y*1365.)/480.);
+          float w=smoothstep(0.,.08,nd.z)*smoothstep(0.,.07,vuv.x)*smoothstep(1.,.93,vuv.x)*smoothstep(1.,.86,vuv.y);
+          float dc=dot(nd,c0),ang=acos(clamp(dc,-1.,1.));
+          // as the planet turns the city to face you, the film draws in to the city itself: its far horizon is
+          // too squeezed to show face-on, and the rest of the world has to show around it
+          w*=mix(1.,smoothstep(.985,.93,nd.y)*smoothstep(mix(.36,.27,uSmall),mix(.13,.06,uSmall),ang),uRoll);
+          vec3 e1=normalize(cross(vec3(0.,1.,0.),c0)),e2=cross(c0,e1);
+          vec2 tp=vec2(dot(nd,e1),dot(nd,e2))/max(dc,.15);
+          float reach=smoothstep(.62,.16,ang);
+          vec2 gg=mat2(.875,.485,-.485,.875)*tp*vec2(150.,95.);
+          vec2 fw=fwidth(gg);
+          vec2 ln=1.-smoothstep(vec2(.03),vec2(.07)+fw,abs(fract(gg)-.5));
+          float fine=1.-smoothstep(.25,.9,max(fw.x,fw.y));
+          float dist=smoothstep(.25,.8,vnoise(tp*7.+3.))*vnoise(tp*29.)*vnoise(tp*83.+5.);
+          float water=smoothstep(.34,.46,vnoise(tp*5.+11.));
+          float blk=hash(floor(gg*vec2(1.,.25)));
+          float grid=mix(.16,max(ln.x*(.3+blk),ln.y*.45*hash(floor(gg.yx*vec2(1.,.2))+9.)),fine);
+          col+=mix(vec3(.5,.36,1.),vec3(.86,.7,1.),dist)*reach*water*(.05+3.2*dist)*grid*big;
+          vec3 vc=clamp(uHue*texture(uVid,vuv).rgb,0.,1.);
+          vc=mix(vc,pow(dot(vc,vec3(.3,.5,.2)),1.25)*vec3(.74,.5,1.45),uSmall*.8)*(1.+1.9*uSmall);
+          col=mix(col,vc,w*uDecal);
+        }
         // the atmosphere seen edge-on (no fixed highlight: the only light is the planet's own)
         col+=vec3(.36,.29,1.)*pow(1.-n.z,3.)*(.3+.95*day)*(.12+.88*uSmall);
         col=mix(col,rim*side,exp(min(dpx,0.)/core)*.8);
@@ -136,8 +168,16 @@
       gl.useProgram(pr);
       gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
       var al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-      ['uC','uM','uSun','uSpark','uSmall','uT','uDpr','uLights','uLand'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+      ['uC','uM','uSun','uSpark','uSmall','uT','uDpr','uLights','uLand','uVid','uP','uHue','uDecal','uRoll'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
       gl.uniform3f(U.uSun,-.55,.6,.62);
+      /* the film as a texture: fed from the hero's video while the planet is large (feedVideo) */
+      var vidTex=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,vidTex);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.uniform1i(U.uVid,2);
+      (function(){var a=-32*Math.PI/180,c=Math.cos(a),s=Math.sin(a);   /* the same hue shift the film plate gets in the stylesheet */
+        var m=[.213+c*.787-s*.213,.715-c*.715-s*.715,.072-c*.072+s*.928, .213-c*.213+s*.143,.715+c*.285+s*.140,.072-c*.072-s*.283, .213-c*.213-s*.787,.715-c*.715+s*.715,.072+c*.928+s*.072];
+        gl.uniformMatrix3fv(U.uHue,false,[m[0],m[3],m[6],m[1],m[4],m[7],m[2],m[5],m[8]])})();
       var an=gl.getExtension('EXT_texture_filter_anisotropic'),loaded=0;
       [['uLights','earth-lights.jpg'],['uLand','earth-land.jpg']].forEach(function(m,unit){
         var tex=gl.createTexture(),im=new Image();
@@ -164,17 +204,33 @@
     function mul(a,b){var o=[],i,j,k;for(j=0;j<3;j++)for(i=0;i<3;i++){var s=0;for(k=0;k<3;k++)s+=a[k*3+i]*b[j*3+k];o[j*3+i]=s}return o}
     return mul(Ry,mul(Rx,Rz));
   }
+  /* One globe. The planet starts turned so that the film's city sits on New York (SPIN0, ROLL0), and M0 remembers
+     that pose: the film is drawn wherever that patch of the surface now is. */
+  var SPIN0=1.8704,ROLL0=-1.3716,ROLL1=-1.3716-.95,M0=rotation(SPIN0,ROLL0,0),spinAcc=0,spinT=0,vidOK=false,vidAt=-1;
+  function feedVideo(large){
+    if(!gl||(vidOK&&!large))return;
+    var vs=earth.querySelectorAll('video.plate'),v=null,bo=-1;
+    [].forEach.call(vs,function(e){var op=e.style.opacity===''?1:+e.style.opacity;if(e.readyState>=2&&e.videoWidth&&op>bo){bo=op;v=e}});
+    if(!v||(vidOK&&v.currentTime===vidAt))return;
+    try{gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,vidTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v);
+      gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);vidOK=true;vidAt=v.currentTime}catch(e){}
+  }
   function drawGlobe(cx,cy,R,u,t){
     if(!gl||!ready)return false;
+    feedVideo(R>Rend*2.2);
     var w=glc.width,h=glc.height,X=cx*dpr,Y=h-cy*dpr,Rp=R*dpr,pad=Math.max(22*dpr,Math.min(Rp*.3,110*dpr))*4.6+8;
     gl.viewport(0,0,w,h);gl.disable(gl.SCISSOR_TEST);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     var x0=Math.max(0,Math.floor(X-Rp-pad)),y0=Math.max(0,Math.floor(Y-Rp-pad)),x1=Math.min(w,Math.ceil(X+Rp+pad)),y1=Math.min(h,Math.ceil(Y+Rp+pad));
     if(x1<=x0||y1<=y0)return true;
     gl.enable(gl.SCISSOR_TEST);gl.scissor(x0,y0,x1-x0,y1-y0);
     gl.uniform3f(U.uC,X,Y,Rp);
-    /* it rolls toward you while it shrinks (one and a bit turns), then settles into a slow spin */
-    var roll=(-1.02+u*7.42)+fwd,spin=.72+(still?0:t*.00011);
+    /* it tips the city toward you while it shrinks, so the city stays in view all the way down, then settles into a slow spin */
+    if(!still&&spinT&&u>.6)spinAcc+=Math.min(100,t-spinT)*.00011*sm((u-.6)/.3);spinT=t;   /* it only starts to turn once it is a marble */
+    if(spinAcc>3.14159)spinAcc-=6.28318;
+    var roll=ROLL0+u*(ROLL1-ROLL0)+fwd,spin=SPIN0+spinAcc*sm(u/.35);      /* the slow spin only joins in once it has pulled away */
     Mcur=rotation(spin,roll,-.32*u);gl.uniformMatrix3fv(U.uM,false,Mcur);
+    var P=[],i,j,k;for(j=0;j<3;j++)for(i=0;i<3;i++){var a=0;for(k=0;k<3;k++)a+=M0[i*3+k]*Mcur[j*3+k];P[j*3+i]=a}
+    gl.uniformMatrix3fv(U.uP,false,P);gl.uniform1f(U.uDecal,vidOK?1:0);gl.uniform1f(U.uRoll,sm((u-.03)/.3));
     gl.uniform1f(U.uSpark,sm((R-420)/1500));
     gl.uniform1f(U.uSmall,sm(1-(R-Rend)/(Rend*5)));
     gl.uniform1f(U.uT,still?0:t/1000);gl.uniform1f(U.uDpr,dpr);
@@ -584,6 +640,7 @@
   var END=.8,PLAY=2600,armed=true,playing=null,prevY=scrollY;
   function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
   function autoplay(p,travel,t){
+    if(window.__holdScroll)return;               /* for checking single moments by hand or in tests */
     var y=scrollY,down=y>prevY;prevY=y;
     if(p<.008)armed=true;
     if(playing){
@@ -624,7 +681,8 @@
       earth.style.transform='translate3d(0,'+((apex-apex0)/fit).toFixed(2)+'px,0) scale('+s.toFixed(5)+')';
       var k=cl((1-s)/.035),mk='radial-gradient(ellipse '+(75-25*k).toFixed(1)+'% '+(105-42*k).toFixed(1)+'% at 50% 30%,#000 '+(100-64*k).toFixed(1)+'%,transparent 100%)';
       if(mk!==plateMask){plateMask=mk;[].forEach.call(earth.children,function(v){v.style.webkitMaskImage=v.style.maskImage=mk})}
-      earth.style.opacity=(1-sm((.97-s)/.24)).toFixed(3)}
+      /* with the film on the planet itself, the plate lets go almost at once; without it, the old slow hand-over */
+      earth.style.opacity=(vidOK?1-sm((.999-s)/.03):1-sm((.97-s)/.24)).toFixed(3)}
     else earth.style.visibility='hidden';
     bw.style.opacity=cl(1-p*5).toFixed(3);bw.style.transform='translate3d(0,'+(-p*260).toFixed(1)+'px,0)';
     copy.style.opacity=cl(1-p*9).toFixed(3);copy.style.transform='translate3d(0,'+(-p*420).toFixed(1)+'px,0)';
