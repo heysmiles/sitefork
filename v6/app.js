@@ -48,6 +48,7 @@
 
   /* ---- Numbers count to their value when they arrive ---- */
   var counters=!motion?[]:$$('.stat dd,.count').map(function(el){
+    if(el.hasAttribute('data-nocount'))return null; /* e.g. 1B+: a 0-to-1 count reads as a glitch */
     var m=el.textContent.trim().match(/^(\D*)([\d,]+)(.*)$/);if(!m)return null;
     var to=parseInt(m[2].replace(/,/g,''),10),c={el:el,pre:m[1],post:m[3],to:to,from:to===0?18:0,comma:m[2].indexOf(',')>-1};
     paint(c,c.from);return c;

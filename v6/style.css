@@ -1129,3 +1129,6 @@ body::after{content:"";position:fixed;inset:-120px;z-index:100;pointer-events:no
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/240px 240px}
 html.pm body::after{animation:sitegrain .9s steps(1) infinite}
 @keyframes sitegrain{0%{translate:0 0}17%{translate:-61px 37px}33%{translate:43px -79px}50%{translate:-97px -23px}67%{translate:71px 89px}83%{translate:-29px 103px}}
+
+/* Dec 20 (Charlie): a third stat in the proof head; on narrow screens the row wraps instead of overflowing. */
+.pw-head .nums{flex-wrap:wrap;row-gap:20px}
