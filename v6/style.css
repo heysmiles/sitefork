@@ -1204,3 +1204,7 @@ html.pm .pw-row.held{animation-play-state:paused}
 .pi b{font-family:var(--font-body);font-weight:600;font-stretch:normal;text-transform:none;letter-spacing:-.02em;font-size:clamp(24px,2.1vw,34px);line-height:1.05}
 .pi p{max-width:20em}
 @media (max-width:640px){.pi b{font-size:22px}}
+/* Dec 20 (Charlie): name in ink, the line under it in purple. */
+.pi b{color:var(--ink)}
+.pi p{color:var(--purple-brand);font-weight:600;font-size:clamp(15px,1.15vw,19px)}
+.pi{background:linear-gradient(rgba(244,242,238,.66),rgba(244,242,238,.18) 34%,rgba(244,242,238,.18) 58%,rgba(244,242,238,.9))}

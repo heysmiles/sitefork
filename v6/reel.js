@@ -8,10 +8,10 @@
 (function(){
   var row=document.querySelector('.pw-row');if(!row)return;
   var PEOPLE={
-    '1':{name:'Joel Roache',about:'Engineer turned filmmaker, and founder of the Creative Minds creator retreats'},
-    '2':{name:'Maggie Sellers',about:'Co‑founder of Hot Smart Rich, and an angel investor'},
-    '5':{name:'Steven Bartlett',about:'Host of The Diary of a CEO, and co‑owner of Stan'},
-    '6':{name:'Abigail Peugh',about:'Grew a $35 offer into a seven‑figure digital product business'}
+    '1':{name:'Joel Roache',about:'Founder of the Creative Minds Creator retreats'},
+    '2':{name:'Maggie Sellers',about:'Co‑founder of Hot Smart Rich'},
+    '5':{name:'Steven Bartlett',about:'Founder of The Diary of a CEO'},
+    '6':{name:'Abigail Peugh',about:'Over $1M made on Stan Store'}
   };
   var PLACEHOLDER='A line or two on who they are and what they make. Placeholder until their details are cleared.';
   var open=null;
