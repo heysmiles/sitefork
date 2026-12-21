@@ -1453,3 +1453,22 @@ body::after{display:none}
 .eh-ab i.on{background:var(--bone);color:var(--ink)}
 .eh-ab:hover{border-color:rgba(255,255,255,.4)}
 .eh-ab:focus-visible{outline:2px solid var(--purple-brand);outline-offset:3px}
+
+/* ── A / B / C versions of the photo-ring scene: a comparison tool, not part of the design (21 Dec) ── */
+.eco-abc{position:absolute;right:0;top:2px;display:inline-flex;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);pointer-events:auto}
+.eco-abc button{appearance:none;border:0;background:none;cursor:pointer;min-width:26px;padding:5px 8px;border-radius:999px;font:600 12px/1 var(--font-body);color:rgba(244,242,238,.6);transition:background-color .25s,color .25s}
+.eco-abc button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
+.eco-abc button:focus-visible{outline:2px solid var(--purple-brand);outline-offset:2px}
+@media (max-width:760px){.eco-abc{position:static;display:flex;width:max-content;margin:8px auto 0}}
+/* B: the two side numbers short and still */
+.eco-side dd.alt{display:none}
+#eco[data-v="b"] .eco-side dd.alt{display:block}
+#eco[data-v="b"] .eco-side dd:not(.alt){display:none}
+/* C: the number on its own on top, glowing like the side numbers, over "Entrepreneurs on Stan" */
+.eco-c{display:none;text-align:center}
+#eco[data-v="c"] .eco-c{display:block}
+#eco[data-v="c"] .eco-join{display:none}
+.eco-c-n{font-size:clamp(46px,min(6.4vw,11vh),96px);line-height:1;color:#fff;font-variant-numeric:tabular-nums;filter:drop-shadow(0 0 12px rgba(145,136,255,.75)) drop-shadow(0 0 34px rgba(99,85,255,.5))}
+.eco-c-l{margin:10px 0 0;display:flex;align-items:center;justify-content:center;gap:.42em;font-size:clamp(14px,1.35vw,20px);font-weight:500;color:rgba(244,242,238,.86)}
+.eco-c-l img{height:1.02em;width:auto;display:block;filter:brightness(0) invert(1);position:relative;top:-.02em}
+@media (max-width:760px){.eco-c-n{font-size:clamp(38px,12vw,56px)}.eco-c-l{font-size:13px;margin-top:6px}}

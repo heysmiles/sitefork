@@ -278,4 +278,9 @@
     var other='Everything you need to build online, <em>all in one place</em>',isB=false;
     b.addEventListener('click',function(){var cur=tx.innerHTML;tx.innerHTML=other;other=cur;isB=!isB;
       marks[0].classList.toggle('on',!isB);marks[1].classList.toggle('on',isB);h2.setAttribute('aria-label',tx.textContent.replace(/\s+/g,' ').trim())})})();
+
+  /* A / B / C versions of the photo-ring scene, for comparing */
+  (function(){var box=document.getElementById('eco-abc'),eco=document.getElementById('eco');if(!box||!eco)return;var bs=box.querySelectorAll('button');
+    function set(v){eco.setAttribute('data-v',v);[].forEach.call(bs,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===v)})}
+    [].forEach.call(bs,function(b){b.addEventListener('click',function(){set(b.getAttribute('data-v'))})});set('a')})();
 })();
