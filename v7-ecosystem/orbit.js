@@ -391,8 +391,9 @@
     if(!open&&!still)rot-=dt*.00042*Hn*.75/(MAG*Rr*kn);            /* the front ones pass at about four tenths of a portrait a second */
     function proj(a){var c=Math.cos(a),Z=Rr*c,k=D/(D-Z),m=swell(a);return [cx+Rr*Math.sin(a)*k,cy+Z*sn*k,hh*k*m,k*m/(kn*MAG)]}
     for(var i=0;i<n;i++){var v=rot+i*step,a=angleAt(v),z=Math.cos(a);
-      /* the strip arrives from the world's right side, across the front, and on round the back */
-      var f=(((1.5708-a)%6.2832)+6.2832)%6.2832/6.2832;
+      /* the strip arrives from the world's right side and spreads both ways at once, across the front and round the
+         back, to meet at the left; it leaves the same way. f is how far round from the right side this portrait is. */
+      var f=Math.abs((((a-1.5708)%6.2832)+9.4248)%6.2832-3.1416)/3.1416;
       list.push({i:i,v:v,a:a,z:z,k:ORDER[i],al:cl((rv*1.14-f)/.12)*cl((f+.12-gone*1.14)/.12)})}
     list.sort(function(u,v){return u.z-v.z});                     /* far ones first */
     rg.imageSmoothingEnabled=true;rg.imageSmoothingQuality='high';

@@ -1343,3 +1343,14 @@ body::after{display:none}
   .eco-side dd{font-size:clamp(22px,7vw,32px)}
   .eco-side dt{font-size:11px}
 }
+/* Dec 21 (Charlie), later still: the two side numbers carry more weight, bigger with a purple glow behind them */
+.eco-side{gap:10px;isolation:isolate}
+.eco-side::before{content:"";position:absolute;z-index:-1;left:50%;top:42%;width:170%;height:190%;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(99,85,255,.5),rgba(99,85,255,.2) 45%,rgba(99,85,255,0) 100%);filter:blur(6px)}
+.eco-side dd{font-size:clamp(46px,min(5.8vw,10.5vh),100px);color:#fff;text-shadow:0 0 22px rgba(145,136,255,.75),0 0 60px rgba(99,85,255,.6)}
+.eco-side dt{font-size:clamp(13px,1.15vw,17px);color:rgba(244,242,238,.86);font-weight:500;max-width:18ch}
+@media (max-width:760px){
+  .eco-side dd{font-size:clamp(26px,8.4vw,38px)}
+  .eco-side dt{font-size:11.5px}
+  .eco-side::before{width:140%;height:170%}
+}
