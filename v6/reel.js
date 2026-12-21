@@ -10,7 +10,7 @@
   var row=document.querySelector('.pw-row');if(!row)return;
   var PEOPLE={
     '1':{name:'Joel Roache',ig:'@joelroac',followers:'360K+',about:'Founder of the Creative Minds Creator retreats'},
-    '2':{name:'Maggie Sellers',ig:'@maggiesellersreum',followers:'',about:'Co‑founder of Hot Smart Rich'},
+    '2':{name:'Maggie Sellers',ig:'@maggiesellersreum',followers:'100K+',about:'Co‑founder of Hot Smart Rich'},
     '5':{name:'Steven Bartlett',ig:'@steven',followers:'5.2M+',about:'Founder of The Diary of a CEO'},
     '6':{name:'Abigail Peugh',ig:'@abigailpeugh',followers:'100K+',about:'Over $1M made on Stan Store'}
   };
@@ -22,12 +22,12 @@
   [].forEach.call(row.querySelectorAll('.ph'),function(ph){
     var img=ph.querySelector('img');if(!img)return;
     var key=(img.getAttribute('src').match(/photos\/(\d+)/)||[])[1],who=PEOPLE[key]||{name:img.alt||''};
-    /* top: name and Instagram handle; bottom: the one-liner and the follower count */
+    /* top: name, Instagram handle, follower count; bottom: the one-liner */
     var info=el('div','pi'),top=el('div','pi-top'),bot=el('div','pi-bot');
     top.appendChild(el('b',null,who.name));
     if(who.ig)top.appendChild(el('span','pi-ig',who.ig));
     bot.appendChild(el('p',null,who.about||PLACEHOLDER));
-    if(who.followers){var f=el('span','pi-f');f.innerHTML=IG;f.appendChild(document.createTextNode(who.followers+' Followers'));bot.appendChild(f)}
+    if(who.followers){var f=el('span','pi-f');f.innerHTML=IG;f.appendChild(document.createTextNode(who.followers+' Followers'));top.appendChild(f)}
     info.appendChild(top);info.appendChild(bot);ph.appendChild(info);
     /* the copies that keep the loop seamless stay hidden from screen readers; the five originals are buttons */
     if(ph.getAttribute('aria-hidden')!=='true'){ph.tabIndex=0;ph.setAttribute('role','button');ph.setAttribute('aria-pressed','false');ph.setAttribute('aria-label',who.name+': about')}
