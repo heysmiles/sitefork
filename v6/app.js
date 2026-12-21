@@ -48,12 +48,13 @@
 
   /* ---- Numbers count to their value when they arrive ---- */
   var counters=!motion?[]:$$('.stat dd,.count').map(function(el){
-    if(el.hasAttribute('data-nocount'))return null; /* e.g. 1B+: a 0-to-1 count reads as a glitch */
+    /* 1B+ counts up through millions (0M+ … 999M+) and lands on its own text, since a 0-to-1 count reads as a glitch */
+    if(el.hasAttribute('data-millions')){var b={el:el,pre:'',post:'M+',to:1000,from:0,comma:false,end:el.textContent.trim()};paint(b,0);return b}
     var m=el.textContent.trim().match(/^(\D*)([\d,]+)(.*)$/);if(!m)return null;
     var to=parseInt(m[2].replace(/,/g,''),10),c={el:el,pre:m[1],post:m[3],to:to,from:to===0?18:0,comma:m[2].indexOf(',')>-1};
     paint(c,c.from);return c;
   }).filter(Boolean);
-  function paint(c,v){v=Math.round(v);c.el.textContent=c.pre+(c.comma?v.toLocaleString('en-US'):v)+c.post}
+  function paint(c,v){v=Math.round(v);if(c.end&&v>=c.to){c.el.textContent=c.end;return}c.el.textContent=c.pre+(c.comma?v.toLocaleString('en-US'):v)+c.post}
   function count(c){var t0=performance.now();
     requestAnimationFrame(function f(now){var p=cl((now-t0)/1100);paint(c,c.from+(c.to-c.from)*outExpo(p));if(p<1)requestAnimationFrame(f)})}
 
