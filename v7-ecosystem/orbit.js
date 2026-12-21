@@ -267,16 +267,16 @@
      Check each with the person before this goes anywhere public. Add a person here and the ring uses them. */
   /* The order below is the order they pass you in. It alternates men and women. */
   var PEOPLE=[
-    {src:'photos/1.jpg',name:'Joel Roache',ig:'@joelroac',followers:'360K+',about:'Founder of the Creative Minds Creator retreats'},
-    {src:'photos/2.jpg?v=1797042989',name:'Maggie Sellers',ig:'@maggiesellersreum',followers:'100K+',about:'Co\u2011founder of Hot Smart Rich'},
-    {src:'photos/5.jpg',name:'Steven Bartlett',ig:'@steven',followers:'5.2M+',about:'Founder of The Diary of a CEO'},
-    {src:'photos/6.jpg',name:'Abigail Peugh',ig:'@abigailpeugh',followers:'100K+',about:'Over $1M made on Stan Store'},
-    {src:'photos/7.jpg',name:'Simon Squibb',ig:'@simonsquibb',followers:'7.2M+',about:'Founder of HelpBnk'},
-    {src:'photos/8.jpg?v=2',name:'Arlan Hamilton',about:'Founder of Backstage Capital'},     /* Instagram handle and count not confirmed: left off */
-    {src:'photos/9.jpg',name:'Chris Do',ig:'@thechrisdo',followers:'1M+',about:'Founder of The Futur'},
-    {src:'photos/11.jpg',name:'Millie Adrian',ig:'@itsmodernmillie',followers:'340K+',about:'Creator of Modern Millie'},
-    {src:'photos/10.jpg?v=2',name:'Sahil Bloom',ig:'@sahilbloom',followers:'1M+',about:'Author of The 5 Types of Wealth'},
-    {src:'photos/12.jpg?v=2',name:'Nadya Okamoto',ig:'@nadyaokamoto',about:'Co\u2011founder of August'}     /* Instagram count not confirmed: left off */
+    {src:'photos/1.jpg?v=3',name:'Joel Roache',ig:'@joelroac',followers:'360K+',about:'Founder of the Creative Minds Creator retreats'},
+    {src:'photos/2.jpg?v=3',name:'Maggie Sellers',ig:'@maggiesellersreum',followers:'100K+',about:'Co\u2011founder of Hot Smart Rich'},
+    {src:'photos/5.jpg?v=3',name:'Steven Bartlett',ig:'@steven',followers:'5.2M+',about:'Founder of The Diary of a CEO'},
+    {src:'photos/6.jpg?v=3',name:'Abigail Peugh',ig:'@abigailpeugh',followers:'100K+',about:'Over $1M made on Stan Store'},
+    {src:'photos/7.jpg?v=3',name:'Simon Squibb',ig:'@simonsquibb',followers:'7.2M+',about:'Founder of HelpBnk'},
+    {src:'photos/8.jpg?v=3',name:'Arlan Hamilton',about:'Founder of Backstage Capital'},     /* Instagram handle and count not confirmed: left off */
+    {src:'photos/9.jpg?v=3',name:'Chris Do',ig:'@thechrisdo',followers:'1M+',about:'Founder of The Futur'},
+    {src:'photos/11.jpg?v=3',name:'Millie Adrian',ig:'@itsmodernmillie',followers:'340K+',about:'Creator of Modern Millie'},
+    {src:'photos/10.jpg?v=3',name:'Sahil Bloom',ig:'@sahilbloom',followers:'1M+',about:'Author of The 5 Types of Wealth'},
+    {src:'photos/12.jpg?v=3',name:'Nadya Okamoto',ig:'@nadyaokamoto',about:'Co\u2011founder of August'}     /* Instagram count not confirmed: left off */
   ];
   /* The ring is one film strip of portraits, shoulder to shoulder, going right round the world like a planet's
      ring. It is drawn on the 2D canvas with real perspective: the camera sits close and a little above, so each
