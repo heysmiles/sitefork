@@ -164,7 +164,7 @@
      customer moments (or a live feed) before this page goes anywhere public. */
   var WINS=[
     [6.5,3.4,"Amara\u2019s post just hit 50K likes"],
-    [35.7,139.7,"Kenji just sold a digital product for $299"],
+    [35.7,139.7,"Leo just sold a digital product for $299"],
     [-23.5,-46.6,"Thiago just booked 3 coaching calls"],
     [51.5,-.1,"Imogen just passed 10K followers"],
     [40.7,-74,"Dev just made his first $1,000"],
@@ -172,16 +172,16 @@
     [19.4,-99.1,"Ximena just sold out her workshop"],
     [43.7,-79.4,"Priya\u2019s reel just hit 1M views"],
     [-33.9,151.2,"Callum just sold 40 presets today"],
-    [19.1,72.9,"Aarav just gained 212 subscribers"],
-    [-1.3,36.8,"Wanjiru just sold an ebook for $19"],
+    [19.1,72.9,"Sam just gained 212 subscribers"],
+    [-1.3,36.8,"Grace just sold an ebook for $19"],
     [52.5,13.4,"Jonas just made $640 this morning"],
-    [48.9,2.35,"\u00c9lodie just booked a brand deal"],
-    [37.6,127,"Ji-woo\u2019s post just hit 80K likes"],
+    [48.9,2.35,"Chloe just booked a brand deal"],
+    [37.6,127,"Hana\u2019s post just hit 80K likes"],
     [14.6,121,"Bea just sold a template for $49"],
     [25.2,55.3,"Layla just opened her store"],
     [-33.9,18.4,"Sipho just earned $2,300 this week"],
     [-34.6,-58.4,"Mateo just sold a membership"],
-    [-6.2,106.8,"Putri just hit 5K email subscribers"],
+    [-6.2,106.8,"Maya just hit 5K email subscribers"],
     [59.3,18.1,"Astrid just sold 12 seats to her class"]
   ].map(function(w){var la=w[0]*Math.PI/180,lo=w[1]*Math.PI/180;
     return {v:[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)],text:w[2]}});
