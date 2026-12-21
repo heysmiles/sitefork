@@ -1119,3 +1119,13 @@ html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:
   .proofwall{position:relative;z-index:2;margin-top:-64vh;background:transparent}
   #store.journey{margin-top:0}
 }
+
+/* Dec 20 (Charlie): living grain over the whole site, so the black reads as a surface rather than a flat
+   fill. One fixed layer of fine grey noise in "screen" blend: it lifts only the darks, leaves white,
+   bone and the phone screens as they are, and steps to a new position a few times a second.
+   --sitegrain sets the strength; it holds still for reduced motion. */
+:root{--sitegrain:.075}
+body::after{content:"";position:fixed;inset:-120px;z-index:100;pointer-events:none;opacity:var(--sitegrain);mix-blend-mode:screen;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/240px 240px}
+html.pm body::after{animation:sitegrain .9s steps(1) infinite}
+@keyframes sitegrain{0%{translate:0 0}17%{translate:-61px 37px}33%{translate:43px -79px}50%{translate:-97px -23px}67%{translate:71px 89px}83%{translate:-29px 103px}}
