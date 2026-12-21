@@ -38,7 +38,7 @@
     W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(2,devicePixelRatio||1);
     fit=Math.max(W/1920,H/1080);apex0=H/2+(STAGE.apex-540)*fit;R0=STAGE.r*fit;
     Rend=Math.max(52,Math.min(150,Math.min(W*.138,H*.14)));
-    ICON=ORBITS[0].el.querySelector('img').offsetWidth||58;
+    ICON=ORBITS[0].el.querySelector('img').offsetWidth||58;headBottom=head.offsetTop+head.offsetHeight;
     cyEnd=H*(W<H?.57:.64);orbitK=Math.min(1,(W/2-72)/(3.2*Rend));   /* the wider orbit, with its label, stays on screen */
     [glc,rc].forEach(function(c){var w=Math.round(W*dpr),h=Math.round(H*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}});
     /* the globe canvas lives in the 1920x1080 stage, sized so that it lands exactly on the viewport */
@@ -143,7 +143,7 @@
     gl.uniform3f(U.uC,X,Y,Rp);
     /* it rolls toward you while it shrinks (one and a bit turns), then settles into a slow spin */
     var roll=(-1.02+u*7.42),spin=.72+(still?0:t*.00011);
-    gl.uniformMatrix3fv(U.uM,false,rotation(spin,roll,-.32*u));
+    Mcur=rotation(spin,roll,-.32*u);gl.uniformMatrix3fv(U.uM,false,Mcur);
     gl.uniform1f(U.uSpark,sm((R-420)/1500));
     gl.uniform1f(U.uSmall,sm(1-(R-Rend)/(Rend*5)));
     gl.uniform1f(U.uT,still?0:t/1000);gl.uniform1f(U.uDpr,dpr);
@@ -155,6 +155,73 @@
     g.addColorStop(0,'#8f86ff');g.addColorStop(.45,'#4a3ed0');g.addColorStop(1,'#120d3a');
     rg.fillStyle=g;rg.beginPath();rg.arc(cx,cy,R,0,6.2832);rg.fill();
     rg.strokeStyle='rgba(190,184,255,.7)';rg.lineWidth=1.5;rg.stroke();
+  }
+
+  /* ---------- wins around the world ----------
+     Once the marble has settled, a small dot pings somewhere on the side of the planet facing you, a thin
+     line rises from it, and a line of text appears above the orbits for a few seconds.
+     PLACEHOLDER COPY: these people and numbers are invented examples. Replace them with real, cleared
+     customer moments (or a live feed) before this page goes anywhere public. */
+  var WINS=[
+    [6.5,3.4,"Amara\u2019s post just hit 50K likes"],
+    [35.7,139.7,"Kenji just sold a digital product for $299"],
+    [-23.5,-46.6,"Thiago just booked 3 coaching calls"],
+    [51.5,-.1,"Imogen just passed 10K followers"],
+    [40.7,-74,"Dev just made his first $1,000"],
+    [34,-118.2,"Marisol just launched her course"],
+    [19.4,-99.1,"Ximena just sold out her workshop"],
+    [43.7,-79.4,"Priya\u2019s reel just hit 1M views"],
+    [-33.9,151.2,"Callum just sold 40 presets today"],
+    [19.1,72.9,"Aarav just gained 212 subscribers"],
+    [-1.3,36.8,"Wanjiru just sold an ebook for $19"],
+    [52.5,13.4,"Jonas just made $640 this morning"],
+    [48.9,2.35,"\u00c9lodie just booked a brand deal"],
+    [37.6,127,"Ji-woo\u2019s post just hit 80K likes"],
+    [14.6,121,"Bea just sold a template for $49"],
+    [25.2,55.3,"Layla just opened her store"],
+    [-33.9,18.4,"Sipho just earned $2,300 this week"],
+    [-34.6,-58.4,"Mateo just sold a membership"],
+    [-6.2,106.8,"Putri just hit 5K email subscribers"],
+    [59.3,18.1,"Astrid just sold 12 seats to her class"]
+  ].map(function(w){var la=w[0]*Math.PI/180,lo=w[1]*Math.PI/180;
+    return {v:[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)],text:w[2]}});
+  var Mcur=null,pings=[],recent=[],nextPing=0,LIFE=4800,headBottom=0;
+  var tags=[0,1].map(function(){var e=d.createElement('div');e.className='ping';e.setAttribute('aria-hidden','true');eco.appendChild(e);return {el:e,busy:false}});
+  function onGlobe(v){   /* map direction -> where it is on the planet as you see it: x right, y up, z toward you */
+    var m=Mcur;return [m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+  }
+  function drawPings(cx,cy,R,p,t){
+    if(!Mcur||still)return;
+    var settled=p>.72;
+    if(settled&&t>nextPing&&pings.length<2){
+      var free=tags.filter(function(g){return !g.busy})[0];
+      var pool=WINS.filter(function(w){return recent.indexOf(w)<0&&onGlobe(w.v)[2]>.5});
+      if(free&&pool.length){var w=pool[Math.floor(Math.random()*pool.length)];
+        free.busy=true;free.el.textContent=w.text;pings.push({w:w,t0:t,tag:free,row:tags.indexOf(free)});
+        recent.push(w);if(recent.length>3)recent.shift();   /* no repeat within the last three */
+        nextPing=t+1900+Math.random()*2300}
+      else nextPing=t+500;
+    }
+    for(var i=pings.length-1;i>=0;i--){
+      var g=pings[i],k=(t-g.t0)/LIFE,n=onGlobe(g.w.v);
+      if(k>=1||!settled&&k<.8){g.t0=Math.min(g.t0,t-LIFE*.86);k=(t-g.t0)/LIFE}      /* leaving the scene: wrap up quickly */
+      if(k>=1){g.tag.busy=false;g.tag.el.style.opacity=0;pings.splice(i,1);continue}
+      var facing=cl((n[2]-.08)/.25),life=sm(k/.1)*(1-sm((k-.84)/.16))*facing;
+      var x=cx+n[0]*R,y=cy-n[1]*R,ly=headBottom+22+g.row*30,half=g.tag.el.offsetWidth/2+10,lx=Math.max(half,Math.min(W-half,x));
+      /* the dot and its radar ripple */
+      for(var r=0;r<2;r++){var q=((t-g.t0)/1500+r*.5)%1;
+        rg.strokeStyle='rgba(222,218,255,'+(life*.75*(1-q)*(1-q)).toFixed(3)+')';rg.lineWidth=1;
+        rg.beginPath();rg.ellipse(x,y,(2.5+15*q),(2.5+15*q)*(.45+.55*n[2]),0,0,6.2832);rg.stroke()}
+      rg.fillStyle='rgba(255,255,255,'+life.toFixed(3)+')';rg.beginPath();rg.arc(x,y,2.2,0,6.2832);rg.fill();
+      /* the line rises from the dot and thins out toward the text */
+      var rise=sm((k-.05)/.16),ty=ly+13,ex=x+(lx-x)*rise,ey=y+(ty-y)*rise;
+      if(rise>0&&ey<y){var gr=rg.createLinearGradient(x,y,ex,ey);
+        gr.addColorStop(0,'rgba(222,218,255,'+(life*.85).toFixed(3)+')');gr.addColorStop(1,'rgba(222,218,255,'+(life*.12).toFixed(3)+')');
+        rg.strokeStyle=gr;rg.lineWidth=1;rg.beginPath();rg.moveTo(x,y);rg.lineTo(ex,ey);rg.stroke()}
+      var show=sm((k-.16)/.1)*(1-sm((k-.8)/.16))*facing;
+      g.tag.el.style.opacity=show.toFixed(3);
+      g.tag.el.style.transform='translate3d('+lx.toFixed(1)+'px,'+(ly+(1-show)*8).toFixed(1)+'px,0) translate(-50%,-50%) scale('+(.92+.08*show).toFixed(3)+')';
+    }
   }
 
   /* ---------- the orbits ---------- */
@@ -258,6 +325,7 @@
       if(!front&&Math.hypot(pt[0],pt[1])<R+260)m='radial-gradient(circle at '+(BOX[0]-pt[0]/sc).toFixed(1)+'px '+(BOX[1]-pt[1]/sc).toFixed(1)+'px,transparent '+(R/sc).toFixed(1)+'px,#000 '+(R/sc+1).toFixed(1)+'px)';
       if(o.m!==m){o.m=m;o.el.style.webkitMaskImage=o.el.style.maskImage=m}
     });
+    drawPings(cx,cy,R,p,t);
     /* no orbit line is drawn across a product's icon, whichever side of the planet it is on */
     rg.globalCompositeOperation='destination-out';
     spots.forEach(function(c){rg.beginPath();rg.arc(c[0],c[1],c[2],0,6.2832);rg.fill()});
