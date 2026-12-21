@@ -1198,3 +1198,9 @@ html.pm .pw-row.held{animation-play-state:paused}
 .pw-row .ph:focus-visible{box-shadow:inset 0 0 0 3px var(--purple)}
 @media (hover:hover){.pw-row .ph.on:hover img{transform:scale(1.05)}}
 @media (max-width:640px){.pi b{font-size:26px}.pi p{font-size:13px}}
+
+/* Dec 20 (Charlie): portrait overlay text centred; the name in the body face, first and last name as written. */
+.pi{align-items:center;text-align:center}
+.pi b{font-family:var(--font-body);font-weight:600;font-stretch:normal;text-transform:none;letter-spacing:-.02em;font-size:clamp(24px,2.1vw,34px);line-height:1.05}
+.pi p{max-width:20em}
+@media (max-width:640px){.pi b{font-size:22px}}

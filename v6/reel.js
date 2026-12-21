@@ -3,16 +3,15 @@
    let the reel run on; tap another portrait to switch. The overlay is built here, so the HTML keeps its plain
    list of photos.
 
-   PEOPLE is keyed by the photo file: a name, and an about line for the bottom. Until an about line is filled
-   in, the overlay shows PLACEHOLDER copy; clear each person's details before this goes anywhere public. */
+   PEOPLE is keyed by the photo file: a name, and a one-line about for the bottom, written from public sources
+   (Dec 2026). Check each line with the person before this goes anywhere public. */
 (function(){
   var row=document.querySelector('.pw-row');if(!row)return;
   var PEOPLE={
-    '1':{name:'Joel Roache',about:''},
-    '2':{name:'Maggie Sellers',about:''},
-    '4':{name:'Michael Smoak',about:''},
-    '5':{name:'Steven Bartlett',about:''},
-    '6':{name:'Abigail Peugh',about:''}
+    '1':{name:'Joel Roache',about:'Engineer turned filmmaker, and founder of the Creative Minds creator retreats'},
+    '2':{name:'Maggie Sellers',about:'Co‑founder of Hot Smart Rich, and an angel investor'},
+    '5':{name:'Steven Bartlett',about:'Host of The Diary of a CEO, and co‑owner of Stan'},
+    '6':{name:'Abigail Peugh',about:'Grew a $35 offer into a seven‑figure digital product business'}
   };
   var PLACEHOLDER='A line or two on who they are and what they make. Placeholder until their details are cleared.';
   var open=null;
