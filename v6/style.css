@@ -1176,6 +1176,17 @@ html.pm .pw-row.held{animation-play-state:paused}
 .eyebrow.ic img{width:28px;height:28px;flex:none;display:block}
 
 /* Dec 20 (Charlie): portraits back to their earlier size; the flip still works the same. Stanley's
-   label uses the whole mascot, so it sits a size up from the coin to stay legible. */
+   label uses his round avatar from the message thread, the same size as the Stan coin. */
 .pw-row .ph{width:clamp(200px,22vw,360px)}
-.eyebrow.ic img[src^="stanley-robot"]{width:44px;height:44px;margin:-8px -2px -8px -6px}
+.eyebrow.ic img{border-radius:50%;object-fit:cover}
+
+/* Dec 20 (Charlie): the header's Start free stays white at rest; on hover it turns into the same purple
+   glass as every other button, with no purple sheet sliding up. */
+.nav .btn.start::before{display:none}
+.nav .btn.start{background-color:var(--bone);background-image:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 42%,rgba(255,255,255,.14));
+  -webkit-backdrop-filter:blur(3px) saturate(1.1);backdrop-filter:blur(3px) saturate(1.1);
+  transition:background-color .6s cubic-bezier(.22,1,.36,1),color .5s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1),scale .25s var(--e-out)}
+@media (hover:hover){.nav .btn.start:hover{background-color:rgba(99,85,255,.22);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -1px 1px rgba(255,255,255,.67),inset 1px 0 .5px rgba(255,255,255,.67),inset -1px 0 .5px rgba(0,0,0,.13),
+    inset 0 9px 12px -8px rgba(0,0,0,.44),inset 0 -9px 9px -7px rgba(255,255,255,.72),inset 5px 0 8px -7px rgba(0,0,0,.42),inset -5px 0 8px -7px rgba(0,0,0,.3),
+    0 1px 1px rgba(0,0,0,.16),0 4px 5px -3px rgba(0,0,0,.22),0 12px 20px -10px rgba(0,0,0,.21)}}
