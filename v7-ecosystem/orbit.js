@@ -285,16 +285,16 @@
      portrait swells as it swings toward you, then shrinks and dims as it goes round the back, where the planet
      hides it. Tap a portrait near the front and the ring holds while that person's card shows. */
   var sideL=d.getElementById('eco-sl'),sideR=d.getElementById('eco-sr');
-  /* THE TWO TICKERS. Each number is an odometer: every second or two it jumps up by a few thousand and the digits
-     that change roll round to their new value, the lower ones spinning furthest.
+  /* THE TWO TICKERS. Each number is an odometer: every two or three seconds it jumps up by a few thousand: the
+     digits that change roll round together, land together, and the number then sits still until the next roll.
      What it shows is NOT a live figure. On load each starts from an estimate (a stated total on a fixed date plus a
      steady yearly rate), and from then on the jumps are for show: they are far bigger than the real pace, so the
      number is only meaningful to the nearest million or so. Replace with real data before this goes public.
        Earned on Stan: $825,000,000 on 21 Dec 2026, $300M a year. Jumps of $1,000 to $4,800.
        Impressions with Stanley: 1,223,000,000 on 21 Dec 2026 (placeholder), about 1.1B a year. Jumps of 12,000 to 90,000. */
   var TICK0=Date.UTC(2026,11,21,20,0,0),YEAR=31557600000,tickOn=false;
-  var TICKS=[{el:d.getElementById('tick-gmv'),base:825e6,perYear:300e6,pre:'$',lo:1000,hi:4800,wait:[1400,3200]},
-             {el:d.getElementById('tick-imp'),base:1223e6,perYear:1.1e9,pre:'',lo:12000,hi:90000,wait:[1000,2400]}];
+  var TICKS=[{el:d.getElementById('tick-gmv'),base:825e6,perYear:300e6,pre:'$',lo:1000,hi:4800,wait:[2000,3400]},
+             {el:d.getElementById('tick-imp'),base:1223e6,perYear:1.1e9,pre:'',lo:12000,hi:90000,wait:[1800,3200]}];
   function fmt(n){return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   TICKS.forEach(function(g){
     if(!g.el)return;
@@ -313,7 +313,8 @@
     var ds=String(v);if(ds.length!==g.cols.length)return;            /* (a new digit would need a rebuild; not reachable in a session) */
     for(var i=0;i<ds.length;i++){var o=g.cols[i],n=+ds.charAt(i),from=o.at%10;if(n===from)continue;
       var fromRight=ds.length-1-i,to=n>from?n:n+10;o.at=to;
-      o.strip.style.transition='transform '+(520+fromRight*70+Math.random()*120).toFixed(0)+'ms cubic-bezier(.2,.75,.2,1) '+(fromRight*28).toFixed(0)+'ms';
+      /* every digit that changes rolls together and lands together: one clean roll, then stillness until the next */
+      o.strip.style.transition='transform 620ms cubic-bezier(.3,.7,.2,1)';
       o.strip.style.transform='translateY(-'+to+'em)'}
     g.v=v;
   }
