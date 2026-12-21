@@ -33,7 +33,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <link rel="stylesheet" href="fonts.css?v=1797206012">
 <link rel="stylesheet" href="phone.css?v=1797206012">
 <link rel="stylesheet" href="im.css?v=1797206012">
-<link rel="stylesheet" href="style.css?v=1797867000">
+<link rel="stylesheet" href="style.css?v=1797867700">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pm');setTimeout(function(){if(!window.__pmReady)document.documentElement.classList.remove('pm')},4000)}</script>
 </head>
 <body>
@@ -92,7 +92,8 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
   <div class="eco" id="eco">
     <!-- what travels the rings (Digital Products, Courses, AI tools and the rest) is built by orbit.js -->
     <canvas id="eco-rings" aria-hidden="true"></canvas>
-    <h2 class="eco-head" id="eco-h">Stan is the ecosystem for <em>creators</em> and <em>entrepreneurs</em> to build a business online</h2>
+    <!-- Two versions of this line, for comparing: the small A/B button after it switches between them (app.js). -->
+    <h2 class="eco-head" id="eco-h"><span class="eh-t">Stan is the ecosystem for <em>creators</em> and <em>entrepreneurs</em> to build a business online</span><button type="button" class="eh-ab" id="eco-ab" aria-label="Switch between the two versions of this headline" title="Switch headline copy"><i class="on">A</i><i>B</i></button></h2>
     <!-- The proof: after the ecosystem the world grows again, the three numbers take the top and the people circle the world. -->
     <div class="eco-stats" id="eco-num"><h2 class="eco-join">Join <em>100,000+</em> entrepreneurs<br>building their dream</h2></div>
     <!-- the two other numbers sit either side of the world (orbit.js places them; on a phone they sit in a row under the line above) -->
@@ -249,6 +250,6 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <script src="hero.js?v=1797613900"></script>
 <script src="stanley.js?v=1797206012"></script>
 <script src="orbit.js?v=1797867600"></script>
-<script src="app.js?v=1797867000"></script>
+<script src="app.js?v=1797867700"></script>
 </body>
 </html>

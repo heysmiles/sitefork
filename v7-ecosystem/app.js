@@ -271,4 +271,10 @@
   p.addEventListener('mouseleave',function(){p.classList.remove('shut')});
   document.addEventListener('click',function(e){if(!p.contains(e.target))set(false)});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('open')){set(false);btn.focus()}});
+
+  /* A/B switch after the ecosystem headline: swaps the line between its two versions, for comparing */
+  (function(){var b=document.getElementById('eco-ab'),h2=document.getElementById('eco-h');if(!b||!h2)return;var tx=h2.querySelector('.eh-t'),marks=b.querySelectorAll('i');
+    var other='Everything you need to build online, <em>all in one place</em>',isB=false;
+    b.addEventListener('click',function(){var cur=tx.innerHTML;tx.innerHTML=other;other=cur;isB=!isB;
+      marks[0].classList.toggle('on',!isB);marks[1].classList.toggle('on',isB);h2.setAttribute('aria-label',tx.textContent.replace(/\s+/g,' ').trim())})})();
 })();
