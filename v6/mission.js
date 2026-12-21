@@ -1,8 +1,8 @@
 /* Our Mission page.
    1. Header: the bar turns into the pill once you scroll; the phone menu and the Products menu work as on the homepage.
-   2. The letter lights up as you read: every word starts faint and turns solid as it passes the reading line
-      (a little above the middle of the screen). Its place along the line counts too, so the light sweeps
-      left to right through each line instead of a whole line switching on at once.
+   2. The letter lights up as you read. Only the first line is lit when the page opens; after that the light
+      runs through the letter in step with the scroll, reaching the last word as you reach the bottom.
+      A word's place along its line counts too, so the light sweeps left to right through each line.
    3. The signatures draw in, left to right, once the sign-off is on screen. */
 (function(){
   var d=document,root=d.documentElement;
@@ -30,20 +30,24 @@
     parts.forEach(function(t){
       if(!t)return;
       if(/^\s+$/.test(t)){p.appendChild(d.createTextNode(t));return}
-      var s=d.createElement('span');s.className='w';s.textContent=t;p.appendChild(s);words.push({el:s,end:end,at:0});
+      var s=d.createElement('span');s.className='w';s.textContent=t;p.appendChild(s);words.push({el:s,end:end,first:p===paras[0],at:0});
     });
   });
-  var lineH=40;
+  var lineH=40,from=0,to=1;
   function measure(){
     var col=d.querySelector('.ms-col'),cr=col.getBoundingClientRect(),cx=cr.left,cw=cr.width||1,sy=scrollY;
     words.forEach(function(w){var r=w.el.getBoundingClientRect();w.at=r.top+sy+r.height/2+((r.left-cx)/cw)*r.height*1.4;});
     var p=paras[0];if(p)lineH=parseFloat(getComputedStyle(p).lineHeight)||40;
+    /* the light starts just past the first line and ends just past the last word */
+    var firsts=words.filter(function(w){return w.first});
+    var next=words[firsts.length];from=next?next.at-lineH*1.6*.55:0;   /* the band's leading edge sits just short of line 2 */
+    to=words.length?words[words.length-1].at+lineH*1.2:1;
   }
   var last=-1;
   function paint(){
-    var line=scrollY+innerHeight*.62,band=lineH*1.6;   /* words this far before the line are fully lit; a band fades in */
+    var max=Math.max(1,root.scrollHeight-innerHeight),line=from+(to-from)*cl(scrollY/max),band=lineH*1.6;
     for(var i=0;i<words.length;i++){
-      var w=words[i],t=still?1:cl((line-w.at)/band+.5),a=(w.end?.16:.13)+(1-(w.end?.16:.13))*t;
+      var w=words[i],t=(still||w.first)?1:cl((line-w.at)/band+.5),a=(w.end?.16:.13)+(1-(w.end?.16:.13))*t;
       if(w.k!==Math.round(a*100)){w.k=Math.round(a*100);w.el.style.color=w.end?'rgba(99,85,255,'+a.toFixed(2)+')':'rgba(11,11,11,'+a.toFixed(2)+')'}
     }
   }
