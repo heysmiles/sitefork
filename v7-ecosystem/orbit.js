@@ -265,6 +265,7 @@
   /* ---------- the proof: portraits circling the world ---------- */
   /* name, Instagram handle, follower count (rounded down, public trackers, Dec 2026) and a one-liner.
      Check each with the person before this goes anywhere public. Add a person here and the ring uses them. */
+  /* The order below is the order they pass you in. It alternates men and women. */
   var PEOPLE=[
     {src:'photos/1.jpg',name:'Joel Roache',ig:'@joelroac',followers:'360K+',about:'Founder of the Creative Minds Creator retreats'},
     {src:'photos/2.jpg?v=1797042989',name:'Maggie Sellers',ig:'@maggiesellersreum',followers:'100K+',about:'Co\u2011founder of Hot Smart Rich'},
@@ -273,7 +274,9 @@
     {src:'photos/7.jpg',name:'Simon Squibb',ig:'@simonsquibb',followers:'7.2M+',about:'Founder of HelpBnk'},
     {src:'photos/8.jpg',name:'Arlan Hamilton',about:'Founder of Backstage Capital'},     /* Instagram handle and count not confirmed: left off */
     {src:'photos/9.jpg',name:'Chris Do',ig:'@thechrisdo',followers:'1M+',about:'Founder of The Futur'},
-    {src:'photos/10.jpg',name:'Sahil Bloom',ig:'@sahilbloom',followers:'1M+',about:'Author of The 5 Types of Wealth'}
+    {src:'photos/11.jpg',name:'Millie Adrian',ig:'@itsmodernmillie',followers:'340K+',about:'Creator of Modern Millie'},
+    {src:'photos/10.jpg',name:'Sahil Bloom',ig:'@sahilbloom',followers:'1M+',about:'Author of The 5 Types of Wealth'},
+    {src:'photos/12.jpg',name:'Nadya Okamoto',ig:'@nadyaokamoto',about:'Co\u2011founder of August'}     /* Instagram count not confirmed: left off */
   ];
   /* The ring is one film strip of portraits, shoulder to shoulder, going right round the world like a planet's
      ring. It is drawn on the 2D canvas with real perspective: the camera sits close and a little above, so each
