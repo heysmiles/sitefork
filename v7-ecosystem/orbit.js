@@ -269,7 +269,7 @@
     if(show<=0)return;
     /* The whole ring fades in. It is drawn in short pieces so the near side can be brighter and a touch
        heavier than the far side, which is what makes it read as a hoop in space and not a flat ellipse. */
-    var N=168,i,pts=[];
+    var N=420,i,pts=[];                     /* fine enough that the tail below lies exactly on it */
     for(i=0;i<=N;i++)pts.push(orbitPoint(o,i/N*6.2832,a));
     function pass(frontOnly){
       for(i=0;i<N;i++){var p0=pts[i],p1=pts[i+1],z=(p0[2]+p1[2])/2;
@@ -283,6 +283,24 @@
     rg.save();rg.beginPath();rg.arc(cx,cy,R+.5,0,6.2832);rg.clip();pass(true);rg.restore();
     rg.restore();
   }
+  /* Each thing on a ring trails light along the ring itself: brightest where it leaves the badge, thinning out and
+     dissolving back into the dotted line a quarter of the way round. A soft wide stroke under a fine bright one
+     makes it glow; a pool of light where the badge sits ties the badge to the ring. */
+  function drawTail(o,cx,cy,R,a,th,show,near){
+    if(show<=0)return;
+    var T=64,len=1.45,i,x=cx+o.pt[0],y=cy+o.pt[1];
+    var g=rg.createRadialGradient(x,y,0,x,y,58);g.addColorStop(0,'rgba(140,128,255,'+(.42*show*(.6+.4*near)).toFixed(3)+')');g.addColorStop(1,'rgba(140,128,255,0)');
+    rg.fillStyle=g;rg.beginPath();rg.arc(x,y,58,0,6.2832);rg.fill();
+    rg.lineCap='round';
+    for(var pass=0;pass<2;pass++)for(i=0;i<T;i++){
+      var q0=orbitPoint(o,th-len*i/T,a),q1=orbitPoint(o,th-len*(i+1)/T,a),k=Math.pow(1-i/T,1.9),dn=(q0[2]+1)/2;
+      if(q0[2]<0&&Math.hypot(q0[0],q0[1])<R)continue;
+      rg.strokeStyle=pass?'rgba(236,233,255,'+(.95*show*k*(.55+.45*dn)).toFixed(3)+')':'rgba(132,118,255,'+(.3*show*k*(.5+.5*dn)).toFixed(3)+')';
+      rg.lineWidth=pass?(.9+1.5*k)*(.8+.3*dn):(3+7*k);
+      rg.beginPath();rg.moveTo(cx+q0[0],cy+q0[1]);rg.lineTo(cx+q1[0],cy+q1[1]);rg.stroke()}
+    rg.lineCap='butt';
+  }
+
   /* ---------- the proof: portraits circling the world ---------- */
   /* name, Instagram handle, follower count (rounded down, public trackers, Dec 2026) and a one-liner.
      Check each with the person before this goes anywhere public. Add a person here and the ring uses them. */
@@ -625,8 +643,9 @@
     SATS.forEach(function(g){
       var o=RINGS[g.ring],show=o.show,th=g.at/8*6.2832+.35+(still?0:t/TURN_MS*6.2832),pt=orbitPoint(o,th,o.A);
       var front=pt[2]>=0,near=(pt[2]+1)/2,sc=(.86+.2*near)*(.6+.4*show);   /* nearer is a little larger and brighter */
+      o.pt=pt;if(front||Math.hypot(pt[0],pt[1])>R)drawTail(o,cx,cy,R,o.A,th,show,near);
       g.el.style.filter='brightness('+(.8+.2*near).toFixed(3)+')';
-      if(show>0&&(front||Math.hypot(pt[0],pt[1])>R))spots.push([cx+pt[0],cy+pt[1],ICON/2*sc+4]);
+      if(show>0&&(front||Math.hypot(pt[0],pt[1])>R))spots.push([cx+pt[0],cy+pt[1],ICON/2*sc+.5]);
       g.el.style.opacity=show.toFixed(3);
       g.el.style.transform='translate3d('+(cx+pt[0]).toFixed(1)+'px,'+(cy+pt[1]).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
       g.el.classList.toggle('front',front);
