@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
 STAN.COM OUR MISSION (20 Dec 2026, Charlie). Opened from "Our Mission" in the header.
-A letter in white on a black page (changed from the cream page with the founders' photo, 21 Dec). Each word starts faint and turns solid as it passes the middle of the screen,
+A letter with two looks: a cream page with black type (the default) and a black page with white type; a switch in the header changes between them. Each word starts faint and turns solid as it passes the middle of the screen,
 sweeping along each line, and the founders' signatures draw in at the end (mission.js).
 Shares the homepage's header, tokens and fonts (style.css, fonts.css); its own look is the <style> below.
 
@@ -15,57 +15,86 @@ supplied (sig-john.png).
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Our Mission | Stan</title>
 <meta name="description" content="Stan's mission: we came from nothing, and built a new dream for people who bet on themselves.">
-<meta name="theme-color" content="#0B0B0B">
+<meta name="theme-color" content="#FFF7EA">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="fonts.css?v=1797206012">
 <link rel="stylesheet" href="style.css?v=1797848000">
+<script>
+/* Two looks for this page, for comparing: "light" (cream page, black type, the daytime photo; the default) and "dark"
+   (black page, white type, the sunset photo). The switch in the header changes it; ?theme=dark or ?theme=light in
+   the address sets it too. The choice is remembered on this device where the browser allows. */
+(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('ms-theme')}catch(e){}
+  document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();
+</script>
 <style>
-/* The page is black with white type, like the rest of the site, so the header keeps its usual look. */
-html,body{background:var(--ink);color:var(--bone)}
+/* colours for the two looks. --mw and --me are the word colours as r,g,b: mission.js fades words in with them. */
+html[data-theme="light"]{--mbg:#FFF7EA;--mtx:#0B0B0B;--mw:11,11,11;--me:99,85,255;--mmute:rgba(11,11,11,.56);--mline:rgba(11,11,11,.08);--mdim:.13;--mdime:.16}
+html[data-theme="dark"]{--mbg:#0B0B0B;--mtx:#F4F2EE;--mw:244,242,238;--me:124,111,255;--mmute:rgba(244,242,238,.6);--mline:rgba(244,242,238,.1);--mdim:.14;--mdime:.2}
+html,body{background:var(--mbg);color:var(--mtx);transition:background-color .5s var(--e-out),color .5s var(--e-out)}
 body::after{display:none}
 .nav .link[aria-current]::after{transform:scaleX(1)}
+/* on the light page the header is dark type on cream, as it was */
+html[data-theme="light"] .nav .bar{color:var(--ink)}
+html[data-theme="light"] .nav.pill .bar{background:rgba(255,247,234,.82);border-color:rgba(11,11,11,.08)}
+html[data-theme="light"] .nav .btn.start{background-color:var(--ink);color:#fff;background-image:none}
+html[data-theme="light"] .menu-btn{background:var(--ink);color:#fff}
 /* While you read, the header steps out of the way; it comes back at the top of the page. */
 .nav{transition:translate .6s var(--e-out),opacity .45s var(--e-out)}
 .nav.away{translate:0 -130%;opacity:0;pointer-events:none}
 .nav.away .bar{pointer-events:none}
+/* the White / Black switch, beside Log in */
+.ms-toggle{display:inline-flex;align-items:center;padding:3px;border-radius:999px;border:1px solid rgba(128,128,128,.4);margin-right:6px}
+.ms-toggle button{appearance:none;border:0;background:none;color:inherit;font:inherit;font-size:12.5px;font-weight:500;line-height:1;padding:7px 11px;border-radius:999px;cursor:pointer;opacity:.62;transition:opacity .25s,background-color .25s,color .25s}
+.ms-toggle button:hover{opacity:1}
+.ms-toggle button[aria-pressed="true"]{opacity:1}
+html[data-theme="light"] .ms-toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+html[data-theme="dark"] .ms-toggle button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
+@media (max-width:760px){.ms-toggle button{padding:7px 9px;font-size:12px}}
 
 .ms{padding:0 var(--pad) clamp(100px,14vh,160px)}
 .ms-col{max-width:1040px;margin:0 auto}
-/* The mission itself, centred above the manifesto: a purple label and the line in the site's headline face. */
-/* A photo runs full width under the header and fades down into the black page. The mission sits over its lower
-   part, always on exactly two lines: mission.js sizes the type so the longer line fills the column and never wraps. */
+/* A photo runs full width under the header and fades down into the page: the daytime one on the light page, the
+   sunset one on the dark page. The mission sits over its lower part, always on exactly two lines: mission.js sizes
+   the type so the longer line fills the column and never wraps. */
 .ms-photo{position:relative;height:clamp(440px,82vh,900px);overflow:hidden}
-.ms-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%;
+.ms-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%;opacity:0;transition:opacity .6s var(--e-out);
   -webkit-mask-image:linear-gradient(#000 0%,#000 38%,rgba(0,0,0,.55) 66%,rgba(0,0,0,.14) 86%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 38%,rgba(0,0,0,.55) 66%,rgba(0,0,0,.14) 86%,transparent 100%)}
-/* a little darkness at the very top too, so the header reads over the sky */
-.ms-photo::after{content:"";position:absolute;inset:0 0 auto 0;height:22%;background:linear-gradient(rgba(11,11,11,.55),rgba(11,11,11,0));pointer-events:none}
+.ms-photo img.day{object-position:50% 40%}
+html[data-theme="light"] .ms-photo img.day,html[data-theme="dark"] .ms-photo img.dusk{opacity:1}
+/* a little of the page colour at the very top, so the header reads over the sky */
+.ms-photo::after{content:"";position:absolute;inset:0 0 auto 0;height:22%;pointer-events:none}
+html[data-theme="dark"] .ms-photo::after{background:linear-gradient(rgba(11,11,11,.55),rgba(11,11,11,0))}
+html[data-theme="light"] .ms-photo::after{background:linear-gradient(rgba(255,247,234,.5),rgba(255,247,234,0))}
 .ms-top{position:relative;max-width:1100px;margin:clamp(-230px,-22vh,-120px) auto clamp(72px,12vh,140px);text-align:center}
-.ms-top h1{margin:0;font-size:clamp(22px,5.6vw,104px);line-height:.9;color:var(--bone);text-shadow:0 2px 26px rgba(0,0,0,.75),0 0 70px rgba(0,0,0,.55)}
+.ms-top h1{margin:0;font-size:clamp(22px,5.6vw,104px);line-height:.9;color:var(--mtx)}
+html[data-theme="dark"] .ms-top h1{text-shadow:0 2px 26px rgba(0,0,0,.75),0 0 70px rgba(0,0,0,.55)}
+html[data-theme="light"] .ms-top h1{text-shadow:0 0 .3em rgba(255,247,234,.95),0 0 .9em rgba(255,247,234,.85),0 0 1.6em rgba(255,247,234,.6)}
 .ms-top h1 .ln{display:block;white-space:nowrap}
 .ms-top h1 em{font-style:normal;color:var(--purple-brand)}
 .ms-kicker{margin:0 0 clamp(28px,5vh,52px);font-family:var(--font-body);font-weight:500;font-stretch:normal;text-transform:none;letter-spacing:-.01em;
   font-size:clamp(28px,2.6vw,42px);line-height:1.3;color:var(--purple-brand)}
 .ms-col p{margin:0 0 1.05em;font-size:clamp(23px,2.1vw,34px);line-height:1.5;letter-spacing:-.012em}
-.ms-col .w{color:rgba(244,242,238,.14);transition:color .25s linear}
+.ms-col .w{color:rgba(var(--mw),var(--mdim));transition:color .25s linear}
 .ms-col p.ms-end{margin-top:1.6em;font-family:var(--font-display);font-weight:850;font-stretch:62%;text-transform:uppercase;
   font-size:clamp(40px,5vw,72px);line-height:.9;letter-spacing:0}
-.ms-col p.ms-end .w{color:rgba(124,111,255,.2)}
+.ms-col p.ms-end .w{color:rgba(var(--me),var(--mdime))}
 
 .ms-sign{display:flex;flex-wrap:wrap;gap:clamp(28px,6vw,80px);margin-top:clamp(40px,6vh,64px)}
 .ms-who{display:grid;gap:10px;min-width:180px}
 .ms-sig{height:clamp(64px,8vw,92px);display:flex;align-items:flex-end;clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.45,.05,.25,1)}
 .ms-who:nth-child(2) .ms-sig{transition-delay:.9s}
 .ms-sign.in .ms-sig{clip-path:inset(0 0 0 0)}
-.ms-sig img{height:100%;width:auto;display:block;filter:invert(1)}   /* the signature is dark ink on clear; turned white for the black page */
+.ms-sig img{height:100%;width:auto;display:block}
+html[data-theme="dark"] .ms-sig img{filter:invert(1)}   /* the signature is dark ink on clear; turned white for the black page */
 .ms-who b{font-size:16px;font-weight:600}
-.ms-who span{display:block;font-size:14px;color:rgba(244,242,238,.6)}
+.ms-who span{display:block;font-size:14px;color:var(--mmute)}
 
-.ms-foot{border-top:1px solid rgba(244,242,238,.1);padding:28px var(--pad) 40px}
-.ms-foot .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:14px;color:rgba(244,242,238,.6)}
-.ms-foot a{color:var(--bone)}
+.ms-foot{border-top:1px solid var(--mline);padding:28px var(--pad) 40px}
+.ms-foot .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:14px;color:var(--mmute)}
+.ms-foot a{color:var(--mtx)}
 @media (prefers-reduced-motion:reduce){.ms-col .w{color:inherit!important}.ms-sig{clip-path:none;transition:none}}
 </style>
 </head>
@@ -85,6 +114,7 @@ body::after{display:none}
       <a class="link" href="index.html#contact">Contact us</a>
     </div>
     <div class="acts">
+      <div class="ms-toggle" role="group" aria-label="Page colour"><button type="button" data-t="light" aria-pressed="true">White</button><button type="button" data-t="dark" aria-pressed="false">Black</button></div>
       <a class="link" href="https://stan.store/">Log in</a>
       <a class="btn sm start" href="https://stan.store/">Start free</a>
       <button class="btn sm menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -100,7 +130,10 @@ body::after{display:none}
   <a class="d" href="https://stan.store/">Start free</a>
 </div>
 
-<div class="ms-photo"><img src="photos/mission.jpg" alt="Two people smiling, arms round each other, on a beachfront terrace at sunset" width="2000" height="1333"></div>
+<div class="ms-photo">
+  <img class="day" src="photos/mission-day.jpg" alt="Two people smiling, arms round each other, on a beachfront terrace on a sunny day" width="2400" height="1600">
+  <img class="dusk" src="photos/mission.jpg" alt="" width="2000" height="1333">
+</div>
 <main class="ms">
   <section class="ms-top" aria-labelledby="ms-top-h">
     <h1 id="ms-top-h"><span class="ln">We exist to help <em>anyone</em></span> <span class="ln">live life on their own terms.</span></h1>
@@ -143,6 +176,6 @@ body::after{display:none}
   <div class="wrap"><span>&copy; 2026 Stan</span><a href="index.html">Back to stan.com</a></div>
 </footer>
 
-<script src="mission.js?v=1797864500"></script>
+<script src="mission.js?v=1797866100"></script>
 </body>
 </html>
