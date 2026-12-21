@@ -42,11 +42,12 @@ body::after{display:none}
 /* The founders' photo runs full width under the header and its lower half fades into the paper. */
 .ms-photo{height:clamp(420px,76vh,820px);overflow:hidden}
 .ms-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 8%;
-  -webkit-mask-image:linear-gradient(#000 42%,rgba(0,0,0,.55) 68%,transparent 96%);mask-image:linear-gradient(#000 42%,rgba(0,0,0,.55) 68%,transparent 96%)}
-/* The mission sits over the end of the fade: "Our mission:" on its own line, the same bold as the line itself. */
-.ms-top{position:relative;max-width:1100px;margin:clamp(-150px,-14vh,-80px) auto clamp(64px,11vh,130px);text-align:center}
-.ms-top h1{margin:0;font-size:clamp(44px,6.4vw,104px);line-height:.9;color:var(--ink);text-wrap:balance}
-.ms-top-label{display:block;margin-bottom:.12em}
+  -webkit-mask-image:linear-gradient(#000 30%,rgba(0,0,0,.42) 56%,transparent 86%);mask-image:linear-gradient(#000 30%,rgba(0,0,0,.42) 56%,transparent 86%)}
+/* The mission sits up over the fading photo, always on exactly two lines: mission.js sizes the type so the
+   longer line fills the column (up to 112px) and never wraps. */
+.ms-top{position:relative;max-width:1100px;margin:clamp(-300px,-30vh,-150px) auto clamp(72px,12vh,140px);text-align:center}
+.ms-top h1{margin:0;font-size:clamp(22px,5.6vw,104px);line-height:.9;color:var(--ink);text-shadow:0 0 .35em rgba(255,247,234,.95),0 0 1em rgba(255,247,234,.7)}
+.ms-top h1 .ln{display:block;white-space:nowrap}
 .ms-top h1 em{font-style:normal;color:var(--purple-brand)}
 .ms-kicker{margin:0 0 clamp(28px,5vh,52px);font-family:var(--font-body);font-weight:500;font-stretch:normal;text-transform:none;letter-spacing:-.01em;
   font-size:clamp(28px,2.6vw,42px);line-height:1.3;color:var(--purple-brand)}
@@ -105,10 +106,10 @@ body::after{display:none}
 <div class="ms-photo"><img src="photos/founders.jpg" alt="Stan's founders, John Hu and Vitalii, by the beach" width="1016" height="728"></div>
 <main class="ms">
   <section class="ms-top" aria-labelledby="ms-top-h">
-    <h1 id="ms-top-h"><span class="ms-top-label">Our mission:</span> We exist to help <em>anyone</em> live life on their own terms.</h1>
+    <h1 id="ms-top-h"><span class="ln">We exist to help <em>anyone</em></span> <span class="ln">live life on their own terms.</span></h1>
   </section>
   <article class="ms-col" aria-labelledby="ms-h">
-    <h2 id="ms-h" class="ms-kicker">The Stan Manifesto</h2>
+    <h2 id="ms-h" class="ms-kicker">The Stan Manifesto:</h2>
     <p>We came from nothing.</p>
     <p>We were raised on a promise. Get the grades. Get the job. Climb the ladder, and you’ll be taken care of.</p>
     <p>We kept our end of the bargain. The system didn’t.</p>
@@ -144,6 +145,6 @@ body::after{display:none}
   <div class="wrap"><span>&copy; 2026 Stan</span><a href="index.html">Back to stan.com</a></div>
 </footer>
 
-<script src="mission.js?v=1797849300"></script>
+<script src="mission.js?v=1797849400"></script>
 </body>
 </html>

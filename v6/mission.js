@@ -68,7 +68,15 @@
     nav.classList.toggle('away',scrollY>60&&!menu.classList.contains('open'));   /* hidden while reading, back at the top */
     if(scrollY!==last){last=scrollY;paint()}
   }
-  function remeasure(){measure();last=-1;frame()}
+  /* The mission line: two lines, always. Size the type so the longer line fills the column, capped at 112px. */
+  var top=d.querySelector('.ms-top h1');
+  function fitTop(){
+    if(!top)return;var lines=top.querySelectorAll('.ln'),box=top.parentNode.clientWidth;if(!box||!lines.length)return;
+    top.style.fontSize='100px';var widest=0;
+    for(var i=0;i<lines.length;i++){var r=d.createRange();r.selectNodeContents(lines[i]);widest=Math.max(widest,r.getBoundingClientRect().width)}
+    if(widest)top.style.fontSize=Math.min(112,Math.floor(100*box*.98/widest))+'px';
+  }
+  function remeasure(){fitTop();measure();last=-1;frame()}
   addEventListener('scroll',frame,{passive:true});
   addEventListener('resize',remeasure);
   if(d.fonts&&d.fonts.ready)d.fonts.ready.then(remeasure);
