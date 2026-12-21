@@ -275,8 +275,19 @@
      ring. It is drawn on the 2D canvas with real perspective: the camera sits close and a little above, so each
      portrait swells as it swings toward you, then shrinks and dims as it goes round the back, where the planet
      hides it. Tap a portrait near the front and the ring holds while that person's card shows. */
-  var halo=d.getElementById('halo'),num=d.getElementById('eco-num'),rot=.2,rotT=0,TURN=120000,open=null,quads=[];
-  var RK=1.25,CAM=1.4;     /* ring radius in planet radii; camera distance in ring radii. The camera sits close to the ring. */
+  var halo=d.getElementById('halo'),num=d.getElementById('eco-num'),rot=.2,rotT=0,open=null,quads=[];
+  var RK=2.1,CAM=1.15;     /* ring radius in planet radii; camera distance in ring radii. A wide ring, the camera close to its near edge. */
+  /* The strip is vast: a couple of hundred small portraits. The few passing the front are magnified, the way icons
+     swell in a dock, and their neighbours are eased apart to make room, so the strip stays shoulder to shoulder.
+     MAG is how much the middle one swells, SPREAD how wide the swell is (radians). WARP turns a place on the strip
+     into an angle round the ring with that swell applied. */
+  var MAG=2.7,SPREAD=.085,WARP=[],WU=0;
+  function swell(a){return 1+(MAG-1)*Math.exp(-(a*a)/(SPREAD*SPREAD))}
+  (function(){var N=2880,u=0,da=3.14159265/N;WARP.push(0);for(var i=0;i<N;i++){u+=da/swell((i+.5)*da);WARP.push(u)}WU=u})();
+  function angleAt(v){                      /* v: place on the strip, any real number; returns an angle in -PI..PI */
+    v=((v+WU)%(2*WU)+2*WU)%(2*WU)-WU;var s=v<0?-1:1,x=v*s,lo=0,hi=WARP.length-1;
+    while(hi-lo>1){var md=(lo+hi)>>1;if(WARP[md]<=x)lo=md;else hi=md}
+    return s*(lo+(x-WARP[lo])/(WARP[hi]-WARP[lo]))*3.14159265/(WARP.length-1)}
   var IG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>';
   function mk(tag,cls,txt){var e=d.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   /* each portrait once, cropped 3:4 and in black and white, ready to be stamped round the ring */
@@ -373,25 +384,24 @@
     if(rv<=0||gone>=1){open=null;rotT=t;return}
     if(gone>0&&open)closeCard();
     var dt=Math.min(100,t-rotT);rotT=t;
-    if(!open&&!still)rot-=dt/TURN*6.2832;                       /* it glides the whole time, arriving included */                       /* across the front from right to left, like the film strip */
-    /* First-person: the camera sits close to the ring, so the few portraits passing it fill the view and the
-       rest fall away fast as the strip curves off round the world. */
-    var Rr=RK*R,D=CAM*Rr,kn=CAM/(CAM-1),Hn=Math.min(H*.36,W*.7),hh=Hn/kn/2,sn=(.3*R+Hn/2)/(Rr*kn);
-    var n=Math.max(12,Math.round(6.2832*Rr/(hh*1.5))),step=6.2832/n,list=[];
+    /* The camera sits close to the near edge of a wide ring, so the strip sweeps in from far off, small, swells as
+       it passes you and falls away again to specks round the back of the world. */
+    var Rr=Math.max(1.3*R,Math.min(RK*R,W*.49/2.03)),D=CAM*Rr,kn=CAM/(CAM-1),Hn=Math.min(H*.36,W*.7),hh=Hn/(kn*MAG)/2,sn=(.3*R+Hn/2)/(Rr*kn);
+    var n=Math.max(40,Math.round(2*WU*Rr/(hh*1.5))),step=2*WU/n,list=[];
     order(n);
-    /* true perspective takes a portrait to under a third of its size at the sides; round the back it is pressed on down to about a tenth */
-    function proj(a){var c=Math.cos(a),Z=Rr*c,k=D/(D-Z)*(1-.4*sm(-c));return [cx+Rr*Math.sin(a)*k,cy+Z*sn*k,hh*k,k]}
-    for(var i=0;i<n;i++){var a=rot+i*step,z=Math.cos(a);
-      /* the strip arrives a portrait at a time: from the world's right side, across the front, and on round the back */
+    if(!open&&!still)rot-=dt*.00042*Hn*.75/(MAG*Rr*kn);            /* the front ones pass at about four tenths of a portrait a second */
+    function proj(a){var c=Math.cos(a),Z=Rr*c,k=D/(D-Z),m=swell(a);return [cx+Rr*Math.sin(a)*k,cy+Z*sn*k,hh*k*m,k*m/(kn*MAG)]}
+    for(var i=0;i<n;i++){var v=rot+i*step,a=angleAt(v),z=Math.cos(a);
+      /* the strip arrives from the world's right side, across the front, and on round the back */
       var f=(((1.5708-a)%6.2832)+6.2832)%6.2832/6.2832;
-      list.push({i:i,a:a,z:z,k:ORDER[i],al:cl((rv*1.14-f)/.12)*cl((f+.12-gone*1.14)/.12)})}
+      list.push({i:i,v:v,a:a,z:z,k:ORDER[i],al:cl((rv*1.14-f)/.12)*cl((f+.12-gone*1.14)/.12)})}
     list.sort(function(u,v){return u.z-v.z});                     /* far ones first */
     rg.imageSmoothingEnabled=true;rg.imageSmoothingQuality='high';
     function points(g){
-      var a0=g.a-step*.492,a1=g.a+step*.492,L=proj(a0),Rt=proj(a1),C=proj(g.a);
-      var w=Math.abs(Rt[0]-L[0]);if(w<.5||Math.max(L[0],Rt[0])<-40||Math.min(L[0],Rt[0])>W+40)return null;
-      var m=w>=30?8:2,pts=[L];          /* always the same number of strips, so a portrait never re-cuts itself as it moves */
-      for(var j=1;j<m;j++)pts.push(proj(a0+(a1-a0)*j/m));pts.push(Rt);
+      var v0=g.v-step*.492,v1=g.v+step*.492,L=proj(angleAt(v0)),Rt=proj(angleAt(v1)),C=proj(g.a);
+      var w=Math.abs(Rt[0]-L[0]);if(w<.4||Math.max(L[0],Rt[0])<-40||Math.min(L[0],Rt[0])>W+40)return null;
+      var m=w>=60?8:w>=14?2:1,pts=[L];
+      for(var j=1;j<m;j++)pts.push(proj(angleAt(v0+(v1-v0)*j/m)));pts.push(Rt);
       pts.C=C;pts.w=w;return pts;
     }
     /* a portrait's true outline, curved along the ring: everything is drawn inside it, so edges are clean */
@@ -408,11 +418,14 @@
     function pass(back){
       for(var i=0;i<list.length;i++){var g=list[i];if((g.z<0)!==back||g.al<=0)continue;
         var pts=points(g);if(!pts)continue;
-        /* full and sharp only in the middle: to the sides they dim and soften, and round the back they are gone to black */
-        var set=PEOPLE[g.k].c,C=pts.C,sz=C[3]/kn,vis=Math.pow(cl((sz-.1)/.62),1.25),lit=.03+.97*vis,solid=cl(vis*6+.08)*g.al;
+        /* brightest as they pass you; the long sweep of small ones stays readable, dimming as it goes round the back */
+        var set=PEOPLE[g.k].c,C=pts.C,sz=C[3],lit=(.34+.66*sm((sz-.02)/.4))*(.3+.7*sm((g.z+1.05)/1.3)),solid=g.al;
+        if(pts.w<14){   /* the far, small ones: drawn straight, no trimming needed at that size */
+          if(set){rg.globalAlpha=solid;rg.fillStyle='#040408';outline(pts);rg.fill();stamp(pts,pick(set,pts.w),lit*g.al,false)}
+          continue}
         rg.save();outline(pts);rg.clip();
         rg.globalAlpha=solid;rg.fillStyle=set?'#040408':'#1a1a1d';rg.fillRect(0,0,W,H);rg.globalAlpha=1;
-        if(set){var img=open&&g.i===open.i?null:pick(set,pts.w,.3+.7*sm((sz-.3)/.5));
+        if(set){var img=open&&g.i===open.i?null:pick(set,pts.w);
           if(img)stamp(pts,img,lit*g.al,lit>=.995&&g.al>=1);
           else{   /* the one you tapped: the photo softens a little and its card comes up over it, nothing more */
             var kk=open.closing?1-sm((t-open.t1)/240):sm((t-open.t0)/320),cd=cardFor(g.k);
@@ -420,7 +433,7 @@
             stamp(pts,pick(set,pts.w),lit,true);
             if(cd&&kk>0){stamp(pts,cd.bg,kk*lit,kk>=1);rg.globalAlpha=kk;rg.drawImage(cd.tx,C[0]-pts.w/2,C[1]-C[2],pts.w,C[2]*2);rg.globalAlpha=1}}}
         rg.restore();
-        if(!back&&sz>.84&&rv>=1&&gone<=0)quads.push({x:C[0],y:C[1],w:pts.w,h:C[2]*2,k:g.k,i:g.i});
+        if(!back&&sz>.55&&rv>=1&&gone<=0)quads.push({x:C[0],y:C[1],w:pts.w,h:C[2]*2,k:g.k,i:g.i});
       }
     }
     /* The far half passes behind the world, almost gone to black, with only a faint, even trace of the world's glow on it. */
@@ -446,7 +459,8 @@
     fl=d.createElement('canvas');fl.className='flyer';fl.setAttribute('aria-hidden','true');d.body.appendChild(fl);flx=fl.getContext('2d');
     avc=d.createElement('canvas');avc.setAttribute('aria-hidden','true');av.appendChild(avc);avx=avc.getContext('2d');
   }
-  function needSnap(){return !!avc&&ready&&((!snapDone&&scrollY>=scene.offsetTop+scene.offsetHeight-2)||(landT&&!landed))}
+  /* run one more frame after the hero has left the screen whenever the travelling world still has to land */
+  function needSnap(){return !!avc&&ready&&((!snapDone&&scrollY>=scene.offsetTop+scene.offsetHeight-2)||(landT&&!landed)||fl.style.display==='block')}
   /* how far the phone screen has risen into place: 0 as it first shows at the bottom, 1 when it is pinned */
   function handoff(){if(!fl)return 0;var st=store.getBoundingClientRect();return cl((innerHeight-st.top)/innerHeight)}
   function flyer(cx,cy,R,f,t){
