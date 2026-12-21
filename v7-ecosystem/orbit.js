@@ -283,20 +283,21 @@
     rg.save();rg.beginPath();rg.arc(cx,cy,R+.5,0,6.2832);rg.clip();pass(true);rg.restore();
     rg.restore();
   }
-  /* Each thing on a ring trails light along the ring itself: brightest where it leaves the badge, thinning out and
-     dissolving back into the dotted line a quarter of the way round. A soft wide stroke under a fine bright one
-     makes it glow; a pool of light where the badge sits ties the badge to the ring. */
-  function drawTail(o,cx,cy,R,a,th,show,near){
+  /* Each thing on a ring trails light along the ring itself: a fine bright line, strongest where it leaves the
+     badge, thinning out and dissolving into the dotted ring a quarter of the way round, with a faint soft stroke
+     under it. The badges are drawn above this canvas and are solid, so the line runs unbroken beneath them.
+     vis: how much of the badge is in view (it sinks to 0 as the badge passes behind the world), so nothing pops. */
+  function drawTail(o,pt,cx,cy,R,a,th,show,near,vis){
     if(show<=0)return;
-    var T=64,len=1.45,i,x=cx+o.pt[0],y=cy+o.pt[1];
-    var g=rg.createRadialGradient(x,y,0,x,y,58);g.addColorStop(0,'rgba(140,128,255,'+(.42*show*(.6+.4*near)).toFixed(3)+')');g.addColorStop(1,'rgba(140,128,255,0)');
-    rg.fillStyle=g;rg.beginPath();rg.arc(x,y,58,0,6.2832);rg.fill();
+    var T=64,len=1.3,i,x=cx+pt[0],y=cy+pt[1];
+    if(vis>0){var g=rg.createRadialGradient(x,y,0,x,y,40);g.addColorStop(0,'rgba(140,128,255,'+(.16*show*vis*(.6+.4*near)).toFixed(3)+')');g.addColorStop(1,'rgba(140,128,255,0)');
+      rg.fillStyle=g;rg.beginPath();rg.arc(x,y,40,0,6.2832);rg.fill()}
     rg.lineCap='round';
     for(var pass=0;pass<2;pass++)for(i=0;i<T;i++){
       var q0=orbitPoint(o,th-len*i/T,a),q1=orbitPoint(o,th-len*(i+1)/T,a),k=Math.pow(1-i/T,1.9),dn=(q0[2]+1)/2;
-      if(q0[2]<0&&Math.hypot(q0[0],q0[1])<R)continue;
-      rg.strokeStyle=pass?'rgba(236,233,255,'+(.95*show*k*(.55+.45*dn)).toFixed(3)+')':'rgba(132,118,255,'+(.3*show*k*(.5+.5*dn)).toFixed(3)+')';
-      rg.lineWidth=pass?(.9+1.5*k)*(.8+.3*dn):(3+7*k);
+      if(q0[2]<0&&Math.hypot(q0[0],q0[1])<R+1)continue;            /* this stretch of ring is behind the world */
+      rg.strokeStyle=pass?'rgba(236,233,255,'+(.9*show*k*(.5+.5*dn)).toFixed(3)+')':'rgba(132,118,255,'+(.13*show*k*(.5+.5*dn)).toFixed(3)+')';
+      rg.lineWidth=pass?(.9+1.2*k)*(.8+.3*dn):(2+4*k);
       rg.beginPath();rg.moveTo(cx+q0[0],cy+q0[1]);rg.lineTo(cx+q1[0],cy+q1[1]);rg.stroke()}
     rg.lineCap='butt';
   }
@@ -643,25 +644,24 @@
     SATS.forEach(function(g){
       var o=RINGS[g.ring],show=o.show,th=g.at/8*6.2832+.35+(still?0:t/TURN_MS*6.2832),pt=orbitPoint(o,th,o.A);
       var front=pt[2]>=0,near=(pt[2]+1)/2,sc=(.86+.2*near)*(.6+.4*show);   /* nearer is a little larger and brighter */
-      o.pt=pt;if(front||Math.hypot(pt[0],pt[1])>R)drawTail(o,cx,cy,R,o.A,th,show,near);
+      /* True depth. In front of the world a badge is whole. Behind it, the world's disc hides it exactly, the way
+         a planet hides a moon; its name and its light fade as it slips behind the edge, so nothing flickers. */
+      var dist=Math.hypot(pt[0],pt[1]),rb=ICON/2*sc,vis=front?1:sm((dist-(R-rb))/(2*rb+8));
+      drawTail(o,pt,cx,cy,R,o.A,th,show,near,vis);
       g.el.style.filter='brightness('+(.8+.2*near).toFixed(3)+')';
-      if(show>0&&(front||Math.hypot(pt[0],pt[1])>R))spots.push([cx+pt[0],cy+pt[1],ICON/2*sc+.5]);
-      g.el.style.opacity=show.toFixed(3);
+      /* a name is wider than its badge and sits below it, so it fades out earlier, before the world's edge can cut into it */
+      var lv=front?1:sm((Math.hypot(pt[0],pt[1]+40*sc)-(R+46))/44);
+      g.el.style.opacity=show.toFixed(3);g.el.style.setProperty('--lv',lv.toFixed(3));
       g.el.style.transform='translate3d('+(cx+pt[0]).toFixed(1)+'px,'+(cy+pt[1]).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
       g.el.classList.toggle('front',front);
       g.el.classList.toggle('near',pt[2]>.8);        /* the one or two closest to you: on a phone only these are named */
-      /* behind the planet: cut the planet's disc out of it, so it passes out of sight */
       var m='none';
-      if(!front&&Math.hypot(pt[0],pt[1])<R+260)m='radial-gradient(circle at '+(BOX[0]-pt[0]/sc).toFixed(1)+'px '+(BOX[1]-pt[1]/sc).toFixed(1)+'px,transparent '+(R/sc).toFixed(1)+'px,#000 '+(R/sc+1).toFixed(1)+'px)';
+      if(!front&&dist<R+260)m='radial-gradient(circle at '+(BOX[0]-pt[0]/sc).toFixed(1)+'px '+(BOX[1]-pt[1]/sc).toFixed(1)+'px,transparent '+((R+1.5)/sc).toFixed(1)+'px,#000 '+((R+2.5)/sc).toFixed(1)+'px)';
       if(g.m!==m){g.m=m;g.el.style.webkitMaskImage=g.el.style.maskImage=m}
     });
     drawPings(cx,cy,R,q>.01?0:p,t);
     drawHalo(cx,cy,R,q,t,r);
     flyer(cx,cy,R,fly,t);
-    /* no orbit line is drawn across a product's icon, whichever side of the planet it is on */
-    rg.globalCompositeOperation='destination-out';
-    spots.forEach(function(c){rg.beginPath();rg.arc(c[0],c[1],c[2],0,6.2832);rg.fill()});
-    rg.globalCompositeOperation='source-over';
     eco.style.setProperty('--end',sm((p-.6)/.2).toFixed(3));
     var ho=sm((p-.58)/.15)*out;
     head.style.opacity=ho.toFixed(3);head.style.transform='translate(-50%,'+((1-ho)*34).toFixed(1)+'px)';
