@@ -1190,3 +1190,24 @@ html.pm .pw-row.held{animation-play-state:paused}
   box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -1px 1px rgba(255,255,255,.67),inset 1px 0 .5px rgba(255,255,255,.67),inset -1px 0 .5px rgba(0,0,0,.13),
     inset 0 9px 12px -8px rgba(0,0,0,.44),inset 0 -9px 9px -7px rgba(255,255,255,.72),inset 5px 0 8px -7px rgba(0,0,0,.42),inset -5px 0 8px -7px rgba(0,0,0,.3),
     0 1px 1px rgba(0,0,0,.16),0 4px 5px -3px rgba(0,0,0,.22),0 12px 20px -10px rgba(0,0,0,.21)}}
+
+/* Dec 20 (Charlie): Products in the header opens a small menu of the two products. Hover or click opens
+   it; a click outside, Escape or choosing one closes it. The panel is near-opaque ink rather than
+   blurred glass, because the header bar's own blur would only let it blur the bar. */
+.prod{position:relative;display:flex}
+.prod-btn{gap:6px;background:none;border:0;color:inherit;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.prod-btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate .4s var(--e-out)}
+.prod-btn::after{display:none}
+.prod-menu{position:absolute;top:calc(100% + 12px);left:50%;width:320px;display:grid;gap:2px;padding:8px;border-radius:22px;
+  background:rgba(16,16,18,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 48px -16px rgba(0,0,0,.6);
+  opacity:0;visibility:hidden;translate:-50% -6px;transition:opacity .3s var(--e-out),translate .4s var(--e-out),visibility 0s .3s}
+.prod-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.prod.open .prod-menu{opacity:1;visibility:visible;translate:-50% 0;transition:opacity .3s var(--e-out),translate .4s var(--e-out),visibility 0s}
+.prod.open .prod-btn svg{rotate:180deg}
+@media (hover:hover){.prod:not(.shut):hover .prod-menu{opacity:1;visibility:visible;translate:-50% 0;transition:opacity .3s var(--e-out),translate .4s var(--e-out),visibility 0s}
+  .prod:not(.shut):hover .prod-btn svg{rotate:180deg}}
+.prod-item{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:14px;padding:10px 12px;border-radius:15px;color:var(--bone);transition:background .3s}
+.prod-item:hover,.prod-item:focus-visible{background:rgba(255,255,255,.07);outline:none}
+.prod-item img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block}
+.prod-item b{display:block;font-size:16px;font-weight:600;line-height:1.2}
+.prod-item small{display:block;font-size:14px;color:var(--mute);line-height:1.3}

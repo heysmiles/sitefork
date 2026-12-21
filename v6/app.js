@@ -235,3 +235,17 @@
   });
   foot.addEventListener('pointerleave',function(){on=0});
 })();
+
+/* Dec 20 (Charlie): the header's Products menu. Click toggles it (hover opens it too, in CSS); a click
+   outside, Escape, or choosing a product closes it. Choosing one also holds it shut until the pointer
+   leaves, so it doesn't hang open over the page while the scroll runs. */
+(function(){
+  var p=document.getElementById('prod');if(!p)return;
+  var btn=p.querySelector('.prod-btn');
+  function set(on){p.classList.toggle('open',on);btn.setAttribute('aria-expanded',on)}
+  btn.addEventListener('click',function(e){e.stopPropagation();set(!p.classList.contains('open'))});
+  p.querySelectorAll('.prod-item').forEach(function(a){a.addEventListener('click',function(){set(false);p.classList.add('shut');btn.blur()})});
+  p.addEventListener('mouseleave',function(){p.classList.remove('shut')});
+  document.addEventListener('click',function(e){if(!p.contains(e.target))set(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('open')){set(false);btn.focus()}});
+})();
