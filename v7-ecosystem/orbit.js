@@ -42,7 +42,7 @@
     Rend=Math.max(52,Math.min(150,Math.min(W*.138,H*.14)));
     ICON=ORBITS[0].el.querySelector('img').offsetWidth||58;headBottom=head.offsetTop+head.offsetHeight;
     cyEnd=H*(W<H?.57:.64);orbitK=Math.min(1,(W/2-72)/(3.2*Rend));   /* the wider orbit, with its label, stays on screen */
-    Rbig=Math.min(H*.26,W*.4);cyBig=H*(W<H?.52:.56);
+    Rbig=Math.min(H*.24,W*.4);cyBig=H*(W<H?.5:.52);
     [glc,rc].forEach(function(c){var w=Math.round(W*dpr),h=Math.round(H*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}});
     /* the globe canvas lives in the 1920x1080 stage, sized so that it lands exactly on the viewport */
     glc.style.left=(960-W/(2*fit))+'px';glc.style.top=(540-H/(2*fit))+'px';glc.style.width=W/fit+'px';glc.style.height=H/fit+'px';
@@ -145,7 +145,7 @@
     gl.enable(gl.SCISSOR_TEST);gl.scissor(x0,y0,x1-x0,y1-y0);
     gl.uniform3f(U.uC,X,Y,Rp);
     /* it rolls toward you while it shrinks (one and a bit turns), then settles into a slow spin */
-    var roll=(-1.02+u*7.42),spin=.72+(still?0:t*.00011);
+    var roll=(-1.02+u*7.42)+fwd,spin=.72+(still?0:t*.00011);
     Mcur=rotation(spin,roll,-.32*u);gl.uniformMatrix3fv(U.uM,false,Mcur);
     gl.uniform1f(U.uSpark,sm((R-420)/1500));
     gl.uniform1f(U.uSmall,sm(1-(R-Rend)/(Rend*5)));
@@ -191,6 +191,7 @@
     [33.75,-84.4,"Jade just hit 100K followers"]
   ].map(function(w){var la=w[0]*Math.PI/180,lo=w[1]*Math.PI/180;
     return {v:[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)],text:w[2]}});
+  var fwd=0;                         /* extra forward roll, used while the world grows for the proof */
   var Mcur=null,pings=[],recent=[],nextPing=0,LIFE=4800,headBottom=0;
   var tags=[0,1].map(function(){var e=d.createElement('div');e.className='ping';e.setAttribute('aria-hidden','true');eco.appendChild(e);return {el:e,busy:false}});
   function onGlobe(v){   /* map direction -> where it is on the planet as you see it: x right, y up, z toward you */
@@ -273,8 +274,8 @@
      ring. It is drawn on the 2D canvas with real perspective: the camera sits close and a little above, so each
      portrait swells as it swings toward you, then shrinks and dims as it goes round the back, where the planet
      hides it. Tap a portrait near the front and the ring holds while that person's card shows. */
-  var halo=d.getElementById('halo'),num=d.getElementById('eco-num'),rot=.2,rotT=0,TURN=110000,open=null,quads=[];
-  var RK=2.45,CAM=1.58,TIP=.09,TH=.42;      /* ring radius and portrait height in planet radii; camera distance in ring radii; tilt */
+  var halo=d.getElementById('halo'),num=d.getElementById('eco-num'),rot=.2,rotT=0,TURN=120000,open=null,quads=[];
+  var RK=1.4,CAM=1.2;      /* ring radius in planet radii; camera distance in ring radii. The camera sits close to the ring. */
   var IG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>';
   function mk(tag,cls,txt){var e=d.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   /* each portrait once, cropped 3:4 and in black and white, ready to be stamped round the ring */
@@ -287,7 +288,10 @@
       try{var im=x.getImageData(0,0,300,400),p=im.data;
         for(var i=0;i<p.length;i+=4){var g=.299*p[i]+.587*p[i+1]+.114*p[i+2];g=Math.max(0,Math.min(255,(g-128)*1.06+128));p[i]=p[i+1]=p[i+2]=g}
         x.putImageData(im,0,0)}catch(e){}
-      who.c=c;last=-1;
+      /* smaller copies, each half the last: a far-off portrait is drawn from one near its own size, so it stays smooth */
+      who.c=[c];for(var s2=150;s2>=18;s2=Math.round(s2/2)){var m=d.createElement('canvas'),mx=m.getContext('2d'),pv=who.c[who.c.length-1];
+        m.width=s2;m.height=Math.round(s2*4/3);mx.imageSmoothingQuality='high';mx.drawImage(pv,0,0,m.width,m.height);who.c.push(m)}
+      last=-1;
     };
     img.src=who.src;
   });
@@ -330,31 +334,49 @@
   function drawHalo(cx,cy,R,q,t){
     var hs=sm((q-.3)/.42),no=sm((q-.34)/.26);
     if(num){num.style.opacity=no.toFixed(3);num.style.transform='translate(-50%,'+((1-no)*30).toFixed(1)+'px)';num.style.visibility=no>0?'visible':'hidden'}
-    quads.length=0;
+    quads.length=0;rc.style.opacity=q>.25?hs.toFixed(3):'';
     if(hs<=0){closeCard();rotT=t;return}
     var dt=Math.min(100,t-rotT);rotT=t;
     if(!open&&!still)rot-=dt/TURN*6.2832;                       /* across the front from right to left, like the film strip */
-    var Rr=RK*R*(1+.4*(1-hs)),D=CAM*RK*R,hh=TH*R/2,n=Math.max(36,Math.round(6.2832*RK*R/(TH*R*.75))),step=6.2832/n;
+    /* First-person: the camera rides just outside the ring, so the few portraits passing it fill the view and the
+       rest fall away fast, down to specks, as the strip curves off round the world. */
+    var Rr=RK*R,D=CAM*Rr,kn=1/(CAM-1),Hn=Math.min(H*.34,W*.66),hh=Hn/kn/2,sn=(.2*R+Hn/2)/(Rr*kn);
+    var n=Math.max(24,Math.round(6.2832*Rr/(hh*1.5))),step=6.2832/n,sweep=(1-hs)*.5,list=[];
     order(n);
-    var cs=Math.cos(TIP),sn=Math.sin(TIP),list=[];
-    function edge(a){var X=Rr*Math.sin(a),Z=Rr*Math.cos(a),k=D/(D-Z*cs);return [cx+X*k,cy+Z*sn*k,hh*k]}
-    for(var i=0;i<n;i++){var a=rot+i*step;list.push({a:a,z:Math.cos(a),k:ORDER[i]})}
+    function proj(a){var Z=Rr*Math.cos(a),den=D-Z;if(den<D*.03)return null;var k=D/den;return [cx+Rr*Math.sin(a)*k,cy+Z*sn*k,hh*k,k]}
+    for(var i=0;i<n;i++){var a=rot+sweep+i*step,z=Math.cos(a);list.push({a:a,z:z,k:ORDER[i]})}
     list.sort(function(u,v){return u.z-v.z});                     /* far ones first */
-    rg.setTransform(dpr,0,0,dpr,0,0);
+    rg.imageSmoothingEnabled=true;rg.imageSmoothingQuality='high';
     function pass(back){
       for(var i=0;i<list.length;i++){var g=list[i];if((g.z<0)!==back)continue;
-        var l=edge(g.a-step*.485),r=edge(g.a+step*.485);if(r[0]<l[0]){var sw=l;l=r;r=sw}   /* seen from behind: not mirrored */
-        var w=r[0]-l[0];if(w<.6||r[0]<-20||l[0]>W+20)continue;
-        var near=(g.z+1)/2,h=l[2]+r[2],c=PEOPLE[g.k].c;
-        rg.globalAlpha=hs*(.16+.84*Math.pow(near,1.5));           /* they fade as they go round the back */
-        rg.setTransform(w/300*dpr,(r[1]-l[1])/300*dpr,0,h/400*dpr,l[0]*dpr,(l[1]-h/2)*dpr);
-        if(c)rg.drawImage(c,0,0);else{rg.fillStyle='#1a1a1d';rg.fillRect(0,0,300,400)}
-        if(!back&&g.z>.72&&hs>.85)quads.push({x:(l[0]+r[0])/2,y:(l[1]+r[1])/2,w:w,h:h,k:g.k});
+        var a0=g.a-step*.492,a1=g.a+step*.492,L=proj(a0),Rt=proj(a1),C=proj(g.a);if(!L||!Rt||!C)continue;
+        var w=Math.abs(Rt[0]-L[0]);if(w<.5||Math.max(L[0],Rt[0])<-10||Math.min(L[0],Rt[0])>W+10)continue;
+        var set=PEOPLE[g.k].c,lv=0,m=Math.max(1,Math.min(12,Math.ceil(w/22))),pts=[L];
+        for(var j=1;j<m;j++)pts.push(proj(a0+(a1-a0)*j/m));pts.push(Rt);
+        /* the portrait's true outline, curved along the ring: everything is drawn inside it, so edges are clean */
+        rg.setTransform(dpr,0,0,dpr,0,0);rg.save();rg.beginPath();
+        for(j=0;j<=m;j++)rg[j?'lineTo':'moveTo'](pts[j][0],pts[j][1]-pts[j][2]);
+        for(j=m;j>=0;j--)rg.lineTo(pts[j][0],pts[j][1]+pts[j][2]);
+        rg.closePath();rg.clip();
+        /* they sink into the dark as they shrink: bright only while they are close */
+        var lit=.05+.95*sm((C[3]-.85)/(kn*.5));
+        if(lit<.995||!set){rg.fillStyle=set?'#040408':'#1a1a1d';rg.fillRect(0,0,W,H)}
+        if(set){
+          while(lv<set.length-1&&set[lv+1].width>=w*dpr)lv++;
+          var img=set[lv],iw=img.width,ih=img.height,sw=iw/m;
+          rg.globalAlpha=lit;
+          /* drawn as narrow upright strips, each following the curve along its top edge and running a little under the next */
+          for(j=0;j<m;j++){var l=pts[j],r=pts[j+1],h=l[2]+r[2]+1.5,dx=r[0]-l[0],ex=j===m-1||lit<.995?0:Math.min(iw-(j+1)*sw,sw*2.5/Math.max(1,Math.abs(dx)));
+            rg.setTransform(dx/sw*dpr,((r[1]-r[2])-(l[1]-l[2]))/sw*dpr,0,h/ih*dpr,l[0]*dpr,(l[1]-l[2]-.5)*dpr);
+            rg.drawImage(img,j*sw,0,sw+ex,ih,0,0,sw+ex,ih)}
+          rg.setTransform(dpr,0,0,dpr,0,0);rg.globalAlpha=1;
+        }
+        rg.restore();
+        if(!back&&C[3]>kn*.62&&hs>.85&&!sweep)quads.push({x:C[0],y:C[1],w:w,h:C[2]*2,k:g.k});
       }
-      rg.setTransform(dpr,0,0,dpr,0,0);rg.globalAlpha=1;
     }
     /* the far half passes behind the world; the near half passes in front of it */
-    rg.save();rg.beginPath();rg.rect(0,0,W,H);rg.arc(cx,cy,R+1,0,6.2832,true);rg.clip();pass(true);rg.restore();
+    rg.setTransform(dpr,0,0,dpr,0,0);rg.save();rg.beginPath();rg.rect(0,0,W,H);rg.moveTo(cx+R+1,cy);rg.arc(cx,cy,R+1,0,6.2832,true);rg.clip();pass(true);rg.restore();
     pass(false);
   }
 
@@ -397,6 +419,7 @@
     /* the proof: the ecosystem lets go, then the marble grows into a world again and settles a little lower */
     var out=1-sm(q/.2),grow=sm((q-.06)/.5);
     if(q>0){R=Rend+(Rbig-Rend)*grow;cy=cyEnd+(cyBig-cyEnd)*grow}
+    fwd=still?0:sm(q/.66)*12.5664;               /* and rolls toward you, twice round, as it comes */
 
     /* the video plate shrinks about the planet's top point; its outer edges soften as they come into view */
     if(s>.7){earth.style.visibility='';earth.style.transformOrigin='960px '+STAGE.apex+'px';
