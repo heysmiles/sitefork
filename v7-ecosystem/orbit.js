@@ -27,11 +27,37 @@
   /* The planet in the hero's 1920x1080 stage (from hero.js: apex at y 490, radius 1365 x 2.385). */
   var STAGE={apex:490,r:3255.5};
   var PULL=.56;                        /* share of the scroll spent pulling back */
-  /* Both products take the same time to go round and start on opposite sides, so they never cross. */
-  var ORBITS=[
-    {el:d.getElementById('sat-store'),  a:2.3, flat:.30,turn:-17,period:24000,phase:2.6,from:.50,sway:3.1},
-    {el:d.getElementById('sat-stanley'),a:3.2,flat:.42,turn:21, period:24000,phase:5.9,from:.56,sway:4.3}
+  /* THE ECOSYSTEM. Three rings lie in one plane round the world, one inside the next, so they never cross.
+     What Stan does travels on them: the store's parts on the two inner rings, the AI tools on the outer one.
+     Each ring turns at its own pace, the inner ones quicker, like planets.
+     a: ring size in world radii. period: ms for one turn. from: where in the scroll it fades in. */
+  var RINGS=[{a:1.75,period:46000,from:.50},{a:2.62,period:64000,from:.54},{a:3.5,period:88000,from:.58}];
+  var TILT={flat:.34,turn:-7,sway:3.4};      /* how the shared plane is seen: squash of the circles, and a slight lean */
+  var IC={   /* one family of line icons, drawn on a 24 grid */
+    plane:'<path d="M21 3 10.5 13.5"/><path d="M21 3l-6.6 18-3.9-7.5L3 9.6z"/>',
+    people:'<circle cx="9" cy="8" r="3.2"/><path d="M2.8 19.5c.5-3.4 3-5.3 6.2-5.3s5.7 1.900 6.200 5.300"/><path d="M15.300 5.100a3.200 3.200 0 0 1 0 5.800"/><path d="M17.800 14.600c1.900.7 3.100 2.400 3.400 4.900"/>',
+    cap:'<path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11.300V16c1.700 1.600 3.700 2.400 6 2.400s4.300-.8 6-2.400v-4.700"/><path d="M22 9v5.500"/>',
+    box:'<path d="M12 3 3.500 7.500v9L12 21l8.500-4.500v-9z"/><path d="M3.500 7.500 12 12l8.500-4.500"/><path d="M12 12v9"/>',
+    chat:'<path d="M20.500 11.700a8.200 8.200 0 0 1-12 7.300L3.500 20.500 5 15.700A8.200 8.200 0 1 1 20.500 11.700z"/><path d="M8.500 11.700h.01M12.300 11.700h.01M16.100 11.700h.01"/>',
+    grow:'<path d="M3 17.500 9 11.500l4 4 8-8.500"/><path d="M15.500 7H21v5.500"/><path d="M5 4.500v3M3.500 6h3"/>',
+    video:'<rect x="2.800" y="5.500" width="13" height="13" rx="3"/><path d="m15.800 10.300 5.400-2.800v9l-5.400-2.800"/><path d="m8 9.600 3.700 2.400L8 14.400z" fill="currentColor"/>',
+    cal:'<rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4"/><path d="m9 15 2.200 2.200 3.900-4"/>'
+  };
+  var SATS=[
+    {ring:0,at:.02,label:'Digital Products',ic:'box'},
+    {ring:0,at:.36,label:'Courses',ic:'cap'},
+    {ring:0,at:.69,label:'Community',ic:'people'},
+    {ring:1,at:.20,label:'Newsletters',ic:'plane'},
+    {ring:1,at:.71,label:'DM Automations',ic:'chat'},
+    {ring:2,at:.08,label:'AI Video Editor',ic:'video',app:1},
+    {ring:2,at:.43,label:'AI Growth Agent',ic:'grow',app:1},
+    {ring:2,at:.78,label:'Content Scheduler',ic:'cal',app:1}
   ];
+  SATS.forEach(function(g){
+    var e=d.createElement('div');e.className='orb'+(g.app?' app':'');
+    e.innerHTML='<span class="oi"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[g.ic]+'</svg></span><span class="ol"><b></b></span>';
+    e.querySelector('b').textContent=g.label;eco.insertBefore(e,eco.firstChild);g.el=e;g.m='';
+  });
   var BOX=[170,110],ICON=58;          /* the icon's centre inside a product's box (see .orb in style.css), and its size */
   var W=1,H=1,dpr=1,fit=1,apex0=0,R0=1,Rend=100,cyEnd=0,orbitK=1;
   /* the proof (second half of the scene): the world's size and place, the portrait size, the ring they travel */
@@ -41,8 +67,8 @@
     W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(2,devicePixelRatio||1);
     fit=Math.max(W/1920,H/1080);apex0=H/2+(STAGE.apex-540)*fit;R0=STAGE.r*fit;
     Rend=Math.max(52,Math.min(150,Math.min(W*.138,H*.14)));
-    ICON=ORBITS[0].el.querySelector('img').offsetWidth||58;headBottom=head.offsetTop+head.offsetHeight;
-    cyEnd=H*(W<H?.57:.64);orbitK=Math.min(1,(W/2-72)/(3.2*Rend));   /* the wider orbit, with its label, stays on screen */
+    ICON=SATS[0].el.querySelector('.oi').offsetWidth||52;headBottom=head.offsetTop+head.offsetHeight;
+    cyEnd=H*(W<H?.57:.64);orbitK=Math.min(1,(W/2-(W<700?40:84))/(3.5*Rend));   /* the widest ring, with its labels, stays on screen */
     Rbig=Math.min(H*.205,W*.36);cyBig=H*(W<H?.47:.5);
     [glc,rc].forEach(function(c){var w=Math.round(W*dpr),h=Math.round(H*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}});
     /* the globe canvas lives in the 1920x1080 stage, sized so that it lands exactly on the viewport */
@@ -238,7 +264,7 @@
     var x=a*Math.cos(th),y=a*Math.sin(th)*o.f,z=Math.sin(th),c=Math.cos(o.tn*Math.PI/180),s=Math.sin(o.tn*Math.PI/180);
     return [x*c-y*s,x*s+y*c,z];
   }
-  function drawOrbit(o,cx,cy,R,a,th,show){
+  function drawOrbit(o,cx,cy,R,a,show){
     if(show<=0)return;
     /* The whole ring fades in. It is drawn in short pieces so the near side can be brighter and a touch
        heavier than the far side, which is what makes it read as a hoop in space and not a flat ellipse. */
@@ -248,16 +274,21 @@
       for(i=0;i<N;i++){var p0=pts[i],p1=pts[i+1],z=(p0[2]+p1[2])/2;
         if(frontOnly&&z<0)continue;
         var near=(z+1)/2;
-        rg.strokeStyle='rgba(205,200,255,'+(show*(.16+.44*near*near)).toFixed(3)+')';rg.lineWidth=.8+.9*near;
+        rg.strokeStyle='rgba(205,200,255,'+(show*(.13+.36*near*near)).toFixed(3)+')';rg.lineWidth=.8+.8*near;
         rg.beginPath();rg.moveTo(cx+p0[0],cy+p0[1]);rg.lineTo(cx+p1[0],cy+p1[1]);rg.stroke()}
     }
-    rg.save();rg.beginPath();rg.rect(0,0,W,H);rg.arc(cx,cy,R+.5,0,6.2832,true);rg.clip();pass(false);rg.restore();
+    rg.save();rg.setLineDash([5,7]);
+    rg.save();rg.beginPath();rg.rect(0,0,W,H);rg.moveTo(cx+R+.5,cy);rg.arc(cx,cy,R+.5,0,6.2832,true);rg.clip();pass(false);rg.restore();
     rg.save();rg.beginPath();rg.arc(cx,cy,R+.5,0,6.2832);rg.clip();pass(true);rg.restore();
-    /* a brighter wake behind the product, fading over a third of the way round */
-    var T=60,wake=2.1;rg.lineCap='round';
+    rg.restore();
+  }
+  /* a short bright wake on the ring behind each thing travelling it */
+  function drawWake(o,cx,cy,R,a,th,show){
+    if(show<=0)return;
+    var T=26,wake=.62,i;rg.lineCap='round';
     for(i=0;i<T;i++){var q0=orbitPoint(o,th-wake*i/T,a),q1=orbitPoint(o,th-wake*(i+1)/T,a);
       if(q0[2]<0&&Math.hypot(q0[0],q0[1])<R)continue;
-      rg.strokeStyle='rgba(226,222,255,'+(.8*show*Math.pow(1-i/T,1.7)*(.55+.45*(q0[2]+1)/2)).toFixed(3)+')';rg.lineWidth=1.2+.8*(q0[2]+1)/2;
+      rg.strokeStyle='rgba(226,222,255,'+(.75*show*Math.pow(1-i/T,1.6)*(.5+.5*(q0[2]+1)/2)).toFixed(3)+')';rg.lineWidth=1.2+.8*(q0[2]+1)/2;
       rg.beginPath();rg.moveTo(cx+q0[0],cy+q0[1]);rg.lineTo(cx+q1[0],cy+q1[1]);rg.stroke()}
     rg.lineCap='butt';
   }
@@ -296,6 +327,7 @@
   var TICKS=[{el:d.getElementById('tick-gmv'),base:825e6,perYear:300e6,pre:'$',lo:1000,hi:4800,wait:[2000,3400]},
              {el:d.getElementById('tick-imp'),base:1223e6,perYear:1.1e9,pre:'',lo:12000,hi:90000,wait:[1800,3200]}];
   function fmt(n){return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  var STEPS=4;      /* cells a changing digit rolls through; the same for every digit, so they all land on the same instant */
   TICKS.forEach(function(g){
     if(!g.el)return;
     g.v=Math.floor(g.base+g.perYear*Math.max(0,Date.now()-TICK0)/YEAR);g.cols=[];g.next=0;
@@ -303,19 +335,21 @@
     for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);
       if(ch<'0'||ch>'9'){var sp=d.createElement('span');sp.className='od-s';sp.textContent=ch;g.el.appendChild(sp);continue}
       var col=d.createElement('span'),strip=d.createElement('span');col.className='od';strip.className='od-i';
-      for(var k=0;k<20;k++){var c=d.createElement('i');c.textContent=k%10;strip.appendChild(c)}   /* 0 to 9 twice, so a digit can roll on past 9 */
-      col.appendChild(strip);g.el.appendChild(col);
-      var o={strip:strip,at:+ch};strip.style.transform='translateY(-'+o.at+'em)';g.cols.push(o);
-      (function(o){strip.addEventListener('transitionend',function(){if(o.at>=10){o.at-=10;strip.style.transition='none';strip.style.transform='translateY(-'+o.at+'em)'}})})(o);
+      for(var k=0;k<=STEPS;k++){var c=d.createElement('i');c.textContent=ch;strip.appendChild(c)}
+      col.appendChild(strip);g.el.appendChild(col);g.cols.push({strip:strip,d:+ch});
     }
   });
   function roll(g,v){
-    var ds=String(v);if(ds.length!==g.cols.length)return;            /* (a new digit would need a rebuild; not reachable in a session) */
-    for(var i=0;i<ds.length;i++){var o=g.cols[i],n=+ds.charAt(i),from=o.at%10;if(n===from)continue;
-      var fromRight=ds.length-1-i,to=n>from?n:n+10;o.at=to;
-      /* every digit that changes rolls together and lands together: one clean roll, then stillness until the next */
-      o.strip.style.transition='transform 620ms cubic-bezier(.3,.7,.2,1)';
-      o.strip.style.transform='translateY(-'+to+'em)'}
+    var ds=String(v),i,k,moved=[];if(ds.length!==g.cols.length)return;   /* (a new digit would need a rebuild; not reachable in a session) */
+    for(i=0;i<ds.length;i++){var o=g.cols[i],n=+ds.charAt(i);if(n===o.d)continue;
+      /* this reel: the old digit, a few passing digits, the new digit. Start at the top, with no animation yet. */
+      var cells=o.strip.children;cells[0].textContent=o.d;cells[STEPS].textContent=n;
+      for(k=1;k<STEPS;k++)cells[k].textContent=(o.d+k*3+i)%10;
+      o.strip.style.transition='none';o.strip.style.transform='translateY(0)';o.d=n;moved.push(o)}
+    if(!moved.length){g.v=v;return}
+    void g.el.offsetWidth;                     /* let the browser take in the starting position */
+    /* then every reel that changes makes the identical move in the same instant, and they stop together */
+    moved.forEach(function(o){o.strip.style.transition='transform 640ms cubic-bezier(.3,.7,.2,1)';o.strip.style.transform='translateY(-'+STEPS+'em)'});
     g.v=v;
   }
   (function loop(){
@@ -595,22 +629,22 @@
     if(on>0&&!drawGlobe(cx,cy,R,u,t)&&s<.8){rg.globalAlpha=sm((.8-s)/.1);drawDisc(cx,cy,R);rg.globalAlpha=1}
 
     var spots=[];
-    ORBITS.forEach(function(o){
-      /* each ring breathes: it tips and swings a few degrees on its own slow clock */
-      var w=still?0:t/1000;
-      o.f=o.flat+.045*Math.sin(w/o.sway+o.phase);o.tn=o.turn+4.5*Math.sin(w/(o.sway*1.37)+o.phase*2.1);
-      var show=sm((p-o.from)/.16)*out,a=o.a*R*orbitK,th=o.phase+(still?0:t/o.period*6.2832),pt=orbitPoint(o,th,a);
-      drawOrbit(o,cx,cy,R,a,th,show);
-      var front=pt[2]>=0,near=(pt[2]+1)/2,sc=(.72+.4*near)*(.6+.4*show);   /* nearer is larger and brighter */
-      o.el.style.filter='brightness('+(.62+.38*near).toFixed(3)+')';
-      if(show>0&&(front||Math.hypot(pt[0],pt[1])>R))spots.push([cx+pt[0],cy+pt[1],ICON/2*sc+1]);
-      o.el.style.opacity=show.toFixed(3);
-      o.el.style.transform='translate3d('+(cx+pt[0]).toFixed(1)+'px,'+(cy+pt[1]).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
-      o.el.classList.toggle('front',front);o.el.classList.toggle('can-click',show>.6);
-      /* behind the planet: cut the planet's disc out of the product, so it passes out of sight */
+    /* the shared plane breathes: all three rings tip and lean together, a few degrees, on one slow clock */
+    var w=still?0:t/1000,pf=TILT.flat+.035*Math.sin(w/TILT.sway),ptn=TILT.turn+3.2*Math.sin(w/(TILT.sway*1.37)+1.1);
+    RINGS.forEach(function(o){o.f=pf;o.tn=ptn;o.show=sm((p-o.from)/.16)*out;o.A=o.a*R*orbitK;drawOrbit(o,cx,cy,R,o.A,o.show)});
+    SATS.forEach(function(g){
+      var o=RINGS[g.ring],show=o.show,th=g.at*6.2832+(still?0:t/o.period*6.2832),pt=orbitPoint(o,th,o.A);
+      drawWake(o,cx,cy,R,o.A,th,show);
+      var front=pt[2]>=0,near=(pt[2]+1)/2,sc=(.8+.28*near)*(.6+.4*show);   /* nearer is a little larger and brighter */
+      g.el.style.filter='brightness('+(.72+.28*near).toFixed(3)+')';
+      if(show>0&&(front||Math.hypot(pt[0],pt[1])>R))spots.push([cx+pt[0],cy+pt[1],ICON/2*sc+2]);
+      g.el.style.opacity=show.toFixed(3);
+      g.el.style.transform='translate3d('+(cx+pt[0]).toFixed(1)+'px,'+(cy+pt[1]).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
+      g.el.classList.toggle('front',front);
+      /* behind the planet: cut the planet's disc out of it, so it passes out of sight */
       var m='none';
       if(!front&&Math.hypot(pt[0],pt[1])<R+260)m='radial-gradient(circle at '+(BOX[0]-pt[0]/sc).toFixed(1)+'px '+(BOX[1]-pt[1]/sc).toFixed(1)+'px,transparent '+(R/sc).toFixed(1)+'px,#000 '+(R/sc+1).toFixed(1)+'px)';
-      if(o.m!==m){o.m=m;o.el.style.webkitMaskImage=o.el.style.maskImage=m}
+      if(g.m!==m){g.m=m;g.el.style.webkitMaskImage=g.el.style.maskImage=m}
     });
     drawPings(cx,cy,R,q>.01?0:p,t);
     drawHalo(cx,cy,R,q,t,r);
