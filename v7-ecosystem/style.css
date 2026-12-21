@@ -1327,3 +1327,19 @@ body::after{display:none}
 .st-top .av canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;opacity:0}
 .st-top .av.has-globe{background:#05040f;color:transparent;box-shadow:0 0 0 1.5px rgba(99,85,255,.5),0 0 18px rgba(99,85,255,.45)}
 .st-top .av.has-globe canvas{opacity:1}
+/* Dec 21 (Charlie), later: the top of the proof is one line, "Join 100,000 entrepreneurs...", and the other two
+   numbers sit to the left and right of the world. */
+.eco-stats{width:min(1180px,calc(100% - 2*var(--pad)))}
+.eco-join{margin:0;text-align:center;text-wrap:balance;font-size:clamp(26px,min(4vw,6.6vh),60px);line-height:.92}
+.eco-join em{font-style:normal;color:var(--purple-brand)}
+.eco-side{position:absolute;z-index:5;left:0;top:0;margin:0;width:max-content;max-width:30vw;opacity:0;visibility:hidden;
+  display:flex;flex-direction:column-reverse;align-items:center;text-align:center;gap:8px;transform:none!important}
+.eco-side dd{margin:0;font-size:clamp(34px,min(4.4vw,8vh),72px);line-height:.9}
+.eco-side dt{font-size:clamp(12px,1vw,15px);color:rgba(244,242,238,.7);max-width:16ch;text-wrap:balance}
+@media (max-width:760px){
+  .eco-stats{top:84px}
+  .eco-join{font-size:clamp(22px,6.6vw,30px)}
+  .eco-side{max-width:44vw;gap:4px}
+  .eco-side dd{font-size:clamp(22px,7vw,32px)}
+  .eco-side dt{font-size:11px}
+}

@@ -284,6 +284,7 @@
      ring. It is drawn on the 2D canvas with real perspective: the camera sits close and a little above, so each
      portrait swells as it swings toward you, then shrinks and dims as it goes round the back, where the planet
      hides it. Tap a portrait near the front and the ring holds while that person's card shows. */
+  var sideL=d.getElementById('eco-sl'),sideR=d.getElementById('eco-sr');
   var halo=d.getElementById('halo'),num=d.getElementById('eco-num'),rot=.2,rotT=0,open=null,quads=[];
   var RK=1.6,CAM=1.1;      /* ring radius in planet radii; camera distance in ring radii. The camera is close to the ring's near edge. */
   /* The strip is vast: a couple of hundred small portraits. The few passing the front are magnified, the way icons
@@ -371,6 +372,13 @@
     /* leaving: the strip goes the way it came, the right side first and on round to the left; the numbers follow */
     var gone=cl(r/.8),leave=1-sm((r-.35)/.55);
     if(num&&leave<1){num.style.opacity=(no*leave).toFixed(3)}
+    /* the two side numbers: either side of the world on a wide screen, in a row under the headline on a phone */
+    if(sideL&&sideR){var so=no*leave,narrow=W<760,gap=Math.max(26,Math.min(72,W*.045)),hb=num?num.offsetTop+num.offsetHeight:0;
+      [sideL,sideR].forEach(function(e,i){e.style.opacity=so.toFixed(3);e.style.visibility=so>0?'visible':'hidden';
+        var bw=e.offsetWidth,bh=e.offsetHeight,x,y;
+        if(narrow){x=i?W*.75-bw/2:W*.25-bw/2;y=hb+14}
+        else{x=i?cx+R+gap:cx-R-gap-bw;y=cy-R*.62-Math.min(sideL.offsetHeight,sideR.offsetHeight)/2}   /* same top, so the two numbers line up */
+        e.style.left=x.toFixed(1)+'px';e.style.top=(y+(1-no)*24).toFixed(1)+'px'})}
     rc.style.opacity='';
     if(rv<=0||gone>=1){open=null;rotT=t;return}
     if(gone>0&&open)closeCard();
