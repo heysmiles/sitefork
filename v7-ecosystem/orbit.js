@@ -13,7 +13,7 @@
    a product when it is in front, the headline.
 
    The globe: NASA night-lights imagery (earth-lights.jpg) and a land map (earth-land.jpg), graded to the
-   site's purple, with a glass highlight and a thin atmosphere. Without WebGL2 a shaded disc stands in. */
+   site's purple, with a thin atmosphere. Without WebGL2 a shaded disc stands in. */
 (function(){
   var d=document,hero=d.getElementById('hero'),scene=d.getElementById('hero-scene'),eco=d.getElementById('eco');
   if(!hero||!scene||!eco)return;
@@ -32,11 +32,13 @@
     {el:d.getElementById('sat-store'),  a:2.3, flat:.30,turn:-17,period:24000,phase:2.6,from:.50},
     {el:d.getElementById('sat-stanley'),a:3.2,flat:.42,turn:21, period:24000,phase:5.9,from:.56}
   ];
+  var BOX=[170,110],ICON=58;          /* the icon's centre inside a product's box (see .orb in style.css), and its size */
   var W=1,H=1,dpr=1,fit=1,apex0=0,R0=1,Rend=100,cyEnd=0,orbitK=1;
   function measure(){
     W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(2,devicePixelRatio||1);
     fit=Math.max(W/1920,H/1080);apex0=H/2+(STAGE.apex-540)*fit;R0=STAGE.r*fit;
     Rend=Math.max(52,Math.min(150,Math.min(W*.138,H*.14)));
+    ICON=ORBITS[0].el.querySelector('img').offsetWidth||58;
     cyEnd=H*(W<H?.57:.64);orbitK=Math.min(1,(W/2-72)/(3.2*Rend));   /* the wider orbit, with its label, stays on screen */
     [glc,rc].forEach(function(c){var w=Math.round(W*dpr),h=Math.round(H*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}});
     /* the globe canvas lives in the 1920x1080 stage, sized so that it lands exactly on the viewport */
@@ -52,7 +54,7 @@
     uniform vec3 uC;            // centre x, y and radius, in canvas pixels
     uniform mat3 uM;            // view normal to map space
     uniform vec3 uSun;
-    uniform float uSpark,uSmall,uT;
+    uniform float uSpark,uSmall,uT,uDpr;
     uniform highp sampler2D uLights,uLand;
     out vec4 o;
     float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -63,8 +65,9 @@
       vec3 sun=normalize(uSun);
       float side=.5+.5*smoothstep(-.7,.9,dot(q/max(r,1e-4),sun.xy));
       float h=max(dpx,0.);
-      float core=clamp(uC.z*.045,3.,13.),tail=clamp(uC.z*.30,22.,110.);
+      float core=clamp(uC.z*.045,3.,13.),tail=clamp(uC.z*.30,22.*uDpr,110.*uDpr);
       float glow=side*(.62*exp(-h/core)+(.20*exp(-h/tail)+.07*exp(-h/(tail*3.2)))*(.35+.65*uSmall));
+      glow*=1.-smoothstep(tail*2.2,tail*4.4,h);        // and it is fully gone well inside the box that gets drawn
       vec3 rim=mix(vec3(.36,.29,1.),vec3(.88,.85,1.),exp(-h/(core*.7)));
       vec3 rgb=rim*glow;
       if(dpx<1.){
@@ -86,10 +89,7 @@
         col+=vec3(.20,.16,.42)*land*big*uSpark*.28;        // a lit haze over the land while it is close
         E=min(E,2.);
         col+=mix(vec3(.43,.36,1.),vec3(.97,.95,1.),clamp(E*.75,0.,1.))*E*(1.2-.4*day);
-        // glass: a tight highlight and a soft one, then the atmosphere seen edge-on
-        vec3 hv=normalize(sun+vec3(0.,0.,1.));
-        float nh=max(dot(n,hv),0.);
-        col+=vec3(.85,.83,1.)*(pow(nh,170.)*.8+pow(nh,14.)*.035)*(.4+.6*uSmall);
+        // the atmosphere seen edge-on (no fixed highlight: the only light is the planet's own)
         col+=vec3(.36,.29,1.)*pow(1.-n.z,3.)*(.3+.95*day)*(.12+.88*uSmall);
         col=mix(col,rim*side,exp(min(dpx,0.)/core)*.8);
         rgb=mix(rgb,col,edge);
@@ -105,7 +105,7 @@
       gl.useProgram(pr);
       gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
       var al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-      ['uC','uM','uSun','uSpark','uSmall','uT','uLights','uLand'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+      ['uC','uM','uSun','uSpark','uSmall','uT','uDpr','uLights','uLand'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
       gl.uniform3f(U.uSun,-.55,.6,.62);
       var an=gl.getExtension('EXT_texture_filter_anisotropic'),loaded=0;
       [['uLights','earth-lights.jpg'],['uLand','earth-land.jpg']].forEach(function(m,unit){
@@ -135,7 +135,7 @@
   }
   function drawGlobe(cx,cy,R,u,t){
     if(!gl||!ready)return false;
-    var w=glc.width,h=glc.height,X=cx*dpr,Y=h-cy*dpr,Rp=R*dpr,pad=Math.min(Rp*.3,110*dpr)*3.4+8;
+    var w=glc.width,h=glc.height,X=cx*dpr,Y=h-cy*dpr,Rp=R*dpr,pad=Math.max(22*dpr,Math.min(Rp*.3,110*dpr))*4.6+8;
     gl.viewport(0,0,w,h);gl.disable(gl.SCISSOR_TEST);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     var x0=Math.max(0,Math.floor(X-Rp-pad)),y0=Math.max(0,Math.floor(Y-Rp-pad)),x1=Math.min(w,Math.ceil(X+Rp+pad)),y1=Math.min(h,Math.ceil(Y+Rp+pad));
     if(x1<=x0||y1<=y0)return true;
@@ -146,7 +146,7 @@
     gl.uniformMatrix3fv(U.uM,false,rotation(spin,roll,-.32*u));
     gl.uniform1f(U.uSpark,sm((R-420)/1500));
     gl.uniform1f(U.uSmall,sm(1-(R-Rend)/(Rend*5)));
-    gl.uniform1f(U.uT,still?0:t/1000);
+    gl.uniform1f(U.uT,still?0:t/1000);gl.uniform1f(U.uDpr,dpr);
     gl.drawArrays(gl.TRIANGLES,0,3);
     return true;
   }
@@ -164,32 +164,58 @@
   }
   function drawOrbit(o,cx,cy,R,a,th,show){
     if(show<=0)return;
-    var N=180,i,span=6.2832*show;
-    function arc(front){
+    var N=240,i,span=6.2832*show;
+    function path(frontOnly){
       rg.beginPath();var pen=false;
-      for(i=0;i<=N;i++){var k=i/N,ang=th-k*span,p=orbitPoint(o,ang,a);
-        if((p[2]>=0)!==front){pen=false;continue}
+      for(i=0;i<=N;i++){var p=orbitPoint(o,th-span*i/N,a);
+        if(frontOnly&&p[2]<0){pen=false;continue}
         if(pen)rg.lineTo(cx+p[0],cy+p[1]);else{rg.moveTo(cx+p[0],cy+p[1]);pen=true}}
       rg.stroke();
     }
     rg.lineWidth=1.25;rg.strokeStyle='rgba(205,200,255,'+(.42*show).toFixed(3)+')';
-    rg.save();rg.beginPath();rg.rect(0,0,W,H);rg.arc(cx,cy,R+1,0,6.2832,true);rg.clip();arc(false);rg.restore();
-    arc(true);
+    /* everything outside the planet's disc is one unbroken line; over the disc, only the near half shows */
+    rg.save();rg.beginPath();rg.rect(0,0,W,H);rg.arc(cx,cy,R+.5,0,6.2832,true);rg.clip();path(false);rg.restore();
+    rg.save();rg.beginPath();rg.arc(cx,cy,R+.5,0,6.2832);rg.clip();path(true);rg.restore();
     /* a brighter wake behind the product, fading over a third of the way round */
-    var T=44,wake=2.1;
-    for(i=0;i<T;i++){var a0=th-wake*i/T,a1=th-wake*(i+1)/T,p0=orbitPoint(o,a0,a),p1=orbitPoint(o,a1,a),hid=p0[2]<0&&Math.hypot(p0[0],p0[1])<R;
-      if(hid)continue;
+    var T=60,wake=2.1;rg.lineCap='round';
+    for(i=0;i<T;i++){var p0=orbitPoint(o,th-wake*i/T,a),p1=orbitPoint(o,th-wake*(i+1)/T,a);
+      if(p0[2]<0&&Math.hypot(p0[0],p0[1])<R)continue;
       rg.strokeStyle='rgba(226,222,255,'+(.8*show*Math.pow(1-i/T,1.7)).toFixed(3)+')';rg.lineWidth=1.6;
       rg.beginPath();rg.moveTo(cx+p0[0],cy+p0[1]);rg.lineTo(cx+p1[0],cy+p1[1]);rg.stroke()}
+    rg.lineCap='butt';
   }
 
   /* ---------- the scene ---------- */
   var seen=true,last=-1,lastT=0,plateMask='';
+  /* One push plays the scene. Scroll a little way down from the top and the page carries itself on to the
+     finished ecosystem (END of the way through) in about PLAY ms. After that, scrolling back up or on down
+     scrubs at your own speed; it arms again once you are back at the top. */
+  var END=.8,PLAY=2600,armed=true,playing=null,prevY=scrollY;
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function autoplay(p,travel,t){
+    var y=scrollY,down=y>prevY;prevY=y;
+    if(p<.008)armed=true;
+    if(playing){
+      var k=cl((t-playing.t0)/PLAY);
+      if(!playing.lenis)scrollTo(0,playing.from+(playing.to-playing.from)*ease(k));
+      if(k>=1)playing=null;
+      return;
+    }
+    if(still||!armed||!down||p<.03||p>END-.1)return;
+    armed=false;
+    var to=scene.offsetTop+travel*END,L=window.__lenis;
+    playing={t0:t,from:y,to:to,lenis:!!L};
+    if(L)L.scrollTo(to,{duration:PLAY/1000,easing:ease,lock:true,force:true});
+  }
+  function stopPlay(){if(playing&&!playing.lenis)playing=null}
+  addEventListener('wheel',function(e){if(e.deltaY<0)stopPlay()},{passive:true});
+  addEventListener('touchstart',stopPlay,{passive:true});
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe(hero);
   function frame(t){
     requestAnimationFrame(frame);
     if(!seen)return;
     var travel=Math.max(1,scene.offsetHeight-H),p=cl((scrollY-scene.offsetTop)/travel);
+    autoplay(p,travel,t);
     var moving=!still&&p>.02;                    /* the marble and orbits move on their own */
     if(p===last&&!moving&&t-lastT<400)return;
     last=p;lastT=t;
@@ -207,24 +233,30 @@
     copy.style.pointerEvents=p>.08?'none':'';
 
     /* the hero's heavy film grain belongs to the close-up; it clears as the marble forms */
-    var clean=sm((1-s)/.55);if(grainA)grainA.style.opacity=(1-clean).toFixed(3);if(grainB)grainB.style.opacity=(.8*(1-clean)).toFixed(3);
+    var clean=sm((1-s)/.55);hero.style.setProperty('--clean',clean.toFixed(3));if(grainA)grainA.style.opacity=(1-clean).toFixed(3);if(grainB)grainB.style.opacity=(.8*(1-clean)).toFixed(3);
     rg.setTransform(dpr,0,0,dpr,0,0);rg.clearRect(0,0,W,H);
     var on=sm((1-s)/.012);                              /* the live globe is ready under the plate almost at once */
     glc.style.opacity=on.toFixed(3);
     if(on>0&&!drawGlobe(cx,cy,R,u,t)&&s<.8){rg.globalAlpha=sm((.8-s)/.1);drawDisc(cx,cy,R);rg.globalAlpha=1}
 
+    var spots=[];
     ORBITS.forEach(function(o){
       var show=sm((p-o.from)/.16),a=o.a*R*orbitK,th=o.phase+(still?0:t/o.period*6.2832),pt=orbitPoint(o,th,a);
       drawOrbit(o,cx,cy,R,a,th,show);
       var front=pt[2]>=0,sc=(.84+.2*(pt[2]+1)/2)*(.6+.4*show);
+      if(show>0&&(front||Math.hypot(pt[0],pt[1])>R))spots.push([cx+pt[0],cy+pt[1],ICON/2*sc+1]);
       o.el.style.opacity=(show*(front?1:.8)).toFixed(3);
       o.el.style.transform='translate3d('+(cx+pt[0]).toFixed(1)+'px,'+(cy+pt[1]).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
       o.el.classList.toggle('front',front);o.el.classList.toggle('can-click',show>.6);
       /* behind the planet: cut the planet's disc out of the product, so it passes out of sight */
       var m='none';
-      if(!front&&Math.hypot(pt[0],pt[1])<R+170)m='radial-gradient(circle at '+(100-pt[0]/sc).toFixed(1)+'px '+(23-pt[1]/sc).toFixed(1)+'px,transparent '+(R/sc).toFixed(1)+'px,#000 '+(R/sc+1).toFixed(1)+'px)';
+      if(!front&&Math.hypot(pt[0],pt[1])<R+260)m='radial-gradient(circle at '+(BOX[0]-pt[0]/sc).toFixed(1)+'px '+(BOX[1]-pt[1]/sc).toFixed(1)+'px,transparent '+(R/sc).toFixed(1)+'px,#000 '+(R/sc+1).toFixed(1)+'px)';
       if(o.m!==m){o.m=m;o.el.style.webkitMaskImage=o.el.style.maskImage=m}
     });
+    /* no orbit line is drawn across a product's icon, whichever side of the planet it is on */
+    rg.globalCompositeOperation='destination-out';
+    spots.forEach(function(c){rg.beginPath();rg.arc(c[0],c[1],c[2],0,6.2832);rg.fill()});
+    rg.globalCompositeOperation='source-over';
     eco.style.setProperty('--end',sm((p-.6)/.2).toFixed(3));
     var ho=sm((p-.58)/.15);
     head.style.opacity=ho.toFixed(3);head.style.transform='translate(-50%,'+((1-ho)*34).toFixed(1)+'px)';

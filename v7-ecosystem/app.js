@@ -86,7 +86,7 @@
   var lenis=null;
   if(motion&&fine){
     var s=d.createElement('script');s.src='https://unpkg.com/lenis@1.1.14/dist/lenis.min.js';
-    s.onload=function(){try{lenis=new window.Lenis({lerp:.09})}catch(e){lenis=null}};
+    s.onload=function(){try{lenis=window.__lenis=new window.Lenis({lerp:.09})}catch(e){lenis=null}};
     d.head.appendChild(s);
   }
   d.addEventListener('click',function(e){

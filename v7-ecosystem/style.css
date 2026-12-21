@@ -1235,22 +1235,26 @@ html.pm .pw-row.held{animation-play-state:paused}
 #eco-gl{opacity:0}
 #earth{height:1345px;overflow:visible}   /* tall enough to hold the whole plate while it shrinks */
 #eco-rings{z-index:3}
-/* a product: a 200x120 box whose icon centre (100,23) is the point that rides the orbit */
-.orb{position:absolute;left:-100px;top:-23px;width:200px;height:120px;transform-origin:100px 23px;z-index:1;opacity:0;color:var(--bone);will-change:transform,opacity}
+/* a product: a 340x260 box whose icon centre (170,110) is the point that rides the orbit. The box is roomy so
+   the icon's glow fades out inside it and is never cut off square. */
+.orb{position:absolute;left:-170px;top:-110px;width:340px;height:260px;transform-origin:170px 110px;z-index:1;opacity:0;color:var(--bone);will-change:transform,opacity}
 .orb.front{z-index:4}
 .orb.can-click{pointer-events:auto}
-.orb img{position:absolute;left:77px;top:0;width:46px;height:46px;max-width:none;border-radius:50%;object-fit:cover;
-  box-shadow:0 0 0 1px rgba(255,255,255,.3),0 0 26px rgba(99,85,255,.8),0 0 70px rgba(99,85,255,.35);transition:scale .4s var(--e-out)}
+.orb img{position:absolute;left:141px;top:81px;width:58px;height:58px;max-width:none;border-radius:50%;object-fit:cover;
+  box-shadow:0 0 0 1px rgba(255,255,255,.3),0 0 22px rgba(99,85,255,.75),0 0 52px rgba(99,85,255,.3);transition:scale .4s var(--e-out)}
 .orb:hover img,.orb:focus-visible img{scale:1.12}
-.orb span{position:absolute;top:56px;left:100px;transform:translateX(-50%);display:grid;justify-items:center;gap:1px;white-space:nowrap;text-align:center}
+.orb span{position:absolute;top:148px;left:170px;transform:translateX(-50%);display:grid;justify-items:center;gap:1px;white-space:nowrap;text-align:center}
 .orb b{font-size:16px;font-weight:600;line-height:1.2}
 .orb small{font-size:13px;color:var(--mute);line-height:1.3}
 .eco-head{position:absolute;z-index:5;left:50%;top:clamp(84px,12.5vh,140px);width:min(1280px,calc(100% - 2*var(--pad)));margin:0;
   transform:translate(-50%,34px);text-align:center;font-size:clamp(28px,min(4.3vw,7.2vh),66px);line-height:.9;opacity:0;text-wrap:balance}
 .eco-head em{font-style:normal;color:var(--purple-brand)}
-@media (max-width:640px){.orb b{font-size:14px}.orb small{font-size:12px}.orb img{left:81px;top:4px;width:38px;height:38px}.orb span{top:50px}}
+@media (max-width:640px){.orb b{font-size:14px}.orb small{font-size:12px}.orb img{left:147px;top:87px;width:46px;height:46px}.orb span{top:140px}}
 /* the proof wall now simply follows the hero scene */
 @media (min-width:761px) and (prefers-reduced-motion:no-preference){.proofwall{margin-top:0;background:var(--ink)}}
 /* the scene's floor eases from the hero's pure black into the page's ink, so the next section meets it cleanly */
 .eco::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(transparent,var(--ink));opacity:var(--end,0);pointer-events:none}
 @media (max-width:640px){.orb small{display:none}}
+/* V7 has no film grain over the page: the black is clean. */
+body::after{display:none}
+.hero::before{opacity:calc(.14*(1 - var(--clean,0)))}   /* the hero's own speckle clears with the rest of its grain as the marble forms */
