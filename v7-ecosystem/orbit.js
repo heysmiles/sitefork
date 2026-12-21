@@ -87,63 +87,8 @@
     uniform vec3 uSun;
     uniform float uSpark,uSmall,uT,uDpr;
     uniform highp sampler2D uLights,uLand;
-    uniform mat3 uP;            // view normal to the frame the planet has in the hero
-    uniform float uCity;        // hero version B: the planet itself wears a lit city while it is close
     out vec4 o;
     float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-    float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
-    /* The electric city of hero version B, drawn on the planet's own surface. nd is the surface point in the frame
-       the planet has in the hero, so at the start nd.xy is simply where it is on screen, and the city is laid out
-       the way the film frames it: a ground plane running away to the planet's edge, with avenues converging on
-       the horizon, cross streets, an island between two dark rivers, a park, towers in the centre, and a haze
-       where the streets get finer than a pixel. It is pinned to the planet, so it turns and shrinks with it. */
-    vec4 city(vec3 nd){
-      float r=length(nd.xy),h=1.-r;
-      float Z=14./(h+.06),X=atan(nd.x,nd.y)*Z*1.2;
-      float cover=smoothstep(0.,.12,nd.z)*(1.-smoothstep(.42,.72,h));
-      Z+=uT*2.4;X+=Z*.085-9.;                                                    // drifting forward over it
-      float wob=2.6*sin(Z*.017)+3.4*(vnoise(vec2(Z*.03,3.))-.5);
-      float xi=X-wob;                                                           // across the island
-      float wl=7.6+3.*vnoise(vec2(Z*.027,9.)),wr=6.8+2.4*vnoise(vec2(Z*.023,17.));
-      float rivL=smoothstep(-wl-6.5-4.*vnoise(vec2(Z*.018,5.)),-wl-5.6,xi)*(1.-smoothstep(-wl-.5,-wl+.3,xi));
-      float rivR=smoothstep(wr-.3,wr+.5,xi)*(1.-smoothstep(wr+3.4,wr+4.2,xi));
-      float water=max(rivL,rivR);
-      float island=smoothstep(-wl+.3,-wl+1.,xi)*(1.-smoothstep(wr-1.,wr-.3,xi));
-      float zc=mod(Z,260.);
-      float pe=min(2.4-abs(xi+.4),min(zc-66.,108.-zc)),park=island*step(0.,pe);
-      // the island keeps one straight grid; the land either side has its own, turned
-      // (the switch between the two grids is made out in the rivers, where it cannot be seen)
-      float onI=step(-wl-1.2,xi)*step(xi,wr+1.2);
-      vec2 p=mix(mat2(.82,.57,-.57,.82)*vec2(X,Z*.5)*vec2(1.,2.)+vec2(0.,xi<0.?31.:67.),vec2(X,Z),onI);
-      vec2 fw=fwidth(vec2(X,Z));float px=max(fw.x,fw.y*.5);
-      float dn=vnoise(p*vec2(.07,.03)+5.),dn2=vnoise(p*vec2(.23,.1)+9.);
-      float dens=mix(.10+.62*dn*dn2,.42+.58*dn,island);
-      float core=island*smoothstep(.4,.75,vnoise(vec2(Z*.016,41.)))*(1.-smoothstep(2.,6.5,abs(xi+.2)));
-      // each street is a thin bright line with a soft spill of light either side; both are widened by the size of
-      // a pixel, so a street never gets thinner than the screen can draw and nothing shimmers as it drifts
-      float da=.5-abs(fract(p.x)-.5),ds=.5-abs(fract(p.y*.5)-.5);
-      float av=1.-smoothstep(0.,.05+px*1.15,da)+.10*(1.-smoothstep(0.,.2+px,da));
-      float st=1.-smoothstep(0.,.07+px*2.3,ds)+.07*(1.-smoothstep(0.,.2+px*2.,ds));
-      float sa=hash(floor(vec2(p.x+.5,p.y*.06))),ss=hash(floor(vec2(p.x*.35,p.y*.5+.5))+31.);
-      float lines=av*(.16+1.35*sa*sa)+st*(.05+.8*ss*ss*ss);
-      vec2 b=p*vec2(2.,1.);float bh=hash(floor(b)+77.);vec2 bf=fract(b);
-      float lit=smoothstep(.8,.99,bh)*step(.14,bf.x)*step(bf.x,.86)*step(.12,bf.y)*step(bf.y,.88)*(.25+.75*hash(floor(b)+3.));
-      lit*=1.-smoothstep(.2,.6,px);
-      float warm=step(.988,hash(floor(b*1.7)+211.))*smoothstep(.5,.2,length(fract(b*1.7)-.5));
-      // towers: narrow bars that stand up from the densest blocks (toward the horizon is up)
-      vec2 tw=vec2(X,Z)*vec2(1.5,.16);vec2 tf=fract(tw);float th=hash(floor(tw)+131.);
-      float tower=core*step(.7,th)*step(.38,tf.x)*step(tf.x,.62)*(1.-smoothstep(0.,.3+.7*hash(floor(tw)+7.),tf.y))*(1.-tf.y*.5);
-      float fine=1.-smoothstep(.26,.95,px);
-      float L=mix(.2*dens+.5*core,(lines+lit)*(dens+core*1.2)+tower*2.2,fine);
-      L*=1.-.94*park;L+=park*fine*.45*(1.-smoothstep(0.,.14,pe));               // the park is dark, with a lit edge
-      vec3 ground=vec3(.024,.032,.036)+vec3(.022,.016,.045)*dens*(1.-park);
-      vec3 c=ground+mix(vec3(.66,.50,1.),vec3(1.,.9,1.),smoothstep(.25,1.3,L))*L;
-      c+=vec3(1.,.72,.5)*warm*fine*(.3+dens)*(1.-park)*.9;
-      c+=vec3(.36,.24,.78)*(dens*dens*.03+core*.16)*(1.-park);
-      c=mix(c,vec3(.008,.014,.020)+vec3(.06,.045,.12)*(1.-fine)*.5,water);
-      c+=vec3(.5,.38,1.)*(1.-fine)*smoothstep(.05,0.,h)*.3;                     // the glow that gathers at the horizon
-      return vec4(c,cover);
-    }
     void main(){
       vec2 q=(gl_FragCoord.xy-uC.xy)/uC.z;
       float r=length(q),dpx=(r-1.)*uC.z;
@@ -175,7 +120,6 @@
         col+=vec3(.20,.16,.42)*land*big*uSpark*.28;        // a lit haze over the land while it is close
         E=min(E,2.);
         col+=mix(vec3(.43,.36,1.),vec3(.97,.95,1.),clamp(E*.75,0.,1.))*E*(1.2-.4*day);
-        if(uCity>0.){vec4 ct=city(uP*n);col=mix(col,ct.rgb,ct.a*uCity);}
         // the atmosphere seen edge-on (no fixed highlight: the only light is the planet's own)
         col+=vec3(.36,.29,1.)*pow(1.-n.z,3.)*(.3+.95*day)*(.12+.88*uSmall);
         col=mix(col,rim*side,exp(min(dpx,0.)/core)*.8);
@@ -192,7 +136,7 @@
       gl.useProgram(pr);
       gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
       var al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-      ['uC','uM','uSun','uSpark','uSmall','uT','uDpr','uLights','uLand','uCity','uP'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+      ['uC','uM','uSun','uSpark','uSmall','uT','uDpr','uLights','uLand'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
       gl.uniform3f(U.uSun,-.55,.6,.62);
       var an=gl.getExtension('EXT_texture_filter_anisotropic'),loaded=0;
       [['uLights','earth-lights.jpg'],['uLand','earth-land.jpg']].forEach(function(m,unit){
@@ -220,7 +164,6 @@
     function mul(a,b){var o=[],i,j,k;for(j=0;j<3;j++)for(i=0;i<3;i++){var s=0;for(k=0;k<3;k++)s+=a[k*3+i]*b[j*3+k];o[j*3+i]=s}return o}
     return mul(Ry,mul(Rx,Rz));
   }
-  var spinB=0,spinT=0,M0B=rotation(.72,-1.02,0);
   function drawGlobe(cx,cy,R,u,t){
     if(!gl||!ready)return false;
     var w=glc.width,h=glc.height,X=cx*dpr,Y=h-cy*dpr,Rp=R*dpr,pad=Math.max(22*dpr,Math.min(Rp*.3,110*dpr))*4.6+8;
@@ -230,14 +173,8 @@
     gl.enable(gl.SCISSOR_TEST);gl.scissor(x0,y0,x1-x0,y1-y0);
     gl.uniform3f(U.uC,X,Y,Rp);
     /* it rolls toward you while it shrinks (one and a bit turns), then settles into a slow spin */
-    /* hero version B (the planet itself in the hero): it holds still over the city while close, and picks up its
-       usual turn once it has pulled away */
-    var cityOn=hero.getAttribute('data-globe')==='b';
-    if(cityOn&&!still&&spinT&&u>.5)spinB+=Math.min(100,t-spinT)*.00011;spinT=t;if(spinB>3.14159)spinB-=6.28318;
-    var roll=(-1.02+u*7.42)+fwd,spin=cityOn?.72+spinB*sm((u-.3)/.5):.72+(still?0:t*.00011);
-    gl.uniform1f(U.uCity,cityOn?sm((R-Rend*2.5)/(R0*.45)):0);
+    var roll=(-1.02+u*7.42)+fwd,spin=.72+(still?0:t*.00011);
     Mcur=rotation(spin,roll,-.32*u);gl.uniformMatrix3fv(U.uM,false,Mcur);
-    if(cityOn){var P=[],i,j,k;for(j=0;j<3;j++)for(i=0;i<3;i++){var a=0;for(k=0;k<3;k++)a+=M0B[i*3+k]*Mcur[j*3+k];P[j*3+i]=a}gl.uniformMatrix3fv(U.uP,false,P)}
     gl.uniform1f(U.uSpark,sm((R-420)/1500));
     gl.uniform1f(U.uSmall,sm(1-(R-Rend)/(Rend*5)));
     gl.uniform1f(U.uT,still?0:t/1000);gl.uniform1f(U.uDpr,dpr);
@@ -672,7 +609,7 @@
     var all=Math.max(1,scene.offsetHeight-H),sum=VH[0]+VH[1]+VH[2],travel=all*VH[0]/sum,y=scrollY-scene.offsetTop,
         p=cl(y/travel),q=cl((y-travel)/(all*VH[1]/sum)),r=cl((y-travel-all*VH[1]/sum)/(all*VH[2]/sum));
     autoplay(p,travel,t);
-    var moving=!still&&(p>.02||hero.getAttribute('data-globe')==='b');   /* in version B the city drifts even at the very top, so it is drawn every frame */                    /* the marble and orbits move on their own */
+    var moving=!still&&p>.02;                    /* the marble and orbits move on their own */
     if(p+q+r===last&&!moving&&t-lastT<400)return;
     last=p+q+r;lastT=t;
     var u=sm(p/PULL),R=R0*Math.pow(Rend/R0,u),apex=apex0+(cyEnd-Rend-apex0)*u,cx=W/2,cy=apex+R,s=R/R0;
@@ -683,8 +620,7 @@
     fwd=still?0:sm(q/.66)*12.5664+fly*6.2832;               /* and rolls toward you, twice round, as it comes */
 
     /* the video plate shrinks about the planet's top point; its outer edges soften as they come into view */
-    var heroB=hero.getAttribute('data-globe')==='b';
-    if(s>.7&&!heroB){earth.style.visibility='';earth.style.transformOrigin='960px '+STAGE.apex+'px';
+    if(s>.7){earth.style.visibility='';earth.style.transformOrigin='960px '+STAGE.apex+'px';
       earth.style.transform='translate3d(0,'+((apex-apex0)/fit).toFixed(2)+'px,0) scale('+s.toFixed(5)+')';
       var k=cl((1-s)/.035),mk='radial-gradient(ellipse '+(75-25*k).toFixed(1)+'% '+(105-42*k).toFixed(1)+'% at 50% 30%,#000 '+(100-64*k).toFixed(1)+'%,transparent 100%)';
       if(mk!==plateMask){plateMask=mk;[].forEach.call(earth.children,function(v){v.style.webkitMaskImage=v.style.maskImage=mk})}
@@ -697,7 +633,7 @@
     /* the hero's heavy film grain belongs to the close-up; it clears as the marble forms */
     var clean=sm((1-s)/.55);hero.style.setProperty('--clean',clean.toFixed(3));if(grainA)grainA.style.opacity=(1-clean).toFixed(3);if(grainB)grainB.style.opacity=(.8*(1-clean)).toFixed(3);
     rg.setTransform(dpr,0,0,dpr,0,0);rg.clearRect(0,0,W,H);
-    var on=heroB?1:sm((1-s)/.012);                              /* the live globe is ready under the plate almost at once */
+    var on=sm((1-s)/.012);                              /* the live globe is ready under the plate almost at once */
     glc.style.opacity=on.toFixed(3);
     if(on>0&&!drawGlobe(cx,cy,R,u,t)&&s<.8){rg.globalAlpha=sm((.8-s)/.1);drawDisc(cx,cy,R);rg.globalAlpha=1}
 
