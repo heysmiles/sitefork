@@ -146,9 +146,9 @@
     var hs=hscene.offsetHeight-vh;
     if(motion&&y<hs+vh){var p=cl(y/Math.max(1,hs)),pe=p*p;
       world.style.transform='translate3d(0,'+(-pe*16).toFixed(2)+'%,0) scale('+(1+pe*2.2).toFixed(4)+')';
-      bw.style.transform='translate3d(0,'+(-p*300).toFixed(1)+'px,0)';bw.style.opacity=cl(1-p*2.4).toFixed(3);
+      bw.style.transform='translate3d(0,'+(-p*300).toFixed(1)+'px,0)';bw.style.opacity=cl(1-p*3.6).toFixed(3); /* Dec 20: gone before the products headline fades up */
       copy.style.transform='translate3d(0,'+(-p*160).toFixed(1)+'px,0)';
-      copy.style.opacity=cl(1-p*3).toFixed(3);
+      copy.style.opacity=cl(1-p*4.5).toFixed(3); /* Dec 20: clears sooner, before the next headline fades up */
       hfade.style.opacity=cl((p-.22)/.34).toFixed(3); /* Dec 20: black a little sooner, under the rising headline */
     }
 

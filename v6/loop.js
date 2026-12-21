@@ -75,12 +75,16 @@
     function zoom(){
       if(still||innerWidth<=760){window.__loopZ=1;stage.style.transform=head.style.transform=head.style.opacity=cvs.style.opacity='';halves.forEach(function(h){h.style.opacity=h.style.pointerEvents=''});return}
       var r=sec.getBoundingClientRect(),vh=innerHeight,arrive=cl(1-r.top/vh),leave=cl(-r.top/Math.max(1,r.height-vh));
+      /* Dec 20 (Charlie): the section now pins while the hero is still diving, so the headline and loop fade up
+         over the last quarter screen before the pin instead of scrolling up over black. */
+      var enter=cl(1-r.top/(vh*.24)),ee=enter*enter*(3-2*enter);
+      leave=cl((leave-.3)/.7);   /* hold: the first 30% of the pin keeps the headline and loop still before the push-in */
       var a=arrive*arrive*(3-2*arrive),scale=(.72+.28*a)*(1+9*Math.pow(leave,2.3));
       stage.style.transform='scale('+scale.toFixed(4)+')';window.__loopZ=scale;   /* the canvas redraws the loop at this zoom */
-      cvs.style.opacity=(1-cl((leave-.6)/.38)).toFixed(3);   /* still faintly there when the pin lets go; the next section's fade covers it */
-      var txt=(1-cl(leave/.28)).toFixed(3);
-      halves.forEach(function(h){h.style.opacity=txt;h.style.pointerEvents=leave>.2?'none':''});
-      head.style.opacity=txt;head.style.transform='translateY('+(-60*cl(leave/.28)).toFixed(1)+'px)';
+      cvs.style.opacity=(ee*(1-cl((leave-.6)/.38))).toFixed(3);   /* still faintly there when the pin lets go; the next section's fade covers it */
+      var txt=((1-cl(leave/.28))*ee).toFixed(3);
+      halves.forEach(function(h){h.style.opacity=txt;h.style.pointerEvents=(leave>.2||ee<.5)?'none':''});
+      head.style.opacity=txt;head.style.transform='translateY('+(-60*cl(leave/.28)+36*(1-ee)).toFixed(1)+'px)';
     }
     addEventListener('scroll',zoom,{passive:true});addEventListener('resize',zoom);zoom();
   })();
