@@ -1394,3 +1394,8 @@ body::after{display:none}
 .eco-side .si.eye{display:grid;place-items:center;color:#fff;background:var(--purple-brand)}
 .eco-side .si.eye svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:760px){.eco-side dt{gap:5px;text-align:left}.eco-side .si{width:16px;height:16px}.eco-side .si.eye svg{width:11px;height:11px}}
+/* Dec 21 (Charlie): the glass badges are solid now, so the dotted ring never shows through one */
+.orb .oi{background:radial-gradient(120% 120% at 30% 16%,rgba(255,255,255,.34),rgba(255,255,255,0) 46%),linear-gradient(160deg,#3a3192 0%,#1d1858 52%,#110e3a 100%)}
+.orb b{font-size:15px}
+.eco-side img.si{object-fit:cover}
+@media (max-width:700px){.orb:not(.near) .ol{opacity:0}}

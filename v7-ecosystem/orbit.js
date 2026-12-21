@@ -29,10 +29,11 @@
   var PULL=.56;                        /* share of the scroll spent pulling back */
   /* THE ECOSYSTEM. Three rings lie in one plane round the world, one inside the next, so they never cross.
      What Stan does travels on them: the store's parts on the two inner rings, the AI tools on the outer one.
-     Each ring turns at its own pace, the inner ones quicker, like planets.
-     a: ring size in world radii. period: ms for one turn. from: where in the scroll it fades in. */
-  var RINGS=[{a:1.75,period:46000,from:.50},{a:2.62,period:64000,from:.54},{a:3.5,period:88000,from:.58}];
-  var TILT={flat:.34,turn:-7,sway:3.4};      /* how the shared plane is seen: squash of the circles, and a slight lean */
+     The whole system turns as one piece, like a wheel. The eight things sit at eight evenly spaced angles, and
+     neighbours are always on different rings, so no two badges or labels can ever meet.
+     a: ring size in world radii. from: where in the scroll it fades in. */
+  var RINGS=[{a:2.3,from:.50},{a:3.15,from:.54},{a:4,from:.58}],TURN_MS=76000;
+  var TILT={flat:.4,turn:-7,sway:3.4};       /* how the shared plane is seen: squash of the circles, and a slight lean */
   var IC={   /* one family of line icons, drawn on a 24 grid */
     plane:'<path d="M21 3 10.5 13.5"/><path d="M21 3l-6.6 18-3.9-7.5L3 9.6z"/>',
     people:'<circle cx="9" cy="8" r="3.2"/><path d="M2.8 19.5c.5-3.4 3-5.3 6.2-5.3s5.7 1.900 6.200 5.300"/><path d="M15.300 5.100a3.200 3.200 0 0 1 0 5.800"/><path d="M17.800 14.600c1.900.7 3.100 2.400 3.400 4.900"/>',
@@ -43,15 +44,15 @@
     video:'<rect x="2.800" y="5.500" width="13" height="13" rx="3"/><path d="m15.800 10.300 5.400-2.800v9l-5.400-2.800"/><path d="m8 9.600 3.700 2.400L8 14.400z" fill="currentColor"/>',
     cal:'<rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4"/><path d="m9 15 2.200 2.200 3.900-4"/>'
   };
-  var SATS=[
-    {ring:0,at:.02,label:'Digital Products',ic:'box'},
-    {ring:0,at:.36,label:'Courses',ic:'cap'},
-    {ring:0,at:.69,label:'Community',ic:'people'},
-    {ring:1,at:.20,label:'Newsletters',ic:'plane'},
-    {ring:1,at:.71,label:'DM Automations',ic:'chat'},
-    {ring:2,at:.08,label:'AI Video Editor',ic:'video',app:1},
-    {ring:2,at:.43,label:'AI Growth Agent',ic:'grow',app:1},
-    {ring:2,at:.78,label:'Content Scheduler',ic:'cal',app:1}
+  var SATS=[   /* at: place round the wheel, in eighths of a turn */
+    {ring:2,at:0,label:'AI Video Editor',ic:'video',app:1},
+    {ring:0,at:1,label:'Digital Products',ic:'box'},
+    {ring:1,at:2,label:'Newsletters',ic:'plane'},
+    {ring:2,at:3,label:'AI Growth Agent',ic:'grow',app:1},
+    {ring:0,at:4,label:'Courses',ic:'cap'},
+    {ring:1,at:5,label:'DM Automations',ic:'chat'},
+    {ring:2,at:6,label:'Content Scheduler',ic:'cal',app:1},
+    {ring:0,at:7,label:'Community',ic:'people'}
   ];
   SATS.forEach(function(g){
     var e=d.createElement('div');e.className='orb'+(g.app?' app':'');
@@ -68,7 +69,7 @@
     fit=Math.max(W/1920,H/1080);apex0=H/2+(STAGE.apex-540)*fit;R0=STAGE.r*fit;
     Rend=Math.max(52,Math.min(150,Math.min(W*.138,H*.14)));
     ICON=SATS[0].el.querySelector('.oi').offsetWidth||52;headBottom=head.offsetTop+head.offsetHeight;
-    cyEnd=H*(W<H?.57:.64);orbitK=Math.min(1,(W/2-(W<700?40:84))/(3.5*Rend));   /* the widest ring, with its labels, stays on screen */
+    cyEnd=H*(W<H?.57:.64);orbitK=Math.min(1,(W/2-(W<700?40:84))/(4*Rend));   /* the widest ring, with its labels, stays on screen */
     Rbig=Math.min(H*.205,W*.36);cyBig=H*(W<H?.47:.5);
     [glc,rc].forEach(function(c){var w=Math.round(W*dpr),h=Math.round(H*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}});
     /* the globe canvas lives in the 1920x1080 stage, sized so that it lands exactly on the viewport */
@@ -282,17 +283,6 @@
     rg.save();rg.beginPath();rg.arc(cx,cy,R+.5,0,6.2832);rg.clip();pass(true);rg.restore();
     rg.restore();
   }
-  /* a short bright wake on the ring behind each thing travelling it */
-  function drawWake(o,cx,cy,R,a,th,show){
-    if(show<=0)return;
-    var T=26,wake=.62,i;rg.lineCap='round';
-    for(i=0;i<T;i++){var q0=orbitPoint(o,th-wake*i/T,a),q1=orbitPoint(o,th-wake*(i+1)/T,a);
-      if(q0[2]<0&&Math.hypot(q0[0],q0[1])<R)continue;
-      rg.strokeStyle='rgba(226,222,255,'+(.75*show*Math.pow(1-i/T,1.6)*(.5+.5*(q0[2]+1)/2)).toFixed(3)+')';rg.lineWidth=1.2+.8*(q0[2]+1)/2;
-      rg.beginPath();rg.moveTo(cx+q0[0],cy+q0[1]);rg.lineTo(cx+q1[0],cy+q1[1]);rg.stroke()}
-    rg.lineCap='butt';
-  }
-
   /* ---------- the proof: portraits circling the world ---------- */
   /* name, Instagram handle, follower count (rounded down, public trackers, Dec 2026) and a one-liner.
      Check each with the person before this goes anywhere public. Add a person here and the ring uses them. */
@@ -633,14 +623,14 @@
     var w=still?0:t/1000,pf=TILT.flat+.035*Math.sin(w/TILT.sway),ptn=TILT.turn+3.2*Math.sin(w/(TILT.sway*1.37)+1.1);
     RINGS.forEach(function(o){o.f=pf;o.tn=ptn;o.show=sm((p-o.from)/.16)*out;o.A=o.a*R*orbitK;drawOrbit(o,cx,cy,R,o.A,o.show)});
     SATS.forEach(function(g){
-      var o=RINGS[g.ring],show=o.show,th=g.at*6.2832+(still?0:t/o.period*6.2832),pt=orbitPoint(o,th,o.A);
-      drawWake(o,cx,cy,R,o.A,th,show);
-      var front=pt[2]>=0,near=(pt[2]+1)/2,sc=(.8+.28*near)*(.6+.4*show);   /* nearer is a little larger and brighter */
-      g.el.style.filter='brightness('+(.72+.28*near).toFixed(3)+')';
-      if(show>0&&(front||Math.hypot(pt[0],pt[1])>R))spots.push([cx+pt[0],cy+pt[1],ICON/2*sc+2]);
+      var o=RINGS[g.ring],show=o.show,th=g.at/8*6.2832+.35+(still?0:t/TURN_MS*6.2832),pt=orbitPoint(o,th,o.A);
+      var front=pt[2]>=0,near=(pt[2]+1)/2,sc=(.86+.2*near)*(.6+.4*show);   /* nearer is a little larger and brighter */
+      g.el.style.filter='brightness('+(.8+.2*near).toFixed(3)+')';
+      if(show>0&&(front||Math.hypot(pt[0],pt[1])>R))spots.push([cx+pt[0],cy+pt[1],ICON/2*sc+4]);
       g.el.style.opacity=show.toFixed(3);
       g.el.style.transform='translate3d('+(cx+pt[0]).toFixed(1)+'px,'+(cy+pt[1]).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
       g.el.classList.toggle('front',front);
+      g.el.classList.toggle('near',pt[2]>.8);        /* the one or two closest to you: on a phone only these are named */
       /* behind the planet: cut the planet's disc out of it, so it passes out of sight */
       var m='none';
       if(!front&&Math.hypot(pt[0],pt[1])<R+260)m='radial-gradient(circle at '+(BOX[0]-pt[0]/sc).toFixed(1)+'px '+(BOX[1]-pt[1]/sc).toFixed(1)+'px,transparent '+(R/sc).toFixed(1)+'px,#000 '+(R/sc+1).toFixed(1)+'px)';
