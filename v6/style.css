@@ -1132,3 +1132,8 @@ html.pm body::after{animation:sitegrain .9s steps(1) infinite}
 
 /* Dec 20 (Charlie): a third stat in the proof head; on narrow screens the row wraps instead of overflowing. */
 .pw-head .nums{flex-wrap:wrap;row-gap:20px}
+
+/* Dec 20 (Charlie): the store rows and Stanley conversations now play on a timer, so the scene only
+   needs scroll for the crossing (about one screen) plus a short hold on each side. */
+#store.journey{height:340vh}
+@media (max-width:900px){#store.journey{height:340vh}}
