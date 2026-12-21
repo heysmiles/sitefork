@@ -35,7 +35,8 @@
   var BOX=[170,110],ICON=58;          /* the icon's centre inside a product's box (see .orb in style.css), and its size */
   var W=1,H=1,dpr=1,fit=1,apex0=0,R0=1,Rend=100,cyEnd=0,orbitK=1;
   /* the proof (second half of the scene): the world's size and place, the portrait size, the ring they travel */
-  var Rbig=200,cyBig=0,SPLIT=.692;
+  var Rbig=200,cyBig=0;
+  var VH=[300,133,120];              /* scroll given to each act, in vh: the ecosystem (p), the proof (q), the hand-off to the phone (r) */
   function measure(){
     W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(2,devicePixelRatio||1);
     fit=Math.max(W/1920,H/1080);apex0=H/2+(STAGE.apex-540)*fit;R0=STAGE.r*fit;
@@ -330,19 +331,19 @@
     var c=d.createElement('canvas'),x=c.getContext('2d'),Wc=600,Hc=800,y;c.width=Wc;c.height=Hc;
     x.imageSmoothingQuality='high';
     x.drawImage(who.c[Math.min(3,who.c.length-1)],-18,-24,Wc+36,Hc+48);      /* a tiny copy blown up: a soft blur */
-    var g=x.createLinearGradient(0,0,0,Hc);g.addColorStop(0,'rgba(244,242,238,.74)');g.addColorStop(.34,'rgba(244,242,238,.26)');
-    g.addColorStop(.58,'rgba(244,242,238,.26)');g.addColorStop(1,'rgba(244,242,238,.92)');x.fillStyle=g;x.fillRect(0,0,Wc,Hc);
+    var g=x.createLinearGradient(0,0,0,Hc);g.addColorStop(0,'rgba(244,242,238,.93)');g.addColorStop(.3,'rgba(244,242,238,.6)');
+    g.addColorStop(.52,'rgba(244,242,238,.6)');g.addColorStop(.72,'rgba(244,242,238,.95)');g.addColorStop(1,'rgba(244,242,238,.97)');x.fillStyle=g;x.fillRect(0,0,Wc,Hc);
     x.textAlign='center';x.textBaseline='alphabetic';
-    x.fillStyle='#6355FF';x.font='850 extra-condensed 78px '+FD;if(x.font.indexOf('78px')<0)x.font='800 78px '+FD;
-    y=104;wrap(x,who.name.toUpperCase(),Wc-80).forEach(function(l){x.fillText(l,Wc/2,y);y+=70});
-    if(who.ig){x.fillStyle='rgba(11,11,11,.74)';x.font='500 29px '+FB;x.fillText(who.ig,Wc/2,y-18)}
-    x.fillStyle='#0b0b0b';x.font='600 33px '+FB;
-    var lines=wrap(x,who.about,Wc-96);y=Hc-52-(lines.length-1)*42;
-    if(who.followers){var txt=who.followers+' Followers';x.font='500 29px '+FB;var tw=x.measureText(txt).width,ix=Wc/2-(tw+44)/2,iy=y-86;
-      x.strokeStyle='#0b0b0b';x.lineWidth=3;x.beginPath();if(x.roundRect)x.roundRect(ix,iy,30,30,8);else x.rect(ix,iy,30,30);x.stroke();
-      x.beginPath();x.arc(ix+15,iy+15,7,0,6.2832);x.stroke();x.beginPath();x.arc(ix+23.5,iy+6.5,1.8,0,6.2832);x.fill();
-      x.textAlign='left';x.fillText(txt,ix+44,iy+25);x.textAlign='center';x.font='600 33px '+FB}
-    lines.forEach(function(l){x.fillText(l,Wc/2,y);y+=42});
+    x.fillStyle='#6355FF';x.font='850 extra-condensed 96px '+FD;if(x.font.indexOf('96px')<0)x.font='800 86px '+FD;
+    y=122;wrap(x,who.name.toUpperCase(),Wc-70).forEach(function(l){x.fillText(l,Wc/2,y);y+=84});
+    if(who.ig){x.fillStyle='rgba(11,11,11,.74)';x.font='500 38px '+FB;x.fillText(who.ig,Wc/2,y-26)}
+    x.fillStyle='#0b0b0b';x.font='600 44px '+FB;
+    var lines=wrap(x,who.about,Wc-80);y=Hc-58-(lines.length-1)*54;
+    if(who.followers){var txt=who.followers+' Followers';x.font='500 38px '+FB;var tw=x.measureText(txt).width,ix=Wc/2-(tw+50)/2,iy=y-108;
+      x.strokeStyle='#0b0b0b';x.lineWidth=3.5;x.beginPath();if(x.roundRect)x.roundRect(ix,iy,38,38,10);else x.rect(ix,iy,38,38);x.stroke();
+      x.beginPath();x.arc(ix+19,iy+19,9,0,6.2832);x.stroke();x.beginPath();x.arc(ix+29.5,iy+8.5,2.2,0,6.2832);x.fill();
+      x.textAlign='left';x.fillText(txt,ix+50,iy+32);x.textAlign='center';x.font='600 44px '+FB}
+    lines.forEach(function(l){x.fillText(l,Wc/2,y);y+=54});
     return CARDS[k]=c;
   }
   if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){CARDS=[]});
@@ -359,32 +360,38 @@
   });
   hero.addEventListener('mousemove',function(e){hero.style.cursor=quads.length&&hit(e)?'pointer':''});
   addEventListener('keydown',function(e){if(e.key==='Escape')closeCard()});
-  function drawHalo(cx,cy,R,q,t){
+  var fullT=0;
+  function drawHalo(cx,cy,R,q,t,r){
     var rv=cl((q-.26)/.6),no=sm((q-.34)/.26);
     if(num){num.style.opacity=no.toFixed(3);num.style.transform='translate(-50%,'+((1-no)*30).toFixed(1)+'px)';num.style.visibility=no>0?'visible':'hidden'}
     quads.length=0;
-    if(rv<=0){open=null;rotT=t;return}
+    var leave=1-sm((r-.15)/.3);                                  /* the hand-off to the phone: the strip and the numbers let go */
+    if(num&&leave<1){num.style.opacity=(no*leave).toFixed(3)}
+    rc.style.opacity=leave<1?leave.toFixed(3):'';
+    if(rv<=0||leave<=0){open=null;rotT=t;fullT=0;return}
     var dt=Math.min(100,t-rotT);rotT=t;
-    if(!open&&!still)rot-=dt/TURN*6.2832;                       /* across the front from right to left, like the film strip */
+    /* it stands still while it arrives, then eases into its glide once the whole strip is there */
+    if(rv<1)fullT=0;else if(!fullT)fullT=t;
+    if(!open&&!still&&fullT)rot-=dt/TURN*6.2832*sm((t-fullT)/1600);                       /* across the front from right to left, like the film strip */
     /* First-person: the camera sits close to the ring, so the few portraits passing it fill the view and the
        rest fall away fast as the strip curves off round the world. */
     var Rr=RK*R,D=CAM*Rr,kn=1/(CAM-1),Hn=Math.min(H*.31,W*.62),hh=Hn/kn/2,sn=(.12*R+Hn/2)/(Rr*kn);
     var n=Math.max(24,Math.round(6.2832*Rr/(hh*1.5))),step=6.2832/n,list=[];
     order(n);
-    function proj(a){var Z=Rr*Math.cos(a),den=D-Z;if(den<D*.03)return null;var k=D/den;return [cx+Rr*Math.sin(a)*k,cy+Z*sn*k,hh*k,k]}
+    function proj(a,out){var Ro=Rr*(out||1),Z=Ro*Math.cos(a),den=D-Z;if(den<D*.03)return null;var k=D/den;return [cx+Ro*Math.sin(a)*k,cy+Z*sn*k,hh*k,k]}
     for(var i=0;i<n;i++){var a=rot+i*step,z=Math.cos(a);
       /* the strip arrives a portrait at a time: from the world's right side, across the front, and on round the back */
       var f=(((1.5708-a)%6.2832)+6.2832)%6.2832/6.2832;
       list.push({i:i,a:a,z:z,k:ORDER[i],al:cl((rv*1.14-f)/.12)})}
     list.sort(function(u,v){return u.z-v.z});                     /* far ones first */
     rg.imageSmoothingEnabled=true;rg.imageSmoothingQuality='high';
-    function points(g,grow,lift){
-      var a0=g.a-step*.492,a1=g.a+step*.492,L=proj(a0),Rt=proj(a1),C=proj(g.a);if(!L||!Rt||!C)return null;
+    /* out: how far the portrait stands forward of the strip (1 = in the strip) */
+    function points(g,out){
+      var a0=g.a-step*.492,a1=g.a+step*.492,L=proj(a0,out),Rt=proj(a1,out),C=proj(g.a,out);if(!L||!Rt||!C)return null;
       var w=Math.abs(Rt[0]-L[0]);if(w<.5||Math.max(L[0],Rt[0])<-40||Math.min(L[0],Rt[0])>W+40)return null;
-      var m=Math.max(1,Math.min(12,Math.ceil(w/22))),pts=[L];
-      for(var j=1;j<m;j++)pts.push(proj(a0+(a1-a0)*j/m));pts.push(Rt);
-      if(grow)pts=pts.map(function(p){return [C[0]+(p[0]-C[0])*grow,C[1]-lift+(p[1]-C[1])*grow,p[2]*grow,p[3]]});
-      pts.C=C;pts.w=w*(grow||1);return pts;
+      var m=w>=30?8:2,pts=[L];          /* always the same number of strips, so a portrait never re-cuts itself as it moves */
+      for(var j=1;j<m;j++)pts.push(proj(a0+(a1-a0)*j/m,out));pts.push(Rt);
+      pts.C=C;pts.w=w;return pts;
     }
     /* a portrait's true outline, curved along the ring: everything is drawn inside it, so edges are clean */
     function outline(pts){var m=pts.length-1,j;rg.setTransform(dpr,0,0,dpr,0,0);rg.beginPath();
@@ -400,39 +407,88 @@
     function pass(back){
       for(var i=0;i<list.length;i++){var g=list[i];if((g.z<0)!==back||g.al<=0||(open&&g.i===open.i))continue;
         var pts=points(g);if(!pts)continue;
-        var set=PEOPLE[g.k].c,C=pts.C,lit=.07+.93*sm((C[3]-.85)/(kn*.5));     /* bright only while they are close */
+        /* bright only while they are close; round the back they fade out to the black of the sky */
+        var set=PEOPLE[g.k].c,C=pts.C,vis=sm((C[3]-.8)/(kn*.5)),lit=.04+.96*vis,solid=cl(vis*5+.1)*g.al;
         rg.save();outline(pts);rg.clip();
-        if(lit<.995||!set||g.al<1){rg.globalAlpha=g.al;rg.fillStyle=set?'#040408':'#1a1a1d';rg.fillRect(0,0,W,H);rg.globalAlpha=1}
+        rg.globalAlpha=solid;rg.fillStyle=set?'#040408':'#1a1a1d';rg.fillRect(0,0,W,H);rg.globalAlpha=1;
         if(set)stamp(pts,pick(set,pts.w),lit*g.al,lit>=.995&&g.al>=1);
         rg.restore();
         if(!back&&C[3]>kn*.62&&rv>=1)quads.push({x:C[0],y:C[1],w:pts.w,h:C[2]*2,k:g.k,i:g.i});
       }
     }
-    /* The far half passes behind the world. The world's glow lies in front of it there, so the strip is washed
-       in the same purple light where it runs in behind the planet, instead of cutting a dark notch in the glow. */
+    /* The far half passes behind the world, almost gone to black, with only a faint, even trace of the world's glow on it. */
     rg.setTransform(dpr,0,0,dpr,0,0);rg.save();rg.beginPath();rg.rect(0,0,W,H);rg.moveTo(cx+R+1,cy);rg.arc(cx,cy,R+1,0,6.2832,true);rg.clip();
     pass(true);
     rg.setTransform(dpr,0,0,dpr,0,0);rg.globalCompositeOperation='source-atop';
-    var gl2=rg.createRadialGradient(cx,cy,R,cx,cy,R*2.1);
-    gl2.addColorStop(0,'rgba(150,132,255,.62)');gl2.addColorStop(.1,'rgba(112,96,255,.4)');gl2.addColorStop(.38,'rgba(84,70,235,.2)');gl2.addColorStop(1,'rgba(84,70,235,0)');
+    var gl2=rg.createRadialGradient(cx,cy,R,cx,cy,R*2.4);
+    gl2.addColorStop(0,'rgba(120,104,255,.2)');gl2.addColorStop(.3,'rgba(100,86,245,.1)');gl2.addColorStop(1,'rgba(84,70,235,0)');
     rg.fillStyle=gl2;rg.fillRect(0,0,W,H);rg.globalCompositeOperation='source-over';
     rg.restore();
     /* the near half passes in front of it */
     pass(false);
-    /* the portrait you tapped stays where it is in the strip and comes a little way out toward you, turning to its card */
+    /* The portrait you tapped steps forward out of the strip, toward you, and shows its card. It is a slab with a
+       little thickness: its edge is built from thin layers between the strip and the card's face. */
     if(open){
-      var k=open.closing?1-sm((t-open.t1)/260):sm((t-open.t0)/340),g=null;
+      var k=open.closing?1-sm((t-open.t1)/260):sm((t-open.t0)/360),g=null;
       if(open.closing&&k<=0){open=null;return}
       for(i=0;i<list.length;i++)if(list[i].i===open.i)g=list[i];
-      var pts=g&&points(g,1+.11*k,Hn*.03*k),set=PEOPLE[open.k].c;
-      if(pts&&set){
-        rg.save();outline(pts);rg.shadowColor='rgba(0,0,0,'+(.7*k).toFixed(3)+')';rg.shadowBlur=38*dpr*k;rg.shadowOffsetY=14*dpr*k;rg.fillStyle='#000';rg.fill();rg.restore();
-        rg.save();outline(pts);rg.clip();stamp(pts,pick(set,pts.w),1,true);
-        var cd=cardFor(open.k);if(cd)stamp(pts,cd,k,k>=1);
+      var STEP=.021,set=g&&PEOPLE[open.k].c,face=g&&points(g,1+STEP*k);
+      if(face&&set){
+        var base=points(g,1);
+        if(base){rg.save();outline(base);rg.shadowColor='rgba(0,0,0,'+(.75*k).toFixed(3)+')';rg.shadowBlur=30*dpr*k;rg.shadowOffsetY=10*dpr*k;rg.fillStyle='#000';rg.fill();rg.restore()}
+        for(var L2=0;L2<=10&&k>0;L2++){var e=points(g,1+STEP*k*L2/10);if(!e)continue;
+          var sh=Math.round(96+110*L2/10);outline(e);rg.fillStyle='rgb('+sh+','+(sh-3)+','+(sh-10)+')';rg.fill()}
+        rg.save();outline(face);rg.clip();stamp(face,pick(set,face.w),1,true);
+        var cd=cardFor(open.k);if(cd)stamp(face,cd,k,k>=1);
         rg.restore();
-        quads.push({x:pts.C[0],y:pts.C[1],w:pts.w,h:pts.C[2]*2,k:open.k,i:open.i});
+        /* a thin light edge where the face meets its side */
+        outline(face);rg.strokeStyle='rgba(255,255,255,'+(.5*k).toFixed(3)+')';rg.lineWidth=1;rg.stroke();
+        quads.push({x:face.C[0],y:face.C[1],w:face.w,h:face.C[2]*2,k:open.k,i:open.i});
       }
     }
+  }
+
+  /* ---------- the hand-off: the world drops into the phone ---------- */
+  /* On the last stretch the Stan Store phone fades in over the scene, the world shrinks, rolls once more and
+     lands on the profile picture in the phone, with a small bounce. From there it is the store's picture: a copy
+     of the globe is left in the phone when the hero scrolls away. */
+  var store=d.getElementById('store'),av=store&&store.querySelector('.st-top .av'),pinS=store&&store.querySelector('.pin');
+  var fl=null,flx=null,avc=null,avx=null,landT=0,landed=false,snapDone=false,FPAD=1.5;
+  if(av&&gl){
+    fl=d.createElement('canvas');fl.className='flyer';fl.setAttribute('aria-hidden','true');d.body.appendChild(fl);flx=fl.getContext('2d');
+    avc=d.createElement('canvas');avc.setAttribute('aria-hidden','true');av.appendChild(avc);avx=avc.getContext('2d');
+  }
+  function needSnap(){return !!avc&&ready&&!snapDone&&scrollY>scene.offsetTop+scene.offsetHeight-H*1.5}
+  function handoff(r,t){
+    if(!store)return 0;
+    var sIn=sm((r-.2)/.45);
+    store.style.opacity=sIn.toFixed(3);store.style.visibility=sIn>0?'':'hidden';store.style.pointerEvents=sIn>.6?'':'none';
+    if(pinS)pinS.style.backgroundColor=sIn>0?'rgba(11,11,11,'+sm((r-.5)/.5).toFixed(3)+')':'';
+    return sm((r-.2)/.68);
+  }
+  function flyer(cx,cy,R,r,f,t){
+    if(!fl)return;
+    if(f<=0){fl.style.display='none';glc.style.visibility='';av.classList.remove('has-globe');landT=0;landed=false;return}
+    var a=av.getBoundingClientRect(),hr=hero.getBoundingClientRect(),ar=a.width/2,ax=a.left+ar,ay=a.top+ar;
+    if(f<1){landT=0;landed=false}else if(!landT)landT=r>=1?t-2000:t;
+    var x=landT?(t-landT)/420:0;if(landT&&x>1.5)landed=true;
+    /* the live globe keeps being drawn at full size, out of sight; what you see is a copy of it, moved and scaled */
+    var half=R*FPAD,S=Math.round(half*2*dpr);if(fl.width!==S){fl.width=fl.height=S}
+    flx.clearRect(0,0,S,S);flx.drawImage(glc,(cx-half)*dpr,(cy-half)*dpr,half*2*dpr,half*2*dpr,0,0,S,S);
+    glc.style.visibility='hidden';
+    if(landed&&ar>4){
+      /* it is the profile picture now */
+      var px=Math.round(a.width*dpr);if(avc.width!==px){avc.width=avc.height=px}
+      avx.clearRect(0,0,px,px);avx.drawImage(fl,S/2-R*dpr,S/2-R*dpr,R*2*dpr,R*2*dpr,0,0,px,px);
+      av.classList.add('has-globe');fl.style.display='none';snapDone=true;return;
+    }
+    av.classList.remove('has-globe');
+    var e=f,bx=cx+hr.left,by=cy+hr.top,fx=bx+(ax-bx)*e,fy=by+(ay-by)*e-Math.sin(Math.PI*e)*H*.05,
+        Rf=(R+(ar-R)*e)*(landT?1+.2*Math.sin(x*6.2832)*Math.exp(-3*x):1),sc=Rf/R,edge=100-32.5*sm(f/.7);
+    fl.style.display='block';fl.style.width=fl.style.height=(half*2)+'px';
+    fl.style.transform='translate3d('+(fx-half).toFixed(2)+'px,'+(fy-half).toFixed(2)+'px,0) scale('+sc.toFixed(5)+')';
+    /* the glow round the world is trimmed away as it comes in to land, so it sits cleanly in the circle */
+    fl.style.webkitMaskImage=fl.style.maskImage='radial-gradient(circle closest-side,#000 '+(100/FPAD/1.0*.995).toFixed(2)+'%,transparent '+edge.toFixed(2)+'%)';
   }
 
   /* ---------- the scene ---------- */
@@ -463,18 +519,24 @@
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe(hero);
   function frame(t){
     requestAnimationFrame(frame);
-    if(!seen)return;
-    /* the scroll is shared: the first SPLIT of it is the ecosystem (p), the rest is the proof (q) */
-    var all=Math.max(1,scene.offsetHeight-H),travel=all*SPLIT,p=cl((scrollY-scene.offsetTop)/travel),q=cl((scrollY-scene.offsetTop-travel)/(all-travel));
+    if(!seen){
+      /* the hero is off screen: if you are past it (a jump down the page), make sure the phone scene is fully there */
+      if(store&&store.style.visibility&&scrollY>scene.offsetTop+scene.offsetHeight-H){store.style.opacity='';store.style.visibility='';store.style.pointerEvents='';if(pinS)pinS.style.backgroundColor='rgb(11,11,11)'}
+      if(!needSnap())return;
+    }
+    /* the scroll is shared between the three acts (see VH) */
+    var all=Math.max(1,scene.offsetHeight-H),sum=VH[0]+VH[1]+VH[2],travel=all*VH[0]/sum,y=scrollY-scene.offsetTop,
+        p=cl(y/travel),q=cl((y-travel)/(all*VH[1]/sum)),r=cl((y-travel-all*VH[1]/sum)/(all*VH[2]/sum));
     autoplay(p,travel,t);
     var moving=!still&&p>.02;                    /* the marble and orbits move on their own */
-    if(p+q===last&&!moving&&t-lastT<400)return;
-    last=p+q;lastT=t;
+    if(p+q+r===last&&!moving&&t-lastT<400)return;
+    last=p+q+r;lastT=t;
     var u=sm(p/PULL),R=R0*Math.pow(Rend/R0,u),apex=apex0+(cyEnd-Rend-apex0)*u,cx=W/2,cy=apex+R,s=R/R0;
     /* the proof: the ecosystem lets go, then the marble grows into a world again and settles a little lower */
     var out=1-sm(q/.2),grow=sm((q-.06)/.5);
     if(q>0){R=Rend+(Rbig-Rend)*grow;cy=cyEnd+(cyBig-cyEnd)*grow}
-    fwd=still?0:sm(q/.66)*12.5664;               /* and rolls toward you, twice round, as it comes */
+    var fly=handoff(r,t);
+    fwd=still?0:sm(q/.66)*12.5664+fly*6.2832;               /* and rolls toward you, twice round, as it comes */
 
     /* the video plate shrinks about the planet's top point; its outer edges soften as they come into view */
     if(s>.7){earth.style.visibility='';earth.style.transformOrigin='960px '+STAGE.apex+'px';
@@ -513,7 +575,8 @@
       if(o.m!==m){o.m=m;o.el.style.webkitMaskImage=o.el.style.maskImage=m}
     });
     drawPings(cx,cy,R,q>.01?0:p,t);
-    drawHalo(cx,cy,R,q,t);
+    drawHalo(cx,cy,R,q,t,r);
+    flyer(cx,cy,R,r,fly,t);
     /* no orbit line is drawn across a product's icon, whichever side of the planet it is on */
     rg.globalCompositeOperation='destination-out';
     spots.forEach(function(c){rg.beginPath();rg.arc(c[0],c[1],c[2],0,6.2832);rg.fill()});

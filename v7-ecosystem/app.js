@@ -151,10 +151,13 @@
 
     /* One phone, two products. jp is how far through the pinned scene you are:
        0 to .52 the four Stan Store steps, .52 to .72 the crossing, after that Stanley. */
-    var jp=through(store),t=cl((jp-J1)/(J2-J1)),te=t*t*(3-2*t),swing=Math.sin(Math.PI*t);
+    /* V7: the scene is pinned 120vh early so the world can drop into the phone; its own steps start after that */
+    var jr=store.getBoundingClientRect(),jlead=innerHeight*1.2,jp=cl((-jr.top-jlead)/Math.max(1,jr.height-innerHeight-jlead)),t=cl((jp-J1)/(J2-J1)),te=t*t*(3-2*t),swing=Math.sin(Math.PI*t);
     var dt=lastNow?Math.min(100,now-lastNow):0;lastNow=now;
     var sr=store.getBoundingClientRect(),onScreen=sr.top<vh*.5&&sr.bottom>vh*.5&&!d.hidden;
-    if(onScreen&&t<.1&&motion){sClock+=dt;if(sClock>=STORE_MS){sClock=0;setStep(step%4+1)}}
+    /* V7: while the world is on its way in, the phone waits on its first screen, where the profile picture is */
+    if(-jr.top<jlead){sClock=0;if(step!==1)setStep(1)}
+    else if(onScreen&&t<.1&&motion){sClock+=dt;if(sClock>=STORE_MS){sClock=0;setStep(step%4+1)}}
     if(onScreen&&t>=.9){if(talk<0)playTalk(0);else if(motion){tClock+=dt;if(tClock>=TALK_MS)playTalk((talk+1)%3)}}
     var sp=(step-1+cl(sClock/STORE_MS))/4;spSmooth+=((step-.5)/4-spSmooth)*Math.min(1,dt/400);
     var t1=motion?1-arrive(jpin):0,dx=w?(.27-.54*te)*jwrap.clientWidth:0;
