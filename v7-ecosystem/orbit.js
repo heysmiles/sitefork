@@ -35,17 +35,14 @@
   var BOX=[170,110],ICON=58;          /* the icon's centre inside a product's box (see .orb in style.css), and its size */
   var W=1,H=1,dpr=1,fit=1,apex0=0,R0=1,Rend=100,cyEnd=0,orbitK=1;
   /* the proof (second half of the scene): the world's size and place, the portrait size, the ring they travel */
-  var Rbig=200,cyBig=0,tw=240,th=320,ax=600,N=8,SPLIT=.6;
+  var Rbig=200,cyBig=0,SPLIT=.6;
   function measure(){
     W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(2,devicePixelRatio||1);
     fit=Math.max(W/1920,H/1080);apex0=H/2+(STAGE.apex-540)*fit;R0=STAGE.r*fit;
     Rend=Math.max(52,Math.min(150,Math.min(W*.138,H*.14)));
     ICON=ORBITS[0].el.querySelector('img').offsetWidth||58;headBottom=head.offsetTop+head.offsetHeight;
     cyEnd=H*(W<H?.57:.64);orbitK=Math.min(1,(W/2-72)/(3.2*Rend));   /* the wider orbit, with its label, stays on screen */
-    Rbig=Math.min(H*.3,W*.42);cyBig=H*(W<H?.55:.61);
-    tw=Math.round(Math.min(Math.max(190,Math.min(W*.22,360)),H*.44*.75));th=tw*4/3;   /* the film strip's size, kept inside short screens */
-    ax=Math.max(W*.6,tw*1.6);N=Math.max(6,Math.min(8,Math.floor(6.2832*ax/(tw*1.12))));if(N%PEOPLE.length===1)N--;
-    buildHalo();
+    Rbig=Math.min(H*.26,W*.4);cyBig=H*(W<H?.52:.56);
     [glc,rc].forEach(function(c){var w=Math.round(W*dpr),h=Math.round(H*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}});
     /* the globe canvas lives in the 1920x1080 stage, sized so that it lands exactly on the viewport */
     glc.style.left=(960-W/(2*fit))+'px';glc.style.top=(540-H/(2*fit))+'px';glc.style.width=W/fit+'px';glc.style.height=H/fit+'px';
@@ -272,56 +269,93 @@
     {src:'photos/5.jpg',name:'Steven Bartlett',ig:'@steven',followers:'5.2M+',about:'Founder of The Diary of a CEO'},
     {src:'photos/6.jpg',name:'Abigail Peugh',ig:'@abigailpeugh',followers:'100K+',about:'Over $1M made on Stan Store'}
   ];
-  var halo=d.getElementById('halo'),num=d.getElementById('eco-num'),tiles=[],rot=.35,rotT=0,openTile=null,TURN=64000;
+  /* The ring is one film strip of portraits, shoulder to shoulder, going right round the world like a planet's
+     ring. It is drawn on the 2D canvas with real perspective: the camera sits close and a little above, so each
+     portrait swells as it swings toward you, then shrinks and dims as it goes round the back, where the planet
+     hides it. Tap a portrait near the front and the ring holds while that person's card shows. */
+  var halo=d.getElementById('halo'),num=d.getElementById('eco-num'),rot=.2,rotT=0,TURN=110000,open=null,quads=[];
+  var RK=2.45,CAM=1.58,TIP=.09,TH=.42;      /* ring radius and portrait height in planet radii; camera distance in ring radii; tilt */
   var IG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>';
   function mk(tag,cls,txt){var e=d.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-  function setTile(g,on){g.el.classList.toggle('on',on);if(g.el.hasAttribute('aria-pressed'))g.el.setAttribute('aria-pressed',on)}
-  function toggleTile(g){if(openTile===g){setTile(g,false);openTile=null}else{if(openTile)setTile(openTile,false);setTile(g,true);openTile=g}}
-  function closeTile(){if(openTile){setTile(openTile,false);openTile=null}}
-  function buildHalo(){
-    if(!halo)return;
-    if(tiles.length!==N){
-      closeTile();halo.textContent='';tiles=[];
-      for(var i=0;i<N;i++)(function(i){
-        var who=PEOPLE[i%PEOPLE.length],ph=mk('div','ph'),img=new Image();
-        img.src=who.src;img.alt=i<PEOPLE.length?who.name:'';img.decoding='async';img.draggable=false;ph.appendChild(img);
-        var info=mk('div','pi'),top=mk('div','pi-top'),bot=mk('div','pi-bot');
-        top.appendChild(mk('b',null,who.name));if(who.ig)top.appendChild(mk('span','pi-ig',who.ig));
-        if(who.followers){var f=mk('span','pi-f');f.innerHTML=IG;f.appendChild(d.createTextNode(who.followers+' Followers'));bot.appendChild(f)}
-        bot.appendChild(mk('p',null,who.about));info.appendChild(top);info.appendChild(bot);ph.appendChild(info);
-        var g={el:ph,m:''};
-        if(i<PEOPLE.length){ph.tabIndex=0;ph.setAttribute('role','button');ph.setAttribute('aria-pressed','false');ph.setAttribute('aria-label',who.name+': about')}
-        else ph.setAttribute('aria-hidden','true');
-        ph.addEventListener('click',function(e){e.stopPropagation();toggleTile(g)});
-        ph.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleTile(g)}});
-        halo.appendChild(ph);tiles.push(g);
-      })(i);
-    }
-    tiles.forEach(function(g){g.el.style.width=tw+'px'});
+  /* each portrait once, cropped 3:4 and in black and white, ready to be stamped round the ring */
+  PEOPLE.forEach(function(who){
+    var img=new Image();img.decoding='async';
+    img.onload=function(){
+      var c=d.createElement('canvas'),x=c.getContext('2d');c.width=300;c.height=400;
+      var k=Math.max(300/img.naturalWidth,400/img.naturalHeight),w=img.naturalWidth*k,h=img.naturalHeight*k;
+      x.drawImage(img,(300-w)/2,(400-h)/2,w,h);
+      try{var im=x.getImageData(0,0,300,400),p=im.data;
+        for(var i=0;i<p.length;i+=4){var g=.299*p[i]+.587*p[i+1]+.114*p[i+2];g=Math.max(0,Math.min(255,(g-128)*1.06+128));p[i]=p[i+1]=p[i+2]=g}
+        x.putImageData(im,0,0)}catch(e){}
+      who.c=c;last=-1;
+    };
+    img.src=who.src;
+  });
+  /* who stands where: a fixed shuffle, never the same person twice in a row */
+  var ORDER=[];
+  function order(n){
+    if(ORDER.length===n)return;ORDER=[];var seed=7;
+    for(var i=0;i<n;i++){seed=(seed*1103515245+12345)&0x7fffffff;var k=(seed>>8)%PEOPLE.length;
+      while(k===ORDER[i-1]||(i===n-1&&k===ORDER[0]))k=(k+1)%PEOPLE.length;ORDER.push(k)}
   }
-  d.addEventListener('click',closeTile);
-  addEventListener('keydown',function(e){if(e.key==='Escape')closeTile()});
+  /* the one card: placed over the portrait you tapped */
+  var card=null;
+  if(halo){card=mk('div','ph');card.appendChild(new Image());card.appendChild(mk('div','pi'));halo.appendChild(card);
+    card.addEventListener('click',function(e){e.stopPropagation();closeCard()})}
+  function closeCard(){if(open){open=null;card.classList.remove('on','show')}}
+  function openCard(qd){
+    var who=PEOPLE[qd.k],info=card.lastChild,top=mk('div','pi-top'),bot=mk('div','pi-bot');
+    card.firstChild.src=who.src;card.firstChild.alt=who.name;info.textContent='';
+    top.appendChild(mk('b',null,who.name));if(who.ig)top.appendChild(mk('span','pi-ig',who.ig));
+    if(who.followers){var f=mk('span','pi-f');f.innerHTML=IG;f.appendChild(d.createTextNode(who.followers+' Followers'));bot.appendChild(f)}
+    bot.appendChild(mk('p',null,who.about));info.appendChild(top);info.appendChild(bot);
+    /* the card is a touch larger than the portrait it covers, so the name and line have room */
+    var h=Math.max(qd.h,Math.min(H*.5,300)),w=h*.75;
+    card.style.width=w.toFixed(1)+'px';card.style.height=h.toFixed(1)+'px';
+    card.style.transform='translate3d('+Math.max(8,Math.min(W-w-8,qd.x-w/2)).toFixed(1)+'px,'+Math.min(H-h-8,qd.y-h/2).toFixed(1)+'px,0)';
+    open=qd;card.classList.add('show');requestAnimationFrame(function(){if(open)card.classList.add('on')});
+  }
+  function hit(e){
+    var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    for(var i=quads.length-1;i>=0;i--){var g=quads[i];if(Math.abs(x-g.x)<g.w/2&&Math.abs(y-g.y)<g.h/2)return g}
+    return null;
+  }
+  hero.addEventListener('click',function(e){
+    if(open){closeCard();return}
+    var g=hit(e);if(g){e.stopPropagation();openCard(g)}
+  });
+  hero.addEventListener('mousemove',function(e){hero.style.cursor=quads.length&&hit(e)?'pointer':''});
+  d.addEventListener('click',closeCard);
+  addEventListener('keydown',function(e){if(e.key==='Escape')closeCard()});
   function drawHalo(cx,cy,R,q,t){
-    if(!halo)return;
-    var hs=sm((q-.3)/.4),no=sm((q-.34)/.26);
-    if(num){num.style.opacity=no.toFixed(3);num.style.transform='translate(-50%,'+((1-no)*30).toFixed(1)+'px)'}
-    if(hs<=0){if(halo.style.visibility!=='hidden'){halo.style.visibility='hidden';closeTile()}rotT=t;return}
-    halo.style.visibility='visible';
+    var hs=sm((q-.3)/.42),no=sm((q-.34)/.26);
+    if(num){num.style.opacity=no.toFixed(3);num.style.transform='translate(-50%,'+((1-no)*30).toFixed(1)+'px)';num.style.visibility=no>0?'visible':'hidden'}
+    quads.length=0;
+    if(hs<=0){closeCard();rotT=t;return}
     var dt=Math.min(100,t-rotT);rotT=t;
-    if(!openTile&&!still)rot-=dt/TURN*6.2832;                    /* across the front from right to left, like the film strip */
-    var a=ax*(1+.45*(1-hs)),by=cy+R*.1,ay=R*.16;                /* they sweep in from wide; the ring tips toward you */
-    for(var i=0;i<tiles.length;i++){
-      var g=tiles[i],thq=rot+i*6.2832/tiles.length,z=Math.cos(thq),near=(z+1)/2,x=cx+a*Math.sin(thq),y=by+ay*z,sc=.54+.46*near;
-      g.el.style.opacity=hs.toFixed(3);
-      g.el.style.transform='translate3d('+(x-tw/2).toFixed(1)+'px,'+(y-th/2).toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
-      g.el.style.zIndex=z>0?6:2;
-      g.el.style.filter=near>.97?'':'brightness('+(.36+.64*near).toFixed(3)+')';
-      g.el.classList.toggle('can-click',z>.2&&hs>.8);
-      /* behind the world: cut the planet's disc out of the portrait, so it passes out of sight */
-      var m='none';
-      if(z<0&&Math.abs(x-cx)<R+tw)m='radial-gradient(circle at '+(tw/2+(cx-x)/sc).toFixed(1)+'px '+(th/2+(cy-y)/sc).toFixed(1)+'px,transparent '+(R/sc).toFixed(1)+'px,#000 '+(R/sc+1.5).toFixed(1)+'px)';
-      if(g.m!==m){g.m=m;g.el.style.webkitMaskImage=g.el.style.maskImage=m}
+    if(!open&&!still)rot-=dt/TURN*6.2832;                       /* across the front from right to left, like the film strip */
+    var Rr=RK*R*(1+.4*(1-hs)),D=CAM*RK*R,hh=TH*R/2,n=Math.max(36,Math.round(6.2832*RK*R/(TH*R*.75))),step=6.2832/n;
+    order(n);
+    var cs=Math.cos(TIP),sn=Math.sin(TIP),list=[];
+    function edge(a){var X=Rr*Math.sin(a),Z=Rr*Math.cos(a),k=D/(D-Z*cs);return [cx+X*k,cy+Z*sn*k,hh*k]}
+    for(var i=0;i<n;i++){var a=rot+i*step;list.push({a:a,z:Math.cos(a),k:ORDER[i]})}
+    list.sort(function(u,v){return u.z-v.z});                     /* far ones first */
+    rg.setTransform(dpr,0,0,dpr,0,0);
+    function pass(back){
+      for(var i=0;i<list.length;i++){var g=list[i];if((g.z<0)!==back)continue;
+        var l=edge(g.a-step*.485),r=edge(g.a+step*.485);if(r[0]<l[0]){var sw=l;l=r;r=sw}   /* seen from behind: not mirrored */
+        var w=r[0]-l[0];if(w<.6||r[0]<-20||l[0]>W+20)continue;
+        var near=(g.z+1)/2,h=l[2]+r[2],c=PEOPLE[g.k].c;
+        rg.globalAlpha=hs*(.16+.84*Math.pow(near,1.5));           /* they fade as they go round the back */
+        rg.setTransform(w/300*dpr,(r[1]-l[1])/300*dpr,0,h/400*dpr,l[0]*dpr,(l[1]-h/2)*dpr);
+        if(c)rg.drawImage(c,0,0);else{rg.fillStyle='#1a1a1d';rg.fillRect(0,0,300,400)}
+        if(!back&&g.z>.72&&hs>.85)quads.push({x:(l[0]+r[0])/2,y:(l[1]+r[1])/2,w:w,h:h,k:g.k});
+      }
+      rg.setTransform(dpr,0,0,dpr,0,0);rg.globalAlpha=1;
     }
+    /* the far half passes behind the world; the near half passes in front of it */
+    rg.save();rg.beginPath();rg.rect(0,0,W,H);rg.arc(cx,cy,R+1,0,6.2832,true);rg.clip();pass(true);rg.restore();
+    pass(false);
   }
 
   /* ---------- the scene ---------- */
