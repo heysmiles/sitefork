@@ -35,10 +35,15 @@ body::after{display:none}
 .ms{padding:0 var(--pad) clamp(100px,14vh,160px)}
 .ms-col{max-width:1040px;margin:0 auto}
 /* The mission itself, centred above the manifesto: a purple label and the line in the site's headline face. */
-/* The mission opens the page, always on exactly two lines: mission.js sizes the type so the longer line
-   fills the column (up to 112px) and never wraps. */
-.ms-top{position:relative;max-width:1100px;margin:clamp(150px,24vh,260px) auto clamp(72px,12vh,140px);text-align:center}
-.ms-top h1{margin:0;font-size:clamp(22px,5.6vw,104px);line-height:.9;color:var(--bone)}
+/* A photo runs full width under the header and fades down into the black page. The mission sits over its lower
+   part, always on exactly two lines: mission.js sizes the type so the longer line fills the column and never wraps. */
+.ms-photo{position:relative;height:clamp(440px,82vh,900px);overflow:hidden}
+.ms-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%;
+  -webkit-mask-image:linear-gradient(#000 0%,#000 38%,rgba(0,0,0,.55) 66%,rgba(0,0,0,.14) 86%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 38%,rgba(0,0,0,.55) 66%,rgba(0,0,0,.14) 86%,transparent 100%)}
+/* a little darkness at the very top too, so the header reads over the sky */
+.ms-photo::after{content:"";position:absolute;inset:0 0 auto 0;height:22%;background:linear-gradient(rgba(11,11,11,.55),rgba(11,11,11,0));pointer-events:none}
+.ms-top{position:relative;max-width:1100px;margin:clamp(-230px,-22vh,-120px) auto clamp(72px,12vh,140px);text-align:center}
+.ms-top h1{margin:0;font-size:clamp(22px,5.6vw,104px);line-height:.9;color:var(--bone);text-shadow:0 2px 26px rgba(0,0,0,.75),0 0 70px rgba(0,0,0,.55)}
 .ms-top h1 .ln{display:block;white-space:nowrap}
 .ms-top h1 em{font-style:normal;color:var(--purple-brand)}
 .ms-kicker{margin:0 0 clamp(28px,5vh,52px);font-family:var(--font-body);font-weight:500;font-stretch:normal;text-transform:none;letter-spacing:-.01em;
@@ -95,6 +100,7 @@ body::after{display:none}
   <a class="d" href="https://stan.store/">Start free</a>
 </div>
 
+<div class="ms-photo"><img src="photos/mission.jpg" alt="Two people smiling, arms round each other, on a beachfront terrace at sunset" width="2000" height="1333"></div>
 <main class="ms">
   <section class="ms-top" aria-labelledby="ms-top-h">
     <h1 id="ms-top-h"><span class="ln">We exist to help <em>anyone</em></span> <span class="ln">live life on their own terms.</span></h1>
