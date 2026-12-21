@@ -116,12 +116,12 @@
   jtb.forEach(function(b){b.addEventListener('click',function(){
     var r=store.getBoundingClientRect(),top=r.top+window.pageYOffset,y=top+(b.getAttribute('data-to')==='stanley'?.86:.01)*Math.max(1,r.height-innerHeight);
     if(window.__lenis&&window.__lenis.scrollTo)window.__lenis.scrollTo(y,{duration:1.5});else window.scrollTo({top:y,behavior:motion?'smooth':'auto'})})});
-  /* on wide screens the transition line is two lines, sized so the longer one fills most of the width whatever
-     font has loaded; on phones the stylesheet sizes it and it wraps on its own */
-  var jh=$('.jhead',jbig);
-  function fitBig(){if(!jh)return;if(innerWidth<=900){jh.style.fontSize='';return}
+  /* the transition line is three lines, sized so the longest fills about half the width on wide screens (the world
+     travels beside it) and the full width on phones, whatever font has loaded */
+  var jh=$('.jhead',jbig),JL=[.98,.77,.56];
+  function fitBig(){if(!jh)return;var cs=getComputedStyle(jbig),room=innerWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
     jh.style.fontSize='100px';var mw=1;$$('.ln',jh).forEach(function(l){mw=Math.max(mw,l.getBoundingClientRect().width)});
-    jh.style.fontSize=Math.min(100*(innerWidth-2*48)*.9/mw,innerHeight*.17,150).toFixed(1)+'px'}
+    jh.style.fontSize=Math.min(100*(innerWidth>900?room*.56:room)/mw,innerHeight*(innerWidth>900?.155:.1),190).toFixed(1)+'px'}
   fitBig();addEventListener('resize',fitBig);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fitBig);
   function through(sec){var r=sec.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-innerHeight))}
   function passing(el){var r=el.getBoundingClientRect();return cl((innerHeight-r.top)/(r.height+innerHeight))}
@@ -175,14 +175,14 @@
     var ry=motion?(1-te)*(.5-spSmooth)*-24+swing*-44+te*8:0;
     rig.style.setProperty('--gl',ry.toFixed(2));
     rig.style.transform='translate(-50%,-50%) translate3d('+dx.toFixed(1)+'px,'+(t1*14).toFixed(2)+'vh,0) rotateX('+(t1*44).toFixed(2)+'deg) rotateZ('+(t1*-13).toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) scale('+(1+t1*.2-swing*.07).toFixed(4)+')';
-    /* The transition line. jd is how many screens the phone scene still is below the top of the window: the words
-       rise in from 1.26 (the photo ring is leaving) to about .9, hold while the world travels, and the whole line
-       lifts away between .62 and .36, before the phone scene's own headline is up. */
-    if(jbig){var jd=jr.top/vh,pin=cl((1.26-jd)/.36),po=cl((jd-.36)/.26);po=po*po*(3-2*po);
-      if(pin<=0||po<=0){if(jbigOn){jbigOn=false;jbig.style.visibility='hidden'}}
+    /* The transition line. jd is how many screens the phone scene still is below the top of the window; the world's
+       trip to the profile picture runs from 1 down to 0. Each of the three lines rises in its own stretch of that trip
+       (JL holds where each starts), and the whole line lifts away over the last part, as the scene's headline comes up. */
+    if(jbig){var jd=jr.top/vh,po=cl((jd-.14)/.18);po=po*po*(3-2*po);
+      if(jd>=JL[0]||po<=0){if(jbigOn){jbigOn=false;jbig.style.visibility='hidden'}}
       else{if(!jbigOn){jbigOn=true;jbig.style.visibility='visible'}
-        jbig.style.opacity=po.toFixed(3);jbig.style.transform='translate3d(0,'+((po-1)*46).toFixed(1)+'px,0)';
-        jws.forEach(function(w,i){var k=motion?cl((pin-.62*i/jws.length)/.38):pin;k=k*k*(3-2*k);w.style.transform='translate3d(0,'+((1-k)*108).toFixed(1)+'%,0)';w.style.opacity=k.toFixed(3)})}}
+        jbig.style.opacity=po.toFixed(3);jbig.style.transform='translate3d(0,'+((po-1)*90).toFixed(1)+'px,0)';
+        jws.forEach(function(w,i){var li=i/3|0,lp=cl((JL[li]-jd)/.18),k=motion?cl((lp-.42*(i%3)/3)/.58):lp;k=k*k*(3-2*k);w.style.transform='translate3d(0,'+((1-k)*108).toFixed(1)+'%,0)';w.style.opacity=k.toFixed(3)})}}
     if(sr.bottom>0&&sr.top<vh){jlast=t;
       var hf=motion?cl(1-jr.top/vh):1;
       if(jtabs){var tk=cl((hf-.8)/.2);tk=tk*tk*(3-2*tk);jtabs.style.opacity=tk.toFixed(3);jtabs.style.transform='translate3d(0,'+((1-tk)*10).toFixed(1)+'px,0)';jtabs.style.pointerEvents=tk>.9?'auto':'none'}

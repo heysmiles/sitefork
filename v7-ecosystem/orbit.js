@@ -452,7 +452,7 @@
     if(num){num.style.opacity=no.toFixed(3);num.style.transform='translate(-50%,'+((1-no)*30).toFixed(1)+'px)';num.style.visibility=no>0?'visible':'hidden'}
     quads.length=0;
     /* leaving: the strip goes the way it came, the right side first and on round to the left; the numbers follow */
-    var gone=cl(r/.8),leave=1-sm((r-.2)/.45);
+    var gone=cl(r/.8),leave=1-sm((r-.35)/.55);
     if(num&&leave<1){num.style.opacity=(no*leave).toFixed(3)}
     /* the two side numbers: either side of the world on a wide screen, in a row under the headline on a phone */
     if(sideL&&sideR){var so=no*leave,narrow=W<760,gap=Math.max(26,Math.min(72,W*.045)),hb=num?num.offsetTop+num.offsetHeight:0,room=narrow?W/2-14:cx-R-gap-18;tickOn=so>0;
