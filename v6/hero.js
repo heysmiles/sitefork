@@ -51,8 +51,12 @@
 
   /* Live globe: the Iris duotone Earth is drawn on the GPU at screen resolution. The video plate above is
      only the fallback for browsers without WebGL2. GLOBE.r and apexY set the horizon; maps are NASA Blue Marble. */
+  /* USE_GLOBE: false shows the electric-city plate (earth.mp4) in the hero; true brings back the live globe.
+     The scroll dive in app.js moves the whole .world layer, so it works with either. */
+  var USE_GLOBE=false;
   var GLOBE={r:3000,spin:.017,sun:[-.5,.45,.75]},drawGlobe=null;
   (function(){
+    if(!USE_GLOBE)return;
     var cv=document.createElement('canvas'),gl=cv.getContext('webgl2',{premultipliedAlpha:true,antialias:false});if(!gl)return;
     var VS='#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
     var FS=`#version 300 es
