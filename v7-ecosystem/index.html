@@ -33,7 +33,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <link rel="stylesheet" href="fonts.css?v=1797206012">
 <link rel="stylesheet" href="phone.css?v=1797206012">
 <link rel="stylesheet" href="im.css?v=1797206012">
-<link rel="stylesheet" href="style.css?v=1797866800">
+<link rel="stylesheet" href="style.css?v=1797867000">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pm');setTimeout(function(){if(!window.__pmReady)document.documentElement.classList.remove('pm')},4000)}</script>
 </head>
 <body>
@@ -114,11 +114,12 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
      Scrolling runs the four Stan Store steps, then the same phone crosses the screen, the ground
      turns from ink to bone and its screen becomes the Stanley conversation. app.js drives all of it
      from how far through this section you are. -->
-<!-- Transition line between the photo ring and the phone scene. It is fixed to the window, large and left-aligned, and
-     it is part of the world's trip down to the profile picture: "The whole world" rises on the left as the world sets off,
-     "in the palm" in the middle half-way, "of your hands" on the right as it is about to land; then the line lifts
-     away, and only once the world has landed does the phone scene's own headline fade in (app.js drives it from the scroll). -->
-<div class="jbig" id="jbig" aria-hidden="true"><p class="jhead d"><span class="ln"><span class="jw"><i>The</i></span> <span class="jw"><i class="e">whole</i></span> <span class="jw"><i class="e">world</i></span></span><span class="ln"><span class="jw"><i>in</i></span> <span class="jw"><i>the</i></span> <span class="jw"><i>palm</i></span></span><span class="ln"><span class="jw"><i>of</i></span> <span class="jw"><i>your</i></span> <span class="jw"><i>hands</i></span></span></p></div>
+<!-- Transition line between the photo ring and the phone scene, fixed to the window and set as one block: "The whole
+     world" very large on top, "in the palm of your hands" under it at exactly the same width. It belongs to the world's
+     trip down to the profile picture: the top line fades into focus as the world sets off, "in the palm" half-way,
+     "of your hands" as it is about to land; then the block fades, and only once the world has landed does the phone
+     scene's own headline fade in (app.js sizes it and drives it from the scroll). -->
+<div class="jbig" id="jbig" aria-hidden="true"><p class="jhead d"><span class="ln"><span class="ph">The <i class="e">whole world</i></span></span><span class="ln"><span class="ph">in the palm</span> <span class="ph">of your hands</span></span></p></div>
 <section class="sec pinned journey" id="store" data-step="1" aria-label="Stan Store and Stanley">
   <div class="pin">
     <div class="wrap jwrap">
@@ -248,6 +249,6 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <script src="hero.js?v=1797613900"></script>
 <script src="stanley.js?v=1797206012"></script>
 <script src="orbit.js?v=1797866400"></script>
-<script src="app.js?v=1797866800"></script>
+<script src="app.js?v=1797867000"></script>
 </body>
 </html>
