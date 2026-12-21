@@ -35,7 +35,7 @@
   var BOX=[170,110],ICON=58;          /* the icon's centre inside a product's box (see .orb in style.css), and its size */
   var W=1,H=1,dpr=1,fit=1,apex0=0,R0=1,Rend=100,cyEnd=0,orbitK=1;
   /* the proof (second half of the scene): the world's size and place, the portrait size, the ring they travel */
-  var Rbig=200,cyBig=0,SPLIT=.6;
+  var Rbig=200,cyBig=0,SPLIT=.692;
   function measure(){
     W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(2,devicePixelRatio||1);
     fit=Math.max(W/1920,H/1080);apex0=H/2+(STAGE.apex-540)*fit;R0=STAGE.r*fit;
@@ -295,89 +295,144 @@
     };
     img.src=who.src;
   });
-  /* who stands where: a fixed shuffle, never the same person twice in a row */
+  /* who stands where: shuffled, but spread evenly. Everyone appears the same number of times (give or take one)
+     and nobody stands within two places of themselves. */
   var ORDER=[];
   function order(n){
-    if(ORDER.length===n)return;ORDER=[];var seed=7;
-    for(var i=0;i<n;i++){seed=(seed*1103515245+12345)&0x7fffffff;var k=(seed>>8)%PEOPLE.length;
-      while(k===ORDER[i-1]||(i===n-1&&k===ORDER[0]))k=(k+1)%PEOPLE.length;ORDER.push(k)}
+    if(ORDER.length===n)return;
+    var P=PEOPLE.length,seed=20261221,gap=Math.min(2,P-1);
+    function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff}
+    for(var tries=0;tries<60;tries++){
+      var out=[],used=[],ok=true,i,k;for(k=0;k<P;k++)used.push(0);
+      for(i=0;i<n&&ok;i++){
+        var least=Math.min.apply(null,used),pool=[];
+        for(k=0;k<P;k++){var near=false;for(var j=1;j<=gap;j++)if(out[i-j]===k)near=true;
+          for(j=1;j<=gap;j++)if(i+j>=n&&out[(i+j)%n]===k)near=true;            /* the strip is a loop: mind the join */
+          if(!near&&used[k]<=least+1)pool.push(k)}
+        var few=pool.filter(function(k){return used[k]===least});if(few.length)pool=few;
+        if(!pool.length){ok=false;break}
+        k=pool[Math.floor(rnd()*pool.length)];out.push(k);used[k]++;
+      }
+      if(ok){ORDER=out;return}
+    }
+    ORDER=[];for(i=0;i<n;i++)ORDER.push(i%P);
   }
-  /* the one card: placed over the portrait you tapped */
-  var card=null;
-  if(halo){card=mk('div','ph');card.appendChild(new Image());card.appendChild(mk('div','pi'));halo.appendChild(card);
-    card.addEventListener('click',function(e){e.stopPropagation();closeCard()})}
-  function closeCard(){if(open){open=null;card.classList.remove('on','show')}}
-  function openCard(qd){
-    var who=PEOPLE[qd.k],info=card.lastChild,top=mk('div','pi-top'),bot=mk('div','pi-bot');
-    card.firstChild.src=who.src;card.firstChild.alt=who.name;info.textContent='';
-    top.appendChild(mk('b',null,who.name));if(who.ig)top.appendChild(mk('span','pi-ig',who.ig));
-    if(who.followers){var f=mk('span','pi-f');f.innerHTML=IG;f.appendChild(d.createTextNode(who.followers+' Followers'));bot.appendChild(f)}
-    bot.appendChild(mk('p',null,who.about));info.appendChild(top);info.appendChild(bot);
-    /* the card is a touch larger than the portrait it covers, so the name and line have room */
-    var h=Math.max(qd.h,Math.min(H*.5,300)),w=h*.75;
-    card.style.width=w.toFixed(1)+'px';card.style.height=h.toFixed(1)+'px';
-    card.style.transform='translate3d('+Math.max(8,Math.min(W-w-8,qd.x-w/2)).toFixed(1)+'px,'+Math.min(H-h-8,qd.y-h/2).toFixed(1)+'px,0)';
-    open=qd;card.classList.add('show');requestAnimationFrame(function(){if(open)card.classList.add('on')});
+  /* The back of a portrait's card: the photo softened, the name and handle at the top, followers and the line
+     about them at the bottom. Painted once per person, then stamped onto the ring like any portrait, so it sits
+     in the strip's own perspective. */
+  var FD=getComputedStyle(head).fontFamily,FB=getComputedStyle(d.body).fontFamily,CARDS=[];
+  function wrap(x,text,max){var words=text.split(' '),lines=[],cur='';
+    words.forEach(function(w){var tryl=cur?cur+' '+w:w;if(cur&&x.measureText(tryl).width>max){lines.push(cur);cur=w}else cur=tryl});
+    if(cur)lines.push(cur);return lines}
+  function cardFor(k){
+    if(CARDS[k])return CARDS[k];
+    var who=PEOPLE[k];if(!who.c)return null;
+    var c=d.createElement('canvas'),x=c.getContext('2d'),Wc=600,Hc=800,y;c.width=Wc;c.height=Hc;
+    x.imageSmoothingQuality='high';
+    x.drawImage(who.c[Math.min(3,who.c.length-1)],-18,-24,Wc+36,Hc+48);      /* a tiny copy blown up: a soft blur */
+    var g=x.createLinearGradient(0,0,0,Hc);g.addColorStop(0,'rgba(244,242,238,.74)');g.addColorStop(.34,'rgba(244,242,238,.26)');
+    g.addColorStop(.58,'rgba(244,242,238,.26)');g.addColorStop(1,'rgba(244,242,238,.92)');x.fillStyle=g;x.fillRect(0,0,Wc,Hc);
+    x.textAlign='center';x.textBaseline='alphabetic';
+    x.fillStyle='#6355FF';x.font='850 extra-condensed 78px '+FD;if(x.font.indexOf('78px')<0)x.font='800 78px '+FD;
+    y=104;wrap(x,who.name.toUpperCase(),Wc-80).forEach(function(l){x.fillText(l,Wc/2,y);y+=70});
+    if(who.ig){x.fillStyle='rgba(11,11,11,.74)';x.font='500 29px '+FB;x.fillText(who.ig,Wc/2,y-18)}
+    x.fillStyle='#0b0b0b';x.font='600 33px '+FB;
+    var lines=wrap(x,who.about,Wc-96);y=Hc-52-(lines.length-1)*42;
+    if(who.followers){var txt=who.followers+' Followers';x.font='500 29px '+FB;var tw=x.measureText(txt).width,ix=Wc/2-(tw+44)/2,iy=y-86;
+      x.strokeStyle='#0b0b0b';x.lineWidth=3;x.beginPath();if(x.roundRect)x.roundRect(ix,iy,30,30,8);else x.rect(ix,iy,30,30);x.stroke();
+      x.beginPath();x.arc(ix+15,iy+15,7,0,6.2832);x.stroke();x.beginPath();x.arc(ix+23.5,iy+6.5,1.8,0,6.2832);x.fill();
+      x.textAlign='left';x.fillText(txt,ix+44,iy+25);x.textAlign='center';x.font='600 33px '+FB}
+    lines.forEach(function(l){x.fillText(l,Wc/2,y);y+=42});
+    return CARDS[k]=c;
   }
+  if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){CARDS=[]});
   function hit(e){
     var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
     for(var i=quads.length-1;i>=0;i--){var g=quads[i];if(Math.abs(x-g.x)<g.w/2&&Math.abs(y-g.y)<g.h/2)return g}
     return null;
   }
+  function closeCard(){if(open&&!open.closing){open.closing=true;open.t1=performance.now()}}
   hero.addEventListener('click',function(e){
-    if(open){closeCard();return}
-    var g=hit(e);if(g){e.stopPropagation();openCard(g)}
+    var g=hit(e);
+    if(open){var same=g&&g.i===open.i;closeCard();if(same||!g)return;open={i:g.i,k:g.k,t0:performance.now()};return}
+    if(g)open={i:g.i,k:g.k,t0:performance.now()};
   });
   hero.addEventListener('mousemove',function(e){hero.style.cursor=quads.length&&hit(e)?'pointer':''});
-  d.addEventListener('click',closeCard);
   addEventListener('keydown',function(e){if(e.key==='Escape')closeCard()});
   function drawHalo(cx,cy,R,q,t){
-    var hs=sm((q-.3)/.42),no=sm((q-.34)/.26);
+    var rv=cl((q-.26)/.6),no=sm((q-.34)/.26);
     if(num){num.style.opacity=no.toFixed(3);num.style.transform='translate(-50%,'+((1-no)*30).toFixed(1)+'px)';num.style.visibility=no>0?'visible':'hidden'}
-    quads.length=0;rc.style.opacity=q>.25?hs.toFixed(3):'';
-    if(hs<=0){closeCard();rotT=t;return}
+    quads.length=0;
+    if(rv<=0){open=null;rotT=t;return}
     var dt=Math.min(100,t-rotT);rotT=t;
     if(!open&&!still)rot-=dt/TURN*6.2832;                       /* across the front from right to left, like the film strip */
-    /* First-person: the camera rides just outside the ring, so the few portraits passing it fill the view and the
-       rest fall away fast, down to specks, as the strip curves off round the world. */
-    var Rr=RK*R,D=CAM*Rr,kn=1/(CAM-1),Hn=Math.min(H*.34,W*.66),hh=Hn/kn/2,sn=(.2*R+Hn/2)/(Rr*kn);
-    var n=Math.max(24,Math.round(6.2832*Rr/(hh*1.5))),step=6.2832/n,sweep=(1-hs)*.5,list=[];
+    /* First-person: the camera sits close to the ring, so the few portraits passing it fill the view and the
+       rest fall away fast as the strip curves off round the world. */
+    var Rr=RK*R,D=CAM*Rr,kn=1/(CAM-1),Hn=Math.min(H*.31,W*.62),hh=Hn/kn/2,sn=(.12*R+Hn/2)/(Rr*kn);
+    var n=Math.max(24,Math.round(6.2832*Rr/(hh*1.5))),step=6.2832/n,list=[];
     order(n);
     function proj(a){var Z=Rr*Math.cos(a),den=D-Z;if(den<D*.03)return null;var k=D/den;return [cx+Rr*Math.sin(a)*k,cy+Z*sn*k,hh*k,k]}
-    for(var i=0;i<n;i++){var a=rot+sweep+i*step,z=Math.cos(a);list.push({a:a,z:z,k:ORDER[i]})}
+    for(var i=0;i<n;i++){var a=rot+i*step,z=Math.cos(a);
+      /* the strip arrives a portrait at a time: from the world's right side, across the front, and on round the back */
+      var f=(((1.5708-a)%6.2832)+6.2832)%6.2832/6.2832;
+      list.push({i:i,a:a,z:z,k:ORDER[i],al:cl((rv*1.14-f)/.12)})}
     list.sort(function(u,v){return u.z-v.z});                     /* far ones first */
     rg.imageSmoothingEnabled=true;rg.imageSmoothingQuality='high';
+    function points(g,grow,lift){
+      var a0=g.a-step*.492,a1=g.a+step*.492,L=proj(a0),Rt=proj(a1),C=proj(g.a);if(!L||!Rt||!C)return null;
+      var w=Math.abs(Rt[0]-L[0]);if(w<.5||Math.max(L[0],Rt[0])<-40||Math.min(L[0],Rt[0])>W+40)return null;
+      var m=Math.max(1,Math.min(12,Math.ceil(w/22))),pts=[L];
+      for(var j=1;j<m;j++)pts.push(proj(a0+(a1-a0)*j/m));pts.push(Rt);
+      if(grow)pts=pts.map(function(p){return [C[0]+(p[0]-C[0])*grow,C[1]-lift+(p[1]-C[1])*grow,p[2]*grow,p[3]]});
+      pts.C=C;pts.w=w*(grow||1);return pts;
+    }
+    /* a portrait's true outline, curved along the ring: everything is drawn inside it, so edges are clean */
+    function outline(pts){var m=pts.length-1,j;rg.setTransform(dpr,0,0,dpr,0,0);rg.beginPath();
+      for(j=0;j<=m;j++)rg[j?'lineTo':'moveTo'](pts[j][0],pts[j][1]-pts[j][2]);
+      for(j=m;j>=0;j--)rg.lineTo(pts[j][0],pts[j][1]+pts[j][2]);rg.closePath()}
+    /* an image laid onto that outline as narrow upright strips, each following the curve along its top edge */
+    function stamp(pts,img,alpha,lap){var m=pts.length-1,iw=img.width,ih=img.height,sw=iw/m;rg.globalAlpha=alpha;
+      for(var j=0;j<m;j++){var l=pts[j],r=pts[j+1],h=l[2]+r[2]+1.5,dx=r[0]-l[0],ex=j===m-1||!lap?0:Math.min(iw-(j+1)*sw,sw*2.5/Math.max(1,Math.abs(dx)));
+        rg.setTransform(dx/sw*dpr,((r[1]-r[2])-(l[1]-l[2]))/sw*dpr,0,h/ih*dpr,l[0]*dpr,(l[1]-l[2]-.5)*dpr);
+        rg.drawImage(img,j*sw,0,sw+ex,ih,0,0,sw+ex,ih)}
+      rg.setTransform(dpr,0,0,dpr,0,0);rg.globalAlpha=1}
+    function pick(set,w){var lv=0;while(lv<set.length-1&&set[lv+1].width>=w*dpr)lv++;return set[lv]}
     function pass(back){
-      for(var i=0;i<list.length;i++){var g=list[i];if((g.z<0)!==back)continue;
-        var a0=g.a-step*.492,a1=g.a+step*.492,L=proj(a0),Rt=proj(a1),C=proj(g.a);if(!L||!Rt||!C)continue;
-        var w=Math.abs(Rt[0]-L[0]);if(w<.5||Math.max(L[0],Rt[0])<-10||Math.min(L[0],Rt[0])>W+10)continue;
-        var set=PEOPLE[g.k].c,lv=0,m=Math.max(1,Math.min(12,Math.ceil(w/22))),pts=[L];
-        for(var j=1;j<m;j++)pts.push(proj(a0+(a1-a0)*j/m));pts.push(Rt);
-        /* the portrait's true outline, curved along the ring: everything is drawn inside it, so edges are clean */
-        rg.setTransform(dpr,0,0,dpr,0,0);rg.save();rg.beginPath();
-        for(j=0;j<=m;j++)rg[j?'lineTo':'moveTo'](pts[j][0],pts[j][1]-pts[j][2]);
-        for(j=m;j>=0;j--)rg.lineTo(pts[j][0],pts[j][1]+pts[j][2]);
-        rg.closePath();rg.clip();
-        /* they sink into the dark as they shrink: bright only while they are close */
-        var lit=.05+.95*sm((C[3]-.85)/(kn*.5));
-        if(lit<.995||!set){rg.fillStyle=set?'#040408':'#1a1a1d';rg.fillRect(0,0,W,H)}
-        if(set){
-          while(lv<set.length-1&&set[lv+1].width>=w*dpr)lv++;
-          var img=set[lv],iw=img.width,ih=img.height,sw=iw/m;
-          rg.globalAlpha=lit;
-          /* drawn as narrow upright strips, each following the curve along its top edge and running a little under the next */
-          for(j=0;j<m;j++){var l=pts[j],r=pts[j+1],h=l[2]+r[2]+1.5,dx=r[0]-l[0],ex=j===m-1||lit<.995?0:Math.min(iw-(j+1)*sw,sw*2.5/Math.max(1,Math.abs(dx)));
-            rg.setTransform(dx/sw*dpr,((r[1]-r[2])-(l[1]-l[2]))/sw*dpr,0,h/ih*dpr,l[0]*dpr,(l[1]-l[2]-.5)*dpr);
-            rg.drawImage(img,j*sw,0,sw+ex,ih,0,0,sw+ex,ih)}
-          rg.setTransform(dpr,0,0,dpr,0,0);rg.globalAlpha=1;
-        }
+      for(var i=0;i<list.length;i++){var g=list[i];if((g.z<0)!==back||g.al<=0||(open&&g.i===open.i))continue;
+        var pts=points(g);if(!pts)continue;
+        var set=PEOPLE[g.k].c,C=pts.C,lit=.07+.93*sm((C[3]-.85)/(kn*.5));     /* bright only while they are close */
+        rg.save();outline(pts);rg.clip();
+        if(lit<.995||!set||g.al<1){rg.globalAlpha=g.al;rg.fillStyle=set?'#040408':'#1a1a1d';rg.fillRect(0,0,W,H);rg.globalAlpha=1}
+        if(set)stamp(pts,pick(set,pts.w),lit*g.al,lit>=.995&&g.al>=1);
         rg.restore();
-        if(!back&&C[3]>kn*.62&&hs>.85&&!sweep)quads.push({x:C[0],y:C[1],w:w,h:C[2]*2,k:g.k});
+        if(!back&&C[3]>kn*.62&&rv>=1)quads.push({x:C[0],y:C[1],w:pts.w,h:C[2]*2,k:g.k,i:g.i});
       }
     }
-    /* the far half passes behind the world; the near half passes in front of it */
-    rg.setTransform(dpr,0,0,dpr,0,0);rg.save();rg.beginPath();rg.rect(0,0,W,H);rg.moveTo(cx+R+1,cy);rg.arc(cx,cy,R+1,0,6.2832,true);rg.clip();pass(true);rg.restore();
+    /* The far half passes behind the world. The world's glow lies in front of it there, so the strip is washed
+       in the same purple light where it runs in behind the planet, instead of cutting a dark notch in the glow. */
+    rg.setTransform(dpr,0,0,dpr,0,0);rg.save();rg.beginPath();rg.rect(0,0,W,H);rg.moveTo(cx+R+1,cy);rg.arc(cx,cy,R+1,0,6.2832,true);rg.clip();
+    pass(true);
+    rg.setTransform(dpr,0,0,dpr,0,0);rg.globalCompositeOperation='source-atop';
+    var gl2=rg.createRadialGradient(cx,cy,R,cx,cy,R*2.1);
+    gl2.addColorStop(0,'rgba(150,132,255,.62)');gl2.addColorStop(.1,'rgba(112,96,255,.4)');gl2.addColorStop(.38,'rgba(84,70,235,.2)');gl2.addColorStop(1,'rgba(84,70,235,0)');
+    rg.fillStyle=gl2;rg.fillRect(0,0,W,H);rg.globalCompositeOperation='source-over';
+    rg.restore();
+    /* the near half passes in front of it */
     pass(false);
+    /* the portrait you tapped stays where it is in the strip and comes a little way out toward you, turning to its card */
+    if(open){
+      var k=open.closing?1-sm((t-open.t1)/260):sm((t-open.t0)/340),g=null;
+      if(open.closing&&k<=0){open=null;return}
+      for(i=0;i<list.length;i++)if(list[i].i===open.i)g=list[i];
+      var pts=g&&points(g,1+.11*k,Hn*.03*k),set=PEOPLE[open.k].c;
+      if(pts&&set){
+        rg.save();outline(pts);rg.shadowColor='rgba(0,0,0,'+(.7*k).toFixed(3)+')';rg.shadowBlur=38*dpr*k;rg.shadowOffsetY=14*dpr*k;rg.fillStyle='#000';rg.fill();rg.restore();
+        rg.save();outline(pts);rg.clip();stamp(pts,pick(set,pts.w),1,true);
+        var cd=cardFor(open.k);if(cd)stamp(pts,cd,k,k>=1);
+        rg.restore();
+        quads.push({x:pts.C[0],y:pts.C[1],w:pts.w,h:pts.C[2]*2,k:open.k,i:open.i});
+      }
+    }
   }
 
   /* ---------- the scene ---------- */
