@@ -1475,3 +1475,71 @@ body::after{display:none}
 .eco-c-l{margin:10px 0 0;display:flex;align-items:center;justify-content:center;gap:.42em;font-size:clamp(14px,1.35vw,20px);font-weight:500;color:rgba(244,242,238,.86)}
 .eco-c-l img{height:1.02em;width:auto;display:block;filter:brightness(0) invert(1);position:relative;top:-.02em}
 @media (max-width:760px){.eco-c-n{font-size:clamp(38px,12vw,56px)}.eco-c-l{font-size:13px;margin-top:6px}}
+
+/* ════════ V8 (22 Dec): people first ════════ */
+/* each photo is made one family: black and white with a wash of the Stan purple */
+.h8-ph img,.p8-c img{filter:grayscale(1) contrast(1.06)}
+.h8-ph::before,.p8-c::before{content:"";position:absolute;inset:0;z-index:1;background:#6355FF;mix-blend-mode:color;opacity:.2;pointer-events:none}
+/* HERO */
+.h8{position:relative;height:100svh;min-height:620px;max-height:1200px;overflow:hidden;background:var(--ink);color:var(--bone);display:flex;align-items:center}
+.h8-slides{position:absolute;inset:0}
+.h8-s{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.1s var(--e-out);pointer-events:none}
+.h8-s.on{opacity:1}
+/* behind each portrait, the same photo out of focus fills the screen, dark and purple, so the portrait can be shown whole */
+.h8-bg{position:absolute;inset:-8%;background-size:cover;background-position:50% 30%;filter:grayscale(1) blur(46px) brightness(.5);transform:scale(1.1)}
+.h8-s::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(11,11,11,.9) 0%,rgba(16,12,40,.78) 46%,rgba(50,40,150,.3) 100%)}
+.h8-ph{position:absolute;z-index:2;right:max(var(--pad),7vw);top:50%;height:min(82svh,900px);aspect-ratio:3/4;translate:0 calc(-50% + 30px);border-radius:20px;overflow:hidden;
+  box-shadow:0 40px 110px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);transform:scale(1.035);transition:transform 6.5s cubic-bezier(.2,.6,.2,1)}
+.h8-s.on .h8-ph{transform:scale(1)}
+.h8-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.h8-ph figcaption{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:90px 26px 24px;background:linear-gradient(transparent,rgba(11,11,11,.86));display:grid;gap:3px;text-align:left}
+.h8-ph figcaption b{font-size:clamp(20px,1.7vw,26px);font-weight:600;letter-spacing:-.01em}
+.h8-ph figcaption span{font-size:clamp(13px,1.05vw,15.5px);color:#B9B2FF;font-weight:500}
+.h8-ph figcaption em{font-style:normal;font-size:clamp(13px,1.05vw,15.5px);color:rgba(244,242,238,.82)}
+.h8-copy{position:relative;z-index:3;width:100%;display:grid;justify-items:start;gap:clamp(16px,2.4vh,26px);padding-top:60px}
+.h8-h{margin:0;font-size:clamp(44px,min(7.6vw,15vh),140px);line-height:.86;max-width:8.2em}
+.h8-h em{font-style:normal;color:var(--purple-brand)}
+.h8-sub{margin:0;max-width:24em;font-size:clamp(16px,1.35vw,21px);line-height:1.4;color:rgba(244,242,238,.82)}
+.h8-dots{display:flex;gap:8px;margin-top:6px}
+.h8-dots button{appearance:none;border:0;background:none;padding:10px 0;cursor:pointer;width:44px}
+.h8-dots i{display:block;height:3px;border-radius:3px;background:rgba(244,242,238,.26);overflow:hidden;position:relative}
+.h8-dots i::after{content:"";position:absolute;inset:0;background:var(--bone);transform:scaleX(0);transform-origin:0 50%}
+.h8-dots .on i::after{animation:h8fill var(--h8t,5200ms) linear forwards}
+@keyframes h8fill{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.h8-dots .on i::after{animation:none;transform:none}.h8-ph{transition:none;transform:none}}
+@media (max-width:900px){
+  .h8{height:auto;min-height:100svh;max-height:none;display:block;padding:84px 0 34px}
+  .h8-slides{position:relative;inset:auto;height:auto;aspect-ratio:3/4;width:min(100% - 2*var(--pad),62svh*.75);margin:0 auto}
+  .h8-s{inset:0}.h8-s::after{display:none}
+  .h8-bg{position:fixed;inset:-10%;z-index:-1;display:none}
+  .h8-ph{position:absolute;inset:0;right:auto;top:auto;height:auto;translate:none;border-radius:16px}
+  .h8-ph figcaption{padding:70px 16px 14px}
+  .h8-copy{padding-top:22px;gap:14px;justify-items:center;text-align:center}
+  .h8-h{font-size:clamp(38px,11.4vw,64px)}
+  .h8-sub{font-size:15.5px}
+}
+/* PROOF BAND */
+.p8{background:var(--ink);color:var(--bone);padding:clamp(44px,7vh,84px) 0 clamp(48px,8vh,96px);border-top:1px solid rgba(255,255,255,.06)}
+.p8-h{margin:0 auto clamp(26px,4vh,44px);text-align:center;font-size:clamp(26px,3.5vw,54px);line-height:.94;max-width:16em}
+.p8-h em{font-style:normal;color:var(--purple-brand)}
+.p8-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.p8-track{list-style:none;margin:0;padding:0;display:flex;gap:14px;width:max-content;animation:p8go 70s linear infinite}
+.p8-row:hover .p8-track{animation-play-state:paused}
+@keyframes p8go{to{transform:translateX(calc(-50% - 7px))}}
+.p8-c{position:relative;flex:none;width:clamp(170px,16vw,236px);aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#141414}
+.p8-c img{display:block;width:100%;height:100%;object-fit:cover}
+.p8-t{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:54px 13px 12px;background:linear-gradient(transparent,rgba(11,11,11,.9));display:grid;gap:2px}
+.p8-t b{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.p8-t span{font-size:11.5px;color:#B9B2FF;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p8-t em{font-style:normal;font-size:12px;line-height:1.25;color:rgba(244,242,238,.8)}
+@media (prefers-reduced-motion:reduce){.p8-track{animation:none}.p8-row{overflow-x:auto}}
+/* ECOSYSTEM: the old hero's own pieces are gone; the scene is the world and what orbits it, shown as soon as it arrives */
+#hero-scene{height:150vh}
+@media (prefers-reduced-motion:reduce){#hero-scene{height:150vh}}
+#hero .copy,#hero #bigword,#earth,#eco-num,.eco-side,#grain,#hero .grainfx{display:none!important}
+.orb.prod .oi{width:66px;height:66px;margin-left:-7px;margin-top:-7px;padding:0;overflow:hidden;border-radius:50%;background:#0f0d1c}
+.orb.prod .oi img{position:static;left:auto;top:auto;width:100%;height:100%;display:block;object-fit:cover;box-shadow:none;border-radius:0}
+.orb.prod .ol{opacity:1!important;margin-top:8px}
+.orb.prod .ol b{font-size:15px}
+.orb.star .oi{width:9px;height:9px;margin-left:21.5px;margin-top:21.5px;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px rgba(145,136,255,.9),0 0 26px 6px rgba(99,85,255,.45)}
+.orb.star .ol{display:none}

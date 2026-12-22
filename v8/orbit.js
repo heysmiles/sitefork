@@ -44,20 +44,16 @@
     video:'<rect x="2.800" y="5.500" width="13" height="13" rx="3"/><path d="m15.800 10.300 5.400-2.800v9l-5.400-2.800"/><path d="m8 9.600 3.700 2.400L8 14.400z" fill="currentColor"/>',
     cal:'<rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4"/><path d="m9 15 2.200 2.200 3.900-4"/>'
   };
+  /* V8: far fewer things in orbit. The two products, named, and a few small points of light. */
   var SATS=[   /* at: place round the wheel, in eighths of a turn */
-    {ring:2,at:0,label:'AI Video Editor',ic:'video',app:1},
-    {ring:0,at:1,label:'Digital Products',ic:'box'},
-    {ring:1,at:2,label:'Newsletters',ic:'plane'},
-    {ring:2,at:3,label:'AI Growth Agent',ic:'grow',app:1},
-    {ring:0,at:4,label:'Courses',ic:'cap'},
-    {ring:1,at:5,label:'DM Automations',ic:'chat'},
-    {ring:2,at:6,label:'Content Scheduler',ic:'cal',app:1},
-    {ring:0,at:7,label:'Community',ic:'people'}
+    {ring:0,at:1,label:'Stan Store',img:'stan-coin.png',prod:1},
+    {ring:1,at:5,label:'Stanley',img:'chat/avatar.webp',prod:1},
+    {ring:2,at:0,star:1},{ring:1,at:2.4,star:1},{ring:2,at:3.3,star:1},{ring:0,at:5.6,star:1},{ring:2,at:6.5,star:1}
   ];
   SATS.forEach(function(g){
-    var e=d.createElement('div');e.className='orb'+(g.app?' app':'');
-    e.innerHTML='<span class="oi"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[g.ic]+'</svg></span><span class="ol"><b></b></span>';
-    e.querySelector('b').textContent=g.label;eco.insertBefore(e,eco.firstChild);g.el=e;g.m='';
+    var e=d.createElement('div');e.className='orb'+(g.prod?' prod':'')+(g.star?' star':'');
+    e.innerHTML=g.star?'<span class="oi"></span>':'<span class="oi"><img src="'+g.img+'" alt=""></span><span class="ol"><b></b></span>';
+    if(!g.star)e.querySelector('b').textContent=g.label;eco.insertBefore(e,eco.firstChild);g.el=e;g.m='';
   });
   var BOX=[170,110],ICON=58;          /* the icon's centre inside a product's box (see .orb in style.css), and its size */
   var W=1,H=1,dpr=1,fit=1,apex0=0,R0=1,Rend=100,cyEnd=0,orbitK=1;
@@ -68,7 +64,7 @@
     W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(2,devicePixelRatio||1);
     fit=Math.max(W/1920,H/1080);apex0=H/2+(STAGE.apex-540)*fit;R0=STAGE.r*fit;
     Rend=Math.max(52,Math.min(150,Math.min(W*.138,H*.14)));
-    ICON=SATS[0].el.querySelector('.oi').offsetWidth||52;headBottom=head.offsetTop+head.offsetHeight;
+    ICON=66;headBottom=head.offsetTop+head.offsetHeight;
     cyEnd=H*(W<H?.57:.64);orbitK=Math.min(1,(W/2-(W<700?40:84))/(4*Rend));   /* the widest ring, with its labels, stays on screen */
     Rbig=Math.min(H*.205,W*.36);cyBig=H*(W<H?.47:.5);
     [glc,rc].forEach(function(c){var w=Math.round(W*dpr),h=Math.round(H*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}});
@@ -604,19 +600,19 @@
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe(hero);
   function frame(t){
     requestAnimationFrame(frame);
-    if(!seen&&!needSnap())return;
+    if(!seen)return;
     /* the scroll is shared between the three acts (see VH) */
-    var all=Math.max(1,scene.offsetHeight-H),sum=VH[0]+VH[1]+VH[2],travel=all*VH[0]/sum,y=scrollY-scene.offsetTop,
-        p=cl(y/travel),q=cl((y-travel)/(all*VH[1]/sum)),r=cl((y-travel-all*VH[1]/sum)/(all*VH[2]/sum));
-    autoplay(p,travel,t);
-    var moving=!still&&p>.02;                    /* the marble and orbits move on their own */
+    /* V8: this scene is only the ecosystem. The world is already small; the rings, the two products and the line
+       come in as the section rises into view, and all of it is there by the time it fills the screen. */
+    var p=.5+.5*cl((scrollY-(scene.offsetTop-H*.75))/(H*.7)),q=0,r=0;
+    var moving=!still;                    /* the marble and orbits move on their own */
     if(p+q+r===last&&!moving&&t-lastT<400)return;
     last=p+q+r;lastT=t;
     var u=sm(p/PULL),R=R0*Math.pow(Rend/R0,u),apex=apex0+(cyEnd-Rend-apex0)*u,cx=W/2,cy=apex+R,s=R/R0;
     /* the proof: the ecosystem lets go, then the marble grows into a world again and settles a little lower */
     var out=1-sm(q/.2),grow=sm((q-.06)/.5);
     if(q>0){R=Rend+(Rbig-Rend)*grow;cy=cyEnd+(cyBig-cyEnd)*grow}
-    var fly=handoff();
+    var fly=0;
     fwd=still?0:sm(q/.66)*12.5664+fly*6.2832;               /* and rolls toward you, twice round, as it comes */
 
     /* the video plate shrinks about the planet's top point; its outer edges soften as they come into view */
@@ -659,9 +655,6 @@
       if(!front&&dist<R+260)m='radial-gradient(circle at '+(BOX[0]-pt[0]/sc).toFixed(1)+'px '+(BOX[1]-pt[1]/sc).toFixed(1)+'px,transparent '+((R+1.5)/sc).toFixed(1)+'px,#000 '+((R+2.5)/sc).toFixed(1)+'px)';
       if(g.m!==m){g.m=m;g.el.style.webkitMaskImage=g.el.style.maskImage=m}
     });
-    drawPings(cx,cy,R,q>.01?0:p,t);
-    drawHalo(cx,cy,R,q,t,r);
-    flyer(cx,cy,R,fly,t);
     eco.style.setProperty('--end',sm((p-.6)/.2).toFixed(3));
     var ho=sm((p-.58)/.15)*out;
     head.style.opacity=ho.toFixed(3);head.style.transform='translate(-50%,'+((1-ho)*34).toFixed(1)+'px)';
