@@ -33,7 +33,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <link rel="stylesheet" href="fonts.css?v=1797206012">
 <link rel="stylesheet" href="phone.css?v=1797206012">
 <link rel="stylesheet" href="im.css?v=1797206012">
-<link rel="stylesheet" href="style.css?v=1797962000">
+<link rel="stylesheet" href="style.css?v=1797962600">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pm');setTimeout(function(){if(!window.__pmReady)document.documentElement.classList.remove('pm')},4000)}</script>
 </head>
 <body>
@@ -72,26 +72,21 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 
 <main>
 <!-- ============ HERO ============ -->
-<!-- V8 HERO (22 Dec). The people Stan exists for come first: one full portrait at a time, uncropped, each named in plain
-     view with their handle and what they have built, under a single plain line. The three change every few seconds
-     (hero8.js); the bars under the button show which one is up and can be clicked. -->
+<!-- V8 HERO (22 Dec). The people Stan exists for come first. Three full portraits stand in a ring and turn round each
+     other like a carousel: the one in front is large and named in plain view (handle, what they have built); the other
+     two wait behind it, smaller and dimmer, and each comes round to the front in turn (hero8.js). The bars under the
+     button show who is in front; a bar or a portrait at the back can be clicked to bring that person forward. -->
 <section class="h8" id="h8" aria-label="Build your business online">
-  <div class="h8-slides">
-    <figure class="h8-s on">
-      <div class="h8-bg" style="background-image:url(photos/hero/maggie.jpg)"></div>
-      <div class="h8-ph"><img src="photos/hero/maggie.jpg" alt="Maggie Sellers smiling at her phone on a film set" width="660" height="880">
-        <figcaption><b>Maggie Sellers</b><span>@maggiesellersreum · 100K+ followers</span><em>Co‑founder of Hot Smart Rich</em></figcaption></div>
-    </figure>
-    <figure class="h8-s">
-      <div class="h8-bg" style="background-image:url(photos/hero/steven.jpg)"></div>
-      <div class="h8-ph"><img src="photos/hero/steven.jpg" alt="Steven Bartlett seated, chin resting on his hand" width="660" height="880" loading="lazy">
-        <figcaption><b>Steven Bartlett</b><span>@steven · 5.2M+ followers</span><em>Founder of The Diary of a CEO</em></figcaption></div>
-    </figure>
-    <figure class="h8-s">
-      <div class="h8-bg" style="background-image:url(photos/hero/joel.jpg)"></div>
-      <div class="h8-ph"><img src="photos/hero/joel.jpg" alt="Joel Roache looking through a camera on a tripod" width="660" height="880" loading="lazy">
-        <figcaption><b>Joel Roache</b><span>@joelroac · 360K+ followers</span><em>Founder of the Creative Minds Creator retreats</em></figcaption></div>
-    </figure>
+  <div class="h8-bgs" aria-hidden="true"><div class="h8-bg on" style="background-image:url(photos/hero/maggie.jpg)"></div><div class="h8-bg" style="background-image:url(photos/hero/steven.jpg)"></div><div class="h8-bg" style="background-image:url(photos/hero/joel.jpg)"></div></div>
+  <div class="h8-stage"><div class="h8-glow" aria-hidden="true"></div>
+    <div class="h8-ring">
+      <figure class="h8-ph" data-i="0"><img src="photos/hero/maggie.jpg" alt="Maggie Sellers smiling at her phone on a film set" width="660" height="880">
+        <figcaption><b>Maggie Sellers</b><span>@maggiesellersreum · 100K+ followers</span><em>Co‑founder of Hot Smart Rich</em></figcaption></figure>
+      <figure class="h8-ph" data-i="1"><img src="photos/hero/steven.jpg" alt="Steven Bartlett seated, chin resting on his hand" width="660" height="880">
+        <figcaption><b>Steven Bartlett</b><span>@steven · 5.2M+ followers</span><em>Founder of The Diary of a CEO</em></figcaption></figure>
+      <figure class="h8-ph" data-i="2"><img src="photos/hero/joel.jpg" alt="Joel Roache looking through a camera on a tripod" width="660" height="880">
+        <figcaption><b>Joel Roache</b><span>@joelroac · 360K+ followers</span><em>Founder of the Creative Minds Creator retreats</em></figcaption></figure>
+    </div>
   </div>
   <div class="wrap h8-copy">
     <h1 class="d h8-h" aria-label="Build your business online">Build your<br>business <em>online</em></h1>
@@ -282,7 +277,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
   </svg></div>
 </footer>
 
-<script src="hero8.js?v=2"></script>
+<script src="hero8.js?v=3"></script>
 <script src="stanley.js?v=1797206012"></script>
 <script src="orbit.js?v=1797962000"></script>
 <script src="app.js?v=1797962000"></script>
