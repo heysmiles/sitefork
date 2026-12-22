@@ -1480,50 +1480,45 @@ body::after{display:none}
 /* each photo is made one family: black and white with a wash of the Stan purple */
 .h8-ph img,.p8-c img{filter:grayscale(1) contrast(1.06)}
 .h8-ph::before,.p8-c::before{content:"";position:absolute;inset:0;z-index:1;background:#6355FF;mix-blend-mode:color;opacity:.2;pointer-events:none}
-/* HERO */
-.h8{position:relative;height:100svh;min-height:640px;max-height:1200px;overflow:hidden;background:var(--ink);color:var(--bone);display:flex;align-items:center}
-/* behind the ring, the photo of whoever is in front fills the screen out of focus, dark and purple */
-.h8-bgs{position:absolute;inset:0}
-.h8-bg{position:absolute;inset:-8%;background-size:cover;background-position:50% 30%;filter:grayscale(1) blur(46px) brightness(.5);transform:scale(1.1);opacity:0;transition:opacity 1.4s var(--e-out)}
-.h8-bg.on{opacity:1}
-.h8-bgs::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(11,11,11,.92) 0%,rgba(16,12,40,.78) 44%,rgba(50,40,150,.32) 100%)}
-/* the ring: hero8.js places each portrait on a circle seen from the front (across, depth, size, turn) */
-.h8-stage{position:absolute;z-index:2;top:0;bottom:0;right:0;width:50%;--cw:min(60svh,29vw,600px)}
-.h8-glow{position:absolute;left:50%;top:54%;width:calc(var(--cw)*2.3);height:calc(var(--cw)*1.5);translate:-50% -50%;background:radial-gradient(closest-side,rgba(99,85,255,.5),rgba(99,85,255,.16) 55%,transparent);filter:blur(30px);pointer-events:none}
-.h8-ring{position:absolute;left:50%;top:calc(50% + 34px);width:0;height:0;perspective:1600px}
-.h8-ph{position:absolute;left:0;top:0;margin:0;width:var(--cw);aspect-ratio:3/4;margin-left:calc(var(--cw)/-2);margin-top:calc(var(--cw)*-2/3);border-radius:20px;overflow:hidden;cursor:pointer;
-  box-shadow:0 40px 110px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.09);will-change:transform,filter;backface-visibility:hidden}
+/* HERO: the world, large, with the people circling it; inside the pinned world scene */
+.h8-ring{position:absolute;inset:0;z-index:6;pointer-events:none;--cw:300px}
+.h8-ph{position:absolute;left:0;top:0;margin:0;width:var(--cw);aspect-ratio:3/4;margin-left:calc(var(--cw)/-2);margin-top:calc(var(--cw)*-2/3);border-radius:18px;overflow:hidden;cursor:pointer;pointer-events:auto;
+  box-shadow:0 34px 90px -26px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1),0 0 60px -10px rgba(99,85,255,.55);will-change:transform,filter,opacity}
 .h8-ph.front{cursor:default}
 .h8-ph img{display:block;width:100%;height:100%;object-fit:cover}
-.h8-ph figcaption{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:90px 26px 24px;background:linear-gradient(transparent,rgba(11,11,11,.88));display:grid;gap:3px;text-align:left;opacity:var(--cap,0)}
-.h8-ph figcaption b{font-size:clamp(20px,1.7vw,26px);font-weight:600;letter-spacing:-.01em}
-.h8-ph figcaption span{font-size:clamp(13px,1.05vw,15.5px);color:#B9B2FF;font-weight:500}
-.h8-ph figcaption em{font-style:normal;font-size:clamp(13px,1.05vw,15.5px);color:rgba(244,242,238,.82)}
-.h8-copy{position:relative;z-index:3;width:100%;display:grid;justify-items:start;gap:clamp(16px,2.4vh,26px);padding-top:60px;pointer-events:none}
-.h8-copy>*{pointer-events:auto}
-.h8-h{margin:0;font-size:clamp(40px,min(5.7vw,15vh),116px);line-height:.86;max-width:40vw}
-.h8-h em{font-style:normal;color:inherit}
-.h8-sub{margin:0;max-width:22em;font-size:clamp(16px,1.35vw,21px);line-height:1.4;color:rgba(244,242,238,.82)}
-.h8-dots{display:flex;gap:8px;margin-top:6px}
+.h8-ph figcaption{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:70px 20px 18px;background:linear-gradient(transparent,rgba(11,11,11,.9));display:grid;gap:2px;text-align:left;opacity:var(--cap,0)}
+.h8-ph figcaption b{font-size:clamp(17px,1.5vw,23px);font-weight:600;letter-spacing:-.01em}
+.h8-ph figcaption span{font-size:clamp(12px,.95vw,14.5px);color:#B9B2FF;font-weight:500}
+.h8-ph figcaption em{font-style:normal;font-size:clamp(12px,.95vw,14.5px);color:rgba(244,242,238,.82)}
+.h8-copy{position:absolute;z-index:7;left:0;right:0;top:50%;translate:0 calc(-50% + 26px);color:var(--bone);pointer-events:none;will-change:transform,opacity}
+.h8-copy .wrap{display:grid;justify-items:start;gap:clamp(16px,2.4vh,26px)}
+.h8-copy .wrap>*{pointer-events:auto}
+.h8-h{margin:0;font-size:clamp(40px,min(5.2vw,15vh),108px);line-height:.86;max-width:36vw}
+.h8-sub{margin:0;max-width:min(19em,34vw);font-size:clamp(17px,1.55vw,24px);line-height:1.34;color:rgba(244,242,238,.9);font-weight:500}
+/* the one word that changes: Anyone, Creators, Entrepreneurs. Its width follows the word so the sentence closes up. */
+.h8-rot{position:relative;display:inline-block;vertical-align:bottom;height:1.34em;clip-path:inset(0 -40px);color:var(--purple-brand);font-weight:600;transition:width .5s var(--e-out);white-space:nowrap}
+.h8-rot i{position:absolute;left:0;top:0;font-style:normal;transform:translateY(105%);opacity:0;transition:transform .55s var(--e-out),opacity .4s}
+.h8-rot i.on{transform:none;opacity:1}
+.h8-rot i.out{transform:translateY(-105%);opacity:0}
+.h8-dots{display:flex;gap:8px;margin-top:2px}
 .h8-dots button{appearance:none;border:0;background:none;padding:10px 0;cursor:pointer;width:44px}
 .h8-dots i{display:block;height:3px;border-radius:3px;background:rgba(244,242,238,.26);overflow:hidden;position:relative}
 .h8-dots i::after{content:"";position:absolute;inset:0;background:var(--bone);transform:scaleX(0);transform-origin:0 50%}
 .h8-dots .on i::after{animation:h8fill var(--h8t,5200ms) linear forwards}
 @keyframes h8fill{to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){.h8-dots .on i::after{animation:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.h8-dots .on i::after{animation:none;transform:none}.h8-rot,.h8-rot i{transition:none}}
 @media (max-width:900px){
-  .h8{height:auto;min-height:100svh;max-height:none;display:block;padding:78px 0 34px}
-  .h8-stage{position:relative;width:100%;height:calc(var(--cw)*4/3 + 26px);--cw:min(68vw,44svh)}
-  .h8-ring{top:calc(50% + 4px)}
-  .h8-ph{border-radius:16px}
-  .h8-ph figcaption{padding:64px 15px 13px}
-  .h8-copy{padding-top:18px;gap:13px;justify-items:center;text-align:center}
-  .h8-h{font-size:clamp(36px,11vw,62px);max-width:none}
-  .h8-stage{width:100%}
-  .h8-sub{font-size:15.5px}
+  .h8-copy{top:auto;bottom:clamp(22px,5svh,48px);translate:none}
+  .h8-copy .wrap{justify-items:center;text-align:center;gap:12px}
+  .h8-h{font-size:clamp(34px,10.4vw,58px);max-width:none}
+  .h8-sub{font-size:15.5px;max-width:21em}
+  .h8-h{max-width:none}
+  .h8-ph{border-radius:13px}
+  .h8-ph figcaption{padding:44px 11px 10px}
+  .h8-ph figcaption b{font-size:14px}.h8-ph figcaption span,.h8-ph figcaption em{font-size:10.5px}
 }
 /* PROOF BAND */
-.p8{background:var(--ink);color:var(--bone);padding:clamp(44px,7vh,84px) 0 clamp(48px,8vh,96px);border-top:1px solid rgba(255,255,255,.06)}
+.p8{position:relative;z-index:2;background:var(--ink);color:var(--bone);padding:clamp(44px,7vh,84px) 0 clamp(48px,8vh,96px);border-top:1px solid rgba(255,255,255,.06)}
 .p8-h{margin:0 auto clamp(26px,4vh,44px);text-align:center;font-size:clamp(26px,3.5vw,54px);line-height:.94;max-width:16em}
 .p8-h em{font-style:normal;color:var(--purple-brand)}
 .p8-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -1538,8 +1533,8 @@ body::after{display:none}
 .p8-t em{font-style:normal;font-size:12px;line-height:1.25;color:rgba(244,242,238,.8)}
 @media (prefers-reduced-motion:reduce){.p8-track{animation:none}.p8-row{overflow-x:auto}}
 /* ECOSYSTEM: the old hero's own pieces are gone; the scene is the world and what orbits it, shown as soon as it arrives */
-#hero-scene{height:150vh}
-@media (prefers-reduced-motion:reduce){#hero-scene{height:150vh}}
+#hero-scene{height:250vh}
+@media (prefers-reduced-motion:reduce){#hero-scene{height:250vh}}
 #hero .copy,#hero #bigword,#earth,#eco-num,.eco-side,#grain,#hero .grainfx{display:none!important}
 .orb.prod .oi{width:66px;height:66px;margin-left:-7px;margin-top:-7px;padding:0;overflow:hidden;border-radius:50%;background:#0f0d1c}
 .orb.prod .oi img{position:static;left:auto;top:auto;width:100%;height:100%;display:block;object-fit:cover;box-shadow:none;border-radius:0}

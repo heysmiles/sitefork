@@ -573,7 +573,7 @@
   }
 
   /* ---------- the scene ---------- */
-  var seen=true,last=-1,lastT=0,plateMask='';
+  var seen=true,last=-1,lastT=0,plateMask='',h8copy=d.getElementById('h8-copy');
   /* One push plays the scene. Scroll a little way down from the top and the page carries itself on to the
      finished ecosystem (END of the way through) in about PLAY ms. After that, scrolling back up or on down
      scrubs at your own speed; it arms again once you are back at the top. */
@@ -602,13 +602,18 @@
     requestAnimationFrame(frame);
     if(!seen)return;
     /* the scroll is shared between the three acts (see VH) */
-    /* V8: this scene is only the ecosystem. The world is already small; the rings, the two products and the line
-       come in as the section rises into view, and all of it is there by the time it fills the screen. */
-    var p=.5+.5*cl((scrollY-(scene.offsetTop-H*.75))/(H*.7)),q=0,r=0;
+    /* V8: one world for the whole scene. sc8 is how far through the pinned scene you are (0..1). First the world is
+       large with the people circling it (the hero); then it shrinks and centres while they step away; then the
+       rings, the two products and the ecosystem line come in. p is the old script's clock for that last part. */
+    var sc8=cl((scrollY-scene.offsetTop)/Math.max(1,scene.offsetHeight-H)),g8=sm(sc8/.6),p=.5+.5*cl((sc8-.36)/.5),q=0,r=0;
     var moving=!still;                    /* the marble and orbits move on their own */
     if(p+q+r===last&&!moving&&t-lastT<400)return;
     last=p+q+r;lastT=t;
-    var u=sm(p/PULL),R=R0*Math.pow(Rend/R0,u),apex=apex0+(cyEnd-Rend-apex0)*u,cx=W/2,cy=apex+R,s=R/R0;
+    var wide=W>900,Rh=wide?Math.min(H*.34,W*.2):Math.min(W*.3,H*.17),cxh=wide?W*.74:W/2,cyh=wide?H*.5:H*.27;
+    var u=1,R=Rh+(Rend-Rh)*g8,cx=cxh+(W/2-cxh)*g8,cy=cyh+(cyEnd-cyh)*g8,apex=cy-R,s=R/R0;
+    /* hero8.js places the portraits round the world from this, every frame */
+    window.__h8geo={cx:cx,cy:cy,R:R,Rh:Rh,vis:1-sm(sc8/.3),wide:wide,out:sc8};
+    if(h8copy){var ko=cl(1-sc8*4.2);h8copy.style.opacity=ko.toFixed(3);h8copy.style.transform='translate3d(0,'+(-sc8*H*.5).toFixed(1)+'px,0)';h8copy.style.visibility=ko>0?'':'hidden'}
     /* the proof: the ecosystem lets go, then the marble grows into a world again and settles a little lower */
     var out=1-sm(q/.2),grow=sm((q-.06)/.5);
     if(q>0){R=Rend+(Rbig-Rend)*grow;cy=cyEnd+(cyBig-cyEnd)*grow}
