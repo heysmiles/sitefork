@@ -1488,7 +1488,7 @@ body::after{display:none}
 .h8-bg.on{opacity:1}
 .h8-bgs::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(11,11,11,.92) 0%,rgba(16,12,40,.78) 44%,rgba(50,40,150,.32) 100%)}
 /* the ring: hero8.js places each portrait on a circle seen from the front (across, depth, size, turn) */
-.h8-stage{position:absolute;z-index:2;top:0;bottom:0;right:0;width:58%;--cw:min(60svh,33vw,620px)}
+.h8-stage{position:absolute;z-index:2;top:0;bottom:0;right:0;width:50%;--cw:min(60svh,29vw,600px)}
 .h8-glow{position:absolute;left:50%;top:54%;width:calc(var(--cw)*2.3);height:calc(var(--cw)*1.5);translate:-50% -50%;background:radial-gradient(closest-side,rgba(99,85,255,.5),rgba(99,85,255,.16) 55%,transparent);filter:blur(30px);pointer-events:none}
 .h8-ring{position:absolute;left:50%;top:calc(50% + 34px);width:0;height:0;perspective:1600px}
 .h8-ph{position:absolute;left:0;top:0;margin:0;width:var(--cw);aspect-ratio:3/4;margin-left:calc(var(--cw)/-2);margin-top:calc(var(--cw)*-2/3);border-radius:20px;overflow:hidden;cursor:pointer;
@@ -1501,8 +1501,8 @@ body::after{display:none}
 .h8-ph figcaption em{font-style:normal;font-size:clamp(13px,1.05vw,15.5px);color:rgba(244,242,238,.82)}
 .h8-copy{position:relative;z-index:3;width:100%;display:grid;justify-items:start;gap:clamp(16px,2.4vh,26px);padding-top:60px;pointer-events:none}
 .h8-copy>*{pointer-events:auto}
-.h8-h{margin:0;font-size:clamp(44px,min(6.6vw,15vh),128px);line-height:.86;max-width:7em}
-.h8-h em{font-style:normal;color:var(--purple-brand)}
+.h8-h{margin:0;font-size:clamp(40px,min(5.7vw,15vh),116px);line-height:.86;max-width:40vw}
+.h8-h em{font-style:normal;color:inherit}
 .h8-sub{margin:0;max-width:22em;font-size:clamp(16px,1.35vw,21px);line-height:1.4;color:rgba(244,242,238,.82)}
 .h8-dots{display:flex;gap:8px;margin-top:6px}
 .h8-dots button{appearance:none;border:0;background:none;padding:10px 0;cursor:pointer;width:44px}
@@ -1519,6 +1519,7 @@ body::after{display:none}
   .h8-ph figcaption{padding:64px 15px 13px}
   .h8-copy{padding-top:18px;gap:13px;justify-items:center;text-align:center}
   .h8-h{font-size:clamp(36px,11vw,62px);max-width:none}
+  .h8-stage{width:100%}
   .h8-sub{font-size:15.5px}
 }
 /* PROOF BAND */
