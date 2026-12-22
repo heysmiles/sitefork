@@ -33,7 +33,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <link rel="stylesheet" href="fonts.css?v=1797206012">
 <link rel="stylesheet" href="phone.css?v=1797206012">
 <link rel="stylesheet" href="im.css?v=1797206012">
-<link rel="stylesheet" href="style.css?v=1797969300">
+<link rel="stylesheet" href="style.css?v=1797973000">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pm');setTimeout(function(){if(!window.__pmReady)document.documentElement.classList.remove('pm')},4000)}</script>
 </head>
 <body>
@@ -107,17 +107,20 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
     <div class="halo" id="halo"></div>
   </div>
   <div class="hero-fade" aria-hidden="true"></div>
-  <!-- V8 HERO (22 Dec, second pass). The world is back and it stays for the whole scene. Here it is large, and the people
-       Stan exists for circle it: three full portraits on a ring round the world, turning like a carousel. The one in
-       front is named in plain view; the two at the back pass behind the world. As you scroll, the people step away,
-       the world shrinks and centres, and the two products take their place in orbit (hero8.js turns the ring, orbit.js
-       moves the world). The old hero copy below is kept only because the scene script still looks for it. -->
+  <!-- V8 HERO (22 Dec, third pass). The world fills the right of the screen, vast, and stays for the whole scene. In front
+       of it stand three tall, square-cornered panels, like a magazine spread: the person who is up has the wide panel,
+       shown whole and named; the other two wait as narrow slices with their names running up the side. Every few
+       seconds the next slice opens and the wide one closes (hero8.js); a slice, or a bar under the button, can be
+       clicked. As you scroll, the panels lift away, the world shrinks and centres, and the two products take orbit. -->
   <div class="h8-ring" id="h8-ring">
-    <figure class="h8-ph" data-i="0"><img src="photos/hero/maggie.jpg" alt="Maggie Sellers smiling at her phone on a film set" width="660" height="880">
+    <figure class="h8-ph on" data-i="0" tabindex="0"><img src="photos/hero/maggie.jpg" alt="Maggie Sellers smiling at her phone on a film set" width="660" height="880">
+      <span class="h8-no" aria-hidden="true">01<i> / 03</i></span><span class="h8-side" aria-hidden="true">Maggie Sellers</span>
       <figcaption><b>Maggie Sellers</b><span>@maggiesellersreum · 100K+ followers</span><em>Co‑founder of Hot Smart Rich</em></figcaption></figure>
-    <figure class="h8-ph" data-i="1"><img src="photos/hero/steven.jpg" alt="Steven Bartlett seated, chin resting on his hand" width="660" height="880">
+    <figure class="h8-ph" data-i="1" tabindex="0"><img src="photos/hero/steven.jpg" alt="Steven Bartlett seated, chin resting on his hand" width="660" height="880">
+      <span class="h8-no" aria-hidden="true">02<i> / 03</i></span><span class="h8-side" aria-hidden="true">Steven Bartlett</span>
       <figcaption><b>Steven Bartlett</b><span>@steven · 5.2M+ followers</span><em>Founder of The Diary of a CEO</em></figcaption></figure>
-    <figure class="h8-ph" data-i="2"><img src="photos/hero/joel.jpg" alt="Joel Roache looking through a camera on a tripod" width="660" height="880">
+    <figure class="h8-ph" data-i="2" tabindex="0"><img src="photos/hero/joel.jpg" alt="Joel Roache looking through a camera on a tripod" width="660" height="880">
+      <span class="h8-no" aria-hidden="true">03<i> / 03</i></span><span class="h8-side" aria-hidden="true">Joel Roache</span>
       <figcaption><b>Joel Roache</b><span>@joelroac · 360K+ followers</span><em>Founder of the Creative Minds Creator retreats</em></figcaption></figure>
   </div>
   <div class="h8-copy" id="h8-copy"><div class="wrap">
@@ -271,9 +274,9 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
   </svg></div>
 </footer>
 
-<script src="hero8.js?v=6"></script>
+<script src="hero8.js?v=7"></script>
 <script src="stanley.js?v=1797206012"></script>
-<script src="orbit.js?v=1797969200"></script>
+<script src="orbit.js?v=1797973000"></script>
 <script src="app.js?v=1797962000"></script>
 </body>
 </html>

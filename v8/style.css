@@ -1480,16 +1480,31 @@ body::after{display:none}
 /* each photo is made one family: black and white with a wash of the Stan purple */
 .h8-ph img,.p8-c img{filter:grayscale(1) contrast(1.06)}
 .h8-ph::before,.p8-c::before{content:"";position:absolute;inset:0;z-index:1;background:#6355FF;mix-blend-mode:color;opacity:.2;pointer-events:none}
-/* HERO: the world, large, with the people circling it; inside the pinned world scene */
-.h8-ring{position:absolute;inset:0;z-index:6;pointer-events:none;--cw:300px}
-.h8-ph{position:absolute;left:0;top:0;margin:0;width:var(--cw);aspect-ratio:3/4;margin-left:calc(var(--cw)/-2);margin-top:calc(var(--cw)*-2/3);border-radius:18px;overflow:hidden;cursor:pointer;pointer-events:auto;
-  box-shadow:0 34px 90px -26px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1),0 0 60px -10px rgba(99,85,255,.55);will-change:transform,filter,opacity}
-.h8-ph.front{cursor:default}
-.h8-ph img{display:block;width:100%;height:100%;object-fit:cover}
-.h8-ph figcaption{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:70px 20px 18px;background:linear-gradient(transparent,rgba(11,11,11,.9));display:grid;gap:2px;text-align:left;opacity:var(--cap,0)}
-.h8-ph figcaption b{font-size:clamp(17px,1.5vw,23px);font-weight:600;letter-spacing:-.01em}
-.h8-ph figcaption span{font-size:clamp(12px,.95vw,14.5px);color:#B9B2FF;font-weight:500}
-.h8-ph figcaption em{font-style:normal;font-size:clamp(12px,.95vw,14.5px);color:rgba(244,242,238,.82)}
+/* HERO: a vast world, and in front of it three tall square-cornered panels; inside the pinned world scene */
+.h8-ring{position:absolute;z-index:6;right:max(var(--pad),4.5vw);top:50%;translate:0 calc(-50% + 30px);display:flex;gap:10px;
+  --sw:clamp(54px,6vw,96px);--ph:min(78svh,calc((50vw - 2*var(--sw) - 20px)/.75),920px);height:var(--ph);will-change:transform,opacity}
+.h8-ph{position:relative;flex:0 0 var(--sw);height:100%;margin:0;overflow:hidden;cursor:pointer;background:#0d0d0f;border-radius:2px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 80px -30px rgba(0,0,0,.9);transition:flex-basis .95s cubic-bezier(.65,.02,.2,1)}
+.h8-ph.on{flex-basis:calc(var(--ph)*.75);cursor:default}
+.h8-ph:focus-visible{outline:2px solid var(--purple-brand);outline-offset:3px}
+/* the photo keeps its full size and stays centred, so a slice shows the middle of it and opening reveals the rest */
+.h8-ph img{position:absolute;left:50%;top:0;height:100%;width:calc(var(--ph)*.75);max-width:none;translate:-50% 0;display:block;object-fit:cover;
+  filter:grayscale(1) contrast(1.08) brightness(.5);transition:filter .95s var(--e-out)}
+.h8-ph.on img{filter:grayscale(1) contrast(1.08) brightness(1)}
+.h8-ph::before{opacity:.16}
+.h8-no{position:absolute;z-index:2;left:14px;top:13px;font-family:var(--font-display);font-weight:850;font-stretch:62%;font-size:15px;letter-spacing:.04em;color:var(--bone)}
+.h8-no i{font-style:normal;opacity:0;transition:opacity .5s}
+.h8-ph.on .h8-no i{opacity:.55}
+.h8-side{position:absolute;z-index:2;left:50%;bottom:16px;translate:-50% 0;writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;
+  font-family:var(--font-display);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:clamp(13px,1.15vw,17px);letter-spacing:.08em;color:var(--bone);transition:opacity .4s}
+.h8-ph.on .h8-side{opacity:0}
+.h8-ph figcaption{position:absolute;z-index:2;left:0;bottom:0;width:calc(var(--ph)*.75);padding:110px 22px 20px;background:linear-gradient(transparent,rgba(11,11,11,.88));display:grid;gap:3px;text-align:left;
+  opacity:0;transition:opacity .35s}
+.h8-ph.on figcaption{opacity:1;transition:opacity .6s .5s}
+.h8-ph figcaption b{font-family:var(--font-display);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:clamp(24px,2.5vw,40px);line-height:.92;letter-spacing:.005em;margin-bottom:4px}
+.h8-ph figcaption span{font-size:clamp(12.5px,1vw,15px);color:#B9B2FF;font-weight:500}
+.h8-ph figcaption em{font-style:normal;font-size:clamp(12.5px,1vw,15px);color:rgba(244,242,238,.84)}
+@media (prefers-reduced-motion:reduce){.h8-ph,.h8-ph img{transition:none}}
 .h8-copy{position:absolute;z-index:7;left:0;right:0;top:50%;translate:0 calc(-50% + 26px);color:var(--bone);pointer-events:none;will-change:transform,opacity}
 .h8-copy .wrap{display:grid;justify-items:start;gap:clamp(16px,2.4vh,26px)}
 .h8-copy .wrap>*{pointer-events:auto}
@@ -1513,9 +1528,12 @@ body::after{display:none}
   .h8-h{font-size:clamp(34px,10.4vw,58px);max-width:none}
   .h8-sub{font-size:15.5px;max-width:21em}
   .h8-h{max-width:none}
-  .h8-ph{border-radius:13px}
-  .h8-ph figcaption{padding:44px 11px 10px}
-  .h8-ph figcaption b{font-size:14px}.h8-ph figcaption span,.h8-ph figcaption em{font-size:10.5px}
+  .h8-ring{right:auto;left:50%;top:76px;translate:-50% 0;gap:7px;--sw:clamp(30px,9vw,44px);--ph:min(43svh,calc((100vw - 2*var(--pad) - 2*var(--sw) - 14px)/.75))}
+  .h8-ph figcaption{padding:70px 13px 12px}
+  .h8-ph figcaption b{font-size:22px}
+  .h8-no{left:9px;top:8px;font-size:12px}.h8-no i{display:none}
+  .h8-side{font-size:11.5px;bottom:10px}
+}
 }
 /* PROOF BAND */
 .p8{position:relative;z-index:2;background:var(--ink);color:var(--bone);padding:clamp(44px,7vh,84px) 0 clamp(48px,8vh,96px);border-top:1px solid rgba(255,255,255,.06)}
