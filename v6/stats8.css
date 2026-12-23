@@ -23,3 +23,57 @@
 .p8n{background:linear-gradient(#0a0818,#080811)}
 #ecosystem-alt{background-image:linear-gradient(#080811,#080811ab 15%,#08081055 50%,#090910),url(ecosystem-sky.webp)}
 #ecosystem-alt::after{mask-image:linear-gradient(transparent,#000 15%,#000 78%,transparent 99%)}
+
+/* 23 Dec (Charlie): hero runs into the numbers with no seam; a soft purple glow carries the hero's colour down. */
+.p8n{margin-top:-1px;background:radial-gradient(120% 90% at 50% 0%,rgba(74,56,190,.16),rgba(74,56,190,0) 62%),linear-gradient(#0b0920,#090816 70%,#080811)}
+.h8-proof.flat>div+div{border-left-color:rgba(255,255,255,.05)}
+
+/* Ecosystem: one big line with a changing word, then the globe with the two products set wider apart. */
+#ecosystem-alt:after{opacity:.035}
+.alt-stage{aspect-ratio:auto;width:min(100%,152svh)}
+#alt-title{position:static;width:auto;margin:0 auto;padding-top:7cqw;font-size:5.7cqw;line-height:.98;text-wrap:nowrap}
+#alt-title .ln{display:block}
+#alt-title .who{height:.98em;overflow:hidden}
+#alt-who{display:inline-block;font-style:normal;color:#aba0ff;transition:opacity .38s ease,transform .38s ease}
+#alt-who.out{opacity:0;transform:translateY(.22em)}
+.alt-box{position:relative;aspect-ratio:1440/760;margin-top:-14.5cqw}
+.alt-world{width:30%}
+.alt-flow{opacity:.6}
+.alt-products{inset-inline:5%}
+.alt-products article{gap:1.25cqw}
+.alt-products img{width:7.4cqw}
+.alt-products h3{font-size:4.3cqw}
+.alt-products p{font-size:1.5cqw}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .alt-stage{width:100%;row-gap:9vw;padding:56px 0 64px}
+ #alt-title{width:94%;padding-top:0;font-size:8.3cqw;text-wrap:nowrap}
+ .alt-box{aspect-ratio:auto;margin:0;display:grid;grid-template-columns:100%;align-items:center}
+ .alt-diagram,.alt-products{grid-area:1/1}
+ .alt-world{width:44%}
+ .alt-products{inset-inline:auto;padding:0 2cqw}
+ .alt-products img{width:13cqw}
+ .alt-products h3{font-size:6cqw}
+}
+.p8n{background:radial-gradient(62% 70% at 50% 50%,rgba(74,56,190,.15),rgba(74,56,190,0) 72%),linear-gradient(#0b0920,#090816 75%,#080811)}
+
+/* 23 Dec (Charlie), later: customer wins shoot up from the globe at the top of the section; the "all in one place"
+   line sits under the globe, above the Stan Store section. */
+.alt-box{margin-top:0}
+#alt-title{white-space:normal;text-wrap:balance;width:80%;padding:0 0 8cqw;margin-top:-1.5cqw;font-size:5cqw;line-height:.96}
+.alt-pings{position:absolute;left:0;top:-110px;width:100%;height:calc(100% + 110px);pointer-events:none;z-index:3}
+.alt-box .ping{position:absolute;left:0;top:0;z-index:5;opacity:0;white-space:nowrap;padding:7px 15px;border-radius:999px;font-size:max(12.5px,1.05cqw);font-weight:500;line-height:1.3;letter-spacing:.005em;color:rgba(255,255,255,.94);
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04),0 10px 28px -8px rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);will-change:transform,opacity;pointer-events:none}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .alt-stage{padding:104px 0 60px;row-gap:8vw}
+ #alt-title{width:92%;padding:0;margin:0 auto;font-size:8cqw;white-space:normal}
+ .alt-box .ping{padding:6px 12px;font-size:12px}
+}
+
+/* bigger "all in one place" line in the brand purple; this section overlaps the empty top of the Stan Store section */
+#alt-title{font-size:5.9cqw;width:92%}
+#alt-title em{color:#6355FF}
+#ecosystem-alt{z-index:3}
+#ecosystem-alt.lap{-webkit-mask-image:linear-gradient(#000 calc(100% - 70px),transparent);mask-image:linear-gradient(#000 calc(100% - 70px),transparent)}
+@media(max-width:760px),(max-aspect-ratio:1/1){#alt-title{font-size:8.6cqw;width:94%}}
