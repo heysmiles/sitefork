@@ -96,3 +96,20 @@
   }
   new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!visible){visible=true;requestAnimationFrame(frame)}visible=v}).observe(box);
 })();
+
+/* The "all in one place" line sits midway between the foot of the globe diagram and the Stan Store heading:
+   the space above it is made equal to the space below it. */
+(function(){
+  var t=document.getElementById('alt-title'),box=document.querySelector('.alt-box'),store=document.getElementById('store'),sh=document.getElementById('store-h');
+  if(!t||!box||!store||!sh)return;var pin=store.querySelector('.pin')||store;
+  function centre(){
+    t.style.marginTop='0px';t.style.paddingBottom='0px';
+    var b=box.getBoundingClientRect(),r=t.getBoundingClientRect(),narrow=matchMedia('(max-width:760px),(max-aspect-ratio:1/1)').matches;
+    var foot=b.bottom-(narrow?0:b.height*.045);                                  /* where the lower arrow ends */
+    var below=(store.getBoundingClientRect().top-r.bottom)+(sh.getBoundingClientRect().top-pin.getBoundingClientRect().top);
+    var above=r.top-foot;
+    t.style.marginTop=Math.max(24,below)-above+'px';
+  }
+  centre();addEventListener('resize',centre);addEventListener('load',centre);setTimeout(centre,1500);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(centre);
+})();
