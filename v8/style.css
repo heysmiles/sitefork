@@ -1533,11 +1533,11 @@ body::after{display:none}
 .h8-proof.flat{position:static;background:none;padding:0;pointer-events:auto}
 .h8-proof.flat::before{display:none}
 .h8-proof.flat>div{padding-top:0}
-.h8-proof.flat dd{font-size:clamp(30px,min(4.4vw,8vh),76px)}
+.h8-proof.flat dd{font-size:clamp(34px,min(5.6vw,10.5vh),100px);text-shadow:0 0 16px rgba(145,136,255,.55),0 0 46px rgba(99,85,255,.45),0 0 90px rgba(99,85,255,.25)}
 .h8-proof.flat dt{font-size:clamp(12px,1.1vw,17px);margin-top:4px}
 #hero-scene{height:160vh}
 @media (prefers-reduced-motion:reduce){#hero-scene{height:160vh}}
-@media (max-width:900px){.h8-proof.flat dd{font-size:clamp(20px,6.4vw,32px)}.h8-proof.flat dt{font-size:10.5px}}
+@media (max-width:900px){.h8-proof.flat dd{font-size:clamp(22px,7.2vw,38px)}.h8-proof.flat dt{font-size:10.5px}}
 /* no hard edge between the hero and the proof points: the foot of the hero (sky and the tail of the reel) melts into the
    colour the next section starts with, and the numbers sit a little into that fade */
 .h8s::after{content:"";position:absolute;z-index:8;left:0;right:0;bottom:0;height:30%;pointer-events:none;background:linear-gradient(rgba(10,8,24,0),rgba(10,8,24,.72) 55%,#0a0818)}
