@@ -8,13 +8,14 @@
   if(eh&&stage){var fit=function(){var s=Math.max(eh.clientWidth/1920,eh.clientHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')'};addEventListener('resize',fit);fit()}
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* the title is made as large as the space to the left of the portraits allows (whatever font has loaded), so it is a
-     true hero title and never reaches a photo; the line under it is held to the same width */
+  /* the title runs across the top on one line (three short lines on a phone), as large as the width allows whatever
+     font has loaded, up to a height limit; the line at the foot is held to a comfortable width */
   var ht=document.getElementById('h8-h'),hc=document.getElementById('h8-copy');
-  function fitTitle(){if(!ht)return;var W=eh.clientWidth,H=eh.clientHeight,wide=W>900,left=ht.getBoundingClientRect().left-eh.getBoundingClientRect().left;
-    var Rh=Math.min(H*.34,W*.2),avail=wide?W*.76-Rh*1.2-Rh*1.12*.75/2-30-left:W-2*left;
-    ht.style.fontSize='100px';var mw=1;[].forEach.call(ht.querySelectorAll('.ln'),function(l){mw=Math.max(mw,l.getBoundingClientRect().width)});
-    ht.style.fontSize=Math.min(100*avail/mw,H*(wide?.2:.075),wide?220:64).toFixed(1)+'px';if(hc)hc.style.setProperty('--h8w',Math.round(avail)+'px')}
+  function fitTitle(){if(!ht)return;var W=eh.clientWidth,H=eh.clientHeight,wide=W>900,pad=parseFloat(getComputedStyle(ht.parentNode).paddingLeft)||20,avail=W-2*pad;
+    ht.style.fontSize='100px';var mw=1;
+    if(wide){ht.style.width='max-content';mw=ht.getBoundingClientRect().width;ht.style.width=''}
+    else [].forEach.call(ht.querySelectorAll('.ln'),function(l){mw=Math.max(mw,l.getBoundingClientRect().width)});
+    ht.style.fontSize=Math.min(100*avail/mw,H*(wide?.135:.062),wide?170:60).toFixed(1)+'px';if(hc)hc.style.setProperty('--h8w',Math.round(avail)+'px')}
   fitTitle();addEventListener('resize',fitTitle);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitle);
   /* the changing word */
   var rot=document.getElementById('h8-rot');
@@ -34,8 +35,8 @@
     if(G.vis<=0){if(ring.style.visibility!=='hidden')ring.style.visibility='hidden';return}
     if(ring.style.visibility)ring.style.visibility='';
     /* sized from the world as it is in the hero, so the portraits keep their size while the world shrinks away */
-    var cw=Math.round(G.Rh*(G.wide?1.12:1.3));if(cw!==cwSet){cwSet=cw;ring.style.setProperty('--cw',cw+'px')}
-    var ch=cw*4/3,A=G.Rh*(G.wide?1.2:1.5),spread=1+.5*(1-G.vis);
+    var cw=Math.round(G.Rh*1.3);if(cw!==cwSet){cwSet=cw;ring.style.setProperty('--cw',cw+'px')}
+    var ch=cw*4/3,A=G.Rh*(G.wide?1.75:1.5),spread=1+.5*(1-G.vis);
     for(var i=0;i<N;i++){
       /* card i sits at angle (i*STEP - ang) round the ring: 0 is the front. x across, z toward you (-1 back .. 1 front) */
       var a=i*STEP-ang,x=Math.sin(a),z=Math.cos(a),k=(z+1)/2,sc=.5+.5*k,e=cs[i];
