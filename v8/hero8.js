@@ -1,64 +1,40 @@
-/* V8 hero. Three portraits ride a ring round the world and turn like a carousel: every few seconds the ring turns a third
-   of the way and the next person comes to the front; the bars, or a portrait at the back, bring a chosen person forward.
-   orbit.js says where the world is each frame (window.__h8geo); the two portraits at the back are cut by the world's
-   edge, so they pass behind it. Also here: the one changing word in the line under the headline. */
+/* V8 hero, after the reference: words centred in the left half, a tilted reel of three photos on the right, a purple sky.
+   orbit.js says how far the scene has scrolled (window.__h8geo) so the sky and the reel can clear. */
 (function(){
   /* the scene's 1920x1080 stage is scaled to cover its section (the old hero script used to do this) */
   var eh=document.getElementById('hero'),stage=document.getElementById('stage');
   if(eh&&stage){var fit=function(){var s=Math.max(eh.clientWidth/1920,eh.clientHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')'};addEventListener('resize',fit);fit()}
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Wide screens: words on the left, photos on the right. The title (three lines) is made as large as the space
-     before the photos allows whatever font has loaded, so it never reaches a
-     photo. Phones: stacked and centred, sized by the stylesheet's limits. */
+  /* the title: two centred lines, made as large as the left half allows whatever font has loaded */
   var ht=document.getElementById('h8-h'),hc=document.getElementById('h8-copy');
-  function fitTitle(){if(!ht)return;var W=eh.clientWidth,H=eh.clientHeight,wide=W>900,pad=parseFloat(getComputedStyle(ht.parentNode).paddingRight)||20,avail=W-2*pad;
-    hc.style.left='';if(wide){var Rh=Math.min(H*.29,W*.165),cx=W-Math.max(W*.27,Rh*1.69+24);avail=cx-Rh*1.2-Rh*1.3*.75/2-40-pad}
+  function fitTitle(){if(!ht)return;var W=eh.clientWidth,H=eh.clientHeight,wide=W>900,cs0=getComputedStyle(ht.parentNode),avail=ht.parentNode.clientWidth-parseFloat(cs0.paddingLeft)-parseFloat(cs0.paddingRight);
     ht.style.fontSize='100px';var mw=1;[].forEach.call(ht.querySelectorAll('.ln'),function(l){mw=Math.max(mw,l.getBoundingClientRect().width)});
-    var f=Math.min(100*avail/mw,H*(wide?.19:.062),wide?210:60);ht.style.fontSize=f.toFixed(1)+'px';hc.style.setProperty('--h8w',Math.round(avail)+'px');
-    var sb=hc.querySelector('.h8-sub');if(sb)sb.style.fontSize=wide?Math.max(14,Math.min(f*.17,24)).toFixed(1)+'px':'';
-    if(window.__h8size)window.__h8size()}
+    ht.style.fontSize=Math.min(100*avail*(wide?.94:1)/mw,H*(wide?.17:.085),wide?200:76).toFixed(1)+'px'}
   fitTitle();addEventListener('resize',fitTitle);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitle);
-  /* the changing word */
-  var rot=document.getElementById('h8-rot');
-  if(rot){var ws=rot.querySelectorAll('i'),wi=0;
-    var size=function(){rot.style.width=ws[wi].offsetWidth+'px'};window.__h8size=size;size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);addEventListener('resize',size);
-    if(!still)setInterval(function(){if(document.hidden)return;var o=ws[wi];o.classList.remove('on');o.classList.add('out');setTimeout(function(){o.classList.remove('out')},700);
-      wi=(wi+1)%ws.length;ws[wi].classList.add('on');rot.setAttribute('aria-label',ws[wi].textContent.toLowerCase());size()},2400)}
 
-  var ring=document.getElementById('h8-ring');if(!ring)return;
-  var cs=[].slice.call(ring.querySelectorAll('.h8-ph')),ds=document.querySelectorAll('.h8-dots button');
-  var N=cs.length,STEP=6.28318/N,T=5200,TURN=1500,ang=0,from=0,to=0,t0=-1,front=0,tm=0,cwSet=0;
-  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
-  function frame(t){
-    requestAnimationFrame(frame);
-    var G=window.__h8geo;if(!G)return;
-    if(t0>=0){var pr=Math.min(1,(t-t0)/TURN);ang=from+(to-from)*ease(pr);if(pr>=1)t0=-1}
-    if(G.vis<=0){if(ring.style.visibility!=='hidden')ring.style.visibility='hidden';return}
-    if(ring.style.visibility)ring.style.visibility='';
-    /* sized from the world as it is in the hero, so the portraits keep their size while the world shrinks away */
-    var cw=Math.round(G.Rh*1.3);if(cw!==cwSet){cwSet=cw;ring.style.setProperty('--cw',cw+'px')}
-    var ch=cw*4/3,A=G.Rh*(G.wide?1.2:1.5),spread=1+.5*(1-G.vis);
-    for(var i=0;i<N;i++){
-      /* card i sits at angle (i*STEP - ang) round the ring: 0 is the front. x across, z toward you (-1 back .. 1 front) */
-      var a=i*STEP-ang,x=Math.sin(a),z=Math.cos(a),k=(z+1)/2,sc=.5+.5*k,e=cs[i];
-      var px=G.cx+x*A*spread,py=G.cy+G.Rh*(.34*k-.2)+(1-G.vis)*-40;
-      e.style.transform='translate3d('+px.toFixed(1)+'px,'+py.toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
-      e.style.zIndex=Math.round(z*10)+10;e.style.filter='brightness('+(.5+.5*k*k).toFixed(3)+')';e.style.opacity=G.vis.toFixed(3);
-      e.style.setProperty('--cap',Math.max(0,(k-.8)/.2).toFixed(3));e.classList.toggle('front',k>.97);
-      /* behind the world: the world's disc is cut out of the portrait, so it passes behind */
-      var m='none';
-      if(false&&z<0){var lx=cw/2+(G.cx-px)/sc,ly=ch/2+(G.cy-py)/sc,rr=G.R/sc;m='radial-gradient(circle at '+lx.toFixed(1)+'px '+ly.toFixed(1)+'px,transparent '+rr.toFixed(1)+'px,#000 '+(rr+1.5).toFixed(1)+'px)'}
-      if(e._m!==m){e._m=m;e.style.webkitMaskImage=e.style.maskImage=m}
-    }
-  }
-  function show(n){n=((n%N)+N)%N;if(n===front)return;
-    var d=((n*STEP-ang)%6.28318+9.42477)%6.28318-3.14159;from=ang;to=ang+d;front=n;   /* the short way round */
-    for(var k=0;k<N;k++)ds[k]&&ds[k].classList.toggle('on',k===n);
-    if(still){ang=to;t0=-1}else t0=performance.now()}
-  function arm(){clearTimeout(tm);if(still||document.hidden)return;tm=setTimeout(function(){show(front+1);arm()},T)}
-  [].forEach.call(ds,function(b,k){b.addEventListener('click',function(){show(k);arm()})});
-  cs.forEach(function(c,k){c.addEventListener('click',function(){if(k!==front){show(k);arm()}})});
-  document.addEventListener('visibilitychange',arm);
-  document.documentElement.style.setProperty('--h8t',T+'ms');requestAnimationFrame(frame);arm();
+  /* The reel. Three places: up (tilted, dim, running off the top), mid (bright, nearly straight), down (tilted, dim, running
+     off the bottom). Every few seconds each photo moves up one place; the one leaving the top goes off the screen and
+     comes back in from the bottom. A dim photo can be clicked to bring it to the middle. */
+  var ring=document.getElementById('h8-ring'),sky=document.getElementById('h8-sky');if(!ring)return;
+  var cs=[].slice.call(ring.querySelectorAll('.h8-ph')),N=cs.length,T=5200,tm=0,slot=[1,2,0];   /* card -> 0 up, 1 mid, 2 down */
+  var geo={};
+  function measure(){var W=eh.clientWidth,H=eh.clientHeight,wide=W>900,s=wide?Math.min(H*.37,W*.24):Math.min(W*.6,H*.3);
+    geo={s:s,x:wide?W*.75:W/2,y:wide?H*.555:H*.7,wide:wide,H:H};ring.style.setProperty('--cw',Math.round(s)+'px')}
+  function pose(k){var g=geo,s=g.s,st=1.09*s;   /* where a place is: x, y, tilt, opacity, brightness */
+    return k===1?[g.x,g.y,-1.2,1,1]:k===0?[g.x-s*.12,g.y-st,6.5,g.wide?.55:0,.5]:k===2?[g.x+s*.16,g.y+st,-7,.6,.55]:k===-1?[g.x-s*.2,g.y-2.3*st,12,0,.4]:[g.x+s*.26,g.y+2.3*st,-12,0,.4]}
+  function put(e,k,instant){var p=pose(k);if(instant){e.style.transition='none'}
+    e.style.transform='translate3d('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px,0) rotate('+p[2]+'deg)';e.style.opacity=p[3];e.style.filter='brightness('+p[4]+')';
+    e.style.zIndex=k===1?3:2;e.classList.toggle('mid',k===1);if(instant){e.offsetWidth;e.style.transition=''}}
+  function layout(instant){for(var i=0;i<N;i++)put(cs[i],slot[i],instant)}
+  function advance(){for(var i=0;i<N;i++){(function(e,i){
+      if(slot[i]===0){slot[i]=2;put(e,-1);setTimeout(function(){put(e,3,true);put(e,2)},560)}   /* off the top, then in from the bottom */
+      else{slot[i]-=1;put(e,slot[i])}})(cs[i],i)}}
+  function arm(){clearTimeout(tm);if(still||document.hidden)return;tm=setTimeout(function(){advance();arm()},T)}
+  cs.forEach(function(c,i){c.addEventListener('click',function(){if(slot[i]===2){advance();arm()}else if(slot[i]===0){advance();setTimeout(advance,650);arm()}})});
+  document.addEventListener('visibilitychange',arm);addEventListener('resize',function(){measure();layout(true)});
+  measure();layout(true);arm();
+  /* on scroll the sky and the reel clear (orbit.js reports how far the scene has gone) */
+  (function loop(){requestAnimationFrame(loop);var G=window.__h8geo;if(!G)return;var v=G.vis;if(v===loop.v)return;loop.v=v;
+    ring.style.opacity=v.toFixed(3);ring.style.transform='translate3d(0,'+((v-1)*90).toFixed(1)+'px,0)';ring.style.visibility=v>0?'':'hidden';if(sky)sky.style.opacity=v.toFixed(3)})();
 })();

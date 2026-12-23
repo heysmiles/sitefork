@@ -33,7 +33,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <link rel="stylesheet" href="fonts.css?v=1797206012">
 <link rel="stylesheet" href="phone.css?v=1797206012">
 <link rel="stylesheet" href="im.css?v=1797206012">
-<link rel="stylesheet" href="style.css?v=1797993100">
+<link rel="stylesheet" href="style.css?v=1797994200">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pm');setTimeout(function(){if(!window.__pmReady)document.documentElement.classList.remove('pm')},4000)}</script>
 </head>
 <body>
@@ -74,7 +74,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <!-- ============ HERO ============ -->
 <div id="hero-scene">
 <span id="proof" aria-hidden="true"></span>
-<section class="hero" id="hero" aria-label="Build your business online">
+<section class="hero" id="hero" aria-label="Build your own business">
   <div class="world" aria-hidden="true">
     <div class="stage" id="stage">
       <canvas class="layer" id="stars" width="1920" height="1080"></canvas>
@@ -107,25 +107,24 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
     <div class="halo" id="halo"></div>
   </div>
   <div class="hero-fade" aria-hidden="true"></div>
-  <!-- V8 HERO (22 Dec, second pass). The world is back and it stays for the whole scene. Here it is large, and the people
-       Stan exists for circle it: three full portraits on a ring round the world, turning like a carousel. The one in
-       front is named in plain view; the two at the back pass behind the world. As you scroll, the people step away,
-       the world shrinks and centres, and the two products take their place in orbit (hero8.js turns the ring, orbit.js
-       moves the world). The old hero copy below is kept only because the scene script still looks for it. -->
+  <!-- V8 HERO (22 Dec, night). After the reference Charlie sent: a deep purple night sky; on the left, centred in its half,
+       the title, one plain sentence and the button; on the right a tall reel of three photos with no borders. The one
+       in the middle is bright and nearly straight; the ones above and below are tilted, dimmed and run off the screen.
+       Every few seconds the reel moves up one (hero8.js). On scroll the sky and the photos clear, and the world
+       arrives for the ecosystem. -->
+  <div class="h8-sky" id="h8-sky" aria-hidden="true"></div>
   <div class="h8-ring" id="h8-ring">
-    <figure class="h8-ph" data-i="0"><img src="photos/hero/maggie.jpg" alt="Maggie Sellers smiling at her phone on a film set" width="660" height="880">
-      <figcaption><b>Maggie Sellers</b><span>@maggiesellersreum · 100K+ followers</span><em>Co‑founder of Hot Smart Rich</em></figcaption></figure>
-    <figure class="h8-ph" data-i="1"><img src="photos/hero/steven.jpg" alt="Steven Bartlett seated, chin resting on his hand" width="660" height="880">
-      <figcaption><b>Steven Bartlett</b><span>@steven · 5.2M+ followers</span><em>Founder of The Diary of a CEO</em></figcaption></figure>
-    <figure class="h8-ph" data-i="2"><img src="photos/hero/joel.jpg" alt="Joel Roache looking through a camera on a tripod" width="660" height="880">
-      <figcaption><b>Joel Roache</b><span>@joelroac · 360K+ followers</span><em>Founder of the Creative Minds Creator retreats</em></figcaption></figure>
+    <figure class="h8-ph" data-i="0"><img src="photos/hero/joel.jpg" alt="Joel Roache looking through a camera on a tripod" width="660" height="880">
+      <figcaption><b>Joel Roache</b><span>@joelroac · Founder of the Creative Minds Creator retreats</span></figcaption></figure>
+    <figure class="h8-ph" data-i="1"><img src="photos/hero/maggie.jpg" alt="Maggie Sellers smiling at her phone on a film set" width="660" height="880">
+      <figcaption><b>Maggie Sellers</b><span>@maggiesellersreum · Co‑founder of Hot Smart Rich</span></figcaption></figure>
+    <figure class="h8-ph" data-i="2"><img src="photos/hero/steven.jpg" alt="Steven Bartlett seated, chin resting on his hand" width="660" height="880">
+      <figcaption><b>Steven Bartlett</b><span>@steven · Founder of The Diary of a CEO</span></figcaption></figure>
   </div>
-  <!-- wide screens: the words on the left (title, a short rule, the line in two tidy rows, the button), the people on the right; phones: stacked and centred. The world is not in the hero: it arrives as you scroll into the ecosystem -->
   <div class="h8-copy" id="h8-copy">
-    <div class="wrap h8-top"><h1 class="d h8-h" id="h8-h" aria-label="Build your business online"><span class="ln">Build your</span> <span class="ln">business</span> <span class="ln">online</span></h1>
-      <p class="d h8-sub"><span class="sl">Stan is the ecosystem for <span class="h8-rot" id="h8-rot" aria-label="anyone"><i class="on">Anyone</i><i>Creators</i><i>Entrepreneurs</i></span></span><span class="sl">to grow an audience, and build a business.</span></p>
-    </div>
-    <div class="wrap h8-bot">
+    <div class="h8-col">
+      <h1 class="d h8-h" id="h8-h" aria-label="Build your own business"><span class="ln">Build your own</span><span class="ln">business</span></h1>
+      <p class="h8-sub">Grow your audience. Sell what you know online.</p>
       <a class="btn lg glassy" href="https://stan.store/">Start free</a>
     </div>
   </div>
@@ -274,9 +273,9 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
   </svg></div>
 </footer>
 
-<script src="hero8.js?v=15"></script>
+<script src="hero8.js?v=17"></script>
 <script src="stanley.js?v=1797206012"></script>
-<script src="orbit.js?v=1797993000"></script>
+<script src="orbit.js?v=1797994000"></script>
 <script src="app.js?v=1797962000"></script>
 </body>
 </html>

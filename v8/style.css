@@ -1480,43 +1480,40 @@ body::after{display:none}
 /* each photo is made one family: black and white with a wash of the Stan purple */
 .h8-ph img,.p8-c img{filter:grayscale(1) contrast(1.06)}
 .h8-ph::before,.p8-c::before{content:"";position:absolute;inset:0;z-index:1;background:#6355FF;mix-blend-mode:color;opacity:.2;pointer-events:none}
-/* HERO: the world, large, with the people circling it; inside the pinned world scene */
-.h8-ring{position:absolute;inset:0;z-index:6;pointer-events:none;--cw:300px}
-.h8-ph{position:absolute;left:0;top:0;margin:0;width:var(--cw);aspect-ratio:3/4;margin-left:calc(var(--cw)/-2);margin-top:calc(var(--cw)*-2/3);border-radius:18px;overflow:hidden;cursor:pointer;pointer-events:auto;
-  box-shadow:0 34px 90px -26px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1),0 0 60px -10px rgba(99,85,255,.55);will-change:transform,filter,opacity}
-.h8-ph.front{cursor:default}
-.h8-ph img{display:block;width:100%;height:100%;object-fit:cover}
-.h8-ph figcaption{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:70px 20px 18px;background:linear-gradient(transparent,rgba(11,11,11,.9));display:grid;gap:2px;text-align:left;opacity:var(--cap,0)}
-.h8-ph figcaption b{font-size:clamp(17px,1.5vw,23px);font-weight:600;letter-spacing:-.01em}
-.h8-ph figcaption span{font-size:clamp(12px,.95vw,14.5px);color:#B9B2FF;font-weight:500}
-.h8-ph figcaption em{font-style:normal;font-size:clamp(12px,.95vw,14.5px);color:rgba(244,242,238,.82)}
-.h8-copy{position:absolute;z-index:7;inset:0;color:var(--bone);pointer-events:none;will-change:transform,opacity;display:flex;flex-direction:column;justify-content:space-between;
-  padding:clamp(78px,11.5vh,112px) 0 clamp(20px,3.6vh,40px)}
-.h8-copy .wrap{width:100%;display:grid;justify-items:center;text-align:center;gap:clamp(12px,1.9vh,20px)}
-.h8-copy .wrap>*{pointer-events:auto}
-.h8-h{margin:0;font-size:clamp(40px,min(6vw,12vh),120px);line-height:.84;white-space:nowrap}
-.h8-sub{margin:0;max-width:min(var(--h8w,90vw),46em);font-size:clamp(16px,min(1.75vw,3.2vh),28px);line-height:1.04;color:var(--bone)}
-/* the one word that changes: Anyone, Creators, Entrepreneurs. Its width follows the word so the sentence closes up. */
-.h8-rot{position:relative;display:inline-block;vertical-align:bottom;height:1.04em;clip-path:inset(0 -40px);color:var(--purple-brand);transition:width .5s var(--e-out);white-space:nowrap}
-.h8-rot i{position:absolute;left:0;top:0;font-style:normal;transform:translateY(105%);opacity:0;transition:transform .55s var(--e-out),opacity .4s}
-.h8-rot i.on{transform:none;opacity:1}
-.h8-rot i.out{transform:translateY(-105%);opacity:0}
-.h8-dots{display:flex;gap:8px;margin-top:2px}
-.h8-dots button{appearance:none;border:0;background:none;padding:10px 0;cursor:pointer;width:44px}
-.h8-dots i{display:block;height:3px;border-radius:3px;background:rgba(244,242,238,.26);overflow:hidden;position:relative}
-.h8-dots i::after{content:"";position:absolute;inset:0;background:var(--bone);transform:scaleX(0);transform-origin:0 50%}
-.h8-dots .on i::after{animation:h8fill var(--h8t,5200ms) linear forwards}
-@keyframes h8fill{to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){.h8-dots .on i::after{animation:none;transform:none}.h8-rot,.h8-rot i{transition:none}}
+/* HERO (after the reference): purple night sky, words centred in the left half, a tilted reel of photos on the right */
+.h8-sky{position:absolute;inset:0;z-index:4;pointer-events:none;will-change:opacity;
+  background:radial-gradient(120% 90% at 86% 46%,rgba(64,48,172,.78),rgba(34,25,96,.74) 42%,rgba(18,14,44,.8) 78%),linear-gradient(180deg,rgba(13,11,30,.55),rgba(13,11,30,0) 30%)}
+.h8-ring{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none;will-change:opacity,transform;--cw:300px}
+.h8-ph{position:absolute;left:0;top:0;margin:0;width:var(--cw);height:calc(var(--cw)*1.05);margin-left:calc(var(--cw)/-2);margin-top:calc(var(--cw)*-.525);overflow:hidden;border-radius:0;
+  box-shadow:0 30px 70px -30px rgba(6,4,20,.85);cursor:pointer;pointer-events:auto;will-change:transform,opacity,filter;
+  transition:transform 1.15s cubic-bezier(.6,.02,.2,1),opacity .9s var(--e-out),filter .9s var(--e-out)}
+.h8-ph.mid{cursor:default}
+.h8-ph::before{display:none}                                  /* no purple wash here: the photos are shown as they are */
+.h8-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:none}
+.h8-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:54px 16px 13px;background:linear-gradient(transparent,rgba(8,6,22,.78));display:grid;gap:1px;text-align:left;opacity:0;transition:opacity .5s}
+.h8-ph.mid figcaption{opacity:1;transition:opacity .6s .55s}
+.h8-ph figcaption b{font-size:clamp(15px,1.25vw,19px);font-weight:600;letter-spacing:-.01em;color:#fff}
+.h8-ph figcaption span{font-size:clamp(11.5px,.9vw,13.5px);line-height:1.3;color:rgba(244,242,238,.84)}
+.h8-copy{position:absolute;z-index:7;inset:0;color:var(--bone);pointer-events:none;will-change:transform,opacity;display:flex;align-items:center}
+.h8-col{width:50%;padding:40px var(--pad) 0;display:grid;justify-items:center;text-align:center;gap:clamp(20px,3.4vh,40px)}
+.h8-col>*{pointer-events:auto}
+.h8-h{margin:0;font-size:clamp(40px,6vw,120px);line-height:.88}
+.h8-h .ln{display:block;width:max-content;white-space:nowrap;margin:0 auto}
+.h8-sub{margin:clamp(10px,2.2vh,26px) 0 0;font-family:var(--font-body);font-size:clamp(17px,1.5vw,24px);line-height:1.35;color:rgba(244,242,238,.9);font-weight:400}
+@media (prefers-reduced-motion:reduce){.h8-ph{transition:none}}
 @media (max-width:900px){
-  .h8-copy{padding-top:76px}
-  .h8-h{white-space:normal}
-  .h8-h .ln{display:block;width:max-content;white-space:nowrap;margin:0 auto}
-  .h8-sub{font-size:clamp(15px,4.3vw,20px);max-width:none}
-  .h8-ph{border-radius:13px}
-  .h8-ph figcaption{padding:44px 11px 10px}
-  .h8-ph figcaption b{font-size:14px}.h8-ph figcaption span,.h8-ph figcaption em{font-size:10.5px}
+  .h8-copy{align-items:flex-start;padding-top:86px}
+  .h8-col{width:100%;padding-top:0;gap:14px}
+  .h8-sub{font-size:16px;margin-top:4px}
+  .h8-ph figcaption{padding:40px 12px 10px}
 }
+/* a scatter of small stars over the sky, as in the reference */
+.h8-sky::after{content:"";position:absolute;inset:0;opacity:.75;background-image:
+  radial-gradient(1.4px 1.4px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 31% 64%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 47% 9%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 58% 41%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 71% 83%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 83% 27%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 93% 58%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 5% 77%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 22% 43%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 66% 14%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 39% 88%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 51%,#fff 50%,transparent 51%);
+  background-size:640px 520px,520px 610px,710px 480px,460px 560px,590px 640px,680px 450px,540px 700px,620px 530px,480px 590px,730px 620px,560px 470px,650px 580px}
 /* PROOF BAND */
 .p8{position:relative;z-index:2;background:var(--ink);color:var(--bone);padding:clamp(44px,7vh,84px) 0 clamp(48px,8vh,96px);border-top:1px solid rgba(255,255,255,.06)}
 .p8-h{margin:0 auto clamp(26px,4vh,44px);text-align:center;font-size:clamp(26px,3.5vw,54px);line-height:.94;max-width:16em}
@@ -1544,28 +1541,3 @@ body::after{display:none}
 .orb.star .ol{display:none}
 
 
-/* 22 Dec, later: square-edged photos with no glow; the line sits under the title, larger */
-.h8-ph{border-radius:0;box-shadow:0 30px 70px -34px rgba(0,0,0,.95)}
-.h8-sub{font-size:clamp(18px,min(2.25vw,4.1vh),36px)}
-.h8-top{gap:clamp(10px,1.6vh,18px)!important}
-@media (max-width:900px){.h8-ph{border-radius:0}.h8-sub{font-size:clamp(16px,4.6vw,22px)}}
-.h8-copy .wrap>*{min-width:0}
-
-/* 22 Dec, evening: words on the left, people on the right; and a quieter line under the title. The title carries the
-   weight. Under it a short purple rule, then the line in two fixed rows, small, spaced out and slightly dimmed, with only
-   the changing word in full purple. The changing word ends its row, so nothing else moves when it changes. */
-.h8-sub{letter-spacing:.05em;line-height:1.3;color:rgba(244,242,238,.72);max-width:none}
-.h8-sub .sl{display:block;white-space:nowrap}
-.h8-sub::before{content:"";display:block;width:2.6em;height:3px;background:var(--purple-brand);margin:0 0 1em}
-.h8-rot{height:1.3em}
-@media (min-width:901px){
-  .h8-copy{left:0;right:0;justify-content:center;gap:clamp(22px,3.6vh,38px);padding:60px 0 0}
-  .h8-copy .wrap{justify-items:start;text-align:left}
-  .h8-top{gap:clamp(18px,3vh,30px)!important}
-  .h8-h{white-space:normal}
-  .h8-h .ln{display:block;width:max-content;white-space:nowrap}
-}
-@media (max-width:900px){
-  .h8-sub{font-size:clamp(10.5px,3vw,14px);letter-spacing:.04em}
-  .h8-sub::before{margin:2px auto .9em}
-}
