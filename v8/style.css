@@ -1529,7 +1529,7 @@ body::after{display:none}
 .h8s{position:relative;height:100vh;height:100svh;min-height:620px;max-height:1300px;overflow:hidden;background:#0c0a1e;color:var(--bone)}
 .h8-ph img{filter:grayscale(1) contrast(1.05)}
 .h8-col{padding-bottom:0}
-.p8n{position:relative;z-index:2;background:linear-gradient(#0c0a1e,#060510 70%,#000);color:var(--bone);padding:clamp(34px,6vh,64px) 0 clamp(40px,7vh,76px)}
+.p8n{position:relative;z-index:2;background:linear-gradient(#0a0818,#050410 60%,#000);color:var(--bone);padding:clamp(34px,6vh,64px) 0 clamp(40px,7vh,76px)}
 .h8-proof.flat{position:static;background:none;padding:0;pointer-events:auto}
 .h8-proof.flat::before{display:none}
 .h8-proof.flat>div{padding-top:0}
@@ -1538,6 +1538,11 @@ body::after{display:none}
 #hero-scene{height:160vh}
 @media (prefers-reduced-motion:reduce){#hero-scene{height:160vh}}
 @media (max-width:900px){.h8-proof.flat dd{font-size:clamp(20px,6.4vw,32px)}.h8-proof.flat dt{font-size:10.5px}}
+/* no hard edge between the hero and the proof points: the foot of the hero (sky and the tail of the reel) melts into the
+   colour the next section starts with, and the numbers sit a little into that fade */
+.h8s::after{content:"";position:absolute;z-index:8;left:0;right:0;bottom:0;height:30%;pointer-events:none;background:linear-gradient(rgba(10,8,24,0),rgba(10,8,24,.72) 55%,#0a0818)}
+.p8n{margin-top:-1px;padding-top:clamp(10px,2vh,24px)}
+.h8-proof.flat>div+div{border-left-color:rgba(255,255,255,.07)}
 /* a scatter of small stars over the sky, as in the reference */
 .h8-sky::after{content:"";position:absolute;inset:0;opacity:.75;background-image:
   radial-gradient(1.4px 1.4px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 31% 64%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 47% 9%,#fff 50%,transparent 51%),
