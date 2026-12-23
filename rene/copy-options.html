@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stan Product Copy Options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Fifteen options for the text beside the phone (shown with the Stan Store content; the Stanley block
+   would take the same format). Flat colour, square corners, the site's two typefaces. Each one cycles
+   through the four items by itself here; on the page, scrolling would drive it. */
+:root{--ink:#0B0B0B;--bone:#F4F2EE;--purple:#6355FF;--purple-2:#9188FF;--card:#141416;--mute:rgba(244,242,238,.62);--dim:rgba(244,242,238,.28);--rule:rgba(244,242,238,.2);--pad:clamp(20px,4vw,64px);--e:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#1B1B1E;color:var(--bone);font:16px/1.5 'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+.d{font-family:'Archivo','Arial Narrow',Impact,sans-serif;font-weight:850;font-stretch:62%;text-transform:uppercase;line-height:.86}
+em{font-style:normal;color:var(--purple)}
+.top{padding:56px var(--pad) 40px}.top h1{font-size:clamp(40px,6vw,96px)}.top p{margin-top:14px;color:var(--mute);max-width:46em}
+.fx{margin:0 0 72px}
+.fx>header{display:flex;align-items:baseline;gap:14px;padding:0 var(--pad) 14px;color:#9A9AA3;font-size:14px}
+.fx>header b{font-size:26px;color:#fff}.fx>header strong{color:#fff;font-weight:500}
+.sc{background:var(--ink);padding:clamp(48px,6vw,88px) var(--pad)}
+.wrap{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,96px);align-items:center;min-height:520px}
+.ph{justify-self:center;position:relative;height:500px;aspect-ratio:1170/2392}
+.ph::before{content:"";position:absolute;left:5.4%;top:2.5%;width:89.2%;height:95%;border-radius:14.5%/6.7%;background:#17171A}
+.ph img{position:absolute;inset:0;width:100%;height:100%}
+.c{display:grid;gap:clamp(18px,2.4vw,30px);justify-items:start}
+.eb{font-size:15px;font-weight:500;color:var(--mute)}
+.h{font-size:clamp(36px,4.4vw,72px)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 26px;background:var(--bone);color:var(--ink);font-weight:700}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t{transition:color .5s var(--e),background .5s var(--e),opacity .5s var(--e),transform .7s var(--e),border-color .5s,flex .7s var(--e),width .7s var(--e)}
+.desc{color:var(--mute);font-size:clamp(17px,1.4vw,21px);max-width:26em}
+.w100{justify-self:stretch;width:100%}
+
+/* 01 one at a time */
+.o1 .cnt{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.o1 .cnt b{color:var(--purple-2);font-weight:500}
+.o1 .big{font-size:clamp(56px,8vw,132px)}
+/* 02 tabs */
+.o2 .tabs{display:flex;flex-wrap:wrap;gap:0 clamp(18px,2.4vw,36px);border-bottom:1px solid var(--rule)}
+.o2 .tabs li{padding:14px 0;font-size:17px;font-weight:500;color:var(--dim);border-bottom:2px solid transparent;margin-bottom:-1px}
+.o2 .tabs li.on{color:var(--bone);border-color:var(--purple)}
+.o2 .say{font-size:clamp(26px,2.8vw,44px);line-height:1.15;font-weight:500;letter-spacing:-.02em;max-width:16em}
+/* 03 wheel */
+.o3 .wheel{display:grid;gap:.06em;font-size:clamp(40px,5.4vw,88px)}
+.o3 .wheel li{color:rgba(244,242,238,.14);transform-origin:0 50%;transform:scale(.62)}
+.o3 .wheel li.on{color:var(--bone);transform:none}
+/* 04 grid */
+.o4 .g{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule)}
+.o4 .g li{padding:clamp(18px,2vw,28px);min-height:150px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.o4 .g li:nth-child(2n){border-right:0}.o4 .g li:nth-child(n+3){border-bottom:0}
+.o4 .g small{font-size:13px;color:var(--mute)}.o4 .g b{font-size:clamp(24px,2.6vw,40px)}
+.o4 .g li.on{background:var(--purple);color:#fff}.o4 .g li.on small{color:rgba(255,255,255,.8)}
+/* 05 marker */
+.o5 .list{position:relative;display:grid;gap:22px;padding-left:28px;border-left:1px solid var(--rule)}
+.o5 .list li{font-size:clamp(26px,3vw,46px);color:var(--dim)}.o5 .list li.on{color:var(--bone)}
+.o5 .list li.on::before{content:"";position:absolute;left:-2px;width:3px;height:1em;background:var(--purple)}
+/* 06 chips */
+.o6 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.o6 .chips li{padding:10px 16px;border:1px solid var(--rule);font-size:15px;font-weight:500;color:var(--mute)}
+.o6 .chips li.on{background:var(--bone);border-color:var(--bone);color:var(--ink)}
+.o6 .say{font-size:clamp(26px,2.8vw,44px);line-height:1.15;font-weight:500;letter-spacing:-.02em;max-width:16em}
+/* 07 swap word */
+.o7 .line{font-size:clamp(40px,5.2vw,84px)}.o7 .line span{display:inline-block;background:var(--purple);color:#fff;padding:.06em .16em .02em}
+/* 08 table */
+.o8 .rows li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:20px;align-items:baseline;padding:16px 14px;border-top:1px solid var(--rule)}
+.o8 .rows li:last-child{border-bottom:1px solid var(--rule)}
+.o8 .rows b{font-size:clamp(20px,1.9vw,28px)}.o8 .rows span{color:var(--mute);font-size:16px}
+.o8 .rows li.on{background:var(--bone);color:var(--ink)}.o8 .rows li.on span{color:#5A5860}
+/* 09 numeral */
+.o9 .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:end}
+.o9 .n{font-size:clamp(120px,15vw,240px);line-height:.76;color:var(--purple);font-variant-numeric:tabular-nums}
+.o9 .ti{font-size:clamp(30px,3.4vw,54px);margin-bottom:10px}
+/* 10 segments */
+.o10 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.o10 .seg i{height:3px;background:var(--rule)}.o10 .seg i.on{background:var(--purple)}
+.o10 .big{font-size:clamp(44px,5.6vw,92px)}
+/* 11 accordion */
+.o11 .acc{display:grid;gap:6px}
+.o11 .acc li{padding:16px 20px;background:var(--card);border-left:3px solid transparent}
+.o11 .acc b{font-size:clamp(20px,2vw,30px);color:var(--dim)}
+.o11 .acc p{display:grid;grid-template-rows:0fr;color:var(--mute);transition:grid-template-rows .7s var(--e)}.o11 .acc p span{overflow:hidden;min-height:0}
+.o11 .acc li.on{border-color:var(--purple)}.o11 .acc li.on b{color:var(--bone)}.o11 .acc li.on p{grid-template-rows:1fr;padding-top:6px}
+/* 12 arrow list */
+.o12 .list li{display:flex;align-items:center;gap:.3em;font-size:clamp(34px,4.4vw,72px);color:var(--dim);padding:.04em 0}
+.o12 .list li::before{content:"";width:0;height:.09em;background:var(--purple);transition:width .7s var(--e)}
+.o12 .list li.on{color:var(--bone)}.o12 .list li.on::before{width:.9em}
+/* 13 sentence */
+.o13 .say{font-size:clamp(28px,3.4vw,54px);line-height:1.12;font-weight:500;letter-spacing:-.025em;max-width:15em}
+.o13 .say span{color:var(--dim)}.o13 .say span.on{color:var(--bone)}
+/* 14 squares */
+.o14 .big{font-size:clamp(44px,5.6vw,92px)}
+.o14 .sq{display:flex;gap:8px}.o14 .sq i{width:12px;height:12px;border:1px solid var(--mute)}.o14 .sq i.on{background:var(--purple);border-color:var(--purple)}
+/* 15 boxes */
+.o15 .bx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.o15 .bx li{aspect-ratio:1/1.15;padding:14px;border:1px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between;color:var(--dim)}
+.o15 .bx small{font-size:13px}.o15 .bx b{font-size:clamp(16px,1.7vw,26px)}
+.o15 .bx li.on{border-color:var(--bone);color:var(--bone)}.o15 .bx li.on small{color:var(--purple-2)}
+
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.ph{display:none}.o15 .bx{grid-template-columns:1fr 1fr}.o8 .rows li{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><h1 class="d">Product copy: options</h1><p>Fifteen formats for the text that sits beside the phone, shown with the Stan Store content. The Stanley block would use whichever you pick, so the two match. Each cycles through the four items here; on the page, scrolling drives it. Tell me a number.</p></div>
+<main id="list"></main>
+<script>
+(function(){
+  var I=[['Courses','Hosted in your link-in-bio.'],['Digital products','Guides, templates and downloads.'],['Bookings','Coaching calls, booked from your store.'],['1-tap checkout','No hurdles between your audience and your product.']];
+  var ARROW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>';
+  var EB='<span class="eb">Stan Store</span>',H='<h2 class="d h">Your all-in-one <em>digital store.</em></h2>',BTN='<a class="btn" href="#">Start my trial '+ARROW+'</a>';
+  function li(f,cls){return I.map(function(x,i){return '<li class="t '+(cls||'')+'" data-i="'+i+'">'+f(x,i)+'</li>'}).join('')}
+  function n(i){return '0'+(i+1)}
+  var V=[
+   ['One at a time','Only the current item shows, at full size, with a small counter.',
+    EB+H+'<span class="cnt"><b data-b="n">01</b> / 04</span><h3 class="d big" data-b="t"></h3><p class="desc" data-b="d"></p>'+BTN],
+   ['Tabs','The four items as a row of tabs; the detail is set large beneath.',
+    EB+H+'<ul class="tabs w100">'+li(function(x){return x[0]})+'</ul><p class="say" data-b="d"></p>'+BTN],
+   ['Wheel','A picker: the current item full size, the others small and dim around it.',
+    EB+'<ul class="wheel d">'+li(function(x){return x[0]})+'</ul><p class="desc" data-b="d"></p>'+BTN],
+   ['Four cells','A ruled two-by-two grid; the current cell fills purple.',
+    EB+H+'<ul class="g w100">'+li(function(x,i){return '<small>'+n(i)+'</small><div><b class="d">'+x[0]+'</b><br><small>'+x[1]+'</small></div>'})+'</ul>'+BTN],
+   ['Marker','Items on a vertical rule; a purple marker sits beside the current one.',
+    EB+H+'<ul class="list d">'+li(function(x){return x[0]})+'</ul><p class="desc" data-b="d"></p>'+BTN],
+   ['Chips','Small square chips for the four items; the detail is the main text.',
+    EB+H+'<ul class="chips">'+li(function(x){return x[0]})+'</ul><p class="say" data-b="d"></p>'+BTN],
+   ['Swapping word','One line where the product type swaps inside a purple block.',
+    EB+'<h2 class="d line">Your store for<br><span data-b="t"></span></h2><p class="desc" data-b="d"></p>'+BTN],
+   ['Table','Name on the left, detail on the right; the current row inverts to light.',
+    EB+H+'<ul class="rows w100">'+li(function(x){return '<b class="d">'+x[0]+'</b><span>'+x[1]+'</span>'})+'</ul>'+BTN],
+   ['Big numeral','A large purple step number beside the title and detail.',
+    EB+H+'<div class="row"><span class="d n" data-b="n">01</span><div><h3 class="d ti" data-b="t"></h3><p class="desc" data-b="d"></p></div></div>'+BTN],
+   ['Segments','A four-part bar shows where you are; one title and detail beneath.',
+    EB+'<div class="seg w100">'+I.map(function(x,i){return '<i class="t" data-i="'+i+'"></i>'}).join('')+'</div><h3 class="d big" data-b="t"></h3><p class="desc" data-b="d"></p>'+BTN],
+   ['Stacked panels','Four dark panels; the current one opens to show its detail.',
+    EB+H+'<ul class="acc w100">'+li(function(x){return '<b class="d t">'+x[0]+'</b><p><span>'+x[1]+'</span></p>'})+'</ul>'+BTN],
+   ['Dash list','A large list; a purple dash draws in front of the current item.',
+    EB+'<ul class="list d">'+li(function(x){return x[0]})+'</ul><p class="desc" data-b="d"></p>'+BTN],
+   ['One sentence','No list: a single sentence in which the current item is lit.',
+    EB+'<p class="say">Sell '+I.map(function(x,i){return '<span class="t" data-i="'+i+'">'+x[0].toLowerCase()+'</span>'}).join(', ').replace(/, ([^,]*)$/,' and $1')+', all from one store.</p><p class="desc" data-b="d"></p>'+BTN],
+   ['Squares','Title and detail only, with four small squares as the step marker.',
+    EB+'<h3 class="d big" data-b="t"></h3><p class="desc" data-b="d"></p><div class="sq">'+I.map(function(x,i){return '<i class="t" data-i="'+i+'"></i>'}).join('')+'</div>'+BTN],
+   ['Outlined boxes','Four outlined boxes in a row; the current one lights up.',
+    EB+H+'<ul class="bx w100">'+li(function(x,i){return '<small>'+n(i)+'</small><b class="d">'+x[0]+'</b>'})+'</ul><p class="desc" data-b="d"></p>'+BTN]
+  ];
+  document.getElementById('list').innerHTML=V.map(function(v,i){var num=(i<9?'0':'')+(i+1);
+    return '<section class="fx"><header><b class="d">'+num+'</b><span><strong>'+v[0]+'.</strong> '+v[1]+'</span></header><div class="sc"><div class="wrap"><div class="c o'+(i+1)+'">'+v[2]+'</div><div class="ph"><img src="phone-frame.webp" alt=""></div></div></div></section>'}).join('');
+  var a=0;
+  function set(){
+    [].forEach.call(document.querySelectorAll('[data-i]'),function(e){e.classList.toggle('on',+e.dataset.i===a)});
+    [].forEach.call(document.querySelectorAll('[data-b]'),function(e){e.textContent=e.dataset.b==='n'?n(a):e.dataset.b==='t'?I[a][0]:I[a][1]});
+  }
+  set();setInterval(function(){if(document.hidden)return;a=(a+1)%4;set()},2400);
+  document.addEventListener('click',function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()});
+})();
+</script>
+</body>
+</html>

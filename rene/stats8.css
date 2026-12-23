@@ -1,0 +1,25 @@
+.h8-proof{position:absolute;left:0;right:0;bottom:0;margin:0;padding:clamp(14px,2.4vh,22px) var(--pad) clamp(16px,2.8vh,26px);display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center;pointer-events:auto;
+  background:linear-gradient(rgba(12,10,30,0),rgba(12,10,30,.82) 38%,rgba(12,10,30,.94));border-top:0}
+.h8-proof::before{content:"";position:absolute;left:var(--pad);right:var(--pad);top:clamp(8px,1.4vh,12px);height:1px;background:rgba(255,255,255,.16)}
+.h8-proof>div{padding:clamp(12px,2vh,18px) 10px 0;display:grid;gap:4px}
+.h8-proof>div+div{border-left:1px solid rgba(255,255,255,.12)}
+.h8-proof dd{margin:0;font-size:clamp(26px,min(3.3vw,6vh),54px);line-height:.95;color:#fff}
+.h8-proof dt{font-size:clamp(11.5px,1vw,15px);color:rgba(244,242,238,.74)}
+@media (max-width:900px){
+  .h8-proof{padding-left:10px;padding-right:10px}
+  .h8-proof dd{font-size:clamp(19px,6vw,28px)}
+  .h8-proof dt{font-size:10.5px;line-height:1.2}
+}
+.p8n{position:relative;z-index:2;background:linear-gradient(#0a0818,#050410 60%,#000);color:var(--bone);padding:clamp(34px,6vh,64px) 0 clamp(40px,7vh,76px)}
+.h8-proof.flat{position:static;background:none;padding:0;pointer-events:auto}
+.h8-proof.flat::before{display:none}
+.h8-proof.flat>div{padding-top:0}
+.h8-proof.flat dd{font-size:clamp(34px,min(5.6vw,10.5vh),100px);text-shadow:0 0 16px rgba(145,136,255,.11),0 0 46px rgba(99,85,255,.09),0 0 90px rgba(99,85,255,.05)}
+.h8-proof.flat dt{font-size:clamp(12px,1.1vw,17px);margin-top:4px}
+@media (max-width:900px){.h8-proof.flat dd{font-size:clamp(22px,7.2vw,38px)}.h8-proof.flat dt{font-size:10.5px}}
+.p8n{margin-top:-1px;padding-top:calc(clamp(44px,6vh,72px) + clamp(16px,2vw,32px))}
+.h8-proof.flat>div+div{border-left-color:rgba(255,255,255,.07)}
+
+.p8n{background:linear-gradient(#0a0818,#080811)}
+#ecosystem-alt{background-image:linear-gradient(#080811,#080811ab 15%,#08081055 50%,#090910),url(ecosystem-sky.webp)}
+#ecosystem-alt::after{mask-image:linear-gradient(transparent,#000 15%,#000 78%,transparent 99%)}

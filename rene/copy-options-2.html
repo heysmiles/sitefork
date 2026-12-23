@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stan Product Scene Options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Second round: fifteen compositions for the phone scene as a whole, not list widgets. Each is a
+   full stage with the phone in it, because where the words sit against the phone is the design.
+   Flat colour, square corners, the site's two typefaces. They cycle by themselves here. */
+:root{--ink:#0B0B0B;--bone:#F4F2EE;--purple:#6355FF;--purple-2:#9188FF;--card:#141416;--mute:rgba(244,242,238,.62);--dim:rgba(244,242,238,.26);--rule:rgba(244,242,238,.2);--pad:clamp(20px,4vw,64px);--e:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#1B1B1E;color:var(--bone);font:16px/1.5 'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+.d{font-family:'Archivo','Arial Narrow',Impact,sans-serif;font-weight:850;font-stretch:62%;text-transform:uppercase;line-height:.86}
+em{font-style:normal;color:var(--purple)}
+.top{padding:56px var(--pad) 40px}.top h1{font-size:clamp(40px,6vw,96px)}.top p{margin-top:14px;color:var(--mute);max-width:48em}
+.fx{margin:0 0 72px}
+.fx>header{display:flex;align-items:baseline;gap:14px;padding:0 var(--pad) 14px;color:#9A9AA3;font-size:14px}
+.fx>header b{font-size:26px;color:#fff}.fx>header strong{color:#fff;font-weight:500}
+.st{position:relative;height:760px;overflow:hidden;background:var(--ink)}
+.t{transition:color .5s var(--e),background .5s var(--e),opacity .5s var(--e),transform .8s var(--e),border-color .5s,flex .8s var(--e),box-shadow .5s}
+.eb{font-size:15px;font-weight:500;color:var(--mute)}
+.h{font-size:clamp(30px,3.4vw,54px)}
+.desc{color:var(--mute);font-size:clamp(16px,1.3vw,20px);max-width:24em}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 26px;background:var(--bone);color:var(--ink);font-weight:700;white-space:nowrap}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.col{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:50%;display:grid;gap:26px;justify-items:start}
+.num{font-variant-numeric:tabular-nums}
+
+/* phone */
+.ph{position:absolute;z-index:2;height:var(--h,600px);aspect-ratio:1170/2392;right:12%;top:50%;transform:translateY(-50%)}
+.ph.mid{right:auto;left:50%;transform:translate(-50%,-50%)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scr{position:absolute;left:5.4%;top:2.5%;width:89.2%;height:95%;border-radius:14.5%/6.7%;background:#fff;overflow:hidden;display:grid;align-content:start;justify-items:center;gap:3.4%;padding:24% 7% 0}
+.scr .av{width:34%;aspect-ratio:1;border-radius:50%;background:var(--purple)}
+.scr .l1{width:62%;height:9px;background:#0B0B0B;border-radius:5px}.scr .l2{width:42%;height:6px;background:#C9C9CF;border-radius:3px;margin-bottom:4%}
+.cd{width:100%;display:flex;gap:8%;align-items:center;padding:6%;border-radius:12px;background:#F2F2F5;opacity:.5}
+.cd i{width:22%;aspect-ratio:1;border-radius:8px;background:#D5D4DE}.cd span{flex:1;height:7px;border-radius:4px;background:#BDBDC6}
+.cd.on{opacity:1;background:#fff;box-shadow:0 0 0 2px var(--purple)}.cd.on i{background:var(--purple)}.cd.on span{background:#0B0B0B}
+.sh{position:absolute;left:0;right:0;bottom:0;height:30%;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.22);transform:translateY(105%);display:grid;place-items:center}
+.sh.on{transform:none}.sh u{width:80%;height:30%;background:var(--purple);border-radius:10px}
+
+/* 01 callouts */
+.o1 .co{position:absolute;width:33%;padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--dim)}
+.o1 .co b{display:block;font-size:clamp(24px,2.6vw,40px)}.o1 .co span{display:block;font-size:15px;margin-top:6px;max-width:19em}
+.o1 .co::after{content:"";position:absolute;bottom:-4px;width:7px;height:7px;background:var(--rule)}
+.o1 .co.l{left:var(--pad)}.o1 .co.l::after{right:0}
+.o1 .co.r{right:var(--pad);text-align:right}.o1 .co.r span{margin-left:auto}.o1 .co.r::after{left:0}
+.o1 .co.on{color:var(--bone);border-color:var(--bone)}.o1 .co.on span{color:var(--mute)}.o1 .co.on::after{background:var(--purple)}
+.o1 .hd{position:absolute;left:0;right:0;top:36px;text-align:center}
+/* 02 giant word */
+.o2 .bg{position:absolute;inset:0;display:grid;place-items:center;font-size:min(19vw,290px);white-space:nowrap;color:var(--bone)}
+.o2 .tl{position:absolute;left:var(--pad);top:40px;display:grid;gap:10px}
+.o2 .bl{position:absolute;left:var(--pad);bottom:40px}.o2 .br{position:absolute;right:var(--pad);bottom:40px;color:var(--mute)}
+/* 03 menu */
+.o3 .menu{justify-self:stretch}
+.o3 .menu li{display:flex;align-items:baseline;gap:14px;padding:16px 0;color:var(--dim)}
+.o3 .menu b{font-size:clamp(24px,2.5vw,38px);white-space:nowrap}.o3 .menu i{flex:1;border-bottom:2px dotted currentColor;transform:translateY(-4px)}
+.o3 .menu span{font-size:15px;text-align:right;max-width:15em}
+.o3 .menu li.on{color:var(--bone)}.o3 .menu li.on span{color:var(--mute)}.o3 .menu li.on i{color:var(--purple)}
+/* 04 artefacts */
+.o4 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;justify-self:stretch}
+.o4 .g li{aspect-ratio:1.5;padding:18px;background:var(--card);border:1px solid transparent;display:flex;flex-direction:column;justify-content:space-between;opacity:.4}
+.o4 .g li.on{opacity:1;border-color:var(--bone)}
+.o4 .g small{font-size:14px;font-weight:500}
+.o4 .a{display:grid;gap:6px}
+.o4 .a.rows u{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:11px;color:var(--mute)}.o4 .a.rows u::before{content:"";width:16px;height:16px;background:var(--purple)}.o4 .a.rows u::after{content:"";flex:1;height:5px;background:var(--rule)}
+.o4 .a.file{grid-template-columns:auto 1fr;gap:12px;align-items:center}.o4 .a.file i{width:38px;height:48px;background:var(--bone);display:grid;place-items:end center;font:700 9px 'DM Sans';color:var(--ink);padding-bottom:5px;font-style:normal}.o4 .a.file u{display:block;height:5px;background:var(--rule);margin:5px 0}
+.o4 .a.days{grid-template-columns:repeat(5,1fr);gap:5px}.o4 .a.days i{height:36px;background:#1F1F23;display:grid;place-items:center;font:600 12px 'DM Sans';font-style:normal;color:var(--mute)}.o4 .a.days i.x{background:var(--purple);color:#fff}
+.o4 .a.pay i{height:40px;background:var(--purple);display:grid;place-items:center;font:700 14px 'DM Sans';font-style:normal;color:#fff}
+/* 05 caption */
+.o5 .ph{--h:540px;top:44%}
+.o5 .cap{position:absolute;left:0;right:0;bottom:34px;display:grid;justify-items:center;gap:8px;text-align:center}
+.o5 .cap .ti{font-size:clamp(30px,3.4vw,52px)}.o5 .cap small{font-size:14px;color:var(--mute)}
+.o5 .ar{position:absolute;top:44%;width:54px;height:54px;border:1px solid var(--rule);display:grid;place-items:center}
+.o5 .ar.a{left:var(--pad)}.o5 .ar.b{right:var(--pad)}.o5 .ar svg{width:18px;height:18px;fill:none;stroke:var(--bone);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* 06 expanding rows */
+.o6 .rows{position:absolute;left:var(--pad);top:40px;bottom:40px;width:52%;display:flex;flex-direction:column}
+.o6 .rows li{flex:1;display:flex;flex-direction:column;justify-content:flex-end;border-top:1px solid var(--rule);padding:12px 0;overflow:hidden;min-height:0}
+.o6 .rows li:last-child{border-bottom:1px solid var(--rule)}
+.o6 .rows .sm{display:flex;justify-content:space-between;font-size:15px;font-weight:500;color:var(--mute)}
+.o6 .rows .bg2{font-size:clamp(48px,6.4vw,108px);max-height:0;opacity:0;transition:max-height .8s var(--e),opacity .5s}
+.o6 .rows p{max-height:0;opacity:0;color:var(--mute);transition:max-height .8s var(--e),opacity .5s}
+.o6 .rows li.on{flex:7}.o6 .rows li.on .sm{color:var(--purple-2)}.o6 .rows li.on .bg2{max-height:2.2em;opacity:1;margin-top:10px}.o6 .rows li.on p{max-height:3em;opacity:1;margin-top:10px}
+/* 07 marquee */
+.o7 .band{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);overflow:hidden}
+.o7 .run{display:flex;width:max-content;animation:run 26s linear infinite;font-size:min(15vw,230px);white-space:nowrap}
+.o7 .run span{padding-right:.4em}.o7 .run i{font-style:normal;color:var(--purple)}
+@keyframes run{to{transform:translateX(-50%)}}
+.o7 .hd{position:absolute;left:0;right:0;top:36px;text-align:center}.o7 .ft{position:absolute;left:0;right:0;bottom:36px;display:grid;justify-items:center}
+/* 08 index card */
+.o8 .card{justify-self:stretch;border:1px solid var(--rule)}
+.o8 .card>div{padding:18px 24px}.o8 .card .hd,.o8 .card .ft{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;color:var(--mute)}
+.o8 .card .bd{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:clamp(28px,4vw,56px) 24px;display:grid;gap:16px}
+.o8 .card .ti{font-size:clamp(44px,5.6vw,92px)}.o8 .card .ft b{color:var(--bone);font-weight:500}
+/* 09 timeline */
+.o9 .col{gap:34px}.o9 .ti{font-size:clamp(44px,5.4vw,88px)}
+.o9 .line{justify-self:stretch;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule)}
+.o9 .line li{position:relative;padding-top:18px;font-size:14px;font-weight:500;color:var(--dim)}
+.o9 .line li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;background:#3a3a40}
+.o9 .line li.on{color:var(--bone)}.o9 .line li.on::before{background:var(--purple)}
+/* 10 bone panel */
+.o10 .pan{position:absolute;left:0;top:0;bottom:0;width:56%;background:var(--bone);color:var(--ink);padding:0 var(--pad);display:grid;align-content:center;gap:28px;justify-items:start}
+.o10 .pan .eb{color:#5A5860}.o10 .pan .h{font-size:clamp(34px,4vw,64px)}
+.o10 .lst{justify-self:stretch}.o10 .lst li{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid rgba(11,11,11,.16);font-size:clamp(18px,1.7vw,26px);font-weight:500;color:rgba(11,11,11,.4)}
+.o10 .lst li:last-child{border-bottom:1px solid rgba(11,11,11,.16)}.o10 .lst li::before{content:"";width:10px;height:10px;border:1.5px solid currentColor}
+.o10 .lst li.on{color:var(--ink)}.o10 .lst li.on::before{background:var(--purple);border-color:var(--purple)}
+.o10 .btn{background:var(--ink);color:var(--bone)}.o10 .ph{right:10%}
+/* 11 purple panel */
+.o11 .pan{position:absolute;left:var(--pad);top:60px;width:54%;height:500px;background:var(--purple);color:#fff;padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+.o11 .pan .ti{font-size:clamp(52px,7vw,116px)}.o11 .pan p{color:rgba(255,255,255,.86);font-size:clamp(17px,1.4vw,21px);margin-top:14px}
+.o11 .pan .hd{display:flex;justify-content:space-between;font-size:15px;font-weight:500}
+.o11 .tabs{position:absolute;left:var(--pad);top:590px;width:54%;display:flex;gap:28px;font-size:15px;font-weight:500;color:var(--dim)}
+.o11 .tabs li.on{color:var(--bone)}.o11 .btn{position:absolute;left:var(--pad);bottom:44px}.o11 .ph{right:16%}
+/* 12 bleed */
+.o12 .bleed{position:absolute;left:-1.5%;bottom:-2.5%;font-size:min(24vw,360px);white-space:nowrap;line-height:.76}
+.o12 .tl{position:absolute;left:var(--pad);top:44px;display:grid;gap:12px;max-width:32em}.o12 .tr{position:absolute;right:var(--pad);top:44px;color:var(--mute)}
+.o12 .ph{right:9%;top:42%;--h:560px}
+/* 13 spec sheet */
+.o13 .tabs{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:15px;font-weight:500;color:var(--dim)}.o13 .tabs li.on{color:var(--bone)}
+.o13 dl{justify-self:stretch;display:grid;grid-template-columns:8em minmax(0,1fr)}
+.o13 dt,.o13 dd{padding:16px 0;border-top:1px solid var(--rule)}.o13 dt{font-size:14px;color:var(--mute);align-self:stretch;display:flex;align-items:center}
+.o13 dd{font-size:clamp(26px,2.8vw,44px)}.o13 dl>:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}
+/* 14 poster corners */
+.o14 .tl{position:absolute;left:var(--pad);top:44px;display:grid;gap:12px;max-width:22em}
+.o14 .tr{position:absolute;right:var(--pad);top:38px;font-size:clamp(44px,5.6vw,92px);color:var(--purple)}
+.o14 .bl{position:absolute;left:var(--pad);bottom:38px;font-size:clamp(52px,7vw,118px);max-width:5.2em}
+.o14 .br{position:absolute;right:var(--pad);bottom:44px;display:grid;gap:18px;justify-items:end;text-align:right;max-width:20em}
+/* 15 vertical */
+.o15 .v{position:absolute;right:calc(12% + 300px);top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:clamp(44px,5.4vw,80px);white-space:nowrap;line-height:.8}
+.o15 .col{width:38%}.o15 .h{font-size:clamp(28px,3vw,46px)}
+
+@media (max-width:900px){.st{height:auto;min-height:0;padding:40px 0}.ph{display:none}.col,.o6 .rows,.o10 .pan,.o11 .pan,.o11 .tabs{position:static;transform:none;width:auto;margin:0 var(--pad)}}
+</style>
+</head>
+<body>
+<div class="top"><h1 class="d">Product scene: round two</h1><p>Fifteen new directions. The first round only restyled a list; these rethink the whole scene, since how the words sit against the phone is the design. Shown with the Stan Store content; Stanley would follow the same composition. Each cycles on its own here and would follow the scroll on the page. The phone screens are simplified stand-ins.</p></div>
+<main id="list"></main>
+<script>
+(function(){
+  var I=[{t:'Courses',d:'Hosted in your link-in-bio.',p:'Morning Flow',k:'12-lesson course',c:'$89'},{t:'Digital products',d:'Guides, templates and downloads.',p:'7-Day Reset',k:'Digital guide',c:'$29'},{t:'Bookings',d:'Coaching calls, booked from your store.',p:'1:1 Coaching',k:'45-minute call',c:'$150'},{t:'1-tap checkout',d:'No hurdles between your audience and your product.',p:'7-Day Reset',k:'Paid in one tap',c:'$29'}];
+  var ARROW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>';
+  var EB='<span class="eb">Stan Store</span>',H='<h2 class="d h">Your all-in-one <em>digital store.</em></h2>',BTN='<a class="btn" href="#">Start my trial '+ARROW+'</a>';
+  function n(i){return '0'+(i+1)}
+  function ph(cls){return '<div class="ph '+(cls||'')+'"><div class="scr"><i class="av"></i><b class="l1"></b><b class="l2"></b>'+[0,1,2].map(function(i){return '<div class="cd t" data-i="'+i+'"><i class="t"></i><span class="t"></span></div>'}).join('')+'<div class="sh t" data-i="3"><u></u></div></div><img src="phone-frame.webp" alt=""></div>'}
+  function each(f){return I.map(f).join('')}
+  var V=[
+   ['Callouts','The phone sits in the middle; four labels point at it on hairlines, like a product diagram.',
+    '<div class="hd">'+EB+'</div>'+ph('mid')+each(function(x,i){return '<div class="co t '+(i%2?'r':'l')+'" data-i="'+i+'" style="top:'+[20,34,56,70][i]+'%"><b class="d">'+x.t+'</b><span class="t">'+x.d+'</span></div>'})],
+   ['Word behind the phone','The current item fills the screen in capitals, with the phone standing in front of it.',
+    '<div class="bg d" data-b="t"></div>'+ph('mid')+'<div class="tl">'+EB+H+'</div><p class="desc bl" data-b="d"></p><span class="br num"><span data-b="n"></span> / 04</span>'],
+   ['Menu','Set like a printed menu: name, dotted leader, detail.',
+    '<div class="col">'+EB+H+'<ul class="menu">'+each(function(x,i){return '<li class="t" data-i="'+i+'"><b class="d">'+x.t+'</b><i class="t"></i><span class="t">'+x.d+'</span></li>'})+'</ul>'+BTN+'</div>'+ph()],
+   ['Small pieces of product','Each item is shown as a tiny piece of the real thing: lessons, a file, time slots, a pay button.',
+    '<div class="col">'+EB+H+'<ul class="g"><li class="t" data-i="0"><small>Courses</small><div class="a rows"><u>01</u><u>02</u><u>03</u></div></li><li class="t" data-i="1"><small>Digital products</small><div class="a file"><i>PDF</i><div><u></u><u style="width:70%"></u><u style="width:45%"></u></div></div></li><li class="t" data-i="2"><small>Bookings</small><div class="a days"><i>12</i><i>13</i><i class="x">14</i><i>15</i><i>16</i></div></li><li class="t" data-i="3"><small>1-tap checkout</small><div class="a pay"><i>Pay $29</i></div></li></ul>'+BTN+'</div>'+ph()],
+   ['Caption','Phone large and centred, with one quiet caption beneath it, like a gallery label.',
+    ph('mid')+'<span class="ar a"><svg viewBox="0 0 16 16"><path d="M14 8H3M7 3.5 2.500 8 7 12.500"/></svg></span><span class="ar b"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.500 8 9 12.500"/></svg></span><div class="cap"><small class="num"><span data-b="n"></span> / 04 &nbsp; Stan Store</small><h3 class="d ti" data-b="t"></h3><p class="desc" data-b="d"></p></div>'],
+   ['Opening rows','Four full-width rows; the current one opens tall and carries the big type.',
+    '<ul class="rows">'+each(function(x,i){return '<li class="t" data-i="'+i+'"><div class="sm t"><span>'+x.t+'</span><span class="num">'+n(i)+'</span></div><b class="d bg2">'+x.t+'</b><p>'+x.d+'</p></li>'})+'</ul>'+ph()],
+   ['Running title','The current item runs across the whole screen as a band behind the phone.',
+    '<div class="hd">'+EB+'</div><div class="band"><div class="run d">'+new Array(9).join('<span><b data-b="t" style="font-weight:inherit"></b> <i>/</i></span>')+'</div></div>'+ph('mid')+'<div class="ft"><p class="desc" data-b="d"></p></div>'],
+   ['Index card','A ruled card with a header, a large title and a footer that names what comes next.',
+    '<div class="col"><div class="card"><div class="hd"><span>Stan Store</span><span class="num"><span data-b="n"></span> of 04</span></div><div class="bd"><h3 class="d ti" data-b="t"></h3><p class="desc" data-b="d"></p></div><div class="ft"><span>Next</span><b data-b="x"></b></div></div>'+BTN+'</div>'+ph()],
+   ['Timeline','One large title above a hairline with four marks; the mark you are on is purple.',
+    '<div class="col">'+EB+'<h3 class="d ti" data-b="t"></h3><p class="desc" data-b="d"></p><ul class="line">'+each(function(x,i){return '<li class="t" data-i="'+i+'">'+x.t+'</li>'})+'</ul>'+BTN+'</div>'+ph()],
+   ['Light panel','The words sit on a solid light panel that fills the left of the screen; the phone stays on black.',
+    '<div class="pan">'+EB+H+'<ul class="lst">'+each(function(x,i){return '<li class="t" data-i="'+i+'">'+x.t+'</li>'})+'</ul>'+BTN+'</div>'+ph()],
+   ['Purple block','One solid purple block carries the current item; the phone overlaps its edge.',
+    '<div class="pan"><div class="hd"><span>Stan Store</span><span class="num"><span data-b="n"></span> / 04</span></div><div><h3 class="d ti" data-b="t"></h3><p data-b="d"></p></div></div><ul class="tabs">'+each(function(x,i){return '<li class="t" data-i="'+i+'">'+x.t+'</li>'})+'</ul>'+BTN+ph()],
+   ['Oversized and cropped','The title is set so large it runs off the edges, with the phone standing over it.',
+    '<div class="bleed d" data-b="t"></div><div class="tl">'+EB+'<p class="desc" data-b="d"></p></div><span class="tr num"><span data-b="n"></span> / 04</span>'+ph()],
+   ['Spec sheet','The product on the phone is described like a spec sheet: product, type, price.',
+    '<div class="col">'+EB+H+'<ul class="tabs">'+each(function(x,i){return '<li class="t" data-i="'+i+'">'+x.t+'</li>'})+'</ul><dl><dt>Product</dt><dd class="d" data-b="p"></dd><dt>Type</dt><dd class="d" data-b="k"></dd><dt>Price</dt><dd class="d" data-b="c"></dd></dl>'+BTN+'</div>'+ph()],
+   ['Poster','The phone in the centre with one piece of text in each corner, like a poster.',
+    ph('mid')+'<div class="tl">'+EB+H+'</div><span class="tr d num"><span data-b="n"></span>/04</span><h3 class="bl d" data-b="t"></h3><div class="br"><p class="desc" data-b="d"></p>'+BTN+'</div>'],
+   ['Vertical title','The current item runs up the side of the phone, turned on its side.',
+    '<div class="col">'+EB+H+'<p class="desc" data-b="d"></p>'+BTN+'</div><div class="v d" data-b="t"></div>'+ph()]
+  ];
+  document.getElementById('list').innerHTML=V.map(function(v,i){var num=(i<9?'0':'')+(i+1);
+    return '<section class="fx"><header><b class="d">'+num+'</b><span><strong>'+v[0]+'.</strong> '+v[1]+'</span></header><div class="st o'+(i+1)+'">'+v[2]+'</div></section>'}).join('');
+  var a=0;
+  function set(){
+    [].forEach.call(document.querySelectorAll('[data-i]'),function(e){e.classList.toggle('on',+e.dataset.i===a)});
+    [].forEach.call(document.querySelectorAll('[data-b]'),function(e){var k=e.dataset.b;e.textContent=k==='n'?n(a):k==='x'?I[(a+1)%4].t:I[a][k]});
+  }
+  set();setInterval(function(){if(document.hidden)return;a=(a+1)%4;set()},2600);
+  document.addEventListener('click',function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()});
+})();
+</script>
+</body>
+</html>

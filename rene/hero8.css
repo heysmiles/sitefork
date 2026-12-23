@@ -1,0 +1,68 @@
+/* HERO (after the reference): purple night sky, words centred in the left half, a tilted reel of photos on the right */
+.h8-sky{position:absolute;inset:0;z-index:4;pointer-events:none;will-change:opacity;
+  background:radial-gradient(120% 90% at 86% 46%,rgba(64,48,172,.78),rgba(34,25,96,.74) 42%,rgba(18,14,44,.8) 78%),linear-gradient(180deg,rgba(13,11,30,.55),rgba(13,11,30,0) 30%)}
+.h8-ring{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none;will-change:opacity,transform;--cw:300px}
+.h8-ph{position:absolute;left:0;top:0;margin:0;width:var(--cw);height:calc(var(--cw)*1.05);margin-left:calc(var(--cw)/-2);margin-top:calc(var(--cw)*-.525);overflow:hidden;border-radius:0;
+  box-shadow:0 30px 70px -30px rgba(6,4,20,.85);cursor:pointer;pointer-events:auto;will-change:transform,opacity,filter;
+  transition:transform 1.15s cubic-bezier(.6,.02,.2,1),opacity .9s var(--e-out),filter .9s var(--e-out)}
+.h8-ph.mid{cursor:default}
+.h8-ph::before{display:none}                                  /* no purple wash here: the photos are shown as they are */
+.h8-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:54px 16px 13px;background:linear-gradient(transparent,rgba(8,6,22,.78));display:grid;gap:1px;text-align:left;opacity:0;transition:opacity .5s}
+.h8-ph.mid figcaption{opacity:1;transition:opacity .6s .55s}
+.h8-ph figcaption b{font-size:clamp(15px,1.25vw,19px);font-weight:600;letter-spacing:-.01em;color:#fff}
+.h8-ph figcaption span{font-size:clamp(11.5px,.9vw,13.5px);line-height:1.3;color:rgba(244,242,238,.84)}
+.h8-copy{position:absolute;z-index:7;inset:0;color:var(--bone);pointer-events:none;will-change:transform,opacity;display:flex;align-items:center}
+.h8-col{width:50%;padding:40px var(--pad) 0;display:grid;justify-items:center;text-align:center;gap:clamp(20px,3.4vh,40px)}
+.h8-col>*{pointer-events:auto}
+.h8-h{margin:0;font-size:clamp(40px,6vw,120px);line-height:.88}
+.h8-h .ln{display:block;width:max-content;white-space:nowrap;margin:0 auto}
+.h8-sub{margin:clamp(10px,2.2vh,26px) 0 0;font-family:var(--font-body);font-size:clamp(17px,1.5vw,24px);line-height:1.35;color:rgba(244,242,238,.9);font-weight:400}
+@media (prefers-reduced-motion:reduce){.h8-ph{transition:none}}
+@media (max-width:900px){
+  .h8-copy{align-items:flex-start;padding-top:86px}
+  .h8-col{width:100%;padding-top:0;gap:14px}
+  .h8-sub{font-size:16px;margin-top:4px}
+  .h8-ph figcaption{padding:40px 12px 10px}
+}
+/* tall photos again (3:4, shown whole) */
+.h8-ph{height:calc(var(--cw)*4/3);margin-top:calc(var(--cw)*-2/3)}
+/* 22 Dec, late: the hero is a section of its own again; the proof points are the section under it; photos black and white */
+.h8s{position:relative;height:100vh;height:100svh;min-height:620px;max-height:1300px;overflow:hidden;background:#0c0a1e;color:var(--bone)}
+.h8-col{padding-bottom:0}
+.h8s::after{content:"";position:absolute;z-index:8;left:0;right:0;bottom:0;height:30%;pointer-events:none;background:linear-gradient(rgba(10,8,24,0),rgba(10,8,24,.72) 55%,#0a0818)}
+/* a scatter of small stars over the sky, as in the reference */
+.h8-sky::after{content:"";position:absolute;inset:0;opacity:.75;background-image:
+  radial-gradient(1.4px 1.4px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 31% 64%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 47% 9%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 58% 41%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 71% 83%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 83% 27%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 93% 58%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 5% 77%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 22% 43%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 66% 14%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 39% 88%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 51%,#fff 50%,transparent 51%);
+  background-size:640px 520px,520px 610px,710px 480px,460px 560px,590px 640px,680px 450px,540px 700px,620px 530px,480px 590px,730px 620px,560px 470px,650px 580px}
+.h8-sky::before{content:"";position:absolute;inset:0;background:var(--dust);opacity:.075;mix-blend-mode:screen;pointer-events:none}
+.h8-col{justify-items:start;text-align:left;grid-template-columns:minmax(0,1fr);gap:clamp(14px,2vh,22px)}
+.h8-h .ln{margin:0}
+.h8-sub{margin:0;font-size:clamp(18px,1.62vw,26px);text-wrap:balance}
+.h8-col .btn{margin-top:clamp(6px,1.4vh,18px)}
+@media(max-width:900px){
+ .h8-col{gap:12px}
+ .h8-sub{font-size:17px}
+ .h8-col .btn{margin-top:2px}
+}
+@media(prefers-reduced-motion:reduce){.arc-light{display:none}}
+@media(max-width:900px) and (max-height:520px) and (orientation:landscape){
+ .h8s{min-height:360px}
+ .h8-copy{padding-top:58px;align-items:center}
+ .h8-col{width:55%;padding-top:0}
+ .h8-sub{font-size:15px}
+ .h8-col .btn{min-height:44px;height:44px;font-size:15px;padding:0 24px}
+}
+
+@media(max-width:900px) and (min-height:521px){
+ .h8s{min-height:568px}
+ .h8s::after{height:8%;background:linear-gradient(transparent,#0a0818)}
+}
+
+/* Preserve the portrait crops without exposing images to link-card scrapers. */
+.h8-ph .portrait{display:block;width:100%;height:100%;background:center/cover no-repeat;filter:grayscale(1) contrast(1.05)}
+.h8-ph[data-i="0"] .portrait{background-image:url("photos/hero/joel.jpg")}
+.h8-ph[data-i="1"] .portrait{background-image:url("photos/hero/maggie.jpg")}
+.h8-ph[data-i="2"] .portrait{background-image:url("photos/hero/steven.jpg")}

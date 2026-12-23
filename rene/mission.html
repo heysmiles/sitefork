@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!--
+STAN.COM OUR MISSION (20 Dec 2026, Charlie). Opened from "Our Mission" in the header.
+A letter in white on a black page (changed from the cream page with the founders' photo, 21 Dec). Each word starts faint and turns solid as it passes the middle of the screen,
+sweeping along each line, and the founders' signatures draw in at the end (mission.js).
+Shares the homepage's header, tokens and fonts (style.css, fonts.css); its own look is the <style> below.
+
+TO VERIFY: Vitalii's signature (sig-vitalii.png) is a stand-in drawn from a handwriting font in the style of
+John's; replace it with his real signature (a photo of it on paper is enough). John's is cut from the image he
+supplied (sig-john.png).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Mission | Stan</title>
+<meta name="robots" content="max-image-preview:none">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Our Mission | Stan">
+<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Stan's mission: we came from nothing, and built a new dream for people who bet on themselves.">
+<meta name="description" content="Stan's mission: we came from nothing, and built a new dream for people who bet on themselves.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=stan">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=stan">
+<link rel="stylesheet" href="fonts.css?v=1797206012">
+<link rel="stylesheet" href="style.css?v=1797848000">
+<style>
+/* The page is black with white type, like the rest of the site, so the header keeps its usual look. */
+html,body{background:var(--ink);color:var(--bone)}
+body::after{display:none}
+.nav .link[aria-current]::after{transform:scaleX(1)}
+/* While you read, the header steps out of the way; it comes back at the top of the page. */
+.nav{transition:translate .6s var(--e-out),opacity .45s var(--e-out)}
+.nav.away{translate:0 -130%;opacity:0;pointer-events:none}
+.nav.away .bar{pointer-events:none}
+
+.ms{padding:0 var(--pad) clamp(100px,14vh,160px)}
+.ms-col{max-width:1040px;margin:0 auto}
+/* The mission itself, centred above the manifesto: a purple label and the line in the site's headline face. */
+/* A photo runs full width under the header and fades down into the black page. The mission sits over its lower
+   part, always on exactly two lines: mission.js sizes the type so the longer line fills the column and never wraps. */
+.ms-photo{position:relative;height:clamp(440px,82vh,900px);overflow:hidden}
+.ms-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%;
+  -webkit-mask-image:linear-gradient(#000 0%,#000 38%,rgba(0,0,0,.55) 66%,rgba(0,0,0,.14) 86%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 38%,rgba(0,0,0,.55) 66%,rgba(0,0,0,.14) 86%,transparent 100%)}
+/* a little darkness at the very top too, so the header reads over the sky */
+.ms-photo::after{content:"";position:absolute;inset:0 0 auto 0;height:22%;background:linear-gradient(rgba(11,11,11,.55),rgba(11,11,11,0));pointer-events:none}
+.ms-top{position:relative;max-width:1100px;margin:clamp(-230px,-22vh,-120px) auto clamp(72px,12vh,140px);text-align:center}
+.ms-top h1{margin:0;font-size:clamp(22px,5.6vw,104px);line-height:.9;color:var(--bone);text-shadow:0 2px 26px rgba(0,0,0,.75),0 0 70px rgba(0,0,0,.55)}
+.ms-top h1 .ln{display:block;white-space:nowrap}
+.ms-top h1 em{font-style:normal;color:var(--purple-brand)}
+.ms-kicker{margin:0 0 clamp(28px,5vh,52px);font-family:var(--font-body);font-weight:500;font-stretch:normal;text-transform:none;letter-spacing:-.01em;
+  font-size:clamp(28px,2.6vw,42px);line-height:1.3;color:var(--purple-brand)}
+.ms-col p{margin:0 0 1.05em;font-size:clamp(23px,2.1vw,34px);line-height:1.5;letter-spacing:-.012em}
+.ms-col .w{color:rgba(244,242,238,.14);transition:color .25s linear}
+.ms-col p.ms-end{margin-top:1.6em;font-family:var(--font-display);font-weight:850;font-stretch:62%;text-transform:uppercase;
+  font-size:clamp(40px,5vw,72px);line-height:.9;letter-spacing:0}
+.ms-col p.ms-end .w{color:rgba(124,111,255,.2)}
+
+.ms-sign{display:flex;flex-wrap:wrap;gap:clamp(28px,6vw,80px);margin-top:clamp(40px,6vh,64px)}
+.ms-who{display:grid;gap:10px;min-width:180px}
+.ms-sig{height:clamp(64px,8vw,92px);display:flex;align-items:flex-end;clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.45,.05,.25,1)}
+.ms-who:nth-child(2) .ms-sig{transition-delay:.9s}
+.ms-sign.in .ms-sig{clip-path:inset(0 0 0 0)}
+.ms-sig img{height:100%;width:auto;display:block;filter:invert(1)}   /* the signature is dark ink on clear; turned white for the black page */
+.ms-who b{font-size:16px;font-weight:600}
+.ms-who span{display:block;font-size:14px;color:rgba(244,242,238,.6)}
+
+.ms-foot{border-top:1px solid rgba(244,242,238,.1);padding:28px var(--pad) 40px}
+.ms-foot .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:14px;color:rgba(244,242,238,.6)}
+.ms-foot a{color:var(--bone)}
+@media (prefers-reduced-motion:reduce){.ms-col .w{color:inherit!important}.ms-sig{clip-path:none;transition:none}}
+</style>
+<link rel="stylesheet" href="atelier.css">
+<link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<header class="nav">
+  <nav class="bar" aria-label="Main">
+    <a class="logo" href="index.html" aria-label="Stan"><svg class="word" viewBox="254.54 0 501.77 220" aria-hidden="true"><g id="wm" transform="translate(254.54 17.05) scale(0.125443)" fill="currentColor"><path d="M0 1041.65H451.9C458 1132.85 545.15 1171.35 636.35 1171.35C733.6 1171.35 810.6 1126.75 810.6 1051.75C810.6 986.9 755.9 964.65 607.95 924.1L449.9 881.55C154 802.5 34.45 676.85 34.45 453.95C38.5 202.65 285.75 0 624.15 0C962.55 0 1203.75 174.3 1213.9 411.4H766.05C761.95 352.6 701.2 310.05 616.05 310.05C530.9 310.05 468.15 348.55 466.1 419.5C466.1 476.25 504.6 502.6 624.15 535L784.25 577.55C1057.85 650.5 1240.25 741.7 1240.25 1015.3C1236.2 1303.05 960.55 1481.4 618.1 1481.4C275.65 1481.4 8.1 1333.45 0 1041.65Z"/><path d="M1240.2 1124.7V111.45H1645.5V403.3H1848.15V699.15H1645.5V1047.7C1645.5 1118.65 1686.05 1149.05 1767.1 1149.05C1793.45 1149.05 1815.75 1147 1838 1145V1448.95C1805.6 1453 1730.6 1459.1 1645.5 1459.1C1351.65 1459.1 1240.2 1388.15 1240.2 1124.7Z"/><path d="M1838 1132.85C1838 893.7 2081.15 820.75 2373 774.15L2423.65 766.05C2474.3 757.9 2514.85 751.85 2514.85 707.25C2514.85 662.65 2470.25 634.3 2401.35 634.3C2340.55 634.3 2295.95 656.6 2289.9 699.15H1876.5C1878.5 522.85 2081.15 372.9 2407.45 372.9C2593.85 372.9 2731.65 403.3 2818.8 486.35C2885.7 551.2 2920.15 648.5 2920.15 776.15V1290.9C2920.15 1349.65 2920.15 1408.45 2948.5 1436.8V1448.95H2545.25L2537.15 1371.95H2533.05C2502.7 1412.5 2407.45 1475.3 2247.35 1475.3C2014.3 1475.3 1838 1351.7 1838 1132.85ZM2516.85 1084.2V960.55C2500.65 966.65 2468.25 978.8 2421.6 993L2368.95 1009.2C2295.95 1031.5 2247.35 1059.85 2247.35 1116.6C2247.35 1173.35 2291.9 1209.85 2358.8 1209.85C2445.95 1209.85 2516.85 1169.3 2516.85 1084.2Z"/><path d="M2948.25 403.3H3347.45V512.7H3351.5C3400.15 437.75 3499.45 372.9 3639.3 372.9C3876.4 372.9 4000 512.7 4000 798.45V1448.95H3594.7V808.6C3594.7 733.6 3548.1 689 3481.2 689C3406.25 689 3347.45 743.75 3347.45 828.85V1448.95H2948.25V403.3Z"/></g></svg></a>
+    <div class="links">
+      <a class="link" href="mission.html" aria-current="page">Our Mission</a>
+      <div class="prod" id="prod">
+        <button class="link prod-btn" type="button" aria-expanded="false" aria-controls="prod-menu">Products<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+        <div class="prod-menu" id="prod-menu">
+          <a class="prod-item" href="https://stan.store/"><img src="stan-coin.png" alt="" width="40" height="40"><span><b>Stan Store</b><small>All-in-one digital store</small></span></a>
+          <a class="prod-item" href="https://getstanley.ai/"><img src="chat/avatar.webp" alt="" width="40" height="40"><span><b>Stanley</b><small>Grow your audience</small></span></a>
+        </div>
+      </div>
+      <a class="link" href="index.html#contact">Contact us</a>
+    </div>
+    <div class="acts">
+      <a class="link" href="https://stan.store/">Log in</a>
+      <a class="btn sm start" href="https://stan.store/">Start free</a>
+      <button class="btn sm menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </nav>
+</header>
+<div id="menu">
+  <a class="d" href="mission.html" aria-current="page">Our Mission</a>
+  <a class="d" href="https://stan.store/">Stan Store</a>
+  <a class="d" href="https://getstanley.ai/">Stanley</a>
+  <a class="d" href="index.html#contact">Contact us</a>
+  <a class="d" href="https://stan.store/">Log in</a>
+  <a class="d" href="https://stan.store/">Start free</a>
+</div>
+
+<div class="ms-photo"><img src="photos/mission.jpg" alt="Two people smiling, arms round each other, on a beachfront terrace at sunset" width="2000" height="1333"></div>
+<main class="ms">
+  <section class="ms-top" aria-labelledby="ms-top-h">
+    <h1 id="ms-top-h"><span class="ln">We exist to help <em>anyone</em></span> <span class="ln">live life on their own terms.</span></h1>
+  </section>
+  <div class="letter"><div class="letter-grid">
+    <aside class="byline">
+      <h2 id="ms-h" class="ms-kicker">Our manifesto</h2>
+      <figure><img src="photos/founders.jpg" loading="lazy" alt="John and Vitalii by the ocean"><figcaption>John Hu &amp; Vitalii<br><span>Founders of Stan</span></figcaption></figure>
+    </aside>
+    <article class="ms-col" aria-labelledby="ms-h">
+    <p>We came from nothing.</p>
+    <p>We were raised on a promise. Get the grades. Get the job. Climb the ladder, and you’ll be taken care of.</p>
+    <p>We kept our end of the bargain. The system didn’t.</p>
+    <p>So we stopped waiting for it to be fixed. Instead, we built a new dream.</p>
+    <p>This time, it’s yours to build. A life where you get paid to do the work you actually want to do. Where your income isn’t capped by someone else’s idea of what you’re worth, and your time finally belongs to you.</p>
+    <p>But it doesn’t come easy. It takes a certain kind of person to build it.</p>
+    <p>We believe hope takes guts. In a world that treats cynicism like intelligence, believing in yourself is an act of defiance. There’s nothing embarrassing about wanting an extraordinary life.</p>
+    <p>We believe in the work. The early mornings, the late nights, the post nobody sees, the first sale, and the moment it all starts to click. While others debate what’s possible, we’re out there finding out.</p>
+    <p>We believe the hardest fight is the one with yourself. People will laugh at you. They will doubt you. Some days you’ll doubt yourself. It’s you vs. you. Keep going.</p>
+    <p>We believe the journey changes you. Along the way, you discover what you’re actually capable of, and no one can ever take that away from you.</p>
+    <p>We believe in craft. In an age of shortcuts and get-rich-quick schemes, we build things of quality, durability, and artistry. Things worth putting your name on.</p>
+    <p>We believe you can do good and do well. We refuse to trade our souls for success.</p>
+    <p>We believe you’re most successful when you choose to serve. Give, give, give. When you rise, you hold the door for whoever comes next.</p>
+    <p>We believe greatness can come from anywhere. Gatekeepers don’t get to decide who builds anymore. Every kid, from every background, deserves to see someone like them who made it. The door is open to everyone. The bar is set by what you’re willing to do.</p>
+    <p>Thousands of Entrepreneurs have already taken the leap. They’re our friends, our peers, and our proof.</p>
+    <p>Now it’s your turn. Stan is in your corner, to equip you, celebrate you, and fight alongside you every step of the way.</p>
+    <p>The future belongs to the people who bet on themselves. We’re here for you.</p>
+    <p class="ms-end">Build Your Own.</p>
+    <div class="ms-sign">
+      <div class="ms-who">
+        <div class="ms-sig"><img src="sig-john.png" alt="John's signature" width="738" height="382"></div>
+        <div><b>John Hu</b><span>Founder</span></div>
+      </div>
+      <div class="ms-who">
+        <div class="ms-sig"><!-- Vitalii's real signature goes here (an image like sig-john.png); the font-drawn stand-in
+             sig-vitalii.png is kept in the folder but not shown, since this page is public. --></div>
+        <div><b>Vitalii</b><span>Co-Founder</span></div>
+      </div>
+    </div>
+  </article></div></div>
+</main>
+
+<footer class="ms-foot">
+  <div class="wrap"><span>&copy; 2026 Stan</span><a href="index.html">Back to stan.com</a></div>
+</footer>
+
+<script src="mission.js?v=1797864500"></script>
+</body>
+</html>
