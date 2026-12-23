@@ -55,6 +55,7 @@ body::after{display:none}
 .ms-sig img{height:100%;width:auto;display:block;filter:invert(1)}   /* the signature is dark ink on clear; turned white for the black page */
 .ms-who b{font-size:16px;font-weight:600}
 .ms-who span{display:block;font-size:14px;color:rgba(244,242,238,.6)}
+.byline figcaption span{font-size:.9em}
 
 .ms-foot{border-top:1px solid rgba(244,242,238,.1);padding:28px var(--pad) 40px}
 .ms-foot .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:14px;color:rgba(244,242,238,.6)}
@@ -103,7 +104,9 @@ body::after{display:none}
   <div class="letter"><div class="letter-grid">
     <aside class="byline">
       <h2 id="ms-h" class="ms-kicker">Our manifesto</h2>
-      <figure><img src="photos/founders.jpg" loading="lazy" alt="John and Vitalii by the ocean"><figcaption>John Hu &amp; Vitalii<br><span>Founders of Stan</span></figcaption></figure>
+      <figure><img src="photos/founders.jpg" loading="lazy" alt="John and Vitalii by the ocean">
+        <figcaption>John Hu <span>@jayhoovy</span><br>Vitalii Dodonov <span>@vitddnv</span><br><span>Founders of Stan</span></figcaption>
+      </figure>
     </aside>
     <article class="ms-col" aria-labelledby="ms-h">
     <p>We came from nothing.</p>
