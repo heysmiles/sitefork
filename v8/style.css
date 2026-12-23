@@ -1507,6 +1507,24 @@ body::after{display:none}
   .h8-sub{font-size:16px;margin-top:4px}
   .h8-ph figcaption{padding:40px 12px 10px}
 }
+/* tall photos again (3:4, shown whole) */
+.h8-ph{height:calc(var(--cw)*4/3);margin-top:calc(var(--cw)*-2/3)}
+.h8-ph img{object-position:50% 50%}
+/* the proof points: a strip along the foot of the hero, over the tail of the reel */
+.h8-proof{position:absolute;left:0;right:0;bottom:0;margin:0;padding:clamp(14px,2.4vh,22px) var(--pad) clamp(16px,2.8vh,26px);display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center;pointer-events:auto;
+  background:linear-gradient(rgba(12,10,30,0),rgba(12,10,30,.82) 38%,rgba(12,10,30,.94));border-top:0}
+.h8-proof::before{content:"";position:absolute;left:var(--pad);right:var(--pad);top:clamp(8px,1.4vh,12px);height:1px;background:rgba(255,255,255,.16)}
+.h8-proof>div{padding:clamp(12px,2vh,18px) 10px 0;display:grid;gap:4px}
+.h8-proof>div+div{border-left:1px solid rgba(255,255,255,.12)}
+.h8-proof dd{margin:0;font-size:clamp(26px,min(3.3vw,6vh),54px);line-height:.95;color:#fff}
+.h8-proof dt{font-size:clamp(11.5px,1vw,15px);color:rgba(244,242,238,.74)}
+.h8-col{padding-bottom:clamp(90px,15vh,140px)}
+@media (max-width:900px){
+  .h8-col{padding-bottom:0}
+  .h8-proof{padding-left:10px;padding-right:10px}
+  .h8-proof dd{font-size:clamp(19px,6vw,28px)}
+  .h8-proof dt{font-size:10.5px;line-height:1.2}
+}
 /* a scatter of small stars over the sky, as in the reference */
 .h8-sky::after{content:"";position:absolute;inset:0;opacity:.75;background-image:
   radial-gradient(1.4px 1.4px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 31% 64%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 47% 9%,#fff 50%,transparent 51%),

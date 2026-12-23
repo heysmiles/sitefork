@@ -19,9 +19,9 @@
   var ring=document.getElementById('h8-ring'),sky=document.getElementById('h8-sky');if(!ring)return;
   var cs=[].slice.call(ring.querySelectorAll('.h8-ph')),N=cs.length,T=5200,tm=0,slot=[1,2,0];   /* card -> 0 up, 1 mid, 2 down */
   var geo={};
-  function measure(){var W=eh.clientWidth,H=eh.clientHeight,wide=W>900,s=wide?Math.min(H*.37,W*.24):Math.min(W*.6,H*.3);
-    geo={s:s,x:wide?W*.75:W/2,y:wide?H*.555:H*.7,wide:wide,H:H};ring.style.setProperty('--cw',Math.round(s)+'px')}
-  function pose(k){var g=geo,s=g.s,st=1.09*s;   /* where a place is: x, y, tilt, opacity, brightness */
+  function measure(){var W=eh.clientWidth,H=eh.clientHeight,wide=W>900,s=wide?Math.min(H*.4,W*.25):Math.min(W*.5,H*.26);
+    geo={s:s,x:wide?W*.75:W/2,y:wide?H*.49:H*.62,wide:wide,H:H};ring.style.setProperty('--cw',Math.round(s)+'px')}
+  function pose(k){var g=geo,s=g.s,st=1.06*s*4/3;   /* where a place is: x, y, tilt, opacity, brightness */
     return k===1?[g.x,g.y,-1.2,1,1]:k===0?[g.x-s*.12,g.y-st,6.5,g.wide?.55:0,.5]:k===2?[g.x+s*.16,g.y+st,-7,.6,.55]:k===-1?[g.x-s*.2,g.y-2.3*st,12,0,.4]:[g.x+s*.26,g.y+2.3*st,-12,0,.4]}
   function put(e,k,instant){var p=pose(k);if(instant){e.style.transition='none'}
     e.style.transform='translate3d('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px,0) rotate('+p[2]+'deg)';e.style.opacity=p[3];e.style.filter='brightness('+p[4]+')';
