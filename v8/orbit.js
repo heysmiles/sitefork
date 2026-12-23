@@ -609,7 +609,7 @@
     var moving=!still;                    /* the marble and orbits move on their own */
     if(p+q+r===last&&!moving&&t-lastT<400)return;
     last=p+q+r;lastT=t;
-    var wide=W>900,Rh=wide?Math.min(H*.29,W*.165):Math.min(W*.3,H*.16),cxh=wide?Math.max(W*.27,Rh*1.69+24):W/2,cyh=wide?H*.5:H*.5;
+    var wide=W>900,Rh=wide?Math.min(H*.29,W*.165):Math.min(W*.3,H*.16),cxh=wide?W-Math.max(W*.27,Rh*1.69+24):W/2,cyh=wide?H*.5:H*.5;
     var u=1,R=Rh+(Rend-Rh)*g8,cx=cxh+(W/2-cxh)*g8,cy=cyh+(cyEnd-cyh)*g8,apex=cy-R,s=R/R0;
     /* hero8.js places the portraits round the world from this, every frame */
     window.__h8geo={cx:cx,cy:cy,R:R,Rh:Rh,vis:1-sm(sc8/.3),wide:wide,out:sc8};

@@ -8,15 +8,15 @@
   if(eh&&stage){var fit=function(){var s=Math.max(eh.clientWidth/1920,eh.clientHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')'};addEventListener('resize',fit);fit()}
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Wide screens: photos on the left, words on the right. The words' column starts just past the photos, and the
-     title (three lines) is made as large as that column allows whatever font has loaded, so it never reaches a
+  /* Wide screens: words on the left, photos on the right. The title (three lines) is made as large as the space
+     before the photos allows whatever font has loaded, so it never reaches a
      photo. Phones: stacked and centred, sized by the stylesheet's limits. */
   var ht=document.getElementById('h8-h'),hc=document.getElementById('h8-copy');
   function fitTitle(){if(!ht)return;var W=eh.clientWidth,H=eh.clientHeight,wide=W>900,pad=parseFloat(getComputedStyle(ht.parentNode).paddingRight)||20,avail=W-2*pad;
-    if(wide){var Rh=Math.min(H*.29,W*.165),cx=Math.max(W*.27,Rh*1.69+24),col=cx+Rh*1.2+Rh*1.3*.75/2+34;hc.style.left=Math.round(col)+'px';avail=W-col-pad}else hc.style.left='';
+    hc.style.left='';if(wide){var Rh=Math.min(H*.29,W*.165),cx=W-Math.max(W*.27,Rh*1.69+24);avail=cx-Rh*1.2-Rh*1.3*.75/2-40-pad}
     ht.style.fontSize='100px';var mw=1;[].forEach.call(ht.querySelectorAll('.ln'),function(l){mw=Math.max(mw,l.getBoundingClientRect().width)});
     var f=Math.min(100*avail/mw,H*(wide?.19:.062),wide?210:60);ht.style.fontSize=f.toFixed(1)+'px';hc.style.setProperty('--h8w',Math.round(avail)+'px');
-    var sb=hc.querySelector('.h8-sub');if(sb)sb.style.fontSize=wide?Math.max(17,Math.min(f*.27,36)).toFixed(1)+'px':'';
+    var sb=hc.querySelector('.h8-sub');if(sb)sb.style.fontSize=wide?Math.max(14,Math.min(f*.17,24)).toFixed(1)+'px':'';
     if(window.__h8size)window.__h8size()}
   fitTitle();addEventListener('resize',fitTitle);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitle);
   /* the changing word */

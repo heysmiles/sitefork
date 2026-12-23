@@ -1551,11 +1551,21 @@ body::after{display:none}
 @media (max-width:900px){.h8-ph{border-radius:0}.h8-sub{font-size:clamp(16px,4.6vw,22px)}}
 .h8-copy .wrap>*{min-width:0}
 
-/* 22 Dec, later still: on wide screens the photos take the left and the words the right (hero8.js sets where the words' column starts) */
+/* 22 Dec, evening: words on the left, people on the right; and a quieter line under the title. The title carries the
+   weight. Under it a short purple rule, then the line in two fixed rows, small, spaced out and slightly dimmed, with only
+   the changing word in full purple. The changing word ends its row, so nothing else moves when it changes. */
+.h8-sub{letter-spacing:.05em;line-height:1.3;color:rgba(244,242,238,.72);max-width:none}
+.h8-sub .sl{display:block;white-space:nowrap}
+.h8-sub::before{content:"";display:block;width:2.6em;height:3px;background:var(--purple-brand);margin:0 0 1em}
+.h8-rot{height:1.3em}
 @media (min-width:901px){
-  .h8-copy{left:50%;right:0;justify-content:center;gap:clamp(18px,3vh,30px);padding:60px 0 0}
-  .h8-copy .wrap{justify-items:start;text-align:left;padding-left:0;margin:0}
+  .h8-copy{left:0;right:0;justify-content:center;gap:clamp(22px,3.6vh,38px);padding:60px 0 0}
+  .h8-copy .wrap{justify-items:start;text-align:left}
+  .h8-top{gap:clamp(18px,3vh,30px)!important}
   .h8-h{white-space:normal}
   .h8-h .ln{display:block;width:max-content;white-space:nowrap}
-  .h8-sub{max-width:var(--h8w,40vw);line-height:1.06}
+}
+@media (max-width:900px){
+  .h8-sub{font-size:clamp(10.5px,3vw,14px);letter-spacing:.04em}
+  .h8-sub::before{margin:2px auto .9em}
 }
