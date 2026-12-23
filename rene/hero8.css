@@ -106,7 +106,22 @@
 .h8-ph figcaption span.ds{text-wrap:balance}
 /* handle first, then the Instagram icon, then the follower count */
 .h8-ph figcaption .ig i{order:1}
-.h8-ph figcaption .ig i::after{content:"·";margin-left:8px;opacity:.82}
 .h8-ph figcaption .ig svg{order:2}
 .h8-ph figcaption .ig em{order:3}
 .h8-ph figcaption .ig em::before{content:none}
+
+/* 23 Dec (Charlie): the photo always reaches the top and the foot of the hero, whatever the window shape:
+   it is enlarged just enough to cover. --T is how far down the photo may start (0 on desktop). */
+.h8-ph{--T:0svh;--iw:max(calc(var(--z)*100vw),calc((var(--Y) - var(--T))/(var(--fy)*1.3333)*1.03),calc((100svh - var(--Y))/((1 - var(--fy))*1.3333)*1.03),calc((100vw - var(--X))/(1 - var(--fx))*1.02))}
+/* lighter veil under the nav so the photo shows through; foot fade sits above the left fade so the hero ends in one flat colour */
+.h8-ph::after{background:
+  linear-gradient(0deg,#0b0920 0%,rgba(11,9,32,.9) 7%,rgba(11,9,32,.5) 20%,rgba(11,9,32,0) 40%),
+  linear-gradient(90deg,#0f0b2a 0%,rgba(17,12,48,.95) 24%,rgba(34,24,96,.55) 48%,rgba(40,28,120,0) 72%),
+  linear-gradient(180deg,rgba(13,10,34,.5),rgba(13,10,34,0) 15%),
+  rgba(58,42,170,.15)}
+.h8-ring::after{opacity:.035}
+.h8s{background:#0b0920}
+@media(max-width:900px) and (min-height:521px){
+ .h8-ph{--T:30svh;--iw:max(calc(var(--z)*236vw),calc((var(--Y) - var(--T))/(var(--fy)*1.3333)*1.03),calc((100svh - var(--Y))/((1 - var(--fy))*1.3333)*1.03))}
+ .h8-ph::after{background:linear-gradient(0deg,#0b0920 0%,rgba(11,9,32,.85) 8%,rgba(11,9,32,.45) 18%,rgba(11,9,32,0) 34%),linear-gradient(180deg,#0f0b2a 0%,rgba(15,11,42,.9) var(--photo-top,37%),rgba(30,22,90,0) calc(var(--photo-top,37%) + 20%)),rgba(58,42,170,.15)}
+}

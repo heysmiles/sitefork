@@ -23,3 +23,35 @@
 .p8n{background:linear-gradient(#0a0818,#080811)}
 #ecosystem-alt{background-image:linear-gradient(#080811,#080811ab 15%,#08081055 50%,#090910),url(ecosystem-sky.webp)}
 #ecosystem-alt::after{mask-image:linear-gradient(transparent,#000 15%,#000 78%,transparent 99%)}
+
+/* 23 Dec (Charlie): hero runs into the numbers with no seam; a soft purple glow carries the hero's colour down. */
+.p8n{margin-top:-1px;background:radial-gradient(120% 90% at 50% 0%,rgba(74,56,190,.16),rgba(74,56,190,0) 62%),linear-gradient(#0b0920,#090816 70%,#080811)}
+.h8-proof.flat>div+div{border-left-color:rgba(255,255,255,.05)}
+
+/* Ecosystem: one big line with a changing word, then the globe with the two products set wider apart. */
+#ecosystem-alt:after{opacity:.035}
+.alt-stage{aspect-ratio:auto;width:min(100%,152svh)}
+#alt-title{position:static;width:auto;margin:0 auto;padding-top:7cqw;font-size:5.7cqw;line-height:.98;text-wrap:nowrap}
+#alt-title .ln{display:block}
+#alt-title .who{height:.98em;overflow:hidden}
+#alt-who{display:inline-block;font-style:normal;color:#aba0ff;transition:opacity .38s ease,transform .38s ease}
+#alt-who.out{opacity:0;transform:translateY(.22em)}
+.alt-box{position:relative;aspect-ratio:1440/760;margin-top:-14.5cqw}
+.alt-world{width:30%}
+.alt-flow{opacity:.6}
+.alt-products{inset-inline:5%}
+.alt-products article{gap:1.25cqw}
+.alt-products img{width:7.4cqw}
+.alt-products h3{font-size:4.3cqw}
+.alt-products p{font-size:1.5cqw}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .alt-stage{width:100%;row-gap:9vw;padding:56px 0 64px}
+ #alt-title{width:94%;padding-top:0;font-size:8.3cqw;text-wrap:nowrap}
+ .alt-box{aspect-ratio:auto;margin:0;display:grid;grid-template-columns:100%;align-items:center}
+ .alt-diagram,.alt-products{grid-area:1/1}
+ .alt-world{width:44%}
+ .alt-products{inset-inline:auto;padding:0 2cqw}
+ .alt-products img{width:13cqw}
+ .alt-products h3{font-size:6cqw}
+}
+.p8n{background:radial-gradient(62% 70% at 50% 50%,rgba(74,56,190,.15),rgba(74,56,190,0) 72%),linear-gradient(#0b0920,#090816 75%,#080811)}

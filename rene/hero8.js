@@ -41,3 +41,14 @@
   show();
   setPaused(paused);
 })();
+
+/* Ecosystem headline: the purple word changes between Creators, Entrepreneurs and Anyone. */
+(function(){
+  var el=document.getElementById('alt-who');if(!el)return;
+  var words=['Creators','Entrepreneurs','Anyone'],i=0;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent='Anyone';return}
+  setInterval(function(){
+    el.classList.add('out');
+    setTimeout(function(){i=(i+1)%words.length;el.textContent=words[i];el.classList.remove('out')},400);
+  },2600);
+})();
