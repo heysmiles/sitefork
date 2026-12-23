@@ -1493,10 +1493,11 @@ body::after{display:none}
 .h8-copy{position:absolute;z-index:7;left:0;right:0;top:50%;translate:0 calc(-50% + 26px);color:var(--bone);pointer-events:none;will-change:transform,opacity}
 .h8-copy .wrap{display:grid;justify-items:start;gap:clamp(16px,2.4vh,26px)}
 .h8-copy .wrap>*{pointer-events:auto}
-.h8-h{margin:0;font-size:clamp(40px,min(5.2vw,15vh),108px);line-height:.86;max-width:36vw}
-.h8-sub{margin:0;max-width:min(19em,34vw);font-size:clamp(17px,1.55vw,24px);line-height:1.34;color:rgba(244,242,238,.9);font-weight:500}
+.h8-h{margin:0;font-size:clamp(40px,min(5.2vw,15vh),108px);line-height:.84}
+.h8-h .ln{display:block;width:max-content;white-space:nowrap}
+.h8-sub{margin:0;max-width:var(--h8w,34vw);font-size:clamp(17px,min(2vw,3.6vh),32px);line-height:1.04;color:var(--bone)}
 /* the one word that changes: Anyone, Creators, Entrepreneurs. Its width follows the word so the sentence closes up. */
-.h8-rot{position:relative;display:inline-block;vertical-align:bottom;height:1.34em;clip-path:inset(0 -40px);color:var(--purple-brand);font-weight:600;transition:width .5s var(--e-out);white-space:nowrap}
+.h8-rot{position:relative;display:inline-block;vertical-align:bottom;height:1.04em;clip-path:inset(0 -40px);color:var(--purple-brand);transition:width .5s var(--e-out);white-space:nowrap}
 .h8-rot i{position:absolute;left:0;top:0;font-style:normal;transform:translateY(105%);opacity:0;transition:transform .55s var(--e-out),opacity .4s}
 .h8-rot i.on{transform:none;opacity:1}
 .h8-rot i.out{transform:translateY(-105%);opacity:0}
@@ -1511,8 +1512,8 @@ body::after{display:none}
   .h8-copy{top:auto;bottom:clamp(22px,5svh,48px);translate:none}
   .h8-copy .wrap{justify-items:center;text-align:center;gap:12px}
   .h8-h{font-size:clamp(34px,10.4vw,58px);max-width:none}
-  .h8-sub{font-size:15.5px;max-width:21em}
-  .h8-h{max-width:none}
+  .h8-sub{font-size:clamp(15px,4.3vw,20px);max-width:none}
+  .h8-h .ln{margin:0 auto}
   .h8-ph{border-radius:13px}
   .h8-ph figcaption{padding:44px 11px 10px}
   .h8-ph figcaption b{font-size:14px}.h8-ph figcaption span,.h8-ph figcaption em{font-size:10.5px}
