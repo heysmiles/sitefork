@@ -38,6 +38,8 @@
 .h8-ph.active{opacity:1}
 .h8-ph[data-i="0"]{--photo:url(photos/hero/joel.jpg);--crop:39%}
 .h8-ph[data-i="1"]{--photo:url(photos/hero/maggie.jpg);--crop:0%}
+.h8-ph[data-i="2"]{--photo:url(photos/hero/gary.jpg);--crop:27%}
+.h8-ph[data-i="2"] .portrait{background-size:max(100%,min(208svh,2704px)) auto}
 .h8-ph[data-i="3"]{--photo:url(photos/3.jpg);--crop:10%}
 .h8-ph[data-i="4"]{--photo:url(photos/4.jpg);--crop:7%}
 .h8-ph[data-i="5"]{--photo:url(photos/hero/abigail.jpg);--crop:59%}
@@ -51,6 +53,7 @@
 .hero-play{position:absolute;z-index:9;right:var(--pad);bottom:6%;width:44px;height:44px;background:#0003;border:1px solid #fff6;border-radius:50%;color:white;cursor:pointer;display:grid;place-items:center;padding:0}
 .hero-play svg{width:16px;stroke:currentColor;stroke-width:2;fill:none}
 @media(max-width:900px) and (min-height:521px){
+ .h8-ph[data-i="2"] .portrait{background-size:cover}
  .h8-ph[data-i="5"] .portrait{background-position:center bottom}
  .h8-ph .portrait{inset:var(--photo-top,37%) 0 0;mask-image:linear-gradient(transparent,#000 22%)}
  .h8-ph::after{background:linear-gradient(#080808cc,rgba(8,8,8,.65) 37%,transparent 54% 72%,#0a0818)}
