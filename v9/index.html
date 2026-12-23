@@ -22,7 +22,7 @@
 <link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="hero8.css?v=merge1">
 <link rel="stylesheet" href="stats8.css?v=eco4">
-<link rel="stylesheet" href="eco9.css?v=3">
+<link rel="stylesheet" href="eco9.css?v=12">
 </head>
 <body>
 <!-- Icons from the Stan brand guidelines (Section 05, icon set), all-white colourway for use on purple. -->
@@ -84,26 +84,40 @@
 </div>
 <!-- ============ V9: HOW IT WORKS (Stanley -> Stan Store) ============ -->
 <section id="eco9" aria-labelledby="eco9-title">
- <div class="e9">
+ <div class="e9-pin"><div class="e9">
   <h2 id="eco9-title" class="d">Everything you need to build your <em>business online.</em></h2>
   <div class="e9-row">
    <article class="e9-node e9-stanley">
     <div class="e9-art"><img src="stanley-full.png" alt="Stanley, Stan's AI agent" width="982" height="1000"></div>
-    <h3 class="d">Stanley</h3>
-    <p>Creates your content and grows your audience.</p>
+    <div class="e9-txt">
+     <h3 class="d">Stanley</h3>
+     <p>Creates your content and grows your audience.</p>
+     <ul class="e9-stats">
+      <li data-at=".17"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16V9M8 16V4M13 16v-5M18 16V7"/></svg>Analyzes what’s working</li>
+      <li data-at=".24"><b data-to="48200" data-pre="+">+48,200</b> views</li>
+      <li data-at=".33"><b data-to="1930" data-pre="+">+1,930</b> followers</li>
+     </ul>
+    </div>
    </article>
    <div class="e9-arrow" aria-hidden="true">
-    <span class="e9-label">sends your audience to your store</span>
-    <span class="e9-line"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="e9-line"></span>
     <svg class="e9-head" viewBox="0 0 24 24"><path d="M5 4l11 8-11 8"/></svg>
+    <span class="e9-token">+1,930 followers</span>
+    <span class="e9-label">Sends them to your store</span>
    </div>
    <article class="e9-node e9-store">
-    <div class="e9-art"><img src="stan-coin.png" alt="" width="240" height="240"><span class="e9-sales" aria-hidden="true"></span></div>
-    <h3 class="d">Stan Store</h3>
-    <p>Turns that audience into sales.</p>
+    <div class="e9-art"><img src="stan-coin.png" alt="" width="240" height="240"></div>
+    <div class="e9-txt">
+     <h3 class="d">Stan Store</h3>
+     <p>Turns followers into customers.</p>
+     <ul class="e9-stats">
+      <li data-at=".775"><b data-to="86" data-pre="+">+86</b> customers</li>
+      <li data-at=".81"><b data-to="4860" data-pre="+$">+$4,860</b> in sales</li>
+     </ul>
+    </div>
    </article>
   </div>
- </div>
+ </div></div>
  <div class="alt-world" hidden></div><!-- keeps Rene's globe script quiet; the globe is not shown in V9 -->
 </section>
 <section class="p8n" aria-label="Stan in numbers">
@@ -233,6 +247,6 @@ document.querySelectorAll('img[data-page-src]').forEach(function(image){
 
 <script src="app.js?v=mobile3"></script>
 <script src="review.js?v=spin3"></script>
-<script src="eco9.js?v=1" defer></script>
+<script src="eco9.js?v=13" defer></script>
 </body>
 </html>
