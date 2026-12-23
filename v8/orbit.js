@@ -609,7 +609,7 @@
     var moving=!still;                    /* the marble and orbits move on their own */
     if(p+q+r===last&&!moving&&t-lastT<400)return;
     last=p+q+r;lastT=t;
-    var wide=W>900,Rh=wide?Math.min(H*.25,W*.17):Math.min(W*.28,H*.15),cxh=W/2,cyh=wide?H*.52:H*.46;
+    var wide=W>900,Rh=wide?Math.min(H*.28,W*.19):Math.min(W*.3,H*.16),cxh=W/2,cyh=wide?H*.57:H*.5;
     var u=1,R=Rh+(Rend-Rh)*g8,cx=cxh+(W/2-cxh)*g8,cy=cyh+(cyEnd-cyh)*g8,apex=cy-R,s=R/R0;
     /* hero8.js places the portraits round the world from this, every frame */
     window.__h8geo={cx:cx,cy:cy,R:R,Rh:Rh,vis:1-sm(sc8/.3),wide:wide,out:sc8};
@@ -634,7 +634,8 @@
     /* the hero's heavy film grain belongs to the close-up; it clears as the marble forms */
     var clean=sm((1-s)/.55);hero.style.setProperty('--clean',clean.toFixed(3));if(grainA)grainA.style.opacity=(1-clean).toFixed(3);if(grainB)grainB.style.opacity=(.8*(1-clean)).toFixed(3);
     rg.setTransform(dpr,0,0,dpr,0,0);rg.clearRect(0,0,W,H);
-    var on=sm((1-s)/.012);                              /* the live globe is ready under the plate almost at once */
+    var on=sm((1-s)/.012)*sm((sc8-.1)/.3);        /* V8: no world in the hero; it arrives as the people leave */
+    var on0=0;                              /* the live globe is ready under the plate almost at once */
     glc.style.opacity=on.toFixed(3);
     if(on>0&&!drawGlobe(cx,cy,R,u,t)&&s<.8){rg.globalAlpha=sm((.8-s)/.1);drawDisc(cx,cy,R);rg.globalAlpha=1}
 

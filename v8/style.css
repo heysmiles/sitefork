@@ -1544,3 +1544,10 @@ body::after{display:none}
 .orb.star .ol{display:none}
 
 @media (min-width:1100px){.h8-sub{white-space:nowrap;max-width:none}}
+
+/* 22 Dec, later: square-edged photos with no glow; the line sits under the title, larger */
+.h8-ph{border-radius:0;box-shadow:0 30px 70px -34px rgba(0,0,0,.95)}
+.h8-sub{font-size:clamp(18px,min(2.25vw,4.1vh),36px)}
+.h8-top{gap:clamp(10px,1.6vh,18px)!important}
+@media (max-width:900px){.h8-ph{border-radius:0}.h8-sub{font-size:clamp(16px,4.6vw,22px)}}
+.h8-copy .wrap>*{min-width:0}
