@@ -1543,7 +1543,6 @@ body::after{display:none}
 .orb.star .oi{width:9px;height:9px;margin-left:21.5px;margin-top:21.5px;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px rgba(145,136,255,.9),0 0 26px 6px rgba(99,85,255,.45)}
 .orb.star .ol{display:none}
 
-@media (min-width:1100px){.h8-sub{white-space:nowrap;max-width:none}}
 
 /* 22 Dec, later: square-edged photos with no glow; the line sits under the title, larger */
 .h8-ph{border-radius:0;box-shadow:0 30px 70px -34px rgba(0,0,0,.95)}
@@ -1551,3 +1550,12 @@ body::after{display:none}
 .h8-top{gap:clamp(10px,1.6vh,18px)!important}
 @media (max-width:900px){.h8-ph{border-radius:0}.h8-sub{font-size:clamp(16px,4.6vw,22px)}}
 .h8-copy .wrap>*{min-width:0}
+
+/* 22 Dec, later still: on wide screens the photos take the left and the words the right (hero8.js sets where the words' column starts) */
+@media (min-width:901px){
+  .h8-copy{left:50%;right:0;justify-content:center;gap:clamp(18px,3vh,30px);padding:60px 0 0}
+  .h8-copy .wrap{justify-items:start;text-align:left;padding-left:0;margin:0}
+  .h8-h{white-space:normal}
+  .h8-h .ln{display:block;width:max-content;white-space:nowrap}
+  .h8-sub{max-width:var(--h8w,40vw);line-height:1.06}
+}
