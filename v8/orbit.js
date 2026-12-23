@@ -67,7 +67,6 @@
     ICON=66;headBottom=head.offsetTop+head.offsetHeight;
     cyEnd=H*(W<H?.57:.64);orbitK=Math.min(1,(W/2-(W<700?40:84))/(4*Rend));   /* the widest ring, with its labels, stays on screen */
     Rbig=Math.min(H*.205,W*.36);cyBig=H*(W<H?.47:.5);
-    var pr=d.getElementById('h8-ring');if(pr){var tf=pr.style.transform;pr.style.transform='';var a=pr.getBoundingClientRect(),hb=hero.getBoundingClientRect();h8c=[a.left+a.width/2-hb.left,a.top+a.height/2-hb.top];pr.style.transform=tf}
     [glc,rc].forEach(function(c){var w=Math.round(W*dpr),h=Math.round(H*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}});
     /* the globe canvas lives in the 1920x1080 stage, sized so that it lands exactly on the viewport */
     glc.style.left=(960-W/(2*fit))+'px';glc.style.top=(540-H/(2*fit))+'px';glc.style.width=W/fit+'px';glc.style.height=H/fit+'px';
@@ -574,7 +573,7 @@
   }
 
   /* ---------- the scene ---------- */
-  var seen=true,last=-1,lastT=0,plateMask='',h8copy=d.getElementById('h8-copy'),h8ring=d.getElementById('h8-ring'),h8c=[0,0];
+  var seen=true,last=-1,lastT=0,plateMask='',h8copy=d.getElementById('h8-copy');
   /* One push plays the scene. Scroll a little way down from the top and the page carries itself on to the
      finished ecosystem (END of the way through) in about PLAY ms. After that, scrolling back up or on down
      scrubs at your own speed; it arms again once you are back at the top. */
@@ -610,10 +609,10 @@
     var moving=!still;                    /* the marble and orbits move on their own */
     if(p+q+r===last&&!moving&&t-lastT<400)return;
     last=p+q+r;lastT=t;
-    var wide=W>900,Rh=wide?Math.min(H*.64,W*.37):W*.66,cxh=h8c[0]||(wide?W*.73:W/2),cyh=wide?H*.57:(h8c[1]||H*.3)+W*.08;
+    var wide=W>900,Rh=wide?Math.min(H*.34,W*.2):Math.min(W*.3,H*.17),cxh=wide?W*.74:W/2,cyh=wide?H*.5:H*.27;
     var u=1,R=Rh+(Rend-Rh)*g8,cx=cxh+(W/2-cxh)*g8,cy=cyh+(cyEnd-cyh)*g8,apex=cy-R,s=R/R0;
-    /* the panels lift away as the scroll starts */
-    if(h8ring){var kr=1-sm(sc8/.3);h8ring.style.opacity=kr.toFixed(3);h8ring.style.transform='translate3d(0,'+(-sc8*H*.55).toFixed(1)+'px,0)';h8ring.style.visibility=kr>0?'':'hidden'}
+    /* hero8.js places the portraits round the world from this, every frame */
+    window.__h8geo={cx:cx,cy:cy,R:R,Rh:Rh,vis:1-sm(sc8/.3),wide:wide,out:sc8};
     if(h8copy){var ko=cl(1-sc8*4.2);h8copy.style.opacity=ko.toFixed(3);h8copy.style.transform='translate3d(0,'+(-sc8*H*.5).toFixed(1)+'px,0)';h8copy.style.visibility=ko>0?'':'hidden'}
     /* the proof: the ecosystem lets go, then the marble grows into a world again and settles a little lower */
     var out=1-sm(q/.2),grow=sm((q-.06)/.5);
