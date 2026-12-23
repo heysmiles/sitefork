@@ -7,7 +7,7 @@
 .e9{width:min(100% - 2*var(--pad,24px),1180px);margin:0 auto;padding:clamp(72px,9vw,120px) 0}
 #eco9.e9-live .e9{padding:84px 0 28px}
 #eco9-title{margin:0 auto;text-align:center;font-size:clamp(30px,min(4.6cqw,8svh),66px);line-height:.96;text-transform:uppercase;text-wrap:balance}
-#eco9-title em{display:block;font-style:normal;color:#6355FF}
+#eco9-title em{font-style:normal;color:#6355FF}
 .e9-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.9fr) minmax(0,1fr);align-items:start;margin-top:clamp(30px,min(5cqw,7svh),80px)}
 .e9-node{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;gap:8px}
 .e9-stanley{opacity:var(--o-st);transform:translateY(calc((1 - var(--o-st))*28px)) scale(calc(.94 + .06*var(--o-st)))}
@@ -19,7 +19,7 @@
 .e9-store .e9-art img.hit{transform:scale(1.09)}
 @keyframes e9float{50%{transform:translateY(-9px) rotate(-1.5deg)}}
 .e9-node h3{margin:0;font-size:clamp(28px,min(4cqw,6.4svh),58px);line-height:1;text-transform:uppercase}
-.e9-node p{margin:0;font-size:clamp(15px,1.6cqw,22px);line-height:1.35;color:#d9d6ee}
+.e9-node p{margin:0;max-width:22ch;font-size:clamp(15px,1.6cqw,22px);line-height:1.35;color:#d9d6ee;text-wrap:balance}
 .e9-tag{margin-top:6px;display:inline-flex;gap:7px;padding:8px 16px;border-radius:999px;white-space:nowrap;font-size:clamp(13px,1.3cqw,18px);color:#d7d3f2;
   background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);opacity:var(--o-tag)}
 .e9-tag b{color:#fff;font-variant-numeric:tabular-nums}
@@ -37,11 +37,18 @@
 .e9-sales b{position:absolute;left:0;top:0;white-space:nowrap;padding:6px 13px;border-radius:999px;font:700 clamp(14px,1.3cqw,18px)/1.2 inherit;color:#fff;background:#6355FF;box-shadow:0 8px 22px -6px rgba(99,85,255,.9);
   transform:translate(-50%,0) scale(.5);opacity:0;animation:e9sale 2.1s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes e9sale{14%{opacity:1;transform:translate(calc(-50% + var(--dx)),-30px) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-92px) scale(1)}}
+/* what Stanley brings in: tags appear above it and sink into it (the mirror of sales rising out of the store) */
+.e9-gains{position:absolute;left:50%;top:10%;width:0;height:0;z-index:3}
+.e9-gains b{position:absolute;left:0;top:0;white-space:nowrap;padding:6px 13px;border-radius:999px;font:700 clamp(14px,1.3cqw,18px)/1.2 inherit;color:#17152b;background:#fff;box-shadow:0 8px 22px -6px rgba(0,0,0,.6);
+  transform:translate(calc(-50% + var(--dx)),calc(var(--rise,92px)*-1)) scale(1);opacity:0;animation:e9gain 2.3s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes e9gain{0%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(var(--rise,92px)*-1 - 12px)) scale(.8)}16%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(var(--rise,92px)*-1)) scale(1)}55%{opacity:1}100%{opacity:0;transform:translate(-50%,calc(var(--sink,60px))) scale(.35)}}
 /* phones: top to bottom */
 @media(max-width:760px){
  #eco9.e9-live .e9{padding:70px 0 16px}
  #eco9-title{font-size:min(8.2cqw,5svh)}
- .e9-row{grid-template-columns:1fr;margin-top:min(6cqw,3svh)}
+ .e9-row{grid-template-columns:1fr;margin-top:min(15cqw,7svh)}
+ .e9-gains{--rise:40px;top:6%}
+ .e9-gains b,.e9-sales b{font-size:12.5px;padding:5px 10px}
  .e9-art{--ah:min(36cqw,17svh);margin-bottom:4px}
  .e9-node{gap:4px}
  .e9-node h3{font-size:min(8.4cqw,4.4svh)}
