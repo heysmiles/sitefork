@@ -38,7 +38,6 @@
 .h8-ph.active{opacity:1}
 .h8-ph[data-i="0"]{--photo:url(photos/hero/joel.jpg);--crop:39%}
 .h8-ph[data-i="1"]{--photo:url(photos/hero/maggie.jpg);--crop:0%}
-.h8-ph[data-i="2"]{--photo:url(photos/hero/steven.jpg);--crop:4%}
 .h8-ph[data-i="3"]{--photo:url(photos/3.jpg);--crop:10%}
 .h8-ph[data-i="4"]{--photo:url(photos/4.jpg);--crop:7%}
 .h8-ph[data-i="5"]{--photo:url(photos/hero/abigail.jpg);--crop:59%}
