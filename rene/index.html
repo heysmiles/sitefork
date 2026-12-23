@@ -15,8 +15,8 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
   - That each person in the Proof row uses Stan and has cleared their photo.
   - Pricing ($29 / $99, 14-day trial).
   - Phone screens are drawn examples, not product captures.
-  - Links (Dec 20, Charlie): Stanley links go to https://getstanley.ai/, Stan Store links and any link without
-    a real destination yet (Start free, Log in, Pricing, footer pages) go to https://stan.store/.
+  - Homepage calls to action use the Store destination from stan.com.
+    Placeholder navigation links (Log in, Pricing, footer pages) go to https://stan.store/.
 -->
 <html lang="en">
 <head>
@@ -40,7 +40,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pm');setTimeout(function(){if(!window.__pmReady)document.documentElement.classList.remove('pm')},4000)}</script>
 <link rel="stylesheet" href="atelier.css?v=mobile4">
 <link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="hero8.css?v=portrait4">
+<link rel="stylesheet" href="hero8.css?v=close2">
 <link rel="stylesheet" href="stats8.css?v=spacing2">
 </head>
 <body>
@@ -63,7 +63,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
     </div>
     <div class="acts">
       <a class="link" href="https://stan.store/">Log in</a>
-      <a class="btn sm start" href="https://stan.store/">Start free</a>
+      <a class="btn sm start" href="https://www.stan.store">Start free</a>
       <button class="btn sm menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </nav>
@@ -74,32 +74,30 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
   <a class="d" href="https://getstanley.ai/">Stanley</a>
   <a class="d" href="#contact">Contact us</a>
   <a class="d" href="https://stan.store/">Log in</a>
-  <a class="d" href="https://stan.store/">Start free</a>
+  <a class="d" href="https://www.stan.store">Start free</a>
 </div>
 
 <main>
 <!-- ============ HERO ============ -->
 <div id="hero-scene">
 <section class="h8s" id="h8s" aria-label="Build your own business">
-<!-- V8 HERO (22 Dec, night). After the reference Charlie sent: a deep purple night sky; on the left, centred in its half,
-     the title, one plain sentence and the button; on the right a tall reel of three photos with no borders. The one
-     in the middle is bright and nearly straight; the ones above and below are tilted, dimmed and run off the screen.
-     Every few seconds the reel moves up one (hero8.js). The proof points follow in their own section, then the world
-     and the ecosystem. -->
-<div class="h8-sky" id="h8-sky" aria-hidden="true"></div>
 <div class="h8-ring" id="h8-ring">
-  <figure class="h8-ph" data-i="0"><span class="portrait" role="img" aria-label="Joel Roache looking through a camera on a tripod"></span>
+  <figure class="h8-ph active" data-i="0"><span class="portrait" role="img" aria-label="Joel Roache looking through a camera on a tripod"></span>
     <figcaption><b>Joel Roache</b><span>@joelroac · Founder of the Creative Minds Creator retreats</span></figcaption></figure>
   <figure class="h8-ph" data-i="1"><span class="portrait" role="img" aria-label="Maggie Sellers smiling at her phone on a film set"></span>
     <figcaption><b>Maggie Sellers</b><span>@maggiesellersreum · Co‑founder of Hot Smart Rich</span></figcaption></figure>
   <figure class="h8-ph" data-i="2"><span class="portrait" role="img" aria-label="Steven Bartlett seated, chin resting on his hand"></span>
     <figcaption><b>Steven Bartlett</b><span>@steven · Founder of The Diary of a CEO</span></figcaption></figure>
+  <figure class="h8-ph" data-i="3"><span class="portrait" role="img" aria-label="Sarah Perl"></span><figcaption><b>Sarah Perl</b></figcaption></figure>
+  <figure class="h8-ph" data-i="4"><span class="portrait" role="img" aria-label="Michael Smoak"></span><figcaption><b>Michael Smoak</b></figcaption></figure>
+  <figure class="h8-ph" data-i="5"><span class="portrait" role="img" aria-label="Abigail Peugh"></span><figcaption><b>Abigail Peugh</b></figcaption></figure>
 </div>
+<button class="hero-play" type="button" aria-label="Pause slideshow"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12M14 4v12"/></svg></button>
 <div class="h8-copy" id="h8-copy">
   <div class="h8-col">
     <h1 class="d h8-h" id="h8-h" aria-label="Build your own business"><span class="ln">Build Your</span><span class="ln">Own Business</span></h1>
     <p class="h8-sub">Grow your audience. Sell what you know online.</p>
-    <a class="btn lg glassy" href="https://stan.store/">Start free</a>
+    <a class="btn lg glassy" href="https://www.stan.store">Start free</a>
   </div>
 </div>
 </section>
@@ -134,8 +132,8 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
    <use href="#arc-forward"/><use href="#arc-forward" transform="translate(1440 927) rotate(180)"/>
   </svg></div>
   <div class="alt-products">
-   <article><img data-page-src="chat/avatar.webp" alt=""><h3>Stanley</h3><p>Your AI agent creates content and grows your audience.</p><a class="btn glassy gs" href="#stanley">See Stanley</a></article>
-   <article><img data-page-src="stan-coin.png" alt=""><h3>Stan Store</h3><p>Sell courses, downloads, and bookings in one digital store.</p><a class="btn glassy gs" href="#sell">See Store</a></article>
+   <article><img data-page-src="chat/avatar.webp" alt=""><h3>Stanley</h3><p>Your AI agent creates content and grows your audience.</p><a class="btn glassy gs" href="https://www.stan.store">See Stanley</a></article>
+   <article><img data-page-src="stan-coin.png" alt=""><h3>Stan Store</h3><p>Sell courses, downloads, and bookings in one digital store.</p><a class="btn glassy gs" href="https://www.stan.store">See Store</a></article>
   </div>
  </div>
 </section>
@@ -152,7 +150,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
           <li><b class="d">1-tap checkout</b><div class="more"><span>No hurdles between your audience and your product.</span></div></li>
         </ol>
         <div class="steps"><button type="button">Courses</button><button type="button">Downloads</button><button type="button">Bookings</button><button type="button">Checkout</button></div>
-        <a class="btn glassy gs" href="https://stan.store/">Try Stan Store <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+        <a class="btn glassy gs" href="https://www.stan.store">Try Stan Store <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       </div>
       <div class="jcopy b stan-copy">
 <h2 id="stanley-h"><img data-page-src="chat/avatar.webp" alt="">Stanley</h2>
@@ -163,7 +161,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
         <button class="pick" type="button" role="tab" aria-selected="false" data-i="2"><span class="go" aria-hidden="true"></span><span class="t"><b>You create. Stanley keeps you posting</b><small>Stanley fills the week, posts at the right time on each platform, and moves things when your day changes.</small></span></button>
       </div>
         <div class="steps"><button type="button">Ideas</button><button type="button">Drafts</button><button type="button">Scheduling</button></div>
-        <a class="btn glassy gs" href="https://getstanley.ai/">Message Stanley <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+        <a class="btn glassy gs" href="https://www.stan.store">Message Stanley <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       </div>
       <div class="rig">
         <div class="iphone real"><div class="scr-wrap">
@@ -215,7 +213,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
   <div class="wrap">
     <h2 id="cta-h" data-fit><span>Build your <br class="mobile-break">business online.</span></h2>
     <div class="acts">
-      <a class="btn glassy gs lg" href="https://stan.store/">Start free <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+      <a class="btn glassy gs lg" href="https://www.stan.store">Start free <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       <small>Try Stan for 14 days free.</small>
     </div>
   </div>
@@ -228,7 +226,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
     <div class="foot-top">
       <div class="foot-lead">
         <p class="d">The easiest way to make money online.</p>
-        <a class="btn glassy gs" href="https://stan.store/">Start free <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+        <a class="btn glassy gs" href="https://www.stan.store">Start free <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       </div>
       <div class="foot-cols">
         <nav aria-label="Stan"><h3>Stan</h3><ul><li><a href="mission.html">Our Mission</a></li><li><a href="https://stan.store/">Careers</a></li><li><a href="https://stan.store/">Blog</a></li></ul></nav>
@@ -253,7 +251,7 @@ document.querySelectorAll('img[data-page-src]').forEach(function(image){
   image.src = image.dataset.pageSrc;
 });
 </script>
-<script src="hero8.js?v=mobile3"></script>
+<script src="hero8.js?v=cinema1"></script>
 <script src="stanley.js?v=1797206012"></script>
 
 <script src="app.js?v=mobile3"></script>
