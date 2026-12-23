@@ -132,7 +132,7 @@ if(inlineWorld){
   function render(now){
     if(!visible)return;
     if(last<0||(!still&&now-last>40)){
-      if(drawGlobe(480,480,320,1,now*.36))last=now;
+      if(drawGlobe(480,480,320,1,now*.36)){last=now;window.__altM=Mcur}
     }
     if(!still||last<0)requestAnimationFrame(render);
   }
