@@ -104,3 +104,9 @@
  .h8-ph figcaption span.ig,.h8-ph figcaption span.ds{font-size:13.5px}
 }
 .h8-ph figcaption span.ds{text-wrap:balance}
+/* handle first, then the Instagram icon, then the follower count */
+.h8-ph figcaption .ig i{order:1}
+.h8-ph figcaption .ig i::after{content:"·";margin-left:8px;opacity:.82}
+.h8-ph figcaption .ig svg{order:2}
+.h8-ph figcaption .ig em{order:3}
+.h8-ph figcaption .ig em::before{content:none}
