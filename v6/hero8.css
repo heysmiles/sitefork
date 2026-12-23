@@ -48,7 +48,7 @@
 @media(min-width:901px){.h8-ph .portrait{translate:4vw 0}}
 .h8-ph::after{content:"";background:linear-gradient(90deg,#080808cf,transparent 75%),linear-gradient(#000b,transparent 22% 66%,#0a0818)}
 .h8-ring::after{content:"";background:var(--dust);opacity:.09;pointer-events:none}
-.h8-ph figcaption{position:absolute;bottom:6%;left:57%;right:11%;z-index:1;display:grid;gap:4px;font-size:17px;color:white}
+.h8-ph figcaption{position:absolute;bottom:6%;left:51%;right:calc(var(--pad) + 60px);text-align:right;min-height:44px;align-content:center;z-index:1;display:grid;gap:4px;font-size:17px;color:white}
 .h8-ph figcaption span{font-size:13px;color:#eee}
 .hero-play{position:absolute;z-index:9;right:var(--pad);bottom:6%;width:44px;height:44px;background:#0003;border:1px solid #fff6;border-radius:50%;color:white;cursor:pointer;display:grid;place-items:center;padding:0}
 .hero-play svg{width:16px;stroke:currentColor;stroke-width:2;fill:none}
@@ -57,7 +57,7 @@
  .h8-ph[data-i="5"] .portrait{background-position:center bottom}
  .h8-ph .portrait{inset:var(--photo-top,37%) 0 0;mask-image:linear-gradient(transparent,#000 22%)}
  .h8-ph::after{background:linear-gradient(#080808cc,rgba(8,8,8,.65) 37%,transparent 54% 72%,#0a0818)}
- .h8-ph figcaption{left:var(--pad);right:22%;font-size:15px;bottom:4%}
+ .h8-ph figcaption{left:var(--pad);font-size:15px;bottom:4%}
  .h8-ph figcaption span{font-size:12px}
  .hero-play{bottom:4%}
 }
