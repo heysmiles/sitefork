@@ -37,9 +37,9 @@
 
   var heads=[],blocks=[],phones=[];
   if(motion){
-    heads=$$('h2');
+    heads=$$('.cta h2');
     heads.forEach(function(h){h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());wi=0;split(h);h.classList.add('sp')});
-    blocks=$$('.eyebrow,.lead,.try,.pick,.stat,.card,.faq details,.stan-copy>.btn,.cta .acts,.mani-foot,.foot .cols>*,.foot .base')
+    blocks=$$('.cta .acts')
       .filter(function(e){return !e.closest('.hero')});
     blocks.forEach(function(e){e.classList.add('rv')});
   }
@@ -48,11 +48,13 @@
 
   /* ---- Numbers count to their value when they arrive ---- */
   var counters=!motion?[]:$$('.stat dd,.count').map(function(el){
+    /* 1B+ counts up through millions (0M+ … 999M+) and lands on its own text, since a 0-to-1 count reads as a glitch */
+    if(el.hasAttribute('data-millions')){var b={el:el,pre:'',post:'M+',to:1000,from:0,comma:false,end:el.textContent.trim()};paint(b,0);return b}
     var m=el.textContent.trim().match(/^(\D*)([\d,]+)(.*)$/);if(!m)return null;
     var to=parseInt(m[2].replace(/,/g,''),10),c={el:el,pre:m[1],post:m[3],to:to,from:to===0?18:0,comma:m[2].indexOf(',')>-1};
     paint(c,c.from);return c;
   }).filter(Boolean);
-  function paint(c,v){v=Math.round(v);c.el.textContent=c.pre+(c.comma?v.toLocaleString('en-US'):v)+c.post}
+  function paint(c,v){v=Math.round(v);if(c.end&&v>=c.to){c.el.textContent=c.end;return}c.el.textContent=c.pre+(c.comma?v.toLocaleString('en-US'):v)+c.post}
   function count(c){var t0=performance.now();
     requestAnimationFrame(function f(now){var p=cl((now-t0)/1100);paint(c,c.from+(c.to-c.from)*outExpo(p));if(p<1)requestAnimationFrame(f)})}
 
@@ -83,8 +85,8 @@
   /* ---- Smooth scrolling (Lenis) on pointer devices; native everywhere else ---- */
   var lenis=null;
   if(motion&&fine){
-    var s=d.createElement('script');s.src='https://unpkg.com/lenis@1.1.14/dist/lenis.min.js';
-    s.onload=function(){try{lenis=new window.Lenis({lerp:.09})}catch(e){lenis=null}};
+    var s=d.createElement('script');s.src='vendor/lenis.min.js';
+    s.onload=function(){try{lenis=window.__lenis=new window.Lenis({lerp:.09})}catch(e){lenis=null}};
     d.head.appendChild(s);
   }
   d.addEventListener('click',function(e){
@@ -104,76 +106,64 @@
   addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);mbtn.focus()}});
 
   /* ---- Everything that follows the scroll, in one frame loop ---- */
-  var hero=d.getElementById('hero'),world=$('.world',hero),copy=$('.copy',hero),bw=d.getElementById('bigword');
-  var store=d.getElementById('store'),feats=$$('.feat li',store),sprog=$('.store-prog',store),scount=$('.store-prog b',store),step=0;
-  var proof=d.getElementById('proof'),rail=$('.rail',proof);
-  var jpin=$('.pin',store),jwrap=$('.jwrap',store),rig=$('.rig',store),scopy=$('.jcopy.a',store),stcopy=$('.jcopy.b',store),dark=$('.screen.dark',store),jlast=-1,jstarted=false;
-  var mark=$('.foot-mark'),markSvg=$('svg',mark),hscene=d.getElementById('hero-scene'),hfade=$('.hero-fade');
-  function through(sec){var r=sec.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-innerHeight))}
-  function passing(el){var r=el.getBoundingClientRect();return cl((innerHeight-r.top)/(r.height+innerHeight))}
-  function arrive(el){var r=el.getBoundingClientRect(),p=cl((innerHeight-r.top)/(innerHeight*.78));return 1-Math.pow(1-p,3)}
-  /* The phone as an object: a light ground layer for the crossing, and a stack of thin slices
-     behind the frame so the body has real thickness when it turns. */
-  var jbg=d.createElement('div');jbg.className='jbg';jpin.insertBefore(jbg,jpin.firstChild);
-  (function(){var ph=$('.iphone.real',rig),first=ph.firstChild;
-    for(var i=1;i<=13;i++){var e=d.createElement('i');e.className='edge'+(i===13?' back':'');e.style.transform='translateZ('+(-i*2.1).toFixed(1)+'px)';ph.insertBefore(e,first)}})();
-  /* Scene timing as shares of the pinned scroll: four store steps, the crossing, three Stanley steps.
-     Every step, store or Stanley, is the same length of scroll. */
-  var J1=.472,J2=.646;
-  $$('.pick',store).forEach(function(b,i){b.addEventListener('click',function(){
-    var y=store.offsetTop+(store.offsetHeight-innerHeight)*(J2+(1-J2)*(i+.5)/3);
-    if(lenis)lenis.scrollTo(y,{duration:1.2});else scrollTo({top:y,behavior:motion?'smooth':'auto'})})});
-  /* The four store rows are steps you can click too, forwards or back, the same as Stanley's three */
+  var store=$('#store'),feats=$$('.feat li',store),step=0,talk=-1;
+  var scopy=$('.store-copy'),stcopy=$('.stan-copy'),mark=$('.foot-mark'),markSvg=$('svg',mark);
+  function indicate(panel,i){
+    $$('.steps button',panel).forEach(function(b,k){b.setAttribute('aria-pressed',String(i===k))})
+  }
+  $$('.steps button',scopy).forEach(function(b,i){b.onclick=function(){setStep(i+1);}});
+  $$('.steps button',stcopy).forEach(function(b,i){b.onclick=function(){playTalk(i)}});
+  indicate(scopy,0);indicate(stcopy,0);
+  function playTalk(i){indicate(stcopy,i);talk=i;if(window.__stanleyPlay)window.__stanleyPlay(i)}
+  $$('.pick',store).forEach(function(b,i){b.addEventListener('click',function(){playTalk(i)})});
   feats.forEach(function(l,i){
     l.tabIndex=0;l.setAttribute('role','button');
-    function go(){var y=store.offsetTop+(store.offsetHeight-innerHeight)*(J1*(i+.5)/4);
-      if(lenis)lenis.scrollTo(y,{duration:1.2});else scrollTo({top:y,behavior:motion?'smooth':'auto'})}
+    function go(){setStep(i+1);}
     l.addEventListener('click',go);
     l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
-  function setStep(n){if(n===step)return;step=n;store.dataset.step=n;feats.forEach(function(l,i){l.classList.toggle('on',i===n-1)});scount.textContent='0'+n}
+  function setStep(n){if(n===step)return;step=n;indicate(scopy,n-1);store.dataset.step=n;feats.forEach(function(l,i){l.classList.toggle('on',i===n-1)});}
   setStep(1);
 
-  function loop(now){
-    requestAnimationFrame(loop);
-    if(lenis)lenis.raf(now);
-    var y=scrollY,vh=innerHeight,hh=hero.offsetHeight,w=wide();
-    nav.classList.toggle('pill',y>60);
-
-    /* hero: pinned while you dive toward the planet; it ends in black, where the loop begins */
-    var hs=hscene.offsetHeight-vh;
-    if(motion&&y<hs+vh){var p=cl(y/Math.max(1,hs)),pe=p*p;
-      world.style.transform='translate3d(0,'+(-pe*16).toFixed(2)+'%,0) scale('+(1+pe*2.2).toFixed(4)+')';
-      bw.style.transform='translate3d(0,'+(-p*300).toFixed(1)+'px,0)';bw.style.opacity=cl(1-p*2.4).toFixed(3);
-      copy.style.transform='translate3d(0,'+(-p*160).toFixed(1)+'px,0)';
-      copy.style.opacity=cl(1-p*3).toFixed(3);
-      hfade.style.opacity=cl((p-.34)/.36).toFixed(3);
-    }
-
-
-    if(w){
-    }else{
-    }
-
-    /* One phone, two products. jp is how far through the pinned scene you are:
-       0 to .52 the four Stan Store steps, .52 to .72 the crossing, after that Stanley. */
-    var jp=through(store),sp=cl(jp/J1),t=cl((jp-J1)/(J2-J1)),te=t*t*(3-2*t),swing=Math.sin(Math.PI*t);
-    setStep(Math.min(4,Math.floor(sp*4)+1));
-    if(t>=1&&window.__stanleyPlay)window.__stanleyPlay(Math.min(2,Math.floor(cl((jp-J2)/(1-J2))*3)));
+  var jpin=$('.pin',store),jwrap=$('.jwrap',store),rig=$('.rig',store),dark=$('.stan-im',rig),jbg=$('.jbg',store);
+  function arrive(el){var r=el.getBoundingClientRect(),p=cl((innerHeight-r.top)/(innerHeight*.78));return 1-Math.pow(1-p,3)}
+  (function(){var ph=$('.iphone.real',rig),first=ph.firstChild;
+    for(var i=1;i<=13;i++){var e=d.createElement('i');e.className='edge'+(i===13?' back':'');e.style.transform='translateZ('+(-i*2.1).toFixed(1)+'px)';ph.insertBefore(e,first)}})();
+  var phoneScale=1;
+  function fitPhone(){
+    if(wide()){rig.style.removeProperty('top');phoneScale=1;return}
+    var side=matchMedia('(max-height:520px) and (orientation:landscape)').matches;
+    var h=jpin.clientHeight;
+    var start=side?74:Math.max(scopy.offsetTop+scopy.offsetHeight,stcopy.offsetTop+stcopy.offsetHeight)+16;
+    var space=Math.max(0,h-start-16);
+    rig.style.top=(start+space/2)+'px';
+    phoneScale=Math.min(1,space/620,innerWidth/330);
+  }
+  var phoneSizer=new ResizeObserver(fitPhone);
+  [scopy,stcopy,jpin].forEach(function(el){phoneSizer.observe(el)});
+  addEventListener('resize',fitPhone);fitPhone();
+  function updateDevice(vh){
+    var rect=store.getBoundingClientRect();
+    if(rect.top>vh||rect.bottom<0)return;
+    var w=wide(),progress=cl(-rect.top/Math.max(1,rect.height-jpin.clientHeight));
+    var t=cl((progress-.30)/.40),te=t*t*(3-2*t),swing=Math.sin(Math.PI*t),sp=cl(progress/.30);
     var t1=motion?1-arrive(jpin):0,dx=w?(.27-.54*te)*jwrap.clientWidth:0;
     var ry=motion?(1-te)*(.5-sp)*-24+swing*-44+te*8:0;
     rig.style.setProperty('--gl',ry.toFixed(2));
-    rig.style.transform='translate(-50%,-50%) translate3d('+dx.toFixed(1)+'px,'+(t1*14).toFixed(2)+'vh,0) rotateX('+(t1*44).toFixed(2)+'deg) rotateZ('+(t1*-13).toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) scale('+(1+t1*.2-swing*.07).toFixed(4)+')';
-    if(t!==jlast||sp<1){jlast=t;
-      /* the light ground opens as a circle from wherever the phone is */
-      jbg.style.clipPath='circle('+(cl((t-.16)/.62)*150).toFixed(2)+'vmax at calc(50% + '+dx.toFixed(0)+'px) '+(w?'50%':'81%')+')';
-      var oa=cl(1-t*2.6);scopy.style.opacity=sprog.style.opacity=oa.toFixed(3);scopy.style.transform='translate3d('+(-t*80).toFixed(1)+'px,0,0)';
-      stcopy.style.opacity=cl((t-.6)/.4).toFixed(3);stcopy.style.transform='translate3d('+((1-te)*80).toFixed(1)+'px,0,0)';
-      dark.style.opacity=cl((t-.46)/.08).toFixed(3);
-      sprog.style.setProperty('--p',sp.toFixed(4));
-      store.classList.toggle('is-b',t>.5);store.classList.toggle('is-x',t>.1);
-      /* Stanley works the same way as the store: each of its three rows is a stretch of scroll */
-
-    }
+    rig.style.transform='translate(-50%,-50%) translate3d('+dx.toFixed(1)+'px,'+(t1*14).toFixed(2)+'vh,0) rotateX('+(t1*44).toFixed(2)+'deg) rotateZ('+(t1*-13).toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) scale('+((1+t1*.2-swing*.07)*phoneScale).toFixed(4)+')';
+    jbg.style.opacity=te;
+    scopy.style.opacity=cl(1-t*2.6);
+    stcopy.style.opacity=cl((t-.6)/.4);
+    dark.style.opacity=cl((t-.46)/.08);
+    scopy.inert=t>.5;stcopy.inert=t<=.5;
+    store.classList.toggle('is-b',t>.5);
+    if(talk<0&&t>.55)playTalk(0);
+  }
+  function loop(now){
+    requestAnimationFrame(loop);
+    if(lenis)lenis.raf(now);
+    var vh=innerHeight;
+    nav.classList.toggle('pill',scrollY>60);
+    updateDevice(vh);
     if(motion){var mr=mark.getBoundingClientRect();
       if(mr.top<vh)markSvg.style.transform='translate3d(0,'+((1-outExpo(cl((vh-mr.top)/mr.height)*.7)/outExpo(.7))*55).toFixed(2)+'%,0)'}
   }
@@ -216,19 +206,34 @@
 (function(){
   var foot=document.querySelector('.foot'),g=document.getElementById('fh');
   if(!foot||!g||!matchMedia('(hover:hover)').matches)return;
-  var svg=g.ownerSVGElement,hot=svg.querySelector('.fm-hot'),x=0,y=0,tx=0,ty=0,on=0,raf=0;
-  g.setAttribute('r',210); /* the spot is always one size; it only fades in and out */
+  var svg=g.ownerSVGElement,x,y,tx,ty,raf=0;
   function tick(){
     x+=(tx-x)*.16;y+=(ty-y)*.16;
     g.setAttribute('cx',x.toFixed(1));g.setAttribute('cy',y.toFixed(1));
-    raf=on?requestAnimationFrame(tick):0;
+    raf=Math.hypot(tx-x,ty-y)>.05?requestAnimationFrame(tick):0;
   }
+  function freeze(){cancelAnimationFrame(raf);raf=0}
   foot.addEventListener('pointermove',function(e){
     var b=svg.getBoundingClientRect();
-    /* keep the spot centred on the letters so it stays one size anywhere in the footer */
-    tx=Math.min(716,Math.max(295,254.54+(e.clientX-b.left)/b.width*501.77));ty=Math.min(120,Math.max(70,(e.clientY-b.top)/b.height*220));
-    if(!on){on=1;x=tx;y=ty;hot.style.opacity=1}
-    if(!raf)raf=requestAnimationFrame(tick);
+    if(!b.width||!b.height)return;
+    tx=254.54+(e.clientX-b.left)/b.width*501.77;ty=(e.clientY-b.top)/b.height*220;
+    if(x===undefined){x=tx;y=ty;tick()}
+    else if(!raf)raf=requestAnimationFrame(tick);
   });
-  foot.addEventListener('pointerleave',function(){on=0;hot.style.opacity=0});
+  foot.addEventListener('pointerleave',freeze);
+  window.addEventListener('blur',freeze);
+})();
+
+/* Dec 20 (Charlie): the header's Products menu. Click toggles it (hover opens it too, in CSS); a click
+   outside, Escape, or choosing a product closes it. Choosing one also holds it shut until the pointer
+   leaves, so it doesn't hang open over the page while the scroll runs. */
+(function(){
+  var p=document.getElementById('prod');if(!p)return;
+  var btn=p.querySelector('.prod-btn');
+  function set(on){p.classList.toggle('open',on);btn.setAttribute('aria-expanded',on)}
+  btn.addEventListener('click',function(e){e.stopPropagation();set(!p.classList.contains('open'))});
+  p.querySelectorAll('.prod-item').forEach(function(a){a.addEventListener('click',function(){set(false);p.classList.add('shut');btn.blur()})});
+  p.addEventListener('mouseleave',function(){p.classList.remove('shut')});
+  document.addEventListener('click',function(e){if(!p.contains(e.target))set(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('open')){set(false);btn.focus()}});
 })();

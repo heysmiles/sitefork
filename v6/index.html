@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <!--
+V7 "ECOSYSTEM" (21 Dec 2026, Charlie): built on v6. The figure-eight section is gone; in its place the hero's
+world pulls back, rolls into a small purple marble and the two products orbit it (orbit.js, .eco in the hero).
+This folder is v7-ecosystem because the repo already has Rene's own v7.
 STAN.COM HOMEPAGE V6 (7 Dec 2026): V5 rebuilt around rounded bento cards with product visuals.
 Theme, copy, hero world, portraits and phone screens come from V3. Layouts and motion are new.
 
@@ -11,24 +14,34 @@ FILES
 TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
   - That each person in the Proof row uses Stan and has cleared their photo.
   - Pricing ($29 / $99, 14-day trial).
-  - Phone screens are drawn examples, not product captures. Every href="#" is a placeholder.
+  - Phone screens are drawn examples, not product captures.
+  - Links (Dec 20, Charlie): Stanley links go to https://getstanley.ai/, Stan Store links and any link without
+    a real destination yet (Start free, Log in, Pricing, footer pages) go to https://stan.store/.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stan.com</title>
-<meta name="description" content="Stan: the easiest way to make money online. Grow your audience with Stanley and sell with Stan Store.">
+<title>Stan — Build your own</title>
+<meta name="robots" content="max-image-preview:none">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stan — Build your own">
+<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Build your business online with Stanley and Stan Store. Grow your audience with Stanley and sell with Stan Store.">
+<meta name="claude:search" content="Version 7 of the Stan.com homepage draft. Scrolling from the hero, the electric-city world pulls back and rolls into a small purple globe with Stan Store and Stanley orbiting it, under the line that Stan is the ecosystem for creators and entrepreneurs. Below are the creator photo reel, the phone scene for both products, and the closing section, on a black background with purple accents.">
+<meta name="description" content="Build your business online with Stanley and Stan Store. Grow your audience with Stanley and sell with Stan Store.">
 <meta name="theme-color" content="#0B0B0B">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="fonts.css?v=1797632134">
-<link rel="stylesheet" href="phone.css?v=1797632134">
-<link rel="stylesheet" href="im.css?v=1797632134">
-<link rel="stylesheet" href="style.css?v=1797635824">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=stan">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=stan">
+<link rel="stylesheet" href="fonts.css?v=1797206012">
+<link rel="stylesheet" href="phone.css?v=1797206012">
+<link rel="stylesheet" href="im.css?v=1797206012">
+<link rel="stylesheet" href="style.css?v=nav350">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pm');setTimeout(function(){if(!window.__pmReady)document.documentElement.classList.remove('pm')},4000)}</script>
+<link rel="stylesheet" href="atelier.css?v=mobile2">
+<link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="hero8.css?v=mobile2">
+<link rel="stylesheet" href="stats8.css?v=glow20">
 </head>
 <body>
 <!-- Icons from the Stan brand guidelines (Section 05, icon set), all-white colourway for use on purple. -->
@@ -36,116 +49,144 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 
 <header class="nav">
   <nav class="bar" aria-label="Main">
-    <a class="logo" href="#" aria-label="Stan"><svg class="word" viewBox="254.54 0 501.77 220" aria-hidden="true"><g id="wm" transform="translate(254.54 17.05) scale(0.125443)" fill="currentColor"><path d="M0 1041.65H451.9C458 1132.85 545.15 1171.35 636.35 1171.35C733.6 1171.35 810.6 1126.75 810.6 1051.75C810.6 986.9 755.9 964.65 607.95 924.1L449.9 881.55C154 802.5 34.45 676.85 34.45 453.95C38.5 202.65 285.75 0 624.15 0C962.55 0 1203.75 174.3 1213.9 411.4H766.05C761.95 352.6 701.2 310.05 616.05 310.05C530.9 310.05 468.15 348.55 466.1 419.5C466.1 476.25 504.6 502.6 624.15 535L784.25 577.55C1057.85 650.5 1240.25 741.7 1240.25 1015.3C1236.2 1303.05 960.55 1481.4 618.1 1481.4C275.65 1481.4 8.1 1333.45 0 1041.65Z"/><path d="M1240.2 1124.7V111.45H1645.5V403.3H1848.15V699.15H1645.5V1047.7C1645.5 1118.65 1686.05 1149.05 1767.1 1149.05C1793.45 1149.05 1815.75 1147 1838 1145V1448.95C1805.6 1453 1730.6 1459.1 1645.5 1459.1C1351.65 1459.1 1240.2 1388.15 1240.2 1124.7Z"/><path d="M1838 1132.85C1838 893.7 2081.15 820.75 2373 774.15L2423.65 766.05C2474.3 757.9 2514.85 751.85 2514.85 707.25C2514.85 662.65 2470.25 634.3 2401.35 634.3C2340.55 634.3 2295.95 656.6 2289.9 699.15H1876.5C1878.5 522.85 2081.15 372.9 2407.45 372.9C2593.85 372.9 2731.65 403.3 2818.8 486.35C2885.7 551.2 2920.15 648.5 2920.15 776.15V1290.9C2920.15 1349.65 2920.15 1408.45 2948.5 1436.8V1448.95H2545.25L2537.15 1371.95H2533.05C2502.7 1412.5 2407.45 1475.3 2247.35 1475.3C2014.3 1475.3 1838 1351.7 1838 1132.85ZM2516.85 1084.2V960.55C2500.65 966.65 2468.25 978.8 2421.6 993L2368.95 1009.2C2295.95 1031.5 2247.35 1059.85 2247.35 1116.6C2247.35 1173.35 2291.9 1209.85 2358.8 1209.85C2445.95 1209.85 2516.85 1169.3 2516.85 1084.2Z"/><path d="M2948.25 403.3H3347.45V512.7H3351.5C3400.15 437.75 3499.45 372.9 3639.3 372.9C3876.4 372.9 4000 512.7 4000 798.45V1448.95H3594.7V808.6C3594.7 733.6 3548.1 689 3481.2 689C3406.25 689 3347.45 743.75 3347.45 828.85V1448.95H2948.25V403.3Z"/></g></svg></a>
+    <a class="logo" href="#hero-scene" aria-label="Stan"><svg class="word" viewBox="254.54 0 501.77 220" aria-hidden="true"><g id="wm" transform="translate(254.54 17.05) scale(0.125443)" fill="currentColor"><path d="M0 1041.65H451.9C458 1132.85 545.15 1171.35 636.35 1171.35C733.6 1171.35 810.6 1126.75 810.6 1051.75C810.6 986.9 755.9 964.65 607.95 924.1L449.9 881.55C154 802.5 34.45 676.85 34.45 453.95C38.5 202.65 285.75 0 624.15 0C962.55 0 1203.75 174.3 1213.9 411.4H766.05C761.95 352.6 701.2 310.05 616.05 310.05C530.9 310.05 468.15 348.55 466.1 419.5C466.1 476.25 504.6 502.6 624.15 535L784.25 577.55C1057.85 650.5 1240.25 741.7 1240.25 1015.3C1236.2 1303.05 960.55 1481.4 618.1 1481.4C275.65 1481.4 8.1 1333.45 0 1041.65Z"/><path d="M1240.2 1124.7V111.45H1645.5V403.3H1848.15V699.15H1645.5V1047.7C1645.5 1118.65 1686.05 1149.05 1767.1 1149.05C1793.45 1149.05 1815.75 1147 1838 1145V1448.95C1805.6 1453 1730.6 1459.1 1645.5 1459.1C1351.65 1459.1 1240.2 1388.15 1240.2 1124.7Z"/><path d="M1838 1132.85C1838 893.7 2081.15 820.75 2373 774.15L2423.65 766.05C2474.3 757.9 2514.85 751.85 2514.85 707.25C2514.85 662.65 2470.25 634.3 2401.35 634.3C2340.55 634.3 2295.95 656.6 2289.9 699.15H1876.5C1878.5 522.85 2081.15 372.9 2407.45 372.9C2593.85 372.9 2731.65 403.3 2818.8 486.35C2885.7 551.2 2920.15 648.5 2920.15 776.15V1290.9C2920.15 1349.65 2920.15 1408.45 2948.5 1436.8V1448.95H2545.25L2537.15 1371.95H2533.05C2502.7 1412.5 2407.45 1475.3 2247.35 1475.3C2014.3 1475.3 1838 1351.7 1838 1132.85ZM2516.85 1084.2V960.55C2500.65 966.65 2468.25 978.8 2421.6 993L2368.95 1009.2C2295.95 1031.5 2247.35 1059.85 2247.35 1116.6C2247.35 1173.35 2291.9 1209.85 2358.8 1209.85C2445.95 1209.85 2516.85 1169.3 2516.85 1084.2Z"/><path d="M2948.25 403.3H3347.45V512.7H3351.5C3400.15 437.75 3499.45 372.9 3639.3 372.9C3876.4 372.9 4000 512.7 4000 798.45V1448.95H3594.7V808.6C3594.7 733.6 3548.1 689 3481.2 689C3406.25 689 3347.45 743.75 3347.45 828.85V1448.95H2948.25V403.3Z"/></g></svg></a>
     <div class="links">
-      <a class="link" href="#">Our Mission</a>
-      <a class="link" href="#store">Products</a>
+      <a class="link" href="mission.html">Our Mission</a>
+      <div class="prod" id="prod">
+        <button class="link prod-btn" type="button" aria-expanded="false" aria-controls="prod-menu">Products<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+        <div class="prod-menu" id="prod-menu">
+          <a class="prod-item" href="https://stan.store/"><img src="stan-coin.png" alt="" width="40" height="40"><span><b>Stan Store</b><small>All-in-one digital store</small></span></a>
+          <a class="prod-item" href="https://getstanley.ai/"><img src="chat/avatar.webp" alt="" width="40" height="40"><span><b>Stanley</b><small>Grow your audience</small></span></a>
+        </div>
+      </div>
       <a class="link" href="#contact">Contact us</a>
     </div>
     <div class="acts">
-      <a class="link" href="#">Log in</a>
-      <a class="btn sm start" href="#">Start free</a>
+      <a class="link" href="https://stan.store/">Log in</a>
+      <a class="btn sm start" href="https://stan.store/">Start free</a>
       <button class="btn sm menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </nav>
 </header>
 <div id="menu">
-  <a class="d" href="#">Our Mission</a>
-  <a class="d" href="#store">Products</a>
+  <a class="d" href="mission.html">Our Mission</a>
+  <a class="d" href="https://stan.store/">Stan Store</a>
+  <a class="d" href="https://getstanley.ai/">Stanley</a>
   <a class="d" href="#contact">Contact us</a>
-  <a class="d" href="#">Log in</a>
-  <a class="d" href="#">Start free</a>
+  <a class="d" href="https://stan.store/">Log in</a>
+  <a class="d" href="https://stan.store/">Start free</a>
 </div>
 
 <main>
 <!-- ============ HERO ============ -->
 <div id="hero-scene">
-<section class="hero" id="hero" aria-label="Build your own">
-  <div class="world" aria-hidden="true">
-    <div class="stage" id="stage">
-      <canvas class="layer" id="stars" width="1920" height="1080"></canvas>
-      <div class="layer" id="bigword"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4000 1482" aria-hidden="true"><g fill="#FFFFFF"><path d="M0 1041.65H451.9C458 1132.85 545.15 1171.35 636.35 1171.35C733.6 1171.35 810.6 1126.75 810.6 1051.75C810.6 986.9 755.9 964.65 607.95 924.1L449.9 881.55C154 802.5 34.45 676.85 34.45 453.95C38.5 202.65 285.75 0 624.15 0C962.55 0 1203.75 174.3 1213.9 411.4H766.05C761.95 352.6 701.2 310.05 616.05 310.05C530.9 310.05 468.15 348.55 466.1 419.5C466.1 476.25 504.6 502.6 624.15 535L784.25 577.55C1057.85 650.5 1240.25 741.7 1240.25 1015.3C1236.2 1303.05 960.55 1481.4 618.1 1481.4C275.65 1481.4 8.1 1333.45 0 1041.65Z"/><path d="M1240.2 1124.7V111.45H1645.5V403.3H1848.15V699.15H1645.5V1047.7C1645.5 1118.65 1686.05 1149.05 1767.1 1149.05C1793.45 1149.05 1815.75 1147 1838 1145V1448.95C1805.6 1453 1730.6 1459.1 1645.5 1459.1C1351.65 1459.1 1240.2 1388.15 1240.2 1124.7Z"/><path d="M1838 1132.85C1838 893.7 2081.15 820.75 2373 774.15L2423.65 766.05C2474.3 757.9 2514.85 751.85 2514.85 707.25C2514.85 662.65 2470.25 634.3 2401.35 634.3C2340.55 634.3 2295.95 656.6 2289.9 699.15H1876.5C1878.5 522.85 2081.15 372.9 2407.45 372.9C2593.85 372.9 2731.65 403.3 2818.8 486.35C2885.7 551.2 2920.15 648.5 2920.15 776.15V1290.9C2920.15 1349.65 2920.15 1408.45 2948.5 1436.8V1448.95H2545.25L2537.15 1371.95H2533.05C2502.7 1412.5 2407.45 1475.3 2247.35 1475.3C2014.3 1475.3 1838 1351.7 1838 1132.85ZM2516.85 1084.2V960.55C2500.65 966.65 2468.25 978.8 2421.6 993L2368.95 1009.2C2295.95 1031.5 2247.35 1059.85 2247.35 1116.6C2247.35 1173.35 2291.9 1209.85 2358.8 1209.85C2445.95 1209.85 2516.85 1169.3 2516.85 1084.2Z"/><path d="M2948.25 403.3H3347.45V512.7H3351.5C3400.15 437.75 3499.45 372.9 3639.3 372.9C3876.4 372.9 4000 512.7 4000 798.45V1448.95H3594.7V808.6C3594.7 733.6 3548.1 689 3481.2 689C3406.25 689 3347.45 743.75 3347.45 828.85V1448.95H2948.25V403.3Z"/></g></svg></div>
-      <div class="layer" id="earth"></div>
-      <canvas class="layer" id="atmo" width="1920" height="1080"></canvas>
-      <div class="vignette"></div>
-      <canvas class="layer" id="grain" width="960" height="540"></canvas>
-    </div>
-  </div>
-  <div class="grainfx" aria-hidden="true"></div>
-  <div class="scrim"></div>
-  <div class="hero-fade" aria-hidden="true"></div>
-  <div class="copy"><div class="wrap grid">
-    <h1><span class="l1">Build your own</span><span id="rot" aria-live="off"><span class="face">business</span></span></h1>
-    <a class="btn lg glassy" href="#">Start free</a>
-  </div></div>
-</section>
+<section class="h8s" id="h8s" aria-label="Build your own business">
+<!-- V8 HERO (22 Dec, night). After the reference Charlie sent: a deep purple night sky; on the left, centred in its half,
+     the title, one plain sentence and the button; on the right a tall reel of three photos with no borders. The one
+     in the middle is bright and nearly straight; the ones above and below are tilted, dimmed and run off the screen.
+     Every few seconds the reel moves up one (hero8.js). The proof points follow in their own section, then the world
+     and the ecosystem. -->
+<div class="h8-sky" id="h8-sky" aria-hidden="true"></div>
+<div class="h8-ring" id="h8-ring">
+  <figure class="h8-ph" data-i="0"><img src="photos/hero/joel.jpg" alt="Joel Roache looking through a camera on a tripod" width="660" height="880">
+    <figcaption><b>Joel Roache</b><span>@joelroac · Founder of the Creative Minds Creator retreats</span></figcaption></figure>
+  <figure class="h8-ph" data-i="1"><img src="photos/hero/maggie.jpg" alt="Maggie Sellers smiling at her phone on a film set" width="660" height="880">
+    <figcaption><b>Maggie Sellers</b><span>@maggiesellersreum · Co‑founder of Hot Smart Rich</span></figcaption></figure>
+  <figure class="h8-ph" data-i="2"><img src="photos/hero/steven.jpg" alt="Steven Bartlett seated, chin resting on his hand" width="660" height="880">
+    <figcaption><b>Steven Bartlett</b><span>@steven · Founder of The Diary of a CEO</span></figcaption></figure>
 </div>
-
-<!-- ============ THE LOOP (from V3): the two products as one figure-eight, neither first ============
-     Pinned: the loop grows as you arrive, then the view pushes in through it as you leave. loop.js. -->
-<!-- ============ PROOF: two rows of portraits drift in opposite directions behind a plate ============ -->
-<section class="sec proofwall" id="proof" aria-labelledby="proof-h">
-  <div class="wrap"><div class="pw-head">
-    <h2 id="proof-h">Be the <em>proof.</em></h2>
-    <div class="nums">
-      <dl class="stat"><dt>Entrepreneurs on Stan</dt><dd class="d">90,000+</dd></dl>
-      <dl class="stat"><dt>Earned on Stan</dt><dd class="d">$750M+</dd></dl>
-    </div>
-  </div></div>
-  <div class="pw-row"><div class="ph"><img src="photos/1.jpg" alt="Joel Roache" width="660" height="880" loading="lazy"></div><div class="ph"><img src="photos/2.jpg?v=1797042989" alt="Maggie Sellers" width="660" height="880" loading="lazy"></div><div class="ph"><img src="photos/4.jpg" alt="Michael Smoak" width="660" height="880" loading="lazy"></div><div class="ph"><img src="photos/5.jpg" alt="Steven Bartlett" width="660" height="880" loading="lazy"></div><div class="ph"><img src="photos/6.jpg" alt="Abigail Peugh" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/1.jpg" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/2.jpg?v=1797042989" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/4.jpg" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/5.jpg" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/6.jpg" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/1.jpg" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/2.jpg?v=1797042989" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/4.jpg" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/5.jpg" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/6.jpg" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/1.jpg" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/2.jpg?v=1797042989" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/4.jpg" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/5.jpg" alt="" width="660" height="880" loading="lazy"></div><div class="ph" aria-hidden="true"><img src="photos/6.jpg" alt="" width="660" height="880" loading="lazy"></div></div>
-</section>
-
-<section class="sec pinned" id="loop" aria-labelledby="loop-h">
-  <div class="duo-pin">
-    <canvas id="loop-cv" aria-hidden="true"></canvas>
-    <div class="lwrap">
-      <div class="head"><h2 id="loop-h">Everything you need to build online, <em>all in one place.</em></h2></div>
-      <div class="duo">
-        <article class="half a"><span class="eyebrow">Stanley</span><h3>Grow your<br>audience</h3><a class="btn glassy" href="#stanley">See Stanley</a></article>
-        <article class="half b"><span class="eyebrow">Stan Store</span><h3>Make money<br>online</h3><a class="btn glassy" href="#store">See Stan Store</a></article>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="loop-path" d="M50 50 C38 6 4 6 4 50 C4 94 38 94 50 50 C62 6 96 6 96 50 C96 94 62 94 50 50Z" fill="none" stroke="#8a8890" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
-      </div>
-    </div>
+<div class="h8-copy" id="h8-copy">
+  <div class="h8-col">
+    <h1 class="d h8-h" id="h8-h" aria-label="Build your own business"><span class="ln">Build Your</span><span class="ln">Own Business</span></h1>
+    <p class="h8-sub">Grow your audience. Sell what you know online.</p>
+    <a class="btn lg glassy" href="https://stan.store/">Start free</a>
   </div>
+</div>
 </section>
 
-<!-- ============ STAN STORE into STANLEY: one pinned scene, one iPhone ============
-     Scrolling runs the four Stan Store steps, then the same phone crosses the screen, the ground
-     turns from ink to bone and its screen becomes the Stanley conversation. app.js drives all of it
-     from how far through this section you are. -->
-<section class="sec pinned journey" id="store" data-step="1" aria-label="Stan Store and Stanley">
-  <div class="pin">
-    <div class="wrap jwrap">
+</div>
+<section class="p8n" aria-label="Stan in numbers">
+  <div class="wrap"><dl class="h8-proof flat" aria-label="Stan in numbers">
+      <div><dd class="d">100,000+</dd><dt>Entrepreneurs on Stan</dt></div>
+      <div><dd class="d">$825M+</dd><dt>Made on Stan</dt></div>
+      <div><dd class="d">1B+</dd><dt>Impressions gained with Stanley</dt></div>
+    </dl></div>
+</section>
+<section id="ecosystem-alt" aria-labelledby="alt-title">
+ <div class="alt-stage">
+  <h2 id="alt-title">Everything you need to build your business online, <em>all in one place.</em></h2>
+  <div class="alt-diagram"><div class="alt-world" aria-hidden="true"></div>
+  <svg class="alt-flow" viewBox="0 0 1440 760" aria-hidden="true">
+   <defs>
+    <linearGradient id="arc-ink"><stop stop-color="#9281ff" stop-opacity=".24"/><stop offset=".53" stop-color="#ad9cff"/><stop offset="1" stop-color="#e5deff"/></linearGradient>
+    <linearGradient id="arc-light" gradientUnits="userSpaceOnUse" x1="0" x2="664" spreadMethod="repeat">
+     <stop stop-color="#eeeaff" stop-opacity="0"/><stop offset=".18" stop-color="#eeeaff" stop-opacity="0"/>
+     <stop offset=".55" stop-color="#bcb0ff" stop-opacity=".32"/><stop offset=".72" stop-color="#fff" stop-opacity=".86"/>
+     <stop offset=".94" stop-color="#eeeaff" stop-opacity="0"/><stop offset="1" stop-color="#eeeaff" stop-opacity="0"/>
+     <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="664 0" dur="4.8s" repeatCount="indefinite"/>
+    </linearGradient>
+    <g id="arc-forward" fill="none" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M388 304 Q720 123 1052 304" stroke="url(#arc-ink)"/>
+     <path class="arc-light" d="M388 304 Q720 123 1052 304" stroke="url(#arc-light)"/>
+     <path d="M1037 304 L1052 304 1044 291" stroke="#e5deff"/>
+    </g>
+   </defs>
+   <use href="#arc-forward"/><use href="#arc-forward" transform="translate(1440 927) rotate(180)"/>
+  </svg></div>
+  <div class="alt-products">
+   <article><img src="chat/avatar.webp" alt=""><h3>Stanley</h3><p>Your AI agent creates content and grows your audience.</p><a class="btn glassy gs" href="#stanley">See Stanley</a></article>
+   <article><img src="stan-coin.png" alt=""><h3>Stan Store</h3><p>Sell courses, downloads, and bookings in one digital store.</p><a class="btn glassy gs" href="#sell">See Store</a></article>
+  </div>
+ </div>
+</section>
+<section id="store" class="journey pinned" data-step="1" aria-label="Stan Store and Stanley">
+  <div id="sell" class="janchor"></div><div id="stanley" class="janchor"></div>
+  <div class="pin chapter"><div class="jbg"></div><div class="wrap jwrap">
       <div class="jcopy a store-copy">
-        <span class="eyebrow">Stan Store</span>
-        <h2 id="store-h">Your all-in-one <em>digital store.</em></h2>
+<h2 id="store-h"><img src="stan-coin.png" alt="">Stan Store</h2>
+<p>Sell directly from your link in bio with an all-in-one digital store.</p>
         <ol class="feat">
-          <li class="on"><span class="n">01</span><b class="d">Courses</b><div class="more"><span>Hosted in your link-in-bio.</span></div></li>
-          <li><span class="n">02</span><b class="d">Digital products</b><div class="more"><span>Guides, templates and downloads.</span></div></li>
-          <li><span class="n">03</span><b class="d">Bookings</b><div class="more"><span>Coaching calls, booked from your store.</span></div></li>
-          <li><span class="n">04</span><b class="d">1-tap checkout</b><div class="more"><span>No hurdles between your audience and your product.</span></div></li>
+          <li class="on"><b class="d">Courses</b><div class="more"><span>Hosted in your link-in-bio.</span></div></li>
+          <li><b class="d">Digital products</b><div class="more"><span>Guides, templates and downloads.</span></div></li>
+          <li><b class="d">Bookings</b><div class="more"><span>Coaching calls, booked from your store.</span></div></li>
+          <li><b class="d">1-tap checkout</b><div class="more"><span>No hurdles between your audience and your product.</span></div></li>
         </ol>
-        <a class="btn glassy gs" href="#">Start my trial <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+        <div class="steps"><button type="button" aria-label="Show store feature 1">01</button><button type="button" aria-label="Show store feature 2">02</button><button type="button" aria-label="Show store feature 3">03</button><button type="button" aria-label="Show store feature 4">04</button></div>
+        <a class="btn glassy gs" href="https://stan.store/">Try Stan Store <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       </div>
       <div class="jcopy b stan-copy">
-        <span class="eyebrow">Stanley</span>
-        <h2 id="stanley-h">Grow your audience with <em>Stanley.</em></h2>
-        <p class="lead">Your AI Head of Content.</p>
-        <p class="try"><b>Try it.</b> Tap a question and watch Stanley answer on the phone.</p>
+<h2 id="stanley-h"><img src="chat/avatar.webp" alt="">Stanley</h2>
+<p>Grow your audience with an AI agent that writes in your voice and schedules your posts.</p>
       <div class="picks" id="picks" role="tablist" aria-label="Questions to try">
-        <button class="pick" type="button" role="tab" aria-selected="true" data-i="0"><span class="go" aria-hidden="true"></span><span class="t"><b>You&rsquo;re never staring at a blank page.</b><small>Ask &ldquo;What should I post today?&rdquo;</small></span></button>
-        <button class="pick" type="button" role="tab" aria-selected="false" data-i="1"><span class="go" aria-hidden="true"></span><span class="t"><b>Every draft reads like you wrote it.</b><small>Send a voice note</small></span></button>
-        <button class="pick" type="button" role="tab" aria-selected="false" data-i="2"><span class="go" aria-hidden="true"></span><span class="t"><b>You create. He keeps you posting.</b><small>Ask &ldquo;Can you post about the launch?&rdquo;</small></span></button>
+        <button class="pick" type="button" role="tab" aria-selected="true" data-i="0"><span class="go" aria-hidden="true"></span><span class="t"><b>Proactive from day one</b><small>Stanley reaches out with ideas and draft concepts before you ask, so you&rsquo;re never staring at a blank page.</small></span></button>
+        <button class="pick" type="button" role="tab" aria-selected="false" data-i="1"><span class="go" aria-hidden="true"></span><span class="t"><b>Drafts in your voice</b><small>Stanley learns how you talk from your posts and voice notes. Every draft reads like you wrote it.</small></span></button>
+        <button class="pick" type="button" role="tab" aria-selected="false" data-i="2"><span class="go" aria-hidden="true"></span><span class="t"><b>You create. Stanley keeps you posting</b><small>Stanley fills the week, posts at the right time on each platform, and moves things when your day changes.</small></span></button>
       </div>
-        <a class="btn glassy gs" href="#">Message Stanley <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+        <div class="steps"><button type="button" aria-label="Show Stanley conversation 1">01</button><button type="button" aria-label="Show Stanley conversation 2">02</button><button type="button" aria-label="Show Stanley conversation 3">03</button></div>
+        <a class="btn glassy gs" href="https://getstanley.ai/">Message Stanley <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       </div>
       <div class="rig">
         <div class="iphone real"><div class="scr-wrap">
       <div class="screen store2">
           <div class="im-statusbar" aria-hidden="true"><div class="im-statusbar__time">9:41</div><div class="im-statusbar__right"><span class="im-sb-levels"></span></div></div>
           <div class="st-scroll">
-            <div class="st-top"><span class="av">Y</span><b>Yoga for busy parents</b><small>10-minute flows you can do at home</small>
-              <span class="soc"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4" fill="#fff"/><circle cx="17" cy="7" r="1.2" fill="#fff"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><path d="M10 8.500v7l6-3.500z" fill="#fff"/></svg><svg viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="3"/><path d="M5 8.500l7 5 7-5" fill="none" stroke="#fff" stroke-width="1.800"/></svg></span></div>
+            <div class="st-top"><span class="av">Y</span><b>Yoga World</b><small>10-minute flows you can do at home</small>
+              <span class="soc"><svg role="img" viewBox="-2 -2 28 28" xmlns="http://www.w3.org/2000/svg"><title>Instagram</title>
+<meta name="robots" content="max-image-preview:none">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stan — Build your own">
+<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Build your business online with Stanley and Stan Store. Grow your audience with Stanley and sell with Stan Store."><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>YouTube</title>
+<meta name="robots" content="max-image-preview:none">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stan — Build your own">
+<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Build your business online with Stanley and Stan Store. Grow your audience with Stanley and sell with Stan Store."><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><svg role="img" viewBox="0 0 24 24"><title>Email</title>
+<meta name="robots" content="max-image-preview:none">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stan — Build your own">
+<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Build your business online with Stanley and Stan Store. Grow your audience with Stanley and sell with Stan Store."><g fill="none" stroke="#7A7A85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="4.3" width="20.4" height="15.4" rx="3"/><path d="m2.6 6.2 8.2 6a2 2 0 0 0 2.4 0l8.2-6"/></g></svg></span></div>
             <div class="st-card" data-k="1">
               <div class="st-row"><i class="th t1"><svg class="bic" viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-play"/></svg></i><div><b>Morning Flow</b><small>12 lessons to start your day moving.</small></div></div>
               <div class="st-meta"><span>Course &middot; 12 lessons</span><em>$299</em></div>
@@ -182,25 +223,14 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
         </div>
           <img class="frame" src="phone-frame.webp" alt="" width="1170" height="2392">
         </div>
-        <div class="float" data-k="1" aria-hidden="true"><i><svg class="bic" viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-play"/></svg></i><div><b>Morning Flow</b><small>12-lesson course</small></div><em>$299</em></div>
-        <div class="float" data-k="2" aria-hidden="true"><i><svg class="bic" viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-doc"/></svg></i><div><b>7-Day Reset</b><small>Digital guide</small></div><em>$29</em></div>
-        <div class="float" data-k="3" aria-hidden="true"><i><svg class="bic" viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-cal"/></svg></i><div><b>1:1 Coaching</b><small>Booking &middot; 45 min</small></div><em>$150</em></div>
-        <div class="float paid" data-k="4" aria-hidden="true"><i><svg class="bic" viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-coins"/></svg></i><div><b>Paid</b><small>7-Day Reset</small></div><em>$29</em></div>
-        <span class="fb me" aria-hidden="true">What should I post today?</span>
-        <span class="fb st" aria-hidden="true">Scheduled for 6pm. Better window for you.</span>
-      </div>
-    </div>
-    <div class="store-prog" aria-hidden="true"><b>01</b><i></i><span>04</span></div>
-  </div>
-  <div class="janchor" id="stanley"></div>
-</section>
-
+</div></div></div></section>
 <!-- ============ CLOSING ============ -->
 <section class="cta" aria-labelledby="cta-h">
+  <div class="limb" aria-hidden="true"></div>
   <div class="wrap">
-    <h2 id="cta-h" data-fit><span>Build your own.</span></h2>
+    <h2 id="cta-h" data-fit><span>Build your business online.</span></h2>
     <div class="acts">
-      <a class="btn glassy gs lg" href="#">Start free <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+      <a class="btn glassy gs lg" href="https://stan.store/">Start free <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       <small>Try Stan for 14 days free.</small>
     </div>
   </div>
@@ -213,28 +243,29 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
     <div class="foot-top">
       <div class="foot-lead">
         <p class="d">The easiest way to make money online.</p>
-        <a class="btn glassy gs" href="#">Start free <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+        <a class="btn glassy gs" href="https://stan.store/">Start free <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       </div>
       <div class="foot-cols">
-        <nav aria-label="Stan"><h3>Stan</h3><ul><li><a href="#">Our Mission</a></li><li><a href="#proof">Entrepreneurs</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul></nav>
-        <nav aria-label="Products"><h3>Products</h3><ul><li><a href="#store">Stan Store</a></li><li><a href="#stanley">Stanley</a></li><li><a href="#">Pricing</a></li></ul></nav>
-        <nav aria-label="Support"><h3>Support</h3><ul><li><a href="#">Contact us</a></li><li><a href="#">Help Center</a></li><li><a href="#">Log in</a></li></ul></nav>
+        <nav aria-label="Stan"><h3>Stan</h3><ul><li><a href="mission.html">Our Mission</a></li><li><a href="https://stan.store/">Careers</a></li><li><a href="https://stan.store/">Blog</a></li></ul></nav>
+        <nav aria-label="Products"><h3>Products</h3><ul><li><a href="#sell">Stan Store</a></li><li><a href="#stanley">Stanley</a></li><li><a href="https://stan.store/">Pricing</a></li></ul></nav>
+        <nav aria-label="Support"><h3>Support</h3><ul><li><a href="https://stan.store/">Contact us</a></li><li><a href="https://stan.store/">Help Center</a></li><li><a href="https://stan.store/">Log in</a></li></ul></nav>
       </div>
     </div>
-    <div class="base"><span>&copy; 2026 Stan</span><nav aria-label="Legal"><a href="#">Terms</a><a href="#">Privacy</a></nav><span>Build your own.</span></div>
+    <div class="base"><span>&copy; 2026 Stan</span><nav aria-label="Legal"><a href="https://stan.store/">Terms</a><a href="https://stan.store/">Privacy</a></nav><span>Build your own.</span></div>
     </div>
   </div>
   <div class="foot-mark" aria-hidden="true"><svg viewBox="254.54 0 501.77 220">
     <defs><mask id="fm" maskUnits="userSpaceOnUse" x="254.54" y="0" width="501.77" height="220"><use href="#wm" style="color:#fff"/></mask>
-    <radialGradient id="fh" gradientUnits="userSpaceOnUse" cx="-999" cy="-999" r="1"><stop offset="0" stop-color="#F4F2EE"/><stop offset=".22" stop-color="#F4F2EE"/><stop offset=".42" stop-color="#a9a0ff"/><stop offset=".62" stop-color="#6355FF"/><stop offset=".82" stop-color="#2a2470"/><stop offset=".96" stop-color="#2a2470" stop-opacity="0"/></radialGradient></defs>
+    <radialGradient id="fh" gradientUnits="userSpaceOnUse" cx="505.425" cy="110" r="210"><stop offset="0" stop-color="#F4F2EE"/><stop offset=".22" stop-color="#F4F2EE"/><stop offset=".42" stop-color="#a9a0ff"/><stop offset=".62" stop-color="#6355FF"/><stop offset=".82" stop-color="#2a2470"/><stop offset=".96" stop-color="#2a2470" stop-opacity="0"/></radialGradient></defs>
     <rect class="fm-base" x="254.54" y="0" width="501.77" height="220" fill="#F4F2EE" mask="url(#fm)"/>
     <rect class="fm-hot" x="254.54" y="0" width="501.77" height="220" fill="url(#fh)" mask="url(#fm)"/>
   </svg></div>
 </footer>
 
-<script src="hero.js?v=1797636118"></script>
-<script src="stanley.js?v=1797632134"></script>
-<script src="loop.js?v=1797632134"></script>
-<script src="app.js?v=1797635824"></script>
+<script src="hero8.js?v=mobile2"></script>
+<script src="stanley.js?v=1797206012"></script>
+
+<script src="app.js?v=mobile2"></script>
+<script src="review.js?v=spin2"></script>
 </body>
 </html>
