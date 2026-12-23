@@ -97,18 +97,21 @@
   new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!visible){visible=true;requestAnimationFrame(frame)}visible=v}).observe(box);
 })();
 
-/* The "all in one place" line sits midway between the foot of the globe diagram and the Stan Store heading:
-   the space above it is made equal to the space below it. */
+/* The "all in one place" line sits midway between the foot of the globe diagram and the top of the Stan Store
+   visual (its heading or its phone, whichever is higher), with a fixed, modest gap on each side. The Stan Store
+   section is pulled up under this one to close the empty space it leaves above its heading. */
 (function(){
-  var t=document.getElementById('alt-title'),box=document.querySelector('.alt-box'),store=document.getElementById('store'),sh=document.getElementById('store-h');
-  if(!t||!box||!store||!sh)return;var pin=store.querySelector('.pin')||store;
+  var t=document.getElementById('alt-title'),box=document.querySelector('.alt-box'),store=document.getElementById('store'),sh=document.getElementById('store-h'),eco=document.getElementById('ecosystem-alt');
+  if(!t||!box||!store||!sh)return;var pin=store.querySelector('.pin')||store,ph=store.querySelector('.rig .iphone'),FADE=70;
   function centre(){
-    t.style.marginTop='0px';t.style.paddingBottom='0px';
-    var b=box.getBoundingClientRect(),r=t.getBoundingClientRect(),narrow=matchMedia('(max-width:760px),(max-aspect-ratio:1/1)').matches;
-    var foot=b.bottom-(narrow?0:b.height*.045);                                  /* where the lower arrow ends */
-    var below=(store.getBoundingClientRect().top-r.bottom)+(sh.getBoundingClientRect().top-pin.getBoundingClientRect().top);
-    var above=r.top-foot;
-    t.style.marginTop=Math.max(24,below)-above+'px';
+    t.style.marginTop='0px';t.style.paddingBottom='0px';store.style.marginTop='';eco.classList.remove('lap');
+    var b=box.getBoundingClientRect(),r=t.getBoundingClientRect(),p=pin.getBoundingClientRect(),narrow=matchMedia('(max-width:760px),(max-aspect-ratio:1/1)').matches;
+    var above=r.top-(b.bottom-(narrow?0:b.height*.045));                       /* from where the lower arrow ends */
+    var V=sh.getBoundingClientRect().top-p.top;if(ph&&!narrow){var q=ph.getBoundingClientRect();if(q.height>0)V=Math.min(V,q.top-p.top)}
+    V+=store.getBoundingClientRect().top-r.bottom;                              /* plus any space under the line itself */
+    var G=Math.max(84,Math.min(140,innerHeight*.12));
+    if(V>G+FADE){t.style.marginTop=G-above+'px';t.style.paddingBottom=FADE+'px';store.style.marginTop=-(V-G+FADE)+'px';eco.classList.add('lap')}
+    else t.style.marginTop=Math.max(24,V)-above+'px';
   }
   centre();addEventListener('resize',centre);addEventListener('load',centre);setTimeout(centre,1500);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(centre);
