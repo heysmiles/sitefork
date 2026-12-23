@@ -1,23 +1,4 @@
 <!DOCTYPE html>
-<!--
-V7 "ECOSYSTEM" (21 Dec 2026, Charlie): built on v6. The figure-eight section is gone; in its place the hero's
-world pulls back, rolls into a small purple marble and the two products orbit it (orbit.js, .eco in the hero).
-This folder is v7-ecosystem because the repo already has Rene's own v7.
-STAN.COM HOMEPAGE V6 (7 Dec 2026): V5 rebuilt around rounded bento cards with product visuals.
-Theme, copy, hero world, portraits and phone screens come from V3. Layouts and motion are new.
-
-FILES
-  index.html   this page            style.css   the design          phone.css    iPhone + Stanley thread (V3)
-  app.js       scroll and motion    hero.js     hero world (V3)     stanley.js   conversations (V3)
-  earth.mp4    hero plate           fonts.css   DM Sans             photos/      six portraits
-
-TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
-  - That each person in the Proof row uses Stan and has cleared their photo.
-  - Pricing ($29 / $99, 14-day trial).
-  - Phone screens are drawn examples, not product captures.
-  - Homepage calls to action use the Store destination from stan.com.
-    Placeholder navigation links (Log in, Pricing, footer pages) go to https://stan.store/.
--->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -28,7 +9,6 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <meta property="og:title" content="Stan — Build your own business">
 <meta name="twitter:card" content="summary">
 <meta property="og:description" content="Build your business online with Stanley and Stan Store. Grow your audience with Stanley and sell with Stan Store.">
-<meta name="claude:search" content="Version 7 of the Stan.com homepage draft. Scrolling from the hero, the electric-city world pulls back and rolls into a small purple globe with Stan Store and Stanley orbiting it, under the line that Stan is the ecosystem for creators and entrepreneurs. Below are the creator photo reel, the phone scene for both products, and the closing section, on a black background with purple accents.">
 <meta name="description" content="Build your business online with Stanley and Stan Store. Grow your audience with Stanley and sell with Stan Store.">
 <meta name="theme-color" content="#0B0B0B">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=stan">
@@ -36,11 +16,11 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <link rel="stylesheet" href="fonts.css?v=1797206012">
 <link rel="stylesheet" href="phone.css?v=1797206012">
 <link rel="stylesheet" href="im.css?v=1797206012">
-<link rel="stylesheet" href="style.css?v=nav350">
+<link rel="stylesheet" href="style.css?v=yoga1">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pm');setTimeout(function(){if(!window.__pmReady)document.documentElement.classList.remove('pm')},4000)}</script>
 <link rel="stylesheet" href="atelier.css?v=mobile4">
 <link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="hero8.css?v=top2">
+<link rel="stylesheet" href="hero8.css?v=merge1">
 <link rel="stylesheet" href="stats8.css?v=eco4">
 </head>
 <body>
@@ -62,8 +42,8 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
       <a class="link" href="#contact">Contact us</a>
     </div>
     <div class="acts">
-      <a class="link" href="https://stan.store/">Log in</a>
-      <a class="btn sm start" href="https://www.stan.store">Start free</a>
+      <a class="link" href="https://admin.stan.store/">Log in</a>
+      <a class="btn sm start" href="https://admin.stan.store/register?utm_source=stan.com&amp;utm_medium=referral&amp;utm_content=header">Start free</a>
       <button class="btn sm menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </nav>
@@ -73,8 +53,8 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
   <a class="d" href="https://stan.store/">Stan Store</a>
   <a class="d" href="https://getstanley.ai/">Stanley</a>
   <a class="d" href="#contact">Contact us</a>
-  <a class="d" href="https://stan.store/">Log in</a>
-  <a class="d" href="https://www.stan.store">Start free</a>
+  <a class="d" href="https://admin.stan.store/">Log in</a>
+  <a class="d" href="https://admin.stan.store/register?utm_source=stan.com&amp;utm_medium=referral&amp;utm_content=mobile_menu">Start free</a>
 </div>
 
 <main>
@@ -83,18 +63,19 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
 <section class="h8s" id="h8s" aria-label="Build your business online">
 <div class="h8-ring" id="h8-ring">
   <figure class="h8-ph active" data-i="0"><span class="portrait" role="img" aria-label="Joel Roache looking through a camera on a tripod"></span>
-    <figcaption><b>Joel Roache</b><span class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="d"/></svg><i>@joelroac</i><em>372K followers</em></span><span class="ds">Founder of the Creative Minds creator retreats.</span></figcaption></figure>
-  <figure class="h8-ph" data-i="1"><span class="portrait" role="img" aria-label="Maggie Sellers smiling at her phone on a film set"></span>
-    <figcaption><b>Maggie Sellers</b><span class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="d"/></svg><i>@maggiesellersreum</i><em>82K followers</em></span><span class="ds">Founder and host of Hot Smart Rich.</span></figcaption></figure>
-  <figure class="h8-ph" data-i="3"><span class="portrait" role="img" aria-label="Sarah Perl"></span><figcaption><b>Sarah Perl</b><span class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="d"/></svg><i>@hothighpriestess</i><em>2.4M followers</em></span><span class="ds">Spirituality creator who built a seven‑figure business on Stan.</span></figcaption></figure>
-  <figure class="h8-ph" data-i="5"><span class="portrait" role="img" aria-label="Abigail Peugh"></span><figcaption><b>Abigail Peugh</b><span class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="d"/></svg><i>@abigailpeugh</i><em>106K followers</em></span><span class="ds">Teaches creators to sell digital products on Instagram.</span></figcaption></figure>
+    <figcaption><b>Joel Roache</b><span class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="d"/></svg><i>@joelroac</i><em>372K followers</em></span><span class="ds">Founder of Creative Minds</span></figcaption></figure>
+  <figure class="h8-ph" data-i="1"><span class="portrait" role="img" aria-label="Maggie Sellers Reum smiling at her phone on a film set"></span>
+    <figcaption><b>Maggie Sellers Reum</b><span class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="d"/></svg><i>@maggiesellersreum</i><em>82K followers</em></span><span class="ds">Founder of Hot Smart Rich</span></figcaption></figure>
+  <figure class="h8-ph" data-i="2"><span class="portrait" role="img" aria-label="Gary Vaynerchuk speaking into a Stan microphone"></span><figcaption><b>Gary Vaynerchuk</b><span class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="d"/></svg><i>@garyvee</i><em>12M followers</em></span><span class="ds">CEO of VaynerMedia</span></figcaption></figure>
+  <figure class="h8-ph" data-i="3"><span class="portrait" role="img" aria-label="Sarah Perl"></span><figcaption><b>Sarah Perl</b><span class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="d"/></svg><i>@hothighpriestess</i><em>2.4M followers</em></span><span class="ds">Manifestation coach</span></figcaption></figure>
+  <figure class="h8-ph" data-i="5"><span class="portrait" role="img" aria-label="Abigail Peugh"></span><figcaption><b>Abigail Peugh</b><span class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="d"/></svg><i>@abigailpeugh</i><em>106K followers</em></span><span class="ds">Digital product educator</span></figcaption></figure>
 </div>
 <button class="hero-play" type="button" aria-label="Pause slideshow"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12M14 4v12"/></svg></button>
 <div class="h8-copy" id="h8-copy">
   <div class="h8-col">
     <h1 class="d h8-h" id="h8-h" aria-label="Build your business online"><span class="ln">Build Your</span><span class="ln">Business Online</span></h1>
     <p class="h8-sub">Grow your audience. Sell what you know online.</p>
-    <a class="btn lg glassy" href="https://www.stan.store">Start free</a>
+    <a class="btn lg glassy" href="https://admin.stan.store/register?utm_source=stan.com&amp;utm_medium=referral&amp;utm_content=hero">Start free</a>
   </div>
 </div>
 </section>
@@ -129,8 +110,8 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
    <use href="#arc-forward"/><use href="#arc-forward" transform="translate(1440 927) rotate(180)"/>
   </svg></div>
   <div class="alt-products">
-   <article><img data-page-src="chat/avatar.webp" alt=""><h3>Stanley</h3><p>Your AI agent creates content and grows your audience.</p><a class="btn glassy gs" href="https://www.stan.store">See Stanley</a></article>
-   <article><img data-page-src="stan-coin.png" alt=""><h3>Stan Store</h3><p>Sell courses, downloads, and bookings in one digital store.</p><a class="btn glassy gs" href="https://www.stan.store">See Store</a></article>
+   <article><img data-page-src="chat/avatar.webp" alt=""><h3>Stanley</h3><p>Your AI agent creates content and grows your audience.</p><a class="btn glassy gs" href="https://admin.stan.store/register?utm_source=stan.com&amp;utm_medium=referral&amp;utm_content=globe_stanley">See Stanley</a></article>
+   <article><img data-page-src="stan-coin.png" alt=""><h3>Stan Store</h3><p>Sell courses, downloads, and bookings in one digital store.</p><a class="btn glassy gs" href="https://admin.stan.store/register?utm_source=stan.com&amp;utm_medium=referral&amp;utm_content=globe_store">See Store</a></article>
   </div>
   </div>
   <h2 id="alt-title">Everything you need to build your business online, <em>all in one place.</em></h2>
@@ -149,7 +130,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
           <li><b class="d">1-tap checkout</b><div class="more"><span>No hurdles between your audience and your product.</span></div></li>
         </ol>
         <div class="steps"><button type="button">Courses</button><button type="button">Downloads</button><button type="button">Bookings</button><button type="button">Checkout</button></div>
-        <a class="btn glassy gs" href="https://www.stan.store">Try Stan Store <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+        <a class="btn glassy gs" href="https://admin.stan.store/register?utm_source=stan.com&amp;utm_medium=referral&amp;utm_content=store_demo">Try Stan Store <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       </div>
       <div class="jcopy b stan-copy">
 <h2 id="stanley-h"><img data-page-src="chat/avatar.webp" alt="">Stanley</h2>
@@ -160,14 +141,14 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
         <button class="pick" type="button" role="tab" aria-selected="false" data-i="2"><span class="go" aria-hidden="true"></span><span class="t"><b>You create. Stanley keeps you posting</b><small>Stanley fills the week, posts at the right time on each platform, and moves things when your day changes.</small></span></button>
       </div>
         <div class="steps"><button type="button">Ideas</button><button type="button">Drafts</button><button type="button">Scheduling</button></div>
-        <a class="btn glassy gs" href="https://www.stan.store">Message Stanley <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+        <a class="btn glassy gs" href="https://admin.stan.store/register?utm_source=stan.com&amp;utm_medium=referral&amp;utm_content=stanley_demo">Message Stanley <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       </div>
       <div class="rig">
         <div class="iphone real"><div class="scr-wrap">
       <div class="screen store2">
           <div class="im-statusbar" aria-hidden="true"><div class="im-statusbar__time">9:41</div><div class="im-statusbar__right"><span class="im-sb-levels"></span></div></div>
           <div class="st-scroll">
-            <div class="st-top"><span class="av">Y</span><b>Yoga World</b><small>10-minute flows you can do at home</small>
+            <div class="st-top"><span class="av yoga-avatar" aria-hidden="true"></span><b>Yoga World</b><small>10-minute flows you can do at home</small>
               <span class="soc"><svg role="img" viewBox="-2 -2 28 28" xmlns="http://www.w3.org/2000/svg"><title>Instagram</title><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>YouTube</title><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><svg role="img" viewBox="0 0 24 24"><title>Email</title><g fill="none" stroke="#7A7A85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="4.3" width="20.4" height="15.4" rx="3"/><path d="m2.6 6.2 8.2 6a2 2 0 0 0 2.4 0l8.2-6"/></g></svg></span></div>
             <div class="st-card" data-k="1">
               <div class="st-row"><i class="th t1"><svg class="bic" viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-play"/></svg></i><div><b>Morning Flow</b><small>12 lessons to start your day moving.</small></div></div>
@@ -212,7 +193,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
   <div class="wrap">
     <h2 id="cta-h" data-fit><span>Build your <br class="mobile-break">business online.</span></h2>
     <div class="acts">
-      <a class="btn glassy gs lg" href="https://www.stan.store">Start free <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+      <a class="btn glassy gs lg" href="https://admin.stan.store/register?utm_source=stan.com&amp;utm_medium=referral&amp;utm_content=closing">Start free <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       <small>Try Stan for 14 days free.</small>
     </div>
   </div>
@@ -225,15 +206,15 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
     <div class="foot-top">
       <div class="foot-lead">
         <p class="d">The easiest way to make money online.</p>
-        <a class="btn glassy gs" href="https://www.stan.store">Start free <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+        <a class="btn glassy gs" href="https://admin.stan.store/register?utm_source=stan.com&amp;utm_medium=referral&amp;utm_content=footer">Start free <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       </div>
       <div class="foot-cols">
-        <nav aria-label="Stan"><h3>Stan</h3><ul><li><a href="mission.html">Our Mission</a></li><li><a href="https://stan.store/">Careers</a></li><li><a href="https://stan.store/">Blog</a></li></ul></nav>
-        <nav aria-label="Products"><h3>Products</h3><ul><li><a href="#sell">Stan Store</a></li><li><a href="#stanley">Stanley</a></li><li><a href="https://stan.store/">Pricing</a></li></ul></nav>
-        <nav aria-label="Support"><h3>Support</h3><ul><li><a href="https://stan.store/">Contact us</a></li><li><a href="https://stan.store/">Help Center</a></li><li><a href="https://stan.store/">Log in</a></li></ul></nav>
+        <nav aria-label="Stan"><h3>Stan</h3><ul><li><a href="mission.html">Our Mission</a></li><li><a href="https://careers.kula.ai/stan">Careers</a></li><li><a href="https://stan.store/blog/">Blog</a></li></ul></nav>
+        <nav aria-label="Products"><h3>Products</h3><ul><li><a href="#sell">Stan Store</a></li><li><a href="#stanley">Stanley</a></li><li><a href="https://help.stan.store/article/31-creator-vs-creator-pro">Pricing</a></li></ul></nav>
+        <nav aria-label="Support"><h3>Support</h3><ul><li><a href="mailto:friends@stanwith.me">Contact us</a></li><li><a href="https://help.stan.store/">Help Center</a></li><li><a href="https://admin.stan.store/">Log in</a></li></ul></nav>
       </div>
     </div>
-    <div class="base"><span>&copy; 2026 Stan</span><nav aria-label="Legal"><a href="https://stan.store/">Terms</a><a href="https://stan.store/">Privacy</a></nav><span>Build your own.</span></div>
+    <div class="base"><span>&copy; 2026 Stan</span><nav aria-label="Legal"><a href="https://assets.stanwith.me/legal/terms-of-service.pdf">Terms</a><a href="https://assets.stanwith.me/legal/privacy-policy.pdf">Privacy</a></nav><span>Build your own.</span></div>
     </div>
   </div>
   <div class="foot-mark" aria-hidden="true"><svg viewBox="254.54 0 501.77 220">
@@ -244,6 +225,7 @@ TO VERIFY BEFORE THIS GOES ANYWHERE PUBLIC (carried over from V3)
   </svg></div>
 </footer>
 
+<script src="attribution.js"></script>
 <!-- Keep decorative assets out of automatic link previews. -->
 <script>
 document.querySelectorAll('img[data-page-src]').forEach(function(image){

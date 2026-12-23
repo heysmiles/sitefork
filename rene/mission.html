@@ -1,14 +1,4 @@
 <!DOCTYPE html>
-<!--
-STAN.COM OUR MISSION (20 Dec 2026, Charlie). Opened from "Our Mission" in the header.
-A letter in white on a black page (changed from the cream page with the founders' photo, 21 Dec). Each word starts faint and turns solid as it passes the middle of the screen,
-sweeping along each line, and the founders' signatures draw in at the end (mission.js).
-Shares the homepage's header, tokens and fonts (style.css, fonts.css); its own look is the <style> below.
-
-TO VERIFY: Vitalii's signature (sig-vitalii.png) is a stand-in drawn from a handwriting font in the style of
-John's; replace it with his real signature (a photo of it on paper is enough). John's is cut from the image he
-supplied (sig-john.png).
--->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -65,6 +55,7 @@ body::after{display:none}
 .ms-sig img{height:100%;width:auto;display:block;filter:invert(1)}   /* the signature is dark ink on clear; turned white for the black page */
 .ms-who b{font-size:16px;font-weight:600}
 .ms-who span{display:block;font-size:14px;color:rgba(244,242,238,.6)}
+.byline figcaption span{font-size:.9em}
 
 .ms-foot{border-top:1px solid rgba(244,242,238,.1);padding:28px var(--pad) 40px}
 .ms-foot .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:14px;color:rgba(244,242,238,.6)}
@@ -90,8 +81,8 @@ body::after{display:none}
       <a class="link" href="index.html#contact">Contact us</a>
     </div>
     <div class="acts">
-      <a class="link" href="https://stan.store/">Log in</a>
-      <a class="btn sm start" href="https://stan.store/">Start free</a>
+      <a class="link" href="https://admin.stan.store/">Log in</a>
+      <a class="btn sm start" href="https://admin.stan.store/register?utm_source=stan.com&amp;utm_medium=referral&amp;utm_content=mission_header">Start free</a>
       <button class="btn sm menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </nav>
@@ -101,8 +92,8 @@ body::after{display:none}
   <a class="d" href="https://stan.store/">Stan Store</a>
   <a class="d" href="https://getstanley.ai/">Stanley</a>
   <a class="d" href="index.html#contact">Contact us</a>
-  <a class="d" href="https://stan.store/">Log in</a>
-  <a class="d" href="https://stan.store/">Start free</a>
+  <a class="d" href="https://admin.stan.store/">Log in</a>
+  <a class="d" href="https://admin.stan.store/register?utm_source=stan.com&amp;utm_medium=referral&amp;utm_content=mission_menu">Start free</a>
 </div>
 
 <div class="ms-photo"><img src="photos/mission.jpg" alt="Two people smiling, arms round each other, on a beachfront terrace at sunset" width="2000" height="1333"></div>
@@ -113,7 +104,9 @@ body::after{display:none}
   <div class="letter"><div class="letter-grid">
     <aside class="byline">
       <h2 id="ms-h" class="ms-kicker">Our manifesto</h2>
-      <figure><img src="photos/founders.jpg" loading="lazy" alt="John and Vitalii by the ocean"><figcaption>John Hu &amp; Vitalii<br><span>Founders of Stan</span></figcaption></figure>
+      <figure><img src="photos/founders.jpg" loading="lazy" alt="John and Vitalii by the ocean">
+        <figcaption>John Hu <span>@jayhoovy</span><br>Vitalii Dodonov <span>@vitddnv</span><br><span>Founders of Stan</span></figcaption>
+      </figure>
     </aside>
     <article class="ms-col" aria-labelledby="ms-h">
     <p>We came from nothing.</p>
@@ -152,6 +145,7 @@ body::after{display:none}
   <div class="wrap"><span>&copy; 2026 Stan</span><a href="index.html">Back to stan.com</a></div>
 </footer>
 
+<script src="attribution.js"></script>
 <script src="mission.js?v=1797864500"></script>
 </body>
 </html>

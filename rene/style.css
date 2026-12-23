@@ -1372,3 +1372,10 @@ body::after{display:none}
 .orb.app .oi{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 14px rgba(40,24,160,.45),0 8px 16px rgba(0,0,0,.6),0 0 14px rgba(99,85,255,.45)}
 .orb .ol{color:var(--bone);text-shadow:0 1px 2px #030315,0 0 3px #030315,0 0 8px #030315}
 .orb .ol b{text-shadow:inherit}
+
+.st-top .av.yoga-avatar{background:#6355FF}
+.st-top .av.yoga-avatar::before{
+  content:"";position:absolute;inset:0;
+  background:url(photos/yoga-world.png) 54% center/cover;
+  filter:grayscale(1) contrast(1.15);mix-blend-mode:luminosity;opacity:.88
+}
