@@ -88,3 +88,19 @@
   -webkit-mask-image:linear-gradient(transparent calc(var(--photo-top,37%) - 12px),#000 calc(var(--photo-top,37%) + 17%));mask-image:linear-gradient(transparent calc(var(--photo-top,37%) - 12px),#000 calc(var(--photo-top,37%) + 17%))}
  .h8-ph::after{background:linear-gradient(180deg,#0f0b2a 0%,rgba(15,11,42,.9) var(--photo-top,37%),rgba(30,22,90,0) calc(var(--photo-top,37%) + 20%)),linear-gradient(0deg,#0a0818 0%,rgba(10,8,24,.5) 14%,rgba(10,8,24,0) 30%),rgba(58,42,170,.15)}
 }
+
+/* 23 Dec (Charlie): who each person is, centred under their face and larger: name, Instagram handle + followers, one line. */
+.h8-ph figcaption{left:calc(var(--X) - 22vw);right:auto;width:44vw;bottom:5.5%;gap:8px;justify-items:center;text-align:center;font-size:clamp(24px,2.05vw,32px);line-height:1.1;text-shadow:0 1px 18px #0a0818cc}
+.h8-ph figcaption b{font-weight:700;letter-spacing:.01em}
+.h8-ph figcaption span.ig{display:inline-flex;align-items:center;gap:8px;font-size:clamp(15px,1.2vw,18px);color:#fff}
+.h8-ph figcaption .ig svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;flex:none}
+.h8-ph figcaption .ig svg .d{fill:currentColor;stroke:none}
+.h8-ph figcaption .ig i{font-style:normal}
+.h8-ph figcaption .ig em{font-style:normal;opacity:.82}
+.h8-ph figcaption .ig em::before{content:"·";margin-right:8px}
+.h8-ph figcaption span.ds{font-size:clamp(15px,1.2vw,18px);line-height:1.35;color:#e6e3f7;max-width:38ch}
+@media(max-width:900px) and (min-height:521px){
+ .h8-ph figcaption{left:64px;right:64px;width:auto;bottom:3.5%;gap:6px;font-size:21px}
+ .h8-ph figcaption span.ig,.h8-ph figcaption span.ds{font-size:13.5px}
+}
+.h8-ph figcaption span.ds{text-wrap:balance}
