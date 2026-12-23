@@ -58,3 +58,8 @@
  .h8-sub{font-size:15px}
  .h8-col .btn{min-height:44px;height:44px;font-size:15px;padding:0 24px}
 }
+
+@media(max-width:900px) and (min-height:521px){
+ .h8s{min-height:568px}
+ .h8s::after{height:8%;background:linear-gradient(transparent,#0a0818)}
+}

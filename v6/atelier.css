@@ -231,17 +231,19 @@ main .btn.glassy:not(.hero *, .h8s *):hover svg{translate:4px 0}
 .alt-products p{font-size:1.42cqw;line-height:1.35;color:#e1dfef;text-wrap:balance}
 #ecosystem-alt .btn.glassy.gs,.pair span{margin-top:auto;padding:0 1.9cqw;min-height:max(42px,3.65cqw);font-size:max(14px,1.16cqw);}
 @media(max-width:760px),(max-aspect-ratio:1/1){
- .alt-stage{width:100%;aspect-ratio:auto;padding:48px 0 58px}
+ .alt-stage{width:100%;aspect-ratio:auto;padding:48px 0;display:grid;grid-template-columns:100%;row-gap:6vw}
  #alt-title{position:static;width:92%;margin:auto;font-size:8cqw}
- .alt-world{position:relative;left:auto;top:auto;transform:none;width:63%;margin:0 auto}
- .alt-diagram{position:relative;margin:5cqw 0 9cqw}
- .alt-flow{width:160%;height:auto;left:-30%;top:50%;transform:translateY(-61%)}
- .alt-products{position:static;transform:none;justify-content:space-around;min-height:49cqw}
- .alt-products article{width:45%;gap:12px}
- .alt-products h3{font-size:7.5cqw}
- .alt-products img{width:12cqw}
- .alt-products p{font-size:clamp(14px,3.5cqw,21px)}
- #ecosystem-alt .btn.glassy.gs,.pair span{padding:0 18px}
+ .alt-world{top:50%;width:48%}
+ .alt-diagram,.alt-products{grid-area:2/1;position:relative;inset:auto;transform:none}
+ .alt-diagram{height:56cqw}
+ .alt-flow{width:100%;height:auto;left:0;top:50%;transform-origin:50% 61%;transform:translateY(-61%) scaleY(1.21);overflow:visible}
+ #arc-forward{stroke-width:4.5}
+ .alt-products{align-items:center;padding:0 1cqw}
+ .alt-products article{width:27cqw;gap:2cqw}
+ .alt-products h3{font-size:5.6cqw}
+ .alt-products img{width:11cqw}
+ .alt-products p{display:none}
+ #ecosystem-alt .btn.glassy.gs{padding:0 2cqw;font-size:clamp(11px,3.15cqw,17px);min-height:40px}
 }
 
 /* Glass controls in the page body. Keep the light chapter legible. */
@@ -275,4 +277,21 @@ main .btn.glassy.gs,.foot .btn.glassy{ text-shadow:none }
  #store .chapter .jcopy h2{font-size:min(4vw,8svh);white-space:nowrap}
  #store .chapter .jcopy>.btn{font-size:12px;padding-inline:10px}
  #store .chapter .rig{left:78%}
+}
+
+.mobile-break{display:none}
+@media(max-width:900px){
+ .mobile-break{display:block}
+ #cta-h{line-height:.94}
+ #store .chapter .jcopy :is(.feat,.picks){display:none}
+ #store .chapter .steps{justify-content:space-evenly;gap:0;border-bottom:1px solid var(--rule);width:100%;-webkit-tap-highlight-color:transparent}
+ #store .chapter .steps button{flex:1;min-width:0;background:none;backdrop-filter:none;border:none;border-radius:0;font-size:clamp(11px,3.15vw,15px)}
+ #store .chapter .steps button[aria-pressed=true]{box-shadow:inset 0 -2px currentColor;font-weight:700}
+}
+@media(max-width:900px) and (min-height:521px), (max-width:900px) and (orientation:portrait){
+ #store .chapter .jcopy{grid-template-columns:100%;justify-items:center;text-align:center;gap:clamp(8px,1.5svh,16px)}
+ #store .chapter .jcopy h2{font-size:clamp(36px,11vw,60px);justify-content:center}
+ #store .chapter .jcopy>p{max-width:36ch;text-wrap:balance;line-height:1.4}
+ #store .chapter .jcopy>.btn{grid-area:3/1;font-size:14px;padding-inline:22px;gap:10px}
+ #store .chapter .steps{grid-area:4/1;max-width:460px}
 }
