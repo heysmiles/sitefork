@@ -7,7 +7,6 @@
   transition:transform 1.15s cubic-bezier(.6,.02,.2,1),opacity .9s var(--e-out),filter .9s var(--e-out)}
 .h8-ph.mid{cursor:default}
 .h8-ph::before{display:none}                                  /* no purple wash here: the photos are shown as they are */
-.h8-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:none}
 .h8-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:54px 16px 13px;background:linear-gradient(transparent,rgba(8,6,22,.78));display:grid;gap:1px;text-align:left;opacity:0;transition:opacity .5s}
 .h8-ph.mid figcaption{opacity:1;transition:opacity .6s .55s}
 .h8-ph figcaption b{font-size:clamp(15px,1.25vw,19px);font-weight:600;letter-spacing:-.01em;color:#fff}
@@ -27,10 +26,8 @@
 }
 /* tall photos again (3:4, shown whole) */
 .h8-ph{height:calc(var(--cw)*4/3);margin-top:calc(var(--cw)*-2/3)}
-.h8-ph img{object-position:50% 50%}
 /* 22 Dec, late: the hero is a section of its own again; the proof points are the section under it; photos black and white */
 .h8s{position:relative;height:100vh;height:100svh;min-height:620px;max-height:1300px;overflow:hidden;background:#0c0a1e;color:var(--bone)}
-.h8-ph img{filter:grayscale(1) contrast(1.05)}
 .h8-col{padding-bottom:0}
 .h8s::after{content:"";position:absolute;z-index:8;left:0;right:0;bottom:0;height:30%;pointer-events:none;background:linear-gradient(rgba(10,8,24,0),rgba(10,8,24,.72) 55%,#0a0818)}
 /* a scatter of small stars over the sky, as in the reference */
@@ -63,3 +60,9 @@
  .h8s{min-height:568px}
  .h8s::after{height:8%;background:linear-gradient(transparent,#0a0818)}
 }
+
+/* Preserve the portrait crops without exposing images to link-card scrapers. */
+.h8-ph .portrait{display:block;width:100%;height:100%;background:center/cover no-repeat;filter:grayscale(1) contrast(1.05)}
+.h8-ph[data-i="0"] .portrait{background-image:url("photos/hero/joel.jpg")}
+.h8-ph[data-i="1"] .portrait{background-image:url("photos/hero/maggie.jpg")}
+.h8-ph[data-i="2"] .portrait{background-image:url("photos/hero/steven.jpg")}
