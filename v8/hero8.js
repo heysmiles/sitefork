@@ -1,10 +1,10 @@
-/* V8 hero, after the reference: words centred in the left half, a tilted reel of three photos on the right, a purple sky.
-   orbit.js says how far the scene has scrolled (window.__h8geo) so the sky and the reel can clear. */
+/* V8 hero, after the reference: words centred in the left half, a tilted reel of three photos on the right, a purple sky. */
 (function(){
   /* the scene's 1920x1080 stage is scaled to cover its section (the old hero script used to do this) */
   var eh=document.getElementById('hero'),stage=document.getElementById('stage');
   if(eh&&stage){var fit=function(){var s=Math.max(eh.clientWidth/1920,eh.clientHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')'};addEventListener('resize',fit);fit()}
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  eh=document.getElementById('h8s')||eh;      /* from here on, sizes come from the hero section itself */
 
   /* the title: two centred lines, made as large as the left half allows whatever font has loaded */
   var ht=document.getElementById('h8-h'),hc=document.getElementById('h8-copy');
@@ -34,7 +34,4 @@
   cs.forEach(function(c,i){c.addEventListener('click',function(){if(slot[i]===2){advance();arm()}else if(slot[i]===0){advance();setTimeout(advance,650);arm()}})});
   document.addEventListener('visibilitychange',arm);addEventListener('resize',function(){measure();layout(true)});
   measure();layout(true);arm();
-  /* on scroll the sky and the reel clear (orbit.js reports how far the scene has gone) */
-  (function loop(){requestAnimationFrame(loop);var G=window.__h8geo;if(!G)return;var v=G.vis;if(v===loop.v)return;loop.v=v;
-    ring.style.opacity=v.toFixed(3);ring.style.transform='translate3d(0,'+((v-1)*90).toFixed(1)+'px,0)';ring.style.visibility=v>0?'':'hidden';if(sky)sky.style.opacity=v.toFixed(3)})();
 })();

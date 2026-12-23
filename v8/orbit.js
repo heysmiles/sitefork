@@ -573,7 +573,7 @@
   }
 
   /* ---------- the scene ---------- */
-  var seen=true,last=-1,lastT=0,plateMask='',h8copy=d.getElementById('h8-copy');
+  var seen=true,last=-1,lastT=0,plateMask='',h8copy=null;
   /* One push plays the scene. Scroll a little way down from the top and the page carries itself on to the
      finished ecosystem (END of the way through) in about PLAY ms. After that, scrolling back up or on down
      scrubs at your own speed; it arms again once you are back at the top. */
@@ -602,14 +602,14 @@
     requestAnimationFrame(frame);
     if(!seen)return;
     /* the scroll is shared between the three acts (see VH) */
-    /* V8: one world for the whole scene. sc8 is how far through the pinned scene you are (0..1). First the world is
-       large with the people circling it (the hero); then it shrinks and centres while they step away; then the
-       rings, the two products and the ecosystem line come in. p is the old script's clock for that last part. */
-    var sc8=cl((scrollY-scene.offsetTop)/Math.max(1,scene.offsetHeight-H)),g8=sm(sc8/.6),p=.5+.5*cl((sc8-.36)/.5),q=0,r=0;
+    /* V8: this scene is the ecosystem only (the hero and the proof points are sections of their own above it).
+       sc8 runs 0..1 as the scene rises into view: the world fades in and settles, then the rings, the two
+       products and the ecosystem line come in, all there by the time it fills the screen. p is the old script's clock for that last part. */
+    var sc8=cl((scrollY-(scene.offsetTop-H*.8))/(H*.85)),g8=sm(sc8/.6),p=.5+.5*cl((sc8-.36)/.5),q=0,r=0;
     var moving=!still;                    /* the marble and orbits move on their own */
     if(p+q+r===last&&!moving&&t-lastT<400)return;
     last=p+q+r;lastT=t;
-    var wide=W>900,Rh=wide?Math.min(H*.29,W*.165):Math.min(W*.3,H*.16),cxh=wide?W-Math.max(W*.27,Rh*1.69+24):W/2,cyh=wide?H*.5:H*.5;
+    var wide=W>900,Rh=Rend*1.7,cxh=W/2,cyh=cyEnd;      /* V8: the world arrives in place, a little large, and settles */
     var u=1,R=Rh+(Rend-Rh)*g8,cx=cxh+(W/2-cxh)*g8,cy=cyh+(cyEnd-cyh)*g8,apex=cy-R,s=R/R0;
     /* hero8.js places the portraits round the world from this, every frame */
     window.__h8geo={cx:cx,cy:cy,R:R,Rh:Rh,vis:1-sm(sc8/.3),wide:wide,out:sc8};
