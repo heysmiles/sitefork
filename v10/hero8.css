@@ -198,3 +198,10 @@
 .h8s .h8-ph[data-p="joel"]{--photo:url(photos/hero/joel-wide.jpg?v=2)}
 .h8s .h8-ph[data-p="abigail"]{--photo:url(photos/hero/abigail-wide.jpg?v=2)}
 .h8s .h8-ph figcaption .ig svg{order:-1;margin:0}
+/* heavier black on the left, fading out to the right */
+@media (min-width:901px),(max-height:520px){
+.h8s .h8-ph::after{background:
+  linear-gradient(0deg,#09090d 0%,rgba(9,9,13,.82) 9%,rgba(9,9,13,.35) 24%,rgba(9,9,13,0) 42%),
+  linear-gradient(90deg,rgba(6,6,9,.95) 0%,rgba(6,6,9,.88) 18%,rgba(6,6,9,.68) 36%,rgba(6,6,9,.38) 52%,rgba(6,6,9,.12) 66%,rgba(6,6,9,0) 78%),
+  linear-gradient(180deg,rgba(6,6,9,.5),rgba(6,6,9,0) 16%)}
+}
