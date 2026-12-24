@@ -91,8 +91,8 @@ const BEAM_VERT = `varying vec3 vN; varying float vX; void main(){ vN=normalize(
 const BEAM_FRAG = `uniform float uTime; uniform float uOn; uniform float uGlow; uniform float uFlip; varying vec3 vN; varying float vX;
 void main(){ float x=mix(vX,1.-vX,uFlip); float rim=pow(max(vN.z,0.),uGlow>.5?2.2:.6);
   float fade=smoothstep(0.,.22,x); float flow=.5+.5*sin(x*26.-uTime*5.5);
-  vec3 col=mix(vec3(.45,.39,1.),vec3(.86,.83,1.),.35+.4*flow*uOn);
-  float a=(uGlow>.5?(.16+.20*uOn*flow)*rim:(.75+.25*uOn))*fade; gl_FragColor=vec4(col,a); }`;
+  vec3 col=uGlow>.5?mix(vec3(.45,.39,1.),vec3(.7,.66,1.),.4*flow*uOn):mix(vec3(.39,.33,1.),vec3(.56,.5,1.),.5*flow*uOn);
+  float a=(uGlow>.5?(.16+.20*uOn*flow)*rim:1.)*fade; gl_FragColor=vec4(col,a); }`;
 
 function init(sec, cb) {
   const wrap = sec.querySelector('.e9'), row = sec.querySelector('.e9-row'), mid = sec.querySelector('.g10-mid'),
@@ -146,7 +146,7 @@ function init(sec, cb) {
   function beamPair(flip) {
     const g = new THREE.CylinderGeometry(1, 1, 1, 20, 1, true), mk = glow => new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { uTime: sUni.uTime, uOn: { value: 0 }, uGlow: { value: glow }, uFlip: { value: flip } },
       vertexShader: BEAM_VERT, fragmentShader: BEAM_FRAG, transparent: true, depthWrite: false, blending: glow ? THREE.AdditiveBlending : THREE.NormalBlending }));
-    const core = mk(0), halo = mk(1), grp = new THREE.Group(); grp.add(core, halo); scene.add(grp); return { grp, core, halo };
+    const core = mk(0), halo = mk(1), grp = new THREE.Group(); core.renderOrder = 6; halo.renderOrder = 5; grp.add(core, halo); scene.add(grp); return { grp, core, halo };
   }
   const beamIn = beamPair(0), beamOut = beamPair(1);
   function setBeam(b, a, c, rad) { const d = new THREE.Vector3().subVectors(c, a), len = d.length(); b.grp.position.copy(a).addScaledVector(d, .5);
@@ -216,7 +216,7 @@ function init(sec, cb) {
     /* play ball */
     ball.visible = false; tri.visible = false;
     /* beams */
-    const on = 1 - playK; setBeam(beamIn, A, hitW, Math.max(1, PH * .0038)); setBeam(beamOut, new THREE.Vector3(P.x, P.y, -PH * .02), B, Math.max(1, PH * .0038));
+    const on = 1 - playK; setBeam(beamIn, A, new THREE.Vector3(-SW * .2 * playK, 0, D / 2 + .004).applyMatrix4(phone.matrixWorld), Math.max(1, PH * .0038)); setBeam(beamOut, new THREE.Vector3(P.x, P.y, -PH * .02), B, Math.max(1, PH * .0038));
     [beamIn, beamOut].forEach(b => { b.core.material.uniforms.uOn.value = on; b.halo.material.uniforms.uOn.value = on; });
     tipGlow.position.copy(hitW).addScaledVector(nrm, 2); tipGlow.scale.setScalar(PH * (.05 + press * .16)); tipGlow.material.opacity = on * (.25 + press * .5);
     fill.position.copy(hitW).addScaledVector(nrm, PH * .25); fill.intensity = press * PH * PH * .9;

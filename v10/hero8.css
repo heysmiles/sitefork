@@ -185,3 +185,16 @@
  .h8s .h8-ph figcaption{right:calc(var(--pad) + 58px);bottom:3.5%;font-size:18px}
  .h8s .h8-ph figcaption span{font-size:13.5px}
 }
+
+/* 23 Dec, later: new photo exports; captions right-aligned with an Instagram follower line; the left side keeps its dark fade */
+.h8s .h8-ph figcaption{justify-items:end;text-align:right}
+.h8s .h8-ph figcaption .ig{display:inline-flex;align-items:center;gap:.42em;margin-top:3px;color:#fff;font-weight:600}
+.h8s .h8-ph figcaption .ig svg{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9}
+.h8s .h8-ph figcaption .ig svg .d{fill:currentColor;stroke:none}
+.h8s .h8-ph[data-p]{--photo-v:1}
+.h8s .h8-ph[data-p="maggie"]{--photo:url(photos/hero/maggie-wide.jpg?v=2)}
+.h8s .h8-ph[data-p="john"]{--photo:url(photos/hero/john-wide.jpg?v=2)}
+.h8s .h8-ph[data-p="sarah"]{--photo:url(photos/hero/sarah-wide.jpg?v=2)}
+.h8s .h8-ph[data-p="joel"]{--photo:url(photos/hero/joel-wide.jpg?v=2)}
+.h8s .h8-ph[data-p="abigail"]{--photo:url(photos/hero/abigail-wide.jpg?v=2)}
+.h8s .h8-ph figcaption .ig svg{order:-1;margin:0}
