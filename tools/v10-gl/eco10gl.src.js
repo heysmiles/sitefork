@@ -39,11 +39,11 @@ varying vec2 vP; varying float vH;
 float wave(vec2 p){
   float r=length(p)/.22, h=0.;
   for(int i=0;i<4;i++){ float t0=uRip[i].x; float age=uTime-t0; if(t0<0.||age<0.||age>3.2) continue;
-    float R=age*1.55, d=r-R; h+=uRip[i].y*exp(-age*.85)*cos(d*6.5)*exp(-d*d*1.5)*smoothstep(0.,.1,age); }
+    float R=age*1.55, d=r-R; h+=uRip[i].y*exp(-age*1.05)*cos(d*5.)*exp(-d*d*3.2)*smoothstep(0.,.1,age); }
   h-=uPress*exp(-r*r*5.5)*.9;
   return h*uAmp;
 }
-void main(){ vP=position.xy; vH=wave(vP); vec3 p=position+vec3(0.,0.,max(vH,-.0012)); gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`;
+void main(){ vP=position.xy; vH=wave(vP); vec3 p=position+vec3(0.,0.,max(vH,-.0012)*.12); gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`;
 const SCREEN_FRAG = `
 uniform mat3 normalMatrix;
 uniform float uTime; uniform vec4 uRip[4]; uniform float uPress; uniform float uAmp; uniform vec2 uSize; uniform float uRad; uniform float uIdle;
@@ -51,7 +51,7 @@ varying vec2 vP; varying float vH;
 float wave(vec2 p){
   float r=length(p)/.22, h=0.;
   for(int i=0;i<4;i++){ float t0=uRip[i].x; float age=uTime-t0; if(t0<0.||age<0.||age>3.2) continue;
-    float R=age*1.55, d=r-R; h+=uRip[i].y*exp(-age*.85)*cos(d*6.5)*exp(-d*d*1.5)*smoothstep(0.,.1,age); }
+    float R=age*1.55, d=r-R; h+=uRip[i].y*exp(-age*1.05)*cos(d*5.)*exp(-d*d*3.2)*smoothstep(0.,.1,age); }
   h-=uPress*exp(-r*r*5.5)*.9;
   return h*uAmp;
 }
@@ -59,7 +59,7 @@ float sdRR(vec2 p, vec2 b, float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))
 void main(){
   float d=sdRR(vP,uSize*.5,uRad); float aa=fwidth(d); float alpha=1.-smoothstep(-aa,aa,d); if(alpha<.01) discard;
   float e=.0035; float hx=wave(vP+vec2(e,0.))-wave(vP-vec2(e,0.)); float hy=wave(vP+vec2(0.,e))-wave(vP-vec2(0.,e));
-  vec3 n=normalize(vec3(-hx/(2.*e),-hy/(2.*e),1.));
+  vec3 n=normalize(vec3(-hx/(2.*e)*.22,-hy/(2.*e)*.22,1.));
   vec3 N=normalize(normalMatrix*n); vec3 V=vec3(0.,0.,1.); vec3 L=normalize(vec3(-.55,.62,.56));
   float slope=clamp(length(vec2(hx,hy))/(2.*e)*.55,0.,1.);
   float dif=clamp(dot(N,L),0.,1.);
@@ -71,14 +71,17 @@ void main(){
   vec3 col=mix(white,lav,smoothstep(-.02,-.34,d)*0.+smoothstep(.0,.9,length(vP/uSize)*1.5)*.35);
   /* the water: purple gathers on the slopes and in the troughs, crests stay bright */
   float trough=clamp(-vH/uAmp*1.6,0.,1.), crest=clamp(vH/uAmp*1.4,0.,1.);
-  col=mix(col,purple,clamp(slope*1.5+trough*.8,0.,.94));
-  col=mix(col,deep,clamp(slope*trough*1.1,0.,.6));
+  col=mix(col,purple,clamp(slope*1.15+trough*.6,0.,.7));
+  
   col+=vec3(1.)*crest*.10;
-  col+=vec3(1.,.98,1.)*spec*1.15+vec3(.78,.74,1.)*spec2*.22*slope;
+  col+=vec3(1.,.98,1.)*spec*.25;
   col=mix(col,lav,fres*.35);
   /* waiting: a soft ring breathes out from the middle */
-  float r=length(vP)/.22; float ph=fract(uTime*.38); float ring=exp(-pow((r-(.55+ph*1.5))*3.2,2.))*(1.-ph)*uIdle;
-  col=mix(col,purple,ring*.42);
+  float br=uSize.x*.2; vec2 q=vP/br; float bd=length(q)-1.; float ba=fwidth(bd);
+  float halo=exp(-max(bd,0.)*2.4)*(.16+.06*sin(uTime*2.))*uIdle; col=mix(col,purple,halo*step(0.,bd));
+  float btn=(1.-smoothstep(-ba,ba,bd))*uIdle; vec3 bc=mix(vec3(.43,.37,1.),vec3(.35,.29,.95),clamp(q.y*-.5+.5,0.,1.));
+  col=mix(col,bc,btn);
+  float td=max(-.3-q.x,(abs(q.y)-.4*(.46-q.x)/.76)*.88); float ta=fwidth(td); col=mix(col,vec3(1.),(1.-smoothstep(-ta,ta,td))*btn);
   /* the glass edge */
   col*=1.-smoothstep(-.012,0.,d)*.35;
   gl_FragColor=vec4(col,alpha);
@@ -87,13 +90,13 @@ void main(){
 const BEAM_VERT = `varying vec3 vN; varying float vX; void main(){ vN=normalize(normalMatrix*normal); vX=uv.y; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
 const BEAM_FRAG = `uniform float uTime; uniform float uOn; uniform float uGlow; uniform float uFlip; varying vec3 vN; varying float vX;
 void main(){ float x=mix(vX,1.-vX,uFlip); float rim=pow(max(vN.z,0.),uGlow>.5?2.2:.6);
-  float fade=smoothstep(0.,.3,x)*(1.-smoothstep(.93,1.,x)*.0); float flow=.5+.5*sin(x*26.-uTime*5.5);
+  float fade=smoothstep(0.,.22,x); float flow=.5+.5*sin(x*26.-uTime*5.5);
   vec3 col=mix(vec3(.45,.39,1.),vec3(.86,.83,1.),.35+.4*flow*uOn);
   float a=(uGlow>.5?(.16+.20*uOn*flow)*rim:(.75+.25*uOn))*fade; gl_FragColor=vec4(col,a); }`;
 
 function init(sec, cb) {
   const wrap = sec.querySelector('.e9'), row = sec.querySelector('.e9-row'), mid = sec.querySelector('.g10-mid'),
-        stanArt = sec.querySelector('.e9-stanley .e9-art'), coinArt = sec.querySelector('.e9-store .e9-art'), coinImg = coinArt.querySelector('img');
+        stanArt = sec.querySelector('.e9-stanley .e9-art'), stanImg = stanArt.querySelector('img'), coinArt = sec.querySelector('.e9-store .e9-art'), coinImg = coinArt.querySelector('img');
   const canvas = document.createElement('canvas'); canvas.className = 'g10-gl'; canvas.setAttribute('aria-hidden', 'true');
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
@@ -147,17 +150,18 @@ function init(sec, cb) {
   }
   const beamIn = beamPair(0), beamOut = beamPair(1);
   function setBeam(b, a, c, rad) { const d = new THREE.Vector3().subVectors(c, a), len = d.length(); b.grp.position.copy(a).addScaledVector(d, .5);
-    b.grp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); b.core.scale.set(rad, len, rad); b.halo.scale.set(rad * 5.5, len, rad * 5.5); }
+    b.grp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); b.core.scale.set(rad, len, rad); b.halo.scale.set(rad * 4, len, rad * 4); }
   const tipGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTex([[0, 'rgba(190,182,255,.9)'], [.3, 'rgba(120,105,255,.55)'], [1, 'rgba(99,85,255,0)']]), blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true, opacity: 0 }));
   scene.add(tipGlow);
 
   /* ---------- tokens: followers in, coins out ---------- */
   const N = 3, T = 4200, COL = ['#6355FF', '#7468ff', '#4a3fd6'];
-  const discGeo = new THREE.CylinderGeometry(1, 1, .3, 64, 1), rimGeo = new THREE.TorusGeometry(1, .15, 20, 72);
+  const faceGeo = new THREE.CircleGeometry(.93, 64), discGeo = new THREE.CylinderGeometry(1, 1, .3, 64, 1), rimGeo = new THREE.TorusGeometry(1, .15, 20, 72);
   function token(kind, col) {
     const g = new THREE.Group(), white = new THREE.MeshPhysicalMaterial({ color: kind === 'person' ? 0xffffff : 0x6355ff, roughness: .22, clearcoat: 1, clearcoatRoughness: .1, envMapIntensity: 1.2 });
     const face = new THREE.MeshPhysicalMaterial({ map: faceTex(kind, col), roughness: .32, clearcoat: .9, clearcoatRoughness: .12, envMapIntensity: .9 });
-    const disc = new THREE.Mesh(discGeo, [white, face, face]); disc.rotation.x = Math.PI / 2; g.add(disc);
+    const disc = new THREE.Mesh(discGeo, white); disc.rotation.x = Math.PI / 2; g.add(disc);
+    const f1 = new THREE.Mesh(faceGeo, face); f1.position.z = .152; g.add(f1); const f2 = new THREE.Mesh(faceGeo, face); f2.position.z = -.152; f2.rotation.y = Math.PI; g.add(f2);
     g.add(new THREE.Mesh(rimGeo, white));
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTex([[0, 'rgba(150,138,255,.75)'], [.45, 'rgba(120,105,255,.3)'], [1, 'rgba(99,85,255,0)']]), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
     halo.scale.setScalar(5.2); halo.position.z = -.4; g.add(halo); g.userData.halo = halo; g.visible = false; scene.add(g); return g;
@@ -176,7 +180,7 @@ function init(sec, cb) {
   bigGlow.scale.setScalar(3.6); bigGlow.position.z = -.6; big.add(bigGlow);
 
   /* ---------- layout: read the page, place everything in pixels ---------- */
-  let W = 1, H = 1, PH = 200, R = 16, A = new THREE.Vector3(), P = new THREE.Vector3(), C = new THREE.Vector3(), CR = 60, hitW = new THREE.Vector3(), nrm = new THREE.Vector3();
+  let W = 1, H = 1, PH = 200, R = 16, A = new THREE.Vector3(), P = new THREE.Vector3(), C = new THREE.Vector3(), CR = 60, B = new THREE.Vector3(), hitW = new THREE.Vector3(), nrm = new THREE.Vector3();
   function layout() {
     const wr = wrap.getBoundingClientRect(), rr = row.getBoundingClientRect(), mr = mid.getBoundingClientRect(), sr = stanArt.getBoundingClientRect(), cr = coinArt.getBoundingClientRect();
     const padT = mr.height * 1.0, padB = mr.height * .55, top = rr.top - wr.top - padT; W = wr.width; H = mr.height + padT + padB;
@@ -186,7 +190,7 @@ function init(sec, cb) {
     const X = x => x - wr.left - W / 2, Y = y => H / 2 - (y - wr.top - top), my = mr.top + mr.height / 2;
     PH = mr.height * 1.06; P.set(X(mr.left + mr.width / 2), Y(my), 0); tilt.position.copy(P); phone.scale.setScalar(PH);
     CR = cr.height * .31; C.set(X(cr.left + cr.width / 2), Y(cr.top + cr.height / 2), 0); big.position.copy(C); big.scale.setScalar(CR);
-    A.set(X(sr.left + sr.width * .5 + sr.height * .34), Y(my), 0);
+    const ir = stanImg.getBoundingClientRect(); A.set(X(ir.right) + PH * .07, Y(my), 0); B.set(C.x - CR * 1.5, C.y, 0);
     R = Math.max(11, Math.min(27, W * .019));
     fill.distance = PH * 3;
   }
@@ -196,27 +200,23 @@ function init(sec, cb) {
   const ez = x => x < 0 ? 0 : x > 1 ? 1 : x, seg = (v, a, b) => ez((v - a) / (b - a)), sm = x => { x = ez(x); return x * x * (3 - 2 * x); };
   function ripple(strength) {
     sUni.uRip.value[ripN % 4].set(now, strength, 0, 0); ripN++;
-    let k = 0; rings.forEach(r => { if (k < 3 && (r.userData.t0 < 0 || now - r.userData.t0 > 1.7)) { r.userData.t0 = now + k * .17; r.visible = true; k++; } });
-    const d = drops.find(x => x.userData.t0 < 0 || now - x.userData.t0 > 1.05); if (d) { d.userData.t0 = now; d.visible = true; }
-    press = 1;
+        press = 1;
   }
   function frame(ms) {
     if (!visible) { raf = 0; return; } raf = requestAnimationFrame(frame);
     const dt = prev ? Math.min(.05, (ms - prev) / 1000) : 0; prev = ms; now += dt; if (running) clock += dt * 1000;
     sUni.uTime.value = now;
     playK += ((running ? 0 : 1) - playK) * Math.min(1, dt * 6); press += (0 - press) * Math.min(1, dt * 5); coinKick += (0 - coinKick) * Math.min(1, dt * 7);
-    sUni.uPress.value = press * .5 + playK * .16; sUni.uIdle.value = playK;
+    sUni.uPress.value = press * .35; sUni.uIdle.value = playK;
     /* the phone floats: a slow, small drift so it is never dead still */
     tilt.rotation.set(-.07 + Math.sin(now * .7) * .018, -.74 + Math.sin(now * .5) * .035 + press * .02, Math.sin(now * .6) * .008);
     tilt.position.set(P.x - press * PH * .006, P.y + Math.sin(now * .9) * PH * .008, 0);
     tilt.updateMatrixWorld(true);
     nrm.set(0, 0, 1).transformDirection(phone.matrixWorld); hitW.set(0, 0, D / 2 + .002).applyMatrix4(phone.matrixWorld);
     /* play ball */
-    const br = PW * .205 * (playK * (1 + Math.sin(now * 2.2) * .025)); ball.scale.setScalar(Math.max(br, 1e-4)); ball.position.set(0, 0, D / 2 + br * .42 - (1 - playK) * .05); ball.visible = playK > .02;
-    const bw = new THREE.Vector3().setFromMatrixPosition(ball.matrixWorld), trs = br * PH * .5; tri.visible = ball.visible; tri.scale.setScalar(Math.max(trs, 1e-4));
-    tri.position.set(bw.x + trs * .06, bw.y, bw.z + br * PH * .96); tri.rotation.set(0, Math.sin(now * .5) * .06, 0);
+    ball.visible = false; tri.visible = false;
     /* beams */
-    const on = 1 - playK; setBeam(beamIn, A, hitW, Math.max(1.3, PH * .0055)); setBeam(beamOut, new THREE.Vector3(P.x, P.y, -PH * .02), new THREE.Vector3(C.x - CR * .7, C.y, 0), Math.max(1.3, PH * .0055));
+    const on = 1 - playK; setBeam(beamIn, A, hitW, Math.max(1, PH * .0038)); setBeam(beamOut, new THREE.Vector3(P.x, P.y, -PH * .02), B, Math.max(1, PH * .0038));
     [beamIn, beamOut].forEach(b => { b.core.material.uniforms.uOn.value = on; b.halo.material.uniforms.uOn.value = on; });
     tipGlow.position.copy(hitW).addScaledVector(nrm, 2); tipGlow.scale.setScalar(PH * (.05 + press * .16)); tipGlow.material.opacity = on * (.25 + press * .5);
     fill.position.copy(hitW).addScaledVector(nrm, PH * .25); fill.intensity = press * PH * PH * .9;
@@ -234,7 +234,7 @@ function init(sec, cb) {
       const ki = seg(u, 0, .46), ei = sm(ki), dive = Math.pow(seg(ki, .7, 1), 1.5), grow = sm(seg(ki, 0, .2));
       f.a.visible = u < .46; f.a.position.lerpVectors(A, hitW, ei); f.a.position.y += Math.sin(ki * Math.PI) * PH * .02;
       f.a.scale.setScalar(R * (.25 + .75 * grow) * (1 - .82 * dive));
-      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.sin(now * 2 + f.off * 9) * .1, -.35 + Math.sin(ki * Math.PI) * .25, 0)); f.a.quaternion.copy(q).slerp(tilt.quaternion, dive);
+      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.sin(now * 2 + f.off * 9) * .1, -.18 + Math.sin(ki * Math.PI) * .12, 0)); f.a.quaternion.copy(q).slerp(tilt.quaternion, dive);
       f.a.userData.halo.material.opacity = Math.sin(ki * Math.PI) * .8;
       if (u > .455 && !f.hit) { f.hit = true; ripple(1); }
       const ko = seg(u, .54, 1), eo = sm(ko), end = seg(ko, .86, 1);
