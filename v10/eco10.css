@@ -20,24 +20,21 @@
 /* the middle: a phone turned off-axis so its screen faces Stanley. A purple line runs from Stanley onto the screen;
    a second line leaves from behind the phone toward Stan Store, so the two read as one line passing through it. */
 .g10-mid{position:relative;height:var(--ah);display:grid;place-items:center;perspective:1100px;--phh:calc(var(--ah)*1.04);--bs:clamp(19px,3cqw,40px)}
-.p10-line{position:absolute;top:50%;height:2.5px;margin-top:-1.25px;border-radius:3px}
+.p10-line{pointer-events:none;position:absolute;top:50%;height:2.5px;margin-top:-1.25px;border-radius:3px}
 .p10-in{left:0;right:50%;z-index:3;background:linear-gradient(90deg,rgba(124,112,255,0),rgba(124,112,255,.75) 30%,#9a90ff)}
 .p10-out{left:50%;right:0;z-index:1;background:linear-gradient(90deg,#9a90ff,rgba(124,112,255,.75) 70%,rgba(124,112,255,0))}
 .p10-tip{position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px rgba(150,138,255,.85);opacity:.9}
-.p10-phone{position:relative;z-index:2;height:var(--phh);width:calc(var(--phh)*1170/2392);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-style:preserve-3d;
-  transform:rotateY(-50deg) rotateX(3deg);transition:transform .5s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
-.p10-phone:hover{transform:rotateY(-46deg) rotateX(3deg) scale(1.03)}
-.p10-phone:active{transform:rotateY(-50deg) rotateX(3deg) scale(.97)}
-.p10-phone.hit{transform:rotateY(-51.5deg) rotateX(3deg) translateX(2px) scale(.985);transition-duration:.07s}
+/* the phone is Rene's .rig > .iphone.real from the Stan Store section, so it is the same object: same frame image,
+   same thirteen edge layers for thickness, same glow behind it. Only the size, the angle and the empty screen differ. */
+.p10-phone{position:relative;z-index:2;display:block;height:var(--phh);width:calc(var(--phh)*1170/2392);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-style:preserve-3d;
+  filter:drop-shadow(0 30px 44px rgba(0,0,0,.45))}
 .p10-phone:focus-visible{outline:2px solid #fff;outline-offset:10px}
-.p10-body{position:absolute;inset:0;display:block;transform-style:preserve-3d}
-.p10-edge,.p10-back{position:absolute;inset:.35% .7%;border-radius:17.5%/8.6%;transform:translateZ(calc(var(--i)*var(--phh)*-.0042))}
-.p10-edge{background:linear-gradient(180deg,#d9d9de,#8d8d96 30%,#c9c9cf 55%,#77777f)}
-.p10-back{--i:10;background:linear-gradient(135deg,#3a3a3f,#1b1b1e 55%,#2b2b2f)}
-.p10-screen{position:absolute;left:5.385%;top:2.51%;width:89.23%;height:94.98%;overflow:hidden;border-radius:14.5%/6.7%;transform:translateZ(.5px);
-  background:radial-gradient(130% 70% at 28% 16%,#3a2fa8,#17124a 52%,#0a0820)}
-.p10-sheen{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),rgba(255,255,255,0) 34%,rgba(255,255,255,0) 70%,rgba(255,255,255,.06))}
-.p10-frame{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(1px);pointer-events:none}
+.p10-rig{display:block;transform:translate(-50%,-50%) rotateY(-48deg) rotateX(4deg);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.p10-rig .iphone{display:block;--ph:var(--phh)}
+.p10-phone:hover .p10-rig{transform:translate(-50%,-50%) rotateY(-44deg) rotateX(4deg) scale(1.03)}
+.p10-phone:active .p10-rig{transform:translate(-50%,-50%) rotateY(-48deg) rotateX(4deg) scale(.97)}
+.p10-phone.hit .p10-rig{transform:translate(-50%,-50%) rotateY(-49.5deg) rotateX(4deg) translateX(2px) scale(.985);transition-duration:.07s}
+.p10-rig .scr-wrap{background:#07070b}
 /* the screen takes each follower like a drop of water: rings spread from the point where the line lands */
 .p10-screen b{position:absolute;left:50%;top:50%;width:175%;aspect-ratio:1;margin:-87.5% 0 0 -87.5%;border-radius:50%;border:calc(var(--phh)*.012) solid rgba(214,208,255,.95);
   box-shadow:0 0 calc(var(--phh)*.05) rgba(150,138,255,.7),inset 0 0 calc(var(--phh)*.05) rgba(150,138,255,.5);transform:scale(0);opacity:0;animation:p10rip 1.5s cubic-bezier(.15,.6,.3,1) forwards}
