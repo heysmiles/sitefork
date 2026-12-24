@@ -1,0 +1,149 @@
+.h8-copy{position:absolute;z-index:7;inset:0;color:var(--bone);pointer-events:none;will-change:transform,opacity;display:flex;align-items:center}
+.h8-col{width:50%;padding:40px var(--pad) 0;display:grid;justify-items:center;text-align:center;gap:clamp(20px,3.4vh,40px)}
+.h8-col>*{pointer-events:auto}
+.h8-h{margin:0;font-size:clamp(40px,6vw,120px);line-height:.88}
+.h8-h .ln{display:block;width:max-content;white-space:nowrap;margin:0 auto}
+.h8-sub{margin:clamp(10px,2.2vh,26px) 0 0;font-family:var(--font-body);font-size:clamp(17px,1.5vw,24px);line-height:1.35;color:rgba(244,242,238,.9);font-weight:400}
+@media (prefers-reduced-motion:reduce){.h8-ph{transition:none}}
+@media (max-width:900px){
+  .h8-copy{align-items:flex-start;padding-top:86px}
+  .h8-col{width:100%;padding-top:0;gap:14px}
+  .h8-sub{font-size:16px;margin-top:4px}
+}
+.h8s{position:relative;height:100vh;height:100svh;min-height:620px;max-height:1300px;overflow:hidden;background:#0c0a1e;color:var(--bone)}
+.h8-col{padding-bottom:0}
+.h8-h .ln{margin:0}
+.h8-sub{margin:0;font-size:clamp(18px,1.62vw,26px);text-wrap:balance}
+.h8-col .btn{margin-top:clamp(6px,1.4vh,18px)}
+@media(max-width:900px){
+ .h8-col{gap:12px}
+ .h8-sub{font-size:17px}
+ .h8-col .btn{margin-top:2px}
+}
+@media(prefers-reduced-motion:reduce){.arc-light{display:none}}
+@media(max-width:900px) and (max-height:520px) and (orientation:landscape){
+ .h8s{min-height:320px}
+ .h8-copy{padding-top:58px;align-items:center}
+ .h8-col{width:55%;padding-top:0}
+ .h8-sub{font-size:15px}
+ .h8-col .btn{min-height:44px;height:44px;font-size:15px;padding:0 24px}
+}
+@media(max-width:900px) and (min-height:521px){
+ .h8s{min-height:568px}
+}
+.h8-col{justify-items:start;text-align:left;grid-template-columns:minmax(0,1fr);gap:clamp(12px,2vh,22px)}
+.h8s{background:#090909}
+.h8-ring,.h8-ph,.h8-ph::before,.h8-ph::after,.h8-ph .portrait,.h8-ring::after{position:absolute;inset:0;margin:0}
+.h8-ph{opacity:0;transition:opacity 1.25s ease}
+.h8-ph.active{opacity:1}
+.h8-ph[data-i="0"]{--photo:url(photos/hero/joel.jpg);--crop:39%}
+.h8-ph[data-i="1"]{--photo:url(photos/hero/maggie.jpg);--crop:0%}
+.h8-ph[data-i="2"]{--photo:url(photos/hero/gary.jpg);--crop:27%}
+.h8-ph[data-i="2"] .portrait{background-size:max(100%,min(208svh,2704px)) auto}
+.h8-ph[data-i="3"]{--photo:url(photos/3.jpg);--crop:10%}
+.h8-ph[data-i="4"]{--photo:url(photos/4.jpg);--crop:7%}
+.h8-ph[data-i="5"]{--photo:url(photos/hero/abigail.jpg);--crop:59%}
+.h8-ph::before{content:"";background:var(--photo) center 28%/cover;filter:grayscale(1) blur(22px);opacity:.32}
+.h8-ph .portrait{left:39%;background:var(--photo) center var(--crop)/cover;filter:grayscale(1);mask-image:linear-gradient(90deg,transparent,#000 48%)}
+@media(min-width:901px){.h8-ph .portrait{translate:4vw 0}}
+.h8-ph::after{content:"";background:linear-gradient(90deg,#080808cf,transparent 75%),linear-gradient(#000b,transparent 22% 66%,#0a0818)}
+.h8-ring::after{content:"";background:var(--dust);opacity:.09;pointer-events:none}
+.h8-ph figcaption{position:absolute;bottom:6%;left:51%;right:calc(var(--pad) + 60px);text-align:right;min-height:44px;align-content:center;z-index:1;display:grid;gap:4px;font-size:17px;color:white;text-shadow:0 1px 5px #0009}
+.h8-ph figcaption span{font-size:13px;color:#eee;text-wrap:balance}
+/* Fade the outgoing credit before the next one appears over the dissolving photo. */
+@media(prefers-reduced-motion:no-preference){
+ .h8-ph figcaption{opacity:0;transition:opacity .25s ease}
+ .h8-ph.active figcaption{opacity:1;transition-delay:.45s}
+}
+.hero-play{position:absolute;z-index:9;right:var(--pad);bottom:6%;width:44px;height:44px;background:#0003;border:1px solid #fff6;border-radius:50%;color:white;cursor:pointer;display:grid;place-items:center;padding:0}
+.hero-play svg{width:16px;stroke:currentColor;stroke-width:2;fill:none}
+@media(max-width:900px) and (min-height:521px){
+ .h8-ph[data-i="2"] .portrait{background-size:cover}
+ .h8-ph[data-i="5"] .portrait{background-position:center bottom}
+ .h8-ph .portrait{inset:var(--photo-top,37%) 0 0;mask-image:linear-gradient(transparent,#000 22%)}
+ .h8-ph::after{background:linear-gradient(#080808cc,rgba(8,8,8,.65) 37%,transparent 54% 72%,#0a0818)}
+ .h8-ph figcaption{left:var(--pad);font-size:15px;bottom:4%}
+ .h8-ph figcaption span{font-size:12px}
+ .hero-play{bottom:4%}
+}
+@media(max-height:520px){
+ .h8-ph figcaption{font-size:14px;gap:2px;bottom:4%}
+ .h8-ph figcaption span{font-size:12px;line-height:1.3}
+ .hero-play{bottom:4%}
+}
+@media(prefers-reduced-motion:reduce){.h8-ph{transition:none}}
+
+/* ── 23 Dec (Charlie): the photography fills the hero, pulled in close. Each face sits large on the right; the photo
+   melts into purple on the left, at the top and at the foot. --fx/--fy say where the face is in each photo (0..1),
+   --z how far to pull in (1 = the photo as wide as the screen). ── */
+.h8s{background:#0d0a24}
+.h8-ph{--fx:.46;--fy:.36;--z:1;--X:70vw;--Y:48svh;--iw:calc(var(--z)*100vw);--l:calc(var(--X) - var(--fx)*var(--iw))}
+.h8-ph[data-i="0"]{--fx:.46;--fy:.44;--z:.93}
+.h8-ph[data-i="1"]{--fx:.44;--fy:.30;--z:1.02}
+.h8-ph[data-i="2"]{--fx:.40;--fy:.36;--z:.86}
+.h8-ph[data-i="3"]{--fx:.48;--fy:.34;--z:.92}
+.h8-ph[data-i="4"]{--fx:.50;--fy:.33;--z:.88}
+.h8-ph[data-i="5"]{--fx:.46;--fy:.56;--z:.9}
+.h8-ph .portrait{left:0;background:var(--photo) no-repeat;background-size:var(--iw) auto;
+  background-position:var(--l) calc(var(--Y) - var(--fy)*var(--iw)*1.3333);filter:grayscale(1) contrast(1.06);
+  -webkit-mask-image:linear-gradient(90deg,transparent max(22vw,calc(var(--l) + 1.5vw)),#000 max(58vw,calc(var(--l) + 30vw)));
+  mask-image:linear-gradient(90deg,transparent max(22vw,calc(var(--l) + 1.5vw)),#000 max(58vw,calc(var(--l) + 30vw)))}
+.h8-ph::before{opacity:.26}
+.h8-ph::after{background:
+  linear-gradient(90deg,#0f0b2a 0%,rgba(17,12,48,.95) 24%,rgba(34,24,96,.55) 48%,rgba(40,28,120,0) 72%),
+  linear-gradient(180deg,rgba(13,10,34,.86),rgba(13,10,34,0) 24%),
+  linear-gradient(0deg,#0a0818 0%,rgba(10,8,24,.55) 16%,rgba(10,8,24,0) 36%),
+  rgba(58,42,170,.15)}
+@media(max-width:900px) and (min-height:521px){
+ .h8-ph{--X:52vw;--Y:67svh;--iw:calc(var(--z)*236vw)}
+ .h8-ph .portrait,.h8-ph[data-i="5"] .portrait{inset:0;background-position:var(--l) calc(var(--Y) - var(--fy)*var(--iw)*1.3333);
+  -webkit-mask-image:linear-gradient(transparent calc(var(--photo-top,37%) - 12px),#000 calc(var(--photo-top,37%) + 17%));mask-image:linear-gradient(transparent calc(var(--photo-top,37%) - 12px),#000 calc(var(--photo-top,37%) + 17%))}
+ .h8-ph::after{background:linear-gradient(180deg,#0f0b2a 0%,rgba(15,11,42,.9) var(--photo-top,37%),rgba(30,22,90,0) calc(var(--photo-top,37%) + 20%)),linear-gradient(0deg,#0a0818 0%,rgba(10,8,24,.5) 14%,rgba(10,8,24,0) 30%),rgba(58,42,170,.15)}
+}
+
+/* 23 Dec (Charlie): who each person is, centred under their face and larger: name, Instagram handle + followers, one line. */
+.h8-ph figcaption{left:calc(var(--X) - 22vw);right:auto;width:44vw;bottom:5.5%;gap:8px;justify-items:center;text-align:center;font-size:clamp(24px,2.05vw,32px);line-height:1.1;text-shadow:0 1px 18px #0a0818cc}
+.h8-ph figcaption b{font-weight:700;letter-spacing:.01em}
+.h8-ph figcaption span.ig{display:inline-flex;align-items:center;gap:8px;font-size:clamp(15px,1.2vw,18px);color:#fff}
+.h8-ph figcaption .ig svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;flex:none}
+.h8-ph figcaption .ig svg .d{fill:currentColor;stroke:none}
+.h8-ph figcaption .ig i{font-style:normal}
+.h8-ph figcaption .ig em{font-style:normal;opacity:.82}
+.h8-ph figcaption .ig em::before{content:"·";margin-right:8px}
+.h8-ph figcaption span.ds{font-size:clamp(15px,1.2vw,18px);line-height:1.35;color:#e6e3f7;max-width:38ch}
+@media(max-width:900px) and (min-height:521px){
+ .h8-ph figcaption{left:64px;right:64px;width:auto;bottom:3.5%;gap:6px;font-size:21px}
+ .h8-ph figcaption span.ig,.h8-ph figcaption span.ds{font-size:13.5px}
+}
+.h8-ph figcaption span.ds{text-wrap:balance}
+/* handle first, then the Instagram icon, then the follower count */
+.h8-ph figcaption .ig i{order:1}
+.h8-ph figcaption .ig svg{order:2}
+.h8-ph figcaption .ig em{order:3}
+.h8-ph figcaption .ig em::before{content:none}
+
+/* 23 Dec (Charlie): the photo always reaches the top and the foot of the hero, whatever the window shape:
+   it is enlarged just enough to cover. --T is how far down the photo may start (0 on desktop). */
+.h8-ph{--T:0svh;--iw:max(calc(var(--z)*100vw),calc((var(--Y) - var(--T))/(var(--fy)*1.3333)*1.03),calc((100svh - var(--Y))/((1 - var(--fy))*1.3333)*1.03),calc((100vw - var(--X))/(1 - var(--fx))*1.02))}
+/* lighter veil under the nav so the photo shows through; foot fade sits above the left fade so the hero ends in one flat colour */
+.h8-ph::after{background:
+  linear-gradient(0deg,#0b0920 0%,rgba(11,9,32,.9) 7%,rgba(11,9,32,.5) 20%,rgba(11,9,32,0) 40%),
+  linear-gradient(90deg,#0f0b2a 0%,rgba(17,12,48,.95) 24%,rgba(34,24,96,.55) 48%,rgba(40,28,120,0) 72%),
+  linear-gradient(180deg,rgba(13,10,34,.5),rgba(13,10,34,0) 15%),
+  rgba(58,42,170,.15)}
+.h8-ring::after{opacity:.035}
+.h8s{background:#0b0920}
+@media(max-width:900px) and (min-height:521px){
+ .h8-ph{--T:30svh;--iw:max(calc(var(--z)*236vw),calc((var(--Y) - var(--T))/(var(--fy)*1.3333)*1.03),calc((100svh - var(--Y))/((1 - var(--fy))*1.3333)*1.03))}
+ .h8-ph::after{background:linear-gradient(0deg,#0b0920 0%,rgba(11,9,32,.85) 8%,rgba(11,9,32,.45) 18%,rgba(11,9,32,0) 34%),linear-gradient(180deg,#0f0b2a 0%,rgba(15,11,42,.9) var(--photo-top,37%),rgba(30,22,90,0) calc(var(--photo-top,37%) + 20%)),rgba(58,42,170,.15)}
+}
+
+/* Merge with Rene's 23 Dec work: her 4vw nudge is replaced by the per-photo face positions above; Gary's photo is
+   landscape (3:2), so it gets its own zoom and cover maths. */
+@media(min-width:901px){.h8-ph .portrait{translate:none}}
+.h8-ph[data-i="2"]{--fx:.51;--fy:.41;--z:1.75;--iw:max(calc(var(--z)*100vw),calc((var(--Y) - var(--T))/(var(--fy)*.6667)*1.03),calc((100svh - var(--Y))/((1 - var(--fy))*.6667)*1.03),calc((100vw - var(--X))/(1 - var(--fx))*1.02))}
+.h8-ph[data-i="2"] .portrait{background-size:var(--iw) auto;background-position:var(--l) calc(var(--Y) - var(--fy)*var(--iw)*.6667)}
+@media(max-width:900px) and (min-height:521px){
+ .h8-ph[data-i="2"]{--iw:max(calc(var(--z)*236vw),calc((var(--Y) - var(--T))/(var(--fy)*.6667)*1.03),calc((100svh - var(--Y))/((1 - var(--fy))*.6667)*1.03))}
+ .h8-ph[data-i="2"] .portrait{background-size:var(--iw) auto;background-position:var(--l) calc(var(--Y) - var(--fy)*var(--iw)*.6667)}
+}

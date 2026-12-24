@@ -1,0 +1,62 @@
+/* V10 (23 Dec, Charlie): the graphic under the hero, with a gear in place of the arrow.
+   Stanley and Stan Store are simply there. Pushing the gear starts the machine: gains go into Stanley, followers
+   run into the gear, and the gear turns them into money that runs on to Stan Store. Pushing again pauses it. */
+#eco9{position:relative;background:linear-gradient(#0b0920,#0d0a26 55%,#0b0920);color:#f4f2ee;overflow:clip;container-type:inline-size}
+.e9{position:relative;width:min(100% - 2*var(--pad,24px),1180px);margin:0 auto;padding:clamp(84px,11cqw,150px) 0 clamp(72px,9cqw,130px)}
+#eco9-title{margin:0 auto;text-align:center;font-size:clamp(30px,5cqw,74px);line-height:1;text-transform:uppercase;text-wrap:balance}
+#eco9-title em{font-style:normal;color:#6355FF}
+.e9-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);align-items:start;margin-top:clamp(64px,9cqw,140px);--ah:clamp(92px,21cqw,290px)}
+.e9-node{display:grid;justify-items:center;text-align:center;gap:8px}
+.e9-art{height:var(--ah);display:grid;place-items:center;margin-bottom:10px}
+.e9-art img{display:block;height:var(--ah);width:auto;max-width:none;transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
+.e9-stanley .e9-art img{filter:drop-shadow(0 22px 40px rgba(99,85,255,.35));animation:e9float 5.5s ease-in-out infinite}
+.e9-stanley .e9-art img.hit{scale:1.05;transition-duration:.08s}
+.e9-store .e9-art img{height:calc(var(--ah)*.6);filter:drop-shadow(0 18px 36px rgba(99,85,255,.5))}
+.e9-store .e9-art img.hit{scale:1.1;transition-duration:.08s}
+@keyframes e9float{50%{transform:translateY(-9px) rotate(-1.5deg)}}
+.e9-node h3{margin:0;font-size:clamp(20px,4cqw,58px);line-height:1;text-transform:uppercase}
+.e9-node p{margin:0;max-width:22ch;font-size:clamp(12.5px,1.6cqw,22px);line-height:1.35;color:#d9d6ee;text-wrap:balance}
+/* the middle: a thin track with the gear sitting on it */
+.g10-mid{position:relative;height:var(--ah);display:grid;place-items:center;--gs:clamp(54px,10.5cqw,150px);--bs:clamp(20px,3cqw,40px)}
+.g10-track{position:absolute;left:4%;right:4%;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,rgba(124,112,255,0),rgba(124,112,255,.5) 18%,rgba(124,112,255,.5) 82%,rgba(124,112,255,0))}
+.g10-gear{position:relative;z-index:3;width:var(--gs);height:var(--gs);padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 14px 26px rgba(40,28,160,.65));transition:transform .25s cubic-bezier(.3,1.5,.5,1),filter .3s ease}
+.g10-gear svg{display:block;width:100%;height:100%;overflow:visible}
+.g10-gear::before{content:"";position:absolute;inset:-9%;border-radius:50%;border:1.5px solid rgba(160,150,255,.55);animation:g10ring 2.4s ease-out infinite}
+@keyframes g10ring{0%{transform:scale(.86);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+.g10-gear:hover{transform:scale(1.05);filter:drop-shadow(0 16px 30px rgba(70,55,220,.8))}
+.g10-gear:active{transform:scale(.94)}
+.g10-gear:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.g10-spin{transform-box:fill-box;transform-origin:center;animation:g10spin 7s linear infinite;animation-play-state:paused}
+@keyframes g10spin{to{transform:rotate(360deg)}}
+.g10-play,.g10-pause{fill:#fff;transition:opacity .25s ease}
+.g10-pause{opacity:0}
+.g10-hint{position:absolute;left:50%;top:calc(50% + var(--gs)/2 + clamp(12px,1.8cqw,24px));transform:translateX(-50%);white-space:nowrap;font-size:clamp(11.5px,1.25cqw,17px);letter-spacing:.02em;color:#bdb6ee;transition:opacity .4s ease}
+#eco9.run .g10-spin{animation-play-state:running}
+#eco9.run .g10-gear::before{animation:none;opacity:0}
+#eco9.run .g10-play{opacity:0}#eco9.run .g10-pause{opacity:.9}
+#eco9.run .g10-hint{opacity:0}
+/* what rides the track: flat profile circles into the gear, flat coins out of it */
+.g10-track i{position:absolute;left:calc(var(--k,0)*100%);top:50%;width:var(--bs);height:var(--bs);margin:calc(var(--bs)/-2) 0 0 calc(var(--bs)/-2);opacity:var(--o,0);transform:scale(var(--sc,1));will-change:transform,left}
+.g10-track i::before{content:"";position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(closest-side,rgba(150,138,255,.55),rgba(150,138,255,0));opacity:var(--gl,0)}
+.g10-track i b{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--c2,#6355FF);box-shadow:0 0 0 2px #fff}
+.g10-track i b::before{content:"";position:absolute;left:50%;top:23%;width:34%;height:34%;margin-left:-17%;border-radius:50%;background:#fff}
+.g10-track i b::after{content:"";position:absolute;left:50%;top:63%;width:72%;height:60%;margin-left:-36%;border-radius:50% 50% 0 0;background:#fff}
+.g10-track i.m b{background:#fff;box-shadow:0 0 0 2px #6355FF}
+.g10-track i.m b::before{content:"$";left:0;top:0;width:100%;height:100%;margin:0;border-radius:0;background:none;display:grid;place-items:center;font:800 calc(var(--bs)*.62)/1 inherit;color:#5a4cf5}
+.g10-track i.m b::after{content:none}
+/* bubbles: gains come down from the upper left into Stanley; sales leave the store to the upper right */
+.e9-fx{position:absolute;inset:0;z-index:5;pointer-events:none}
+.e9-fx b{position:absolute;left:0;top:0;white-space:nowrap;padding:.42em .95em;border-radius:999px;font-weight:700;font-size:clamp(11.5px,1.3cqw,18px);line-height:1.2;opacity:0;will-change:transform,opacity}
+.e9-fx b.g{color:#17152b;background:linear-gradient(180deg,#fff,#e9e6ff);box-shadow:0 10px 20px -8px rgba(0,0,0,.7),inset 0 -2px 3px rgba(60,50,160,.18)}
+.e9-fx b.s{color:#fff;background:linear-gradient(180deg,#8177ff,#5a4cf5);box-shadow:0 10px 22px -8px rgba(60,45,220,.95),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 3px rgba(20,12,90,.4)}
+@media(max-width:760px){
+ .e9{padding:84px 0 72px}
+ #eco9-title{font-size:9.4cqw}
+ .e9-row{margin-top:20cqw;grid-template-columns:minmax(0,1fr) minmax(0,.95fr) minmax(0,1fr);--ah:25cqw}
+ .e9-node{gap:5px}
+ .g10-mid{--gs:15.5cqw;--bs:19px}
+ .g10-track{left:-4%;right:-4%}
+}
+@media(prefers-reduced-motion:reduce){.e9-stanley .e9-art img,.g10-gear::before{animation:none}}
+.p8n{background:#15122e}
