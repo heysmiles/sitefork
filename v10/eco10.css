@@ -114,6 +114,5 @@
 /* when the rendered scene is running, the drawn stand-ins step aside: the phone, the lines and the flat coin are all
    objects in the scene. The button stays as an invisible press target over the phone. */
 .e9-gl .p10-line,.e9-gl .p10-rig{display:none}
-.e9-gl .e9-store .e9-art img{opacity:0}
 .e9-gl .p10-phone{filter:none;width:calc(var(--phh)*.62)}
 .e9-gl .g10-hint{top:calc(50% + var(--phh)*.56 + clamp(8px,1.4cqw,20px))}

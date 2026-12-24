@@ -23,7 +23,7 @@ function radialTex(stops) {
 function faceTex(kind, col) {
   const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
   if (kind === 'person') {
-    const gr = g.createLinearGradient(0, 0, 0, S); gr.addColorStop(0, '#8d82ff'); gr.addColorStop(1, col); g.fillStyle = gr; g.fillRect(0, 0, S, S);
+    const gr = g.createLinearGradient(0, 0, 0, S); gr.addColorStop(0, col); gr.addColorStop(1, col); g.fillStyle = gr; g.fillRect(0, 0, S, S);
     g.fillStyle = '#fff'; g.beginPath(); g.arc(S / 2, S * .4, S * .16, 0, 7); g.fill();
     g.beginPath(); g.ellipse(S / 2, S * .92, S * .33, S * .3, 0, Math.PI, 0); g.fill();
   } else {
@@ -158,8 +158,8 @@ function init(sec, cb) {
   const N = 3, T = 4200, COL = ['#6355FF', '#7468ff', '#4a3fd6'];
   const faceGeo = new THREE.CircleGeometry(.93, 64), discGeo = new THREE.CylinderGeometry(1, 1, .3, 64, 1), rimGeo = new THREE.TorusGeometry(1, .15, 20, 72);
   function token(kind, col) {
-    const g = new THREE.Group(), white = new THREE.MeshPhysicalMaterial({ color: kind === 'person' ? 0xffffff : 0x6355ff, roughness: .22, clearcoat: 1, clearcoatRoughness: .1, envMapIntensity: 1.2 });
-    const face = new THREE.MeshPhysicalMaterial({ map: faceTex(kind, col), roughness: .32, clearcoat: .9, clearcoatRoughness: .12, envMapIntensity: .9 });
+    const g = new THREE.Group(), white = new THREE.MeshBasicMaterial({ color: kind === 'person' ? 0xffffff : 0x6355ff, toneMapped: false });
+    const face = new THREE.MeshBasicMaterial({ map: faceTex(kind, col), toneMapped: false }); g.scale.z = .35;
     const disc = new THREE.Mesh(discGeo, white); disc.rotation.x = Math.PI / 2; g.add(disc);
     const f1 = new THREE.Mesh(faceGeo, face); f1.position.z = .152; g.add(f1); const f2 = new THREE.Mesh(faceGeo, face); f2.position.z = -.152; f2.rotation.y = Math.PI; g.add(f2);
     g.add(new THREE.Mesh(rimGeo, white));
@@ -169,7 +169,7 @@ function init(sec, cb) {
   const laps = []; for (let i = 0; i < N; i++) laps.push({ a: token('person', COL[i % 3]), b: token('coin'), off: i / N, live: false, hit: false, done: false, last: 1 });
 
   /* ---------- the Stan Store coin ---------- */
-  const big = new THREE.Group(); scene.add(big);
+  const big = new THREE.Group(); big.visible = false; scene.add(big);
   const purpleMat = new THREE.MeshPhysicalMaterial({ color: 0x4a3ce6, roughness: .3, metalness: .15, clearcoat: 1, clearcoatRoughness: .1, envMapIntensity: .9 });
   const bigDisc = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, .28, 96, 1), purpleMat); bigDisc.rotation.x = Math.PI / 2; big.add(bigDisc);
   big.add(new THREE.Mesh(new THREE.TorusGeometry(.9, .14, 32, 128), purpleMat));
@@ -232,16 +232,16 @@ function init(sec, cb) {
       const u = ((clock / T) + f.off) % 1; if (u < f.last) { f.live = running; f.hit = false; f.done = false; } f.last = u;
       if (!f.live) { f.a.visible = f.b.visible = false; return; }
       const ki = seg(u, 0, .46), ei = sm(ki), dive = Math.pow(seg(ki, .7, 1), 1.5), grow = sm(seg(ki, 0, .2));
-      f.a.visible = u < .46; f.a.position.lerpVectors(A, hitW, ei); f.a.position.y += Math.sin(ki * Math.PI) * PH * .02;
-      f.a.scale.setScalar(R * (.25 + .75 * grow) * (1 - .82 * dive));
-      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.sin(now * 2 + f.off * 9) * .1, -.18 + Math.sin(ki * Math.PI) * .12, 0)); f.a.quaternion.copy(q).slerp(tilt.quaternion, dive);
-      f.a.userData.halo.material.opacity = Math.sin(ki * Math.PI) * .8;
+      f.a.visible = u < .46; f.a.position.lerpVectors(A, hitW, ei); f.a.position.z += R * .6 * (1 - dive);
+      { const k = R * (.25 + .75 * grow) * (1 - .82 * dive); f.a.scale.set(k, k, k * .35); }
+      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 0)); f.a.quaternion.copy(q).slerp(tilt.quaternion, dive);
+      f.a.userData.halo.material.opacity = Math.sin(ki * Math.PI) * .3;
       if (u > .455 && !f.hit) { f.hit = true; ripple(1); }
       const ko = seg(u, .54, 1), eo = sm(ko), end = seg(ko, .86, 1);
-      f.b.visible = u > .54 && u < .995; const O = new THREE.Vector3(P.x, P.y, -PH * .03), E = new THREE.Vector3(C.x - CR * .25, C.y, CR * .2);
-      f.b.position.lerpVectors(O, E, eo); f.b.position.y += Math.sin(ko * Math.PI) * PH * .035;
-      f.b.scale.setScalar(R * .82 * (.5 + .5 * sm(seg(ko, 0, .3))) * (1 - .7 * end));
-      f.b.rotation.set(.12, ko * Math.PI * 4 + f.off * 6, 0); f.b.userData.halo.material.opacity = Math.sin(ko * Math.PI) * .7;
+      f.b.visible = u > .54 && u < .995; const O = new THREE.Vector3(P.x, P.y, -PH * .03), E = new THREE.Vector3(C.x - CR * .25, C.y, 0);
+      f.b.position.lerpVectors(O, E, eo); f.b.position.z += R * .6;
+      { const k = R * .82 * (.5 + .5 * sm(seg(ko, 0, .3))) * (1 - .7 * end); f.b.scale.set(k, k, k * .35); }
+      f.b.rotation.set(0, 0, 0); f.b.userData.halo.material.opacity = Math.sin(ko * Math.PI) * .3;
       if (u > .965 && !f.done) { f.done = true; coinKick = 1; if (cb && cb.sale) cb.sale(); }
     });
     /* the Stan Store coin: faces you, turned a little toward the phone, and takes each sale with a nod */
