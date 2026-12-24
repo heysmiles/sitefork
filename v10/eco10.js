@@ -13,7 +13,9 @@
   function mk(parent,col){var e=document.createElement('i');e.className='f';e.appendChild(document.createElement('b'));if(col)e.style.setProperty('--c2',col);parent.appendChild(e);return e}
   var beads=[];for(var i=0;i<N;i++)beads.push({a:mk(lineIn,COL[i%3]),b:mk(lineOut),off:i/N,live:false,done:false,hit:false,last:1});
   /* a drop lands on the screen: a splash and three spreading rings, and the phone gives slightly */
-  function ripple(){var s=document.createElement('u'),r=[0,1,2].map(function(){return document.createElement('b')});screen.appendChild(s);r.forEach(function(x){screen.appendChild(x)});
+  var body=sec.querySelector('.p10-rig .iphone');
+  function ripple(){var dr=document.createElement('s');dr.className='p10-drop';body.appendChild(dr);setTimeout(function(){dr.remove()},1000);
+    var s=document.createElement('u'),r=[0,1,2].map(function(){return document.createElement('b')});screen.appendChild(s);r.forEach(function(x){screen.appendChild(x)});
     setTimeout(function(){s.remove();r.forEach(function(x){x.remove()})},2000);bump(gear,'hit',110)}
   function cl(x){return x<0?0:x>1?1:x}function seg(v,a,b){return cl((v-a)/(b-a))}
   function bump(el,cls,ms){el.classList.add(cls);setTimeout(function(){el.classList.remove(cls)},ms||160)}
@@ -71,7 +73,7 @@
   /* back to the beginning: stopped, track empty, bubbles cleared */
   function reset(){running=false;clock=0;lastGain=0;prev=0;sec.classList.remove('run');gear.setAttribute('aria-pressed','false');
     beads.forEach(function(f){f.live=false;f.done=false;f.hit=false;f.last=1;f.a.style.setProperty('--o',0);f.b.style.setProperty('--o',0)});fx.textContent='';
-    [].slice.call(screen.querySelectorAll('b,u')).forEach(function(x){x.remove()})}
+    [].slice.call(sec.querySelectorAll('.p10-screen b,.p10-screen u,.p10-drop')).forEach(function(x){x.remove()})}
   new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!visible){visible=true;prev=0;requestAnimationFrame(loop)}if(!v&&visible)reset();visible=v}).observe(sec);
   addEventListener('pageshow',reset);
 })();

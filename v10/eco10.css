@@ -8,7 +8,10 @@
 #eco9-title em{font-style:normal;color:#6355FF}
 .e9-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);align-items:start;margin-top:clamp(64px,9cqw,140px);--ah:clamp(92px,21cqw,290px)}
 .e9-node{display:grid;justify-items:center;text-align:center;gap:8px}
-.e9-art{height:var(--ah);display:grid;place-items:center;margin-bottom:10px}
+.e9-art{position:relative;height:var(--ah);display:grid;place-items:center;margin-bottom:10px}
+/* soft shadows on the ground under each object, so they sit in a space */
+.e9-art::after,.g10-mid::after{content:"";position:absolute;left:50%;bottom:-7%;width:62%;height:11%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0));filter:blur(3px);pointer-events:none}
+.g10-mid::after{width:34%;bottom:-11%}
 .e9-art img{display:block;height:var(--ah);width:auto;max-width:none;transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
 .e9-stanley .e9-art img{filter:drop-shadow(0 22px 40px rgba(99,85,255,.35));animation:e9float 5.5s ease-in-out infinite}
 .e9-stanley .e9-art img.hit{scale:1.05;transition-duration:.08s}
@@ -20,10 +23,11 @@
 /* the middle: a phone turned off-axis so its screen faces Stanley. A purple line runs from Stanley onto the screen;
    a second line leaves from behind the phone toward Stan Store, so the two read as one line passing through it. */
 .g10-mid{position:relative;height:var(--ah);display:grid;place-items:center;perspective:1100px;--phh:calc(var(--ah)*1.04);--bs:clamp(19px,3cqw,40px)}
-.p10-line{pointer-events:none;position:absolute;top:50%;height:2.5px;margin-top:-1.25px;border-radius:3px}
+.p10-line{pointer-events:none;position:absolute;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;box-shadow:0 0 14px rgba(124,112,255,.55),0 6px 10px -4px rgba(0,0,0,.6)}
 .p10-in{left:0;right:50%;z-index:3;background:linear-gradient(90deg,rgba(124,112,255,0),rgba(124,112,255,.75) 30%,#9a90ff)}
 .p10-out{left:50%;right:0;z-index:1;background:linear-gradient(90deg,#9a90ff,rgba(124,112,255,.75) 70%,rgba(124,112,255,0))}
-.p10-tip{position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px rgba(150,138,255,.85);opacity:.9}
+.p10-tip{position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8b80ff 55%,#5a4cf5);box-shadow:0 0 14px 4px rgba(99,85,255,.75);opacity:0;transition:opacity .4s}
+#eco9.run .p10-tip{opacity:1}
 /* the phone is Rene's .rig > .iphone.real from the Stan Store section, so it is the same object: same frame image,
    same thirteen edge layers for thickness, same glow behind it. Only the size, the angle and the empty screen differ. */
 .p10-phone{position:relative;z-index:2;display:block;height:var(--phh);width:calc(var(--phh)*1170/2392);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-style:preserve-3d;
@@ -34,27 +38,48 @@
 .p10-phone:hover .p10-rig{transform:translate(-50%,-50%) rotateY(-44deg) rotateX(4deg) scale(1.03)}
 .p10-phone:active .p10-rig{transform:translate(-50%,-50%) rotateY(-48deg) rotateX(4deg) scale(.97)}
 .p10-phone.hit .p10-rig{transform:translate(-50%,-50%) rotateY(-49.5deg) rotateX(4deg) translateX(2px) scale(.985);transition-duration:.07s}
-.p10-rig .scr-wrap{background:#07070b}
-/* the screen takes each follower like a drop of water: rings spread from the point where the line lands */
-.p10-screen b{position:absolute;left:50%;top:50%;width:175%;aspect-ratio:1;margin:-87.5% 0 0 -87.5%;border-radius:50%;border:calc(var(--phh)*.012) solid rgba(214,208,255,.95);
-  box-shadow:0 0 calc(var(--phh)*.05) rgba(150,138,255,.7),inset 0 0 calc(var(--phh)*.05) rgba(150,138,255,.5);transform:scale(0);opacity:0;animation:p10rip 1.5s cubic-bezier(.15,.6,.3,1) forwards}
-.p10-screen b:nth-of-type(2){animation-delay:.16s;border-color:rgba(190,182,255,.7)}
-.p10-screen b:nth-of-type(3){animation-delay:.34s;border-color:rgba(170,160,255,.45)}
-@keyframes p10rip{0%{transform:scale(.02);opacity:1}70%{opacity:.5}100%{transform:scale(1);opacity:0}}
-.p10-screen u{position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;margin:-35% 0 0 -35%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(170,160,255,.55) 40%,rgba(120,105,255,0));animation:p10splash .7s ease-out forwards}
-@keyframes p10splash{0%{transform:scale(.1);opacity:1}100%{transform:scale(1.5);opacity:0}}
-.p10-idle{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;border-radius:50%;border:1.5px solid rgba(190,182,255,.75);animation:p10idle 2.8s ease-out infinite}
-@keyframes p10idle{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+/* a lit, empty white screen with a little depth at its edges and a soft glass band across it */
+.p10-rig .scr-wrap{background:radial-gradient(120% 80% at 30% 18%,#fff 0,#f6f4ff 55%,#e6e1fb 100%);box-shadow:inset 0 0 calc(var(--phh)*.06) rgba(70,58,190,.22)}
+.p10-sheen{position:absolute;inset:0 -40%;z-index:4;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.85) 46%,rgba(255,255,255,.25) 52%,rgba(255,255,255,0) 62%);mix-blend-mode:screen;opacity:.7}
+/* the play button: a raised purple disc in the middle of the screen */
+.p10-play{position:absolute;left:50%;top:50%;z-index:3;width:50%;aspect-ratio:1;margin:-25% 0 0 -25%;border-radius:50%;
+  background:radial-gradient(circle at 34% 26%,#b5acff 0,#7468ff 34%,#5a4cf5 62%,#3d31c4 100%);
+  box-shadow:0 calc(var(--phh)*.03) calc(var(--phh)*.05) rgba(50,38,180,.5),0 calc(var(--phh)*.008) calc(var(--phh)*.012) rgba(30,20,120,.45),inset 0 calc(var(--phh)*.006) calc(var(--phh)*.008) rgba(255,255,255,.65),inset 0 calc(var(--phh)*-.012) calc(var(--phh)*.02) rgba(22,14,100,.5);
+  transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.5,.5,1)}
+.p10-play::after{content:"";position:absolute;left:54%;top:50%;width:34%;height:38%;transform:translate(-50%,-50%);background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(0 1px 1px rgba(20,12,90,.4))}
+.p10-phone:hover .p10-play{transform:scale(1.07)}
+#eco9.run .p10-play{opacity:0;transform:scale(.4)}
+.p10-idle{position:absolute;left:50%;top:50%;z-index:2;width:50%;aspect-ratio:1;margin:-25% 0 0 -25%;border-radius:50%;border:calc(var(--phh)*.006) solid rgba(99,85,255,.7);animation:p10idle 2.6s ease-out infinite}
+@keyframes p10idle{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
 #eco9.run .p10-idle{animation:none;opacity:0}
+/* each follower lands like a drop on water. The rings are lit from the upper left: a purple crest with a white
+   highlight on the near side and a dark edge on the far side, so they read as raised. */
+.p10-screen b{position:absolute;left:50%;top:50%;z-index:1;width:190%;aspect-ratio:1;margin:-95% 0 0 -95%;border-radius:50%;transform:scale(0);opacity:0;
+  background:radial-gradient(closest-side,rgba(99,85,255,0) 76%,rgba(99,85,255,.28) 82%,rgba(84,70,235,.8) 88%,rgba(99,85,255,.5) 93%,rgba(99,85,255,0) 100%);
+  animation:p10rip 1.7s cubic-bezier(.12,.62,.3,1) forwards}
+.p10-screen b::before,.p10-screen b::after{content:"";position:absolute;inset:0;border-radius:50%}
+.p10-screen b::before{background:radial-gradient(closest-side,rgba(255,255,255,0) 80%,rgba(255,255,255,.98) 85.5%,rgba(255,255,255,0) 90%);-webkit-mask-image:linear-gradient(135deg,#000 12%,transparent 58%);mask-image:linear-gradient(135deg,#000 12%,transparent 58%)}
+.p10-screen b::after{background:radial-gradient(closest-side,rgba(24,14,110,0) 89%,rgba(24,14,110,.6) 94.5%,rgba(24,14,110,0) 100%);-webkit-mask-image:linear-gradient(315deg,#000 10%,transparent 60%);mask-image:linear-gradient(315deg,#000 10%,transparent 60%)}
+.p10-screen b:nth-of-type(2){animation-delay:.2s}.p10-screen b:nth-of-type(3){animation-delay:.42s}
+@keyframes p10rip{0%{transform:scale(.03);opacity:1}55%{opacity:.85}100%{transform:scale(1);opacity:0}}
+/* the dimple where it lands */
+.p10-screen u{position:absolute;left:50%;top:50%;z-index:1;width:54%;aspect-ratio:1;margin:-27% 0 0 -27%;border-radius:50%;
+  background:radial-gradient(circle at 42% 38%,rgba(60,46,210,.75) 0,rgba(99,85,255,.55) 38%,rgba(255,255,255,.9) 60%,rgba(99,85,255,0) 72%);animation:p10splash .8s ease-out forwards}
+@keyframes p10splash{0%{transform:scale(.12);opacity:1}100%{transform:scale(1.35);opacity:0}}
+/* a bead of purple jumps up out of the glass, toward you, and falls back: real depth, in front of the screen */
+.p10-drop{position:absolute;left:50%;top:50%;width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 34% 28%,#fff 0,#b3a9ff 22%,#6355FF 60%,#2f239f 100%);box-shadow:0 0 calc(var(--phh)*.03) rgba(99,85,255,.55);
+  animation:p10drop .95s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes p10drop{0%{transform:translateZ(2px) scale(.3);opacity:0}12%{opacity:1}48%{transform:translateZ(calc(var(--phh)*.2)) scale(1)}88%{opacity:1}100%{transform:translateZ(2px) scale(.35);opacity:0}}
 .g10-hint{position:absolute;left:50%;top:calc(50% + var(--phh)/2 + clamp(10px,1.6cqw,22px));transform:translateX(-50%);white-space:nowrap;font-size:clamp(11.5px,1.25cqw,17px);letter-spacing:.02em;color:#bdb6ee;transition:opacity .4s ease}
 #eco9.run .g10-hint{opacity:0}
 /* what rides the lines: a flat profile circle into the screen, a flat coin out of the back */
 .p10-line i.f{position:absolute;left:calc(var(--k,0)*100%);top:50%;width:var(--bs);height:var(--bs);margin:calc(var(--bs)/-2) 0 0 calc(var(--bs)/-2);opacity:var(--o,0);transform:scale(var(--sc,1));will-change:transform,left}
 .p10-line i.f::before{content:"";position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(closest-side,rgba(150,138,255,.55),rgba(150,138,255,0));opacity:var(--gl,0)}
-.p10-line i.f b{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--c2,#6355FF);box-shadow:0 0 0 2px #fff}
+.p10-line i.f b{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--c2,#6355FF) 78%,#fff),var(--c2,#6355FF) 60%);box-shadow:0 0 0 2px #fff,0 10px 14px -6px rgba(0,0,0,.75)}
 .p10-in i.f b::before{content:"";position:absolute;left:50%;top:23%;width:34%;height:34%;margin-left:-17%;border-radius:50%;background:#fff}
 .p10-in i.f b::after{content:"";position:absolute;left:50%;top:63%;width:72%;height:60%;margin-left:-36%;border-radius:50% 50% 0 0;background:#fff}
-.p10-out i.f b{background:#fff;box-shadow:0 0 0 2px #6355FF;display:grid;place-items:center}
+.p10-out i.f b{background:linear-gradient(180deg,#fff,#e9e6ff);box-shadow:0 0 0 2px #6355FF,0 10px 14px -6px rgba(0,0,0,.75);display:grid;place-items:center}
 .p10-out i.f b::before{content:"$";font:800 calc(var(--bs)*.62)/1 inherit;color:#5a4cf5}
 /* bubbles: gains come down from the upper left into Stanley; sales leave the store to the upper right */
 .e9-fx{position:absolute;inset:0;z-index:5;pointer-events:none}
