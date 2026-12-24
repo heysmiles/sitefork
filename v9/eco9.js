@@ -1,7 +1,7 @@
 /* V9 graphic. The scroll reveals three steps (Stanley, the arrow, Stan Store); the rest runs on a timer.
    - Gains fade in above and to the left of Stanley and travel down into it.
    - Followers cross the arrow as profile circles: small, larger mid-way, small again. One that reaches the store becomes a sale.
-   - Each sale appears at the store and fades out above it.
+   - Each sale appears at the store and drifts up and to the right as it fades.
    Numbers and sale amounts are illustrative. */
 (function(){
   var sec=document.getElementById('eco9');if(!sec)return;
@@ -30,13 +30,15 @@
     an.onfinish=function(){el.remove();bump(stan,'hit',130)};
   }
   function sale(){
-    var k=n++,c=box(coin),el=tag('s',AMT[k%AMT.length]),dx=[-42,38,-6,50,-28,16][k%6]*(innerWidth<=760?.55:1),y0=c.y-c.h*.42,rise=Math.max(54,c.h*.6);
+    var k=n++,c=box(coin),narrow=innerWidth<=760,el=tag('s',AMT[k%AMT.length]),half=el.offsetWidth/2+6,W=wrap.clientWidth,top=box(title),
+        jx=[1.1,.4,.8,.2,1.25,.6][k%6],jy=[.8,1.02,.9,.74,.96,.84][k%6];                       /* fan out across the upper right, the mirror of Stanley's side */
+    var ax=c.x+c.w*.04,ay=c.y-c.h*.4,bx=Math.min(W-half,c.x+c.w*jx*(narrow?.75:1)*1.25),by=Math.max(top.y+top.h/2+el.offsetHeight*.7,c.y-c.h*jy*1.6);
     bump(coin,'hit',150);
     var an=el.animate([
-      {transform:tf(c.x,y0,.5),opacity:0,easing:'cubic-bezier(.2,.9,.3,1.2)'},
-      {transform:tf(c.x+dx,y0-rise*.38,1),opacity:1,offset:.16,easing:'linear'},
-      {transform:tf(c.x+dx,y0-rise*.78,1),opacity:1,offset:.68,easing:'ease-out'},
-      {transform:tf(c.x+dx,y0-rise,1),opacity:0}],{duration:2100,fill:'forwards'});
+      {transform:tf(ax,ay,.4),opacity:0,easing:'cubic-bezier(.2,.9,.3,1.15)'},
+      {transform:tf(ax+(bx-ax)*.3,ay+(by-ay)*.3,1),opacity:1,offset:.2,easing:'cubic-bezier(.3,0,.5,1)'},
+      {transform:tf(ax+(bx-ax)*.8,ay+(by-ay)*.8,1),opacity:1,offset:.66,easing:'ease-out'},
+      {transform:tf(bx,by,.94),opacity:0}],{duration:2400,fill:'forwards'});
     an.onfinish=function(){el.remove()};
   }
   function frame(t){
