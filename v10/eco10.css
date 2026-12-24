@@ -33,22 +33,28 @@
 .p10-phone{position:relative;z-index:2;display:block;height:var(--phh);width:calc(var(--phh)*1170/2392);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-style:preserve-3d;
   filter:drop-shadow(0 30px 44px rgba(0,0,0,.45))}
 .p10-phone:focus-visible{outline:2px solid #fff;outline-offset:10px}
-.p10-rig{display:block;transform:translate(-50%,-50%) rotateY(-48deg) rotateX(4deg);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.p10-rig{display:block;transform:translate(-50%,-50%) rotateY(var(--ry)) rotateX(var(--rx));transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .p10-rig .iphone{display:block;--ph:var(--phh)}
-.p10-phone:hover .p10-rig{transform:translate(-50%,-50%) rotateY(-44deg) rotateX(4deg) scale(1.03)}
+.p10-phone:hover .p10-rig{transform:translate(-50%,-50%) rotateY(var(--ry)) rotateX(var(--rx)) scale(1.03)}
 .p10-phone:active .p10-rig{transform:translate(-50%,-50%) rotateY(-48deg) rotateX(4deg) scale(.97)}
 .p10-phone.hit .p10-rig{transform:translate(-50%,-50%) rotateY(-49.5deg) rotateX(4deg) translateX(2px) scale(.985);transition-duration:.07s}
 /* a lit, empty white screen with a little depth at its edges and a soft glass band across it */
 .p10-rig .scr-wrap{background:radial-gradient(120% 80% at 30% 18%,#fff 0,#f6f4ff 55%,#e6e1fb 100%);box-shadow:inset 0 0 calc(var(--phh)*.06) rgba(70,58,190,.22)}
 .p10-sheen{position:absolute;inset:0 -40%;z-index:4;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.85) 46%,rgba(255,255,255,.25) 52%,rgba(255,255,255,0) 62%);mix-blend-mode:screen;opacity:.7}
-/* the play button: a raised purple disc in the middle of the screen */
-.p10-play{position:absolute;left:50%;top:50%;z-index:3;width:50%;aspect-ratio:1;margin:-25% 0 0 -25%;border-radius:50%;
-  background:radial-gradient(circle at 34% 26%,#b5acff 0,#7468ff 34%,#5a4cf5 62%,#3d31c4 100%);
-  box-shadow:0 calc(var(--phh)*.03) calc(var(--phh)*.05) rgba(50,38,180,.5),0 calc(var(--phh)*.008) calc(var(--phh)*.012) rgba(30,20,120,.45),inset 0 calc(var(--phh)*.006) calc(var(--phh)*.008) rgba(255,255,255,.65),inset 0 calc(var(--phh)*-.012) calc(var(--phh)*.02) rgba(22,14,100,.5);
+/* the play button is a ball resting on the glass. It is lifted off the screen and turned to face you, so it stays
+   round whatever the phone's angle, and it throws a soft shadow onto the screen beneath it. */
+.p10-rig{--ry:-48deg;--rx:4deg}
+.p10-play{position:absolute;left:50%;top:50%;width:44%;aspect-ratio:1;margin:-22% 0 0 -22%;border-radius:50%;pointer-events:none;
+  transform:translateZ(calc(var(--phh)*.062)) rotateX(calc(var(--rx)*-1)) rotateY(calc(var(--ry)*-1));
+  background:radial-gradient(circle at 33% 27%,#fff 0,#dcd7ff 7%,#a399ff 22%,#6f62ff 46%,#5142e6 66%,#3325b4 86%,#20167f 100%);
+  box-shadow:inset calc(var(--phh)*-.016) calc(var(--phh)*-.02) calc(var(--phh)*.03) rgba(18,10,90,.6),inset calc(var(--phh)*.008) calc(var(--phh)*.01) calc(var(--phh)*.014) rgba(255,255,255,.5),0 0 calc(var(--phh)*.05) rgba(99,85,255,.45);
   transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.5,.5,1)}
-.p10-play::after{content:"";position:absolute;left:54%;top:50%;width:34%;height:38%;transform:translate(-50%,-50%);background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(0 1px 1px rgba(20,12,90,.4))}
-.p10-phone:hover .p10-play{transform:scale(1.07)}
-#eco9.run .p10-play{opacity:0;transform:scale(.4)}
+.p10-play::before{content:"";position:absolute;left:16%;top:9%;width:38%;height:24%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0));transform:rotate(-28deg)}
+.p10-play::after{content:"";position:absolute;left:54%;top:50%;width:32%;height:36%;transform:translate(-50%,-50%);background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(0 1px 2px rgba(20,12,90,.55))}
+.p10-shade{position:absolute;left:50%;top:50%;z-index:2;width:62%;aspect-ratio:1;margin:-26% 0 0 -24%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,28,150,.5),rgba(40,28,150,.22) 55%,rgba(40,28,150,0));transition:opacity .35s ease}
+.p10-phone:hover .p10-play{transform:translateZ(calc(var(--phh)*.085)) rotateX(calc(var(--rx)*-1)) rotateY(calc(var(--ry)*-1)) scale(1.05)}
+#eco9.run .p10-play{opacity:0;transform:translateZ(calc(var(--phh)*.01)) rotateX(calc(var(--rx)*-1)) rotateY(calc(var(--ry)*-1)) scale(.3)}
+#eco9.run .p10-shade{opacity:0}
 .p10-idle{position:absolute;left:50%;top:50%;z-index:2;width:50%;aspect-ratio:1;margin:-25% 0 0 -25%;border-radius:50%;border:calc(var(--phh)*.006) solid rgba(99,85,255,.7);animation:p10idle 2.6s ease-out infinite}
 @keyframes p10idle{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
 #eco9.run .p10-idle{animation:none;opacity:0}
@@ -66,11 +72,19 @@
 .p10-screen u{position:absolute;left:50%;top:50%;z-index:1;width:54%;aspect-ratio:1;margin:-27% 0 0 -27%;border-radius:50%;
   background:radial-gradient(circle at 42% 38%,rgba(60,46,210,.75) 0,rgba(99,85,255,.55) 38%,rgba(255,255,255,.9) 60%,rgba(99,85,255,0) 72%);animation:p10splash .8s ease-out forwards}
 @keyframes p10splash{0%{transform:scale(.12);opacity:1}100%{transform:scale(1.35);opacity:0}}
-/* a bead of purple jumps up out of the glass, toward you, and falls back: real depth, in front of the screen */
-.p10-drop{position:absolute;left:50%;top:50%;width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle at 34% 28%,#fff 0,#b3a9ff 22%,#6355FF 60%,#2f239f 100%);box-shadow:0 0 calc(var(--phh)*.03) rgba(99,85,255,.55);
-  animation:p10drop .95s cubic-bezier(.3,.7,.4,1) forwards}
-@keyframes p10drop{0%{transform:translateZ(2px) scale(.3);opacity:0}12%{opacity:1}48%{transform:translateZ(calc(var(--phh)*.2)) scale(1)}88%{opacity:1}100%{transform:translateZ(2px) scale(.35);opacity:0}}
+/* rings that leave the phone: each lifts off the glass toward you as it widens, so the ripple comes off the screen */
+.p10-ring{position:absolute;left:50%;top:50%;width:230%;aspect-ratio:1;margin:-115% 0 0 -115%;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgba(99,85,255,0) 84%,rgba(99,85,255,.35) 88%,rgba(126,114,255,.95) 92%,rgba(99,85,255,.4) 96%,rgba(99,85,255,0) 100%);
+  animation:p10lift 1.6s cubic-bezier(.15,.6,.3,1) forwards}
+.p10-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,0) 87.5%,rgba(255,255,255,.95) 91%,rgba(255,255,255,0) 94.5%);-webkit-mask-image:linear-gradient(135deg,#000 10%,transparent 56%);mask-image:linear-gradient(135deg,#000 10%,transparent 56%)}
+.p10-ring:nth-of-type(2n){animation-delay:.18s}
+.p10-ring.c{animation-delay:.36s}
+@keyframes p10lift{0%{transform:translateZ(2px) scale(.04);opacity:0}8%{opacity:1}60%{opacity:.75}100%{transform:translateZ(calc(var(--phh)*.34)) scale(1);opacity:0}}
+/* a ball of purple jumps out of the glass toward you and falls back; it faces you, so it stays round */
+.p10-drop{position:absolute;left:50%;top:50%;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 33% 27%,#fff 0,#cfc8ff 12%,#7a6eff 46%,#4a3cdc 74%,#241a8c 100%);box-shadow:inset calc(var(--phh)*-.006) calc(var(--phh)*-.008) calc(var(--phh)*.012) rgba(18,10,90,.55),0 0 calc(var(--phh)*.03) rgba(99,85,255,.55);
+  animation:p10drop 1s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes p10drop{0%{transform:translateZ(2px) rotateX(-4deg) rotateY(48deg) scale(.3);opacity:0}12%{opacity:1}48%{transform:translateZ(calc(var(--phh)*.3)) rotateX(-4deg) rotateY(48deg) scale(1)}88%{opacity:1}100%{transform:translateZ(2px) rotateX(-4deg) rotateY(48deg) scale(.35);opacity:0}}
 .g10-hint{position:absolute;left:50%;top:calc(50% + var(--phh)/2 + clamp(10px,1.6cqw,22px));transform:translateX(-50%);white-space:nowrap;font-size:clamp(11.5px,1.25cqw,17px);letter-spacing:.02em;color:#bdb6ee;transition:opacity .4s ease}
 #eco9.run .g10-hint{opacity:0}
 /* what rides the lines: a flat profile circle into the screen, a flat coin out of the back */
@@ -96,3 +110,10 @@
 }
 @media(prefers-reduced-motion:reduce){.e9-stanley .e9-art img,.p10-idle{animation:none}}
 .p8n{background:#15122e}
+
+/* when the rendered scene is running, the drawn stand-ins step aside: the phone, the lines and the flat coin are all
+   objects in the scene. The button stays as an invisible press target over the phone. */
+.e9-gl .p10-line,.e9-gl .p10-rig{display:none}
+.e9-gl .e9-store .e9-art img{opacity:0}
+.e9-gl .p10-phone{filter:none;width:calc(var(--phh)*.62)}
+.e9-gl .g10-hint{top:calc(50% + var(--phh)*.56 + clamp(8px,1.4cqw,20px))}
