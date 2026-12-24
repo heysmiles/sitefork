@@ -1,16 +1,20 @@
-/* V10 graphic. Nothing moves until the gear is pushed. While it runs:
+/* V10 graphic. Nothing moves until the phone is pushed. While it runs:
    - gains fade in above and to the left of Stanley and travel down into it;
-   - followers (profile circles) run along the track into the gear; the gear turns each one into a coin that runs on
-     to Stan Store; on arrival the store gives a sale, which drifts up and to the right as it fades.
-   Pushing the gear again pauses it. Numbers and sale amounts are illustrative. */
+   - each follower (a profile circle) runs down the line into the phone's screen, which ripples like water;
+   - a coin leaves from behind the phone and runs on to Stan Store; on arrival the store gives a sale, which
+     drifts up and to the right as it fades.
+   Pushing the phone again pauses it. Numbers and sale amounts are illustrative. */
 (function(){
   var sec=document.getElementById('eco9');if(!sec||!Element.prototype.animate)return;
   var wrap=sec.querySelector('.e9'),fx=sec.querySelector('.e9-fx'),stan=sec.querySelector('.e9-stanley .e9-art img'),coin=sec.querySelector('.e9-store .e9-art img'),
-      track=sec.querySelector('.g10-track'),gear=sec.querySelector('.g10-gear'),title=document.getElementById('eco9-title');
+      lineIn=sec.querySelector('.p10-in'),lineOut=sec.querySelector('.p10-out'),gear=sec.querySelector('.p10-phone'),screen=sec.querySelector('.p10-screen'),title=document.getElementById('eco9-title');
   var AMT=['+$29','+$149','+$49','+$79','+$19','+$299'],GAIN=['+300 followers','+100K views','+700 followers','+85K views','+1.2K followers','+240K views','+450 followers','+32K views'],
-      COL=['#6355FF','#8b80ff','#4a3fd6'],N=3,T=3800,n=0,g=0,lastGain=0,running=false,visible=false,t0=0,clock=0,prev=0;
-  var beads=[];for(var i=0;i<N;i++){var e=document.createElement('i');e.appendChild(document.createElement('b'));e.style.setProperty('--c2',COL[i%3]);
-    track.appendChild(e);beads.push({el:e,off:i/N,live:false,done:false,last:1})}
+      COL=['#6355FF','#8b80ff','#4a3fd6'],N=3,T=4200,n=0,g=0,lastGain=0,running=false,visible=false,t0=0,clock=0,prev=0;
+  function mk(parent,col){var e=document.createElement('i');e.className='f';e.appendChild(document.createElement('b'));if(col)e.style.setProperty('--c2',col);parent.appendChild(e);return e}
+  var beads=[];for(var i=0;i<N;i++)beads.push({a:mk(lineIn,COL[i%3]),b:mk(lineOut),off:i/N,live:false,done:false,hit:false,last:1});
+  /* a drop lands on the screen: a splash and three spreading rings, and the phone gives slightly */
+  function ripple(){var s=document.createElement('u'),r=[0,1,2].map(function(){return document.createElement('b')});screen.appendChild(s);r.forEach(function(x){screen.appendChild(x)});
+    setTimeout(function(){s.remove();r.forEach(function(x){x.remove()})},2000);bump(gear,'hit',110)}
   function cl(x){return x<0?0:x>1?1:x}function seg(v,a,b){return cl((v-a)/(b-a))}
   function bump(el,cls,ms){el.classList.add(cls);setTimeout(function(){el.classList.remove(cls)},ms||160)}
   function box(el){var r=el.getBoundingClientRect(),w=wrap.getBoundingClientRect();return {x:r.left-w.left+r.width/2,y:r.top-w.top+r.height/2,w:r.width,h:r.height}}
@@ -43,15 +47,22 @@
     if(!prev)prev=now;var dt=Math.min(60,now-prev);prev=now;if(running)clock+=dt;          /* the machine's own clock stops when paused */
     if(running&&clock-lastGain>1500){lastGain=clock;gain()}
     beads.forEach(function(f){
-      var u=((clock/T)+f.off)%1;if(u<f.last){f.live=running;f.done=false}f.last=u;        /* a new lap only starts while running */
-      if(!f.live){f.el.style.setProperty('--o',0);return}
-      var edge=Math.min(u/.2,(1-u)/.2,1),through=1-Math.min(1,Math.abs(u-.5)/.09);          /* through: 1 at the gear's centre */
-      f.el.classList.toggle('m',u>.5);
-      f.el.style.setProperty('--k',u.toFixed(4));
-      f.el.style.setProperty('--sc',(.35+.65*edge*edge*(3-2*edge)).toFixed(3));
-      f.el.style.setProperty('--gl',(edge*.9).toFixed(3));
-      f.el.style.setProperty('--o',Math.min(seg(u,0,.1),1-seg(u,.92,1),1-through).toFixed(3));
-      if(u>.95&&!f.done){f.done=true;sale()}
+      var u=((clock/T)+f.off)%1;if(u<f.last){f.live=running;f.done=false;f.hit=false}f.last=u;   /* a new lap only starts while running */
+      if(!f.live){f.a.style.setProperty('--o',0);f.b.style.setProperty('--o',0);return}
+      /* in: 0 -> .46, along the line into the screen, shrinking as if going in */
+      var ki=seg(u,0,.46),ei=ki*ki*(3-2*ki);
+      f.a.style.setProperty('--k',ei.toFixed(4));
+      f.a.style.setProperty('--sc',(Math.min(1,.35+ki*3.2)*(1-.86*Math.pow(seg(ki,.62,1),1.6))).toFixed(3));
+      f.a.style.setProperty('--gl',(Math.sin(ki*Math.PI)*.9).toFixed(3));
+      f.a.style.setProperty('--o',Math.min(seg(ki,0,.14),1-seg(ki,.93,1)).toFixed(3));
+      if(u>.455&&!f.hit){f.hit=true;ripple()}
+      /* out: .56 -> 1, a coin leaves from behind the phone */
+      var ko=seg(u,.56,1),eo=ko*ko*(3-2*ko);
+      f.b.style.setProperty('--k',eo.toFixed(4));
+      f.b.style.setProperty('--sc',(.45+.55*Math.sin(Math.min(1,ko*1.15)*Math.PI*.5)-.5*Math.pow(seg(ko,.8,1),2)).toFixed(3));
+      f.b.style.setProperty('--gl',(Math.sin(ko*Math.PI)*.8).toFixed(3));
+      f.b.style.setProperty('--o',(u<.56?0:Math.min(1,1-seg(ko,.92,1))).toFixed(3));
+      if(u>.965&&!f.done){f.done=true;sale()}
     });
   }
   function loop(t){if(!visible)return;frame(t);requestAnimationFrame(loop)}
@@ -59,7 +70,8 @@
     if(running){lastGain=clock-1500}});
   /* back to the beginning: stopped, track empty, bubbles cleared */
   function reset(){running=false;clock=0;lastGain=0;prev=0;sec.classList.remove('run');gear.setAttribute('aria-pressed','false');
-    beads.forEach(function(f){f.live=false;f.done=false;f.last=1;f.el.style.setProperty('--o',0)});fx.textContent=''}
+    beads.forEach(function(f){f.live=false;f.done=false;f.hit=false;f.last=1;f.a.style.setProperty('--o',0);f.b.style.setProperty('--o',0)});fx.textContent='';
+    [].slice.call(screen.querySelectorAll('b,u')).forEach(function(x){x.remove()})}
   new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!visible){visible=true;prev=0;requestAnimationFrame(loop)}if(!v&&visible)reset();visible=v}).observe(sec);
   addEventListener('pageshow',reset);
 })();

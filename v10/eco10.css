@@ -1,6 +1,7 @@
-/* V10 (23 Dec, Charlie): the graphic under the hero, with a gear in place of the arrow.
-   Stanley and Stan Store are simply there. Pushing the gear starts the machine: gains go into Stanley, followers
-   run into the gear, and the gear turns them into money that runs on to Stan Store. Pushing again pauses it. */
+/* V10 (23 Dec, Charlie): the graphic under the hero, with a phone between Stanley and Stan Store.
+   Stanley and Stan Store are simply there. Pushing the phone starts it: gains go into Stanley, each follower runs
+   down a purple line into the phone's screen, which ripples, and a coin leaves the back of the phone for Stan Store.
+   Pushing again pauses it. */
 #eco9{position:relative;background:linear-gradient(#09090d,#0d0a26 38%,#0d0a26 62%,#0b0920);color:#f4f2ee;overflow:clip;container-type:inline-size}
 .e9{position:relative;width:min(100% - 2*var(--pad,24px),1180px);margin:0 auto;padding:clamp(84px,11cqw,150px) 0 clamp(72px,9cqw,130px)}
 #eco9-title{margin:0 auto;text-align:center;font-size:clamp(30px,5cqw,74px);line-height:1;text-transform:uppercase;text-wrap:balance}
@@ -16,35 +17,48 @@
 @keyframes e9float{50%{transform:translateY(-9px) rotate(-1.5deg)}}
 .e9-node h3{margin:0;font-size:clamp(20px,4cqw,58px);line-height:1;text-transform:uppercase}
 .e9-node p{margin:0;max-width:22ch;font-size:clamp(12.5px,1.6cqw,22px);line-height:1.35;color:#d9d6ee;text-wrap:balance}
-/* the middle: a thin track with the gear sitting on it */
-.g10-mid{position:relative;height:var(--ah);display:grid;place-items:center;--gs:clamp(54px,10.5cqw,150px);--bs:clamp(20px,3cqw,40px)}
-.g10-track{position:absolute;left:4%;right:4%;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,rgba(124,112,255,0),rgba(124,112,255,.5) 18%,rgba(124,112,255,.5) 82%,rgba(124,112,255,0))}
-.g10-gear{position:relative;z-index:3;width:var(--gs);height:var(--gs);padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;
-  filter:drop-shadow(0 14px 26px rgba(40,28,160,.65));transition:transform .25s cubic-bezier(.3,1.5,.5,1),filter .3s ease}
-.g10-gear svg{display:block;width:100%;height:100%;overflow:visible}
-.g10-gear::before{content:"";position:absolute;inset:-9%;border-radius:50%;border:1.5px solid rgba(160,150,255,.55);animation:g10ring 2.4s ease-out infinite}
-@keyframes g10ring{0%{transform:scale(.86);opacity:.9}100%{transform:scale(1.28);opacity:0}}
-.g10-gear:hover{transform:scale(1.05);filter:drop-shadow(0 16px 30px rgba(70,55,220,.8))}
-.g10-gear:active{transform:scale(.94)}
-.g10-gear:focus-visible{outline:2px solid #fff;outline-offset:6px}
-.g10-spin{transform-box:fill-box;transform-origin:center;animation:g10spin 7s linear infinite;animation-play-state:paused}
-@keyframes g10spin{to{transform:rotate(360deg)}}
-.g10-play,.g10-pause{fill:#fff;transition:opacity .25s ease}
-.g10-pause{opacity:0}
-.g10-hint{position:absolute;left:50%;top:calc(50% + var(--gs)/2 + clamp(12px,1.8cqw,24px));transform:translateX(-50%);white-space:nowrap;font-size:clamp(11.5px,1.25cqw,17px);letter-spacing:.02em;color:#bdb6ee;transition:opacity .4s ease}
-#eco9.run .g10-spin{animation-play-state:running}
-#eco9.run .g10-gear::before{animation:none;opacity:0}
-#eco9.run .g10-play{opacity:0}#eco9.run .g10-pause{opacity:.9}
+/* the middle: a phone turned off-axis so its screen faces Stanley. A purple line runs from Stanley onto the screen;
+   a second line leaves from behind the phone toward Stan Store, so the two read as one line passing through it. */
+.g10-mid{position:relative;height:var(--ah);display:grid;place-items:center;perspective:1100px;--phh:calc(var(--ah)*1.04);--bs:clamp(19px,3cqw,40px)}
+.p10-line{position:absolute;top:50%;height:2.5px;margin-top:-1.25px;border-radius:3px}
+.p10-in{left:0;right:50%;z-index:3;background:linear-gradient(90deg,rgba(124,112,255,0),rgba(124,112,255,.75) 30%,#9a90ff)}
+.p10-out{left:50%;right:0;z-index:1;background:linear-gradient(90deg,#9a90ff,rgba(124,112,255,.75) 70%,rgba(124,112,255,0))}
+.p10-tip{position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px rgba(150,138,255,.85);opacity:.9}
+.p10-phone{position:relative;z-index:2;height:var(--phh);width:calc(var(--phh)*1170/2392);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-style:preserve-3d;
+  transform:rotateY(-50deg) rotateX(3deg);transition:transform .5s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
+.p10-phone:hover{transform:rotateY(-46deg) rotateX(3deg) scale(1.03)}
+.p10-phone:active{transform:rotateY(-50deg) rotateX(3deg) scale(.97)}
+.p10-phone.hit{transform:rotateY(-51.5deg) rotateX(3deg) translateX(2px) scale(.985);transition-duration:.07s}
+.p10-phone:focus-visible{outline:2px solid #fff;outline-offset:10px}
+.p10-body{position:absolute;inset:0;display:block;transform-style:preserve-3d}
+.p10-edge,.p10-back{position:absolute;inset:.35% .7%;border-radius:17.5%/8.6%;transform:translateZ(calc(var(--i)*var(--phh)*-.0042))}
+.p10-edge{background:linear-gradient(180deg,#d9d9de,#8d8d96 30%,#c9c9cf 55%,#77777f)}
+.p10-back{--i:10;background:linear-gradient(135deg,#3a3a3f,#1b1b1e 55%,#2b2b2f)}
+.p10-screen{position:absolute;left:5.385%;top:2.51%;width:89.23%;height:94.98%;overflow:hidden;border-radius:14.5%/6.7%;transform:translateZ(.5px);
+  background:radial-gradient(130% 70% at 28% 16%,#3a2fa8,#17124a 52%,#0a0820)}
+.p10-sheen{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),rgba(255,255,255,0) 34%,rgba(255,255,255,0) 70%,rgba(255,255,255,.06))}
+.p10-frame{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(1px);pointer-events:none}
+/* the screen takes each follower like a drop of water: rings spread from the point where the line lands */
+.p10-screen b{position:absolute;left:50%;top:50%;width:175%;aspect-ratio:1;margin:-87.5% 0 0 -87.5%;border-radius:50%;border:calc(var(--phh)*.012) solid rgba(214,208,255,.95);
+  box-shadow:0 0 calc(var(--phh)*.05) rgba(150,138,255,.7),inset 0 0 calc(var(--phh)*.05) rgba(150,138,255,.5);transform:scale(0);opacity:0;animation:p10rip 1.5s cubic-bezier(.15,.6,.3,1) forwards}
+.p10-screen b:nth-of-type(2){animation-delay:.16s;border-color:rgba(190,182,255,.7)}
+.p10-screen b:nth-of-type(3){animation-delay:.34s;border-color:rgba(170,160,255,.45)}
+@keyframes p10rip{0%{transform:scale(.02);opacity:1}70%{opacity:.5}100%{transform:scale(1);opacity:0}}
+.p10-screen u{position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;margin:-35% 0 0 -35%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(170,160,255,.55) 40%,rgba(120,105,255,0));animation:p10splash .7s ease-out forwards}
+@keyframes p10splash{0%{transform:scale(.1);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.p10-idle{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;border-radius:50%;border:1.5px solid rgba(190,182,255,.75);animation:p10idle 2.8s ease-out infinite}
+@keyframes p10idle{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+#eco9.run .p10-idle{animation:none;opacity:0}
+.g10-hint{position:absolute;left:50%;top:calc(50% + var(--phh)/2 + clamp(10px,1.6cqw,22px));transform:translateX(-50%);white-space:nowrap;font-size:clamp(11.5px,1.25cqw,17px);letter-spacing:.02em;color:#bdb6ee;transition:opacity .4s ease}
 #eco9.run .g10-hint{opacity:0}
-/* what rides the track: flat profile circles into the gear, flat coins out of it */
-.g10-track i{position:absolute;left:calc(var(--k,0)*100%);top:50%;width:var(--bs);height:var(--bs);margin:calc(var(--bs)/-2) 0 0 calc(var(--bs)/-2);opacity:var(--o,0);transform:scale(var(--sc,1));will-change:transform,left}
-.g10-track i::before{content:"";position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(closest-side,rgba(150,138,255,.55),rgba(150,138,255,0));opacity:var(--gl,0)}
-.g10-track i b{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--c2,#6355FF);box-shadow:0 0 0 2px #fff}
-.g10-track i b::before{content:"";position:absolute;left:50%;top:23%;width:34%;height:34%;margin-left:-17%;border-radius:50%;background:#fff}
-.g10-track i b::after{content:"";position:absolute;left:50%;top:63%;width:72%;height:60%;margin-left:-36%;border-radius:50% 50% 0 0;background:#fff}
-.g10-track i.m b{background:#fff;box-shadow:0 0 0 2px #6355FF}
-.g10-track i.m b::before{content:"$";left:0;top:0;width:100%;height:100%;margin:0;border-radius:0;background:none;display:grid;place-items:center;font:800 calc(var(--bs)*.62)/1 inherit;color:#5a4cf5}
-.g10-track i.m b::after{content:none}
+/* what rides the lines: a flat profile circle into the screen, a flat coin out of the back */
+.p10-line i.f{position:absolute;left:calc(var(--k,0)*100%);top:50%;width:var(--bs);height:var(--bs);margin:calc(var(--bs)/-2) 0 0 calc(var(--bs)/-2);opacity:var(--o,0);transform:scale(var(--sc,1));will-change:transform,left}
+.p10-line i.f::before{content:"";position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(closest-side,rgba(150,138,255,.55),rgba(150,138,255,0));opacity:var(--gl,0)}
+.p10-line i.f b{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--c2,#6355FF);box-shadow:0 0 0 2px #fff}
+.p10-in i.f b::before{content:"";position:absolute;left:50%;top:23%;width:34%;height:34%;margin-left:-17%;border-radius:50%;background:#fff}
+.p10-in i.f b::after{content:"";position:absolute;left:50%;top:63%;width:72%;height:60%;margin-left:-36%;border-radius:50% 50% 0 0;background:#fff}
+.p10-out i.f b{background:#fff;box-shadow:0 0 0 2px #6355FF;display:grid;place-items:center}
+.p10-out i.f b::before{content:"$";font:800 calc(var(--bs)*.62)/1 inherit;color:#5a4cf5}
 /* bubbles: gains come down from the upper left into Stanley; sales leave the store to the upper right */
 .e9-fx{position:absolute;inset:0;z-index:5;pointer-events:none}
 .e9-fx b{position:absolute;left:0;top:0;white-space:nowrap;padding:.42em .95em;border-radius:999px;font-weight:700;font-size:clamp(11.5px,1.3cqw,18px);line-height:1.2;opacity:0;will-change:transform,opacity}
@@ -55,8 +69,8 @@
  #eco9-title{font-size:9.4cqw}
  .e9-row{margin-top:20cqw;grid-template-columns:minmax(0,1fr) minmax(0,.95fr) minmax(0,1fr);--ah:25cqw}
  .e9-node{gap:5px}
- .g10-mid{--gs:15.5cqw;--bs:19px}
- .g10-track{left:-4%;right:-4%}
+ .g10-mid{--bs:18px;--phh:calc(var(--ah)*1.12)}
+ .p10-in{left:-6%}.p10-out{right:-6%}
 }
-@media(prefers-reduced-motion:reduce){.e9-stanley .e9-art img,.g10-gear::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.e9-stanley .e9-art img,.p10-idle{animation:none}}
 .p8n{background:#15122e}
