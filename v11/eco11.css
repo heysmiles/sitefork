@@ -30,3 +30,7 @@
 }
 .p8n{background:#15122e}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#eco11-title{margin:0 auto;text-align:center;font-size:clamp(30px,min(5cqw,9svh),76px);line-height:1;text-transform:uppercase;text-wrap:balance}
+#eco11-title em{font-style:normal;color:#6355FF}
+.e11-row{margin-top:clamp(52px,8cqw,120px)}
+@media(max-width:760px){#eco11-title{font-size:9.4cqw}.e11-row{margin-top:16cqw}}
