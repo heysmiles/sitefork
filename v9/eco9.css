@@ -29,11 +29,11 @@
 .e9-line{position:relative;flex:1;height:var(--ar);border-radius:99px 0 0 99px;background:linear-gradient(90deg,rgba(124,112,255,.28),#7c70ff)}
 .e9-head{flex:none;width:calc(var(--ar)*3.1);height:calc(var(--ar)*3.9);margin-left:-1px;background:#7c70ff;clip-path:polygon(0 0,100% 50%,0 100%,0 62.8%,0 37.2%)}
 /* followers: flat profile circles. Each one grows out of Stanley's end, is largest mid-way, and shrinks into the store */
-.e9-line i{position:absolute;left:calc(var(--k,0)*100%);top:50%;width:var(--bs,40px);height:var(--bs,40px);margin:calc(var(--bs,40px)/-2) 0 0 calc(var(--bs,40px)/-2);opacity:var(--o,0);transform:scale(var(--sc,1));will-change:transform,left}
-.e9-line i::before{content:"";position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(closest-side,rgba(150,138,255,.6),rgba(150,138,255,0));opacity:var(--gl,0)}
-.e9-line i b{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--c2,#6355FF);box-shadow:0 0 0 2px #fff}
-.e9-line i b::before{content:"";position:absolute;left:50%;top:23%;width:34%;height:34%;margin-left:-17%;border-radius:50%;background:#fff}
-.e9-line i b::after{content:"";position:absolute;left:50%;top:63%;width:72%;height:60%;margin-left:-36%;border-radius:50% 50% 0 0;background:#fff}
+.e9-shape i{position:absolute;left:calc(var(--k,0)*100%);top:50%;width:var(--bs,40px);height:var(--bs,40px);margin:calc(var(--bs,40px)/-2) 0 0 calc(var(--bs,40px)/-2);opacity:var(--o,0);transform:scale(var(--sc,1));will-change:transform,left}
+.e9-shape i::before{content:"";position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(closest-side,rgba(150,138,255,.6),rgba(150,138,255,0));opacity:var(--gl,0)}
+.e9-shape i b{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--c2,#6355FF);box-shadow:0 0 0 2px #fff}
+.e9-shape i b::before{content:"";position:absolute;left:50%;top:23%;width:34%;height:34%;margin-left:-17%;border-radius:50%;background:#fff}
+.e9-shape i b::after{content:"";position:absolute;left:50%;top:63%;width:72%;height:60%;margin-left:-36%;border-radius:50% 50% 0 0;background:#fff}
 /* bubbles: gains fade in from the left and go into Stanley; sales appear at the store and fade out above it */
 .e9-fx{position:absolute;inset:0;z-index:5;pointer-events:none}
 .e9-fx b{position:absolute;left:0;top:0;white-space:nowrap;padding:.42em .95em;border-radius:999px;font-weight:700;font-size:clamp(11.5px,1.3cqw,18px);line-height:1.2;opacity:0;will-change:transform,opacity}
@@ -46,8 +46,7 @@
  .e9-row{margin-top:min(22cqw,11svh);grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr)}
  .e9-art{--ah:min(27cqw,17svh)}
  .e9-arrow{height:min(27cqw,17svh);padding:0}
- .e9-line{--bs:24px}
- .e9-shape{--ar:6px}
+ .e9-shape{--ar:6px;--bs:24px}
  .e9-node{gap:5px}
 }
 .p8n{background:#15122e}
