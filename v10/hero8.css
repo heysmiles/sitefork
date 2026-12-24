@@ -147,3 +147,41 @@
  .h8-ph[data-i="2"]{--iw:max(calc(var(--z)*236vw),calc((var(--Y) - var(--T))/(var(--fy)*.6667)*1.03),calc((100svh - var(--Y))/((1 - var(--fy))*.6667)*1.03))}
  .h8-ph[data-i="2"] .portrait{background-size:var(--iw) auto;background-position:var(--l) calc(var(--Y) - var(--fy)*var(--iw)*.6667)}
 }
+
+/* ───────── V10 hero (23 Dec, Charlie): five widescreen black-and-white photographs, each with its own purple light.
+   The photos carry the purple, so the page adds none: no tint, no grain, no purple fade. Every face lands on the
+   same point (--X, --Y), so the crossfade holds still on the eyes. Per photo: --fx/--fy = where the face is in the
+   photo (0..1), --z = extra pull-in. The photo is enlarged only as far as needed to cover the screen with the face
+   on that point; all five are 16:9 (--ar). ───────── */
+.h8s{background:#09090d}
+.h8s .h8-ph{--ar:.5625;--T:0svh;--X:72vw;--Y:38svh;--z:1;
+  --iw:max(calc(var(--z)*100vw),calc(var(--X)/var(--fx)*1.01),calc((100vw - var(--X))/(1 - var(--fx))*1.01),calc((var(--Y) - var(--T))/(var(--fy)*var(--ar))*1.01),calc((100svh - var(--Y))/((1 - var(--fy))*var(--ar))*1.01));
+  --l:calc(var(--X) - var(--fx)*var(--iw))}
+.h8s .h8-ph[data-p="maggie"]{--photo:url(photos/hero/maggie-wide.jpg);--fx:.635;--fy:.27}
+.h8s .h8-ph[data-p="john"]{--photo:url(photos/hero/john-wide.jpg);--fx:.805;--fy:.31}
+.h8s .h8-ph[data-p="sarah"]{--photo:url(photos/hero/sarah-wide.jpg);--fx:.705;--fy:.36;--z:1.15}
+.h8s .h8-ph[data-p="joel"]{--photo:url(photos/hero/joel-wide.jpg);--fx:.625;--fy:.425;--z:1.42}
+.h8s .h8-ph[data-p="abigail"]{--photo:url(photos/hero/abigail-wide.jpg);--fx:.62;--fy:.56}
+.h8s .h8-ring .h8-ph .portrait{inset:0;left:0;translate:none;filter:none;-webkit-mask-image:none;mask-image:none;
+  background:var(--photo) no-repeat;background-size:var(--iw) auto;background-position:var(--l) calc(var(--Y) - var(--fy)*var(--iw)*var(--ar))}
+.h8s .h8-ph::before{content:none}
+.h8s .h8-ring::after{content:none}
+.h8s .h8-ph::after{background:
+  linear-gradient(0deg,#09090d 0%,rgba(9,9,13,.82) 9%,rgba(9,9,13,.35) 24%,rgba(9,9,13,0) 42%),
+  linear-gradient(90deg,rgba(6,6,9,.78) 0%,rgba(6,6,9,.6) 26%,rgba(6,6,9,.22) 46%,rgba(6,6,9,0) 62%),
+  linear-gradient(180deg,rgba(6,6,9,.5),rgba(6,6,9,0) 16%)}
+/* who they are: bottom right, left-aligned, name and one line */
+.h8s .h8-ph figcaption{left:auto;right:calc(var(--pad) + 76px);bottom:6.5%;width:auto;min-height:0;display:grid;gap:3px;justify-items:start;text-align:left;
+  font-size:clamp(19px,1.55vw,26px);line-height:1.15;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.75)}
+.h8s .h8-ph figcaption b{font-weight:700;letter-spacing:.005em}
+.h8s .h8-ph figcaption span{display:block;font-size:clamp(14px,1.1vw,18px);line-height:1.3;color:#e9e8ee;text-wrap:nowrap;max-width:none}
+@media(max-width:900px) and (min-height:521px){
+ .h8s .h8-ph{--T:30svh;--X:52vw;--Y:66svh;--zp:190svh;
+  --iw:max(var(--zp),calc(var(--X)/var(--fx)*1.01),calc((100vw - var(--X))/(1 - var(--fx))*1.01),calc((var(--Y) - var(--T))/(var(--fy)*var(--ar))*1.01),calc((100svh - var(--Y))/((1 - var(--fy))*var(--ar))*1.01))}
+ .h8s .h8-ph[data-p="sarah"]{--zp:170svh}.h8s .h8-ph[data-p="joel"]{--zp:226svh}.h8s .h8-ph[data-p="john"]{--zp:214svh}
+ .h8s .h8-ring .h8-ph .portrait{inset:0;background-size:var(--iw) auto;background-position:var(--l) calc(var(--Y) - var(--fy)*var(--iw)*var(--ar));
+  -webkit-mask-image:linear-gradient(transparent calc(var(--photo-top,37%) - 12px),#000 calc(var(--photo-top,37%) + 15%));mask-image:linear-gradient(transparent calc(var(--photo-top,37%) - 12px),#000 calc(var(--photo-top,37%) + 15%))}
+ .h8s .h8-ph::after{background:linear-gradient(0deg,#09090d 0%,rgba(9,9,13,.8) 9%,rgba(9,9,13,.3) 22%,rgba(9,9,13,0) 36%)}
+ .h8s .h8-ph figcaption{right:calc(var(--pad) + 58px);bottom:3.5%;font-size:18px}
+ .h8s .h8-ph figcaption span{font-size:13.5px}
+}

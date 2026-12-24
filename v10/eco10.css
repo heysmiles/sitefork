@@ -1,7 +1,7 @@
 /* V10 (23 Dec, Charlie): the graphic under the hero, with a gear in place of the arrow.
    Stanley and Stan Store are simply there. Pushing the gear starts the machine: gains go into Stanley, followers
    run into the gear, and the gear turns them into money that runs on to Stan Store. Pushing again pauses it. */
-#eco9{position:relative;background:linear-gradient(#0b0920,#0d0a26 55%,#0b0920);color:#f4f2ee;overflow:clip;container-type:inline-size}
+#eco9{position:relative;background:linear-gradient(#09090d,#0d0a26 38%,#0d0a26 62%,#0b0920);color:#f4f2ee;overflow:clip;container-type:inline-size}
 .e9{position:relative;width:min(100% - 2*var(--pad,24px),1180px);margin:0 auto;padding:clamp(84px,11cqw,150px) 0 clamp(72px,9cqw,130px)}
 #eco9-title{margin:0 auto;text-align:center;font-size:clamp(30px,5cqw,74px);line-height:1;text-transform:uppercase;text-wrap:balance}
 #eco9-title em{font-style:normal;color:#6355FF}
