@@ -1,0 +1,1381 @@
+/* =====================================================================================
+   STAN.COM HOMEPAGE V5: a full redesign on V3's theme.
+   Kept from V3: ink / bone / one purple, Archivo capitals (width 62%, weight 850) over
+   DM Sans, the rotating-world hero, the six portraits, the two phones and all the copy.
+   New: every layout, the header, the buttons, and the way each section moves.
+   Motion that plays by itself is keyed to html.pm (not set under reduced motion).
+   ===================================================================================== */
+:root{
+  --ink:#0B0B0B; --bone:#F4F2EE; --paper:#fff;
+  --purple-brand:#6355FF; --purple:#9188FF;
+  --mute:rgba(244,242,238,.62); --ink-2:#5A5860;
+  --rule:rgba(244,242,238,.2); --rule-ink:rgba(11,11,11,.16);
+  --font-display:'Archivo','Arial Narrow',Impact,sans-serif;
+  --font-body:'DM Sans',Arial,sans-serif;
+  --pad:clamp(20px,4vw,64px); --maxw:1440px;
+  --t-h2:clamp(40px,6vw,104px);
+  --t-lead:clamp(17px,1.35vw,21px); --type-lead:var(--t-lead);
+  --space:clamp(96px,11vw,176px);
+  --e-out:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink)}
+html{overflow-x:clip}
+html.pm{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+body{color:var(--bone);font-family:var(--font-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+h1,h2,h3,.d{font-family:var(--font-display);font-weight:850;font-stretch:62%;text-transform:uppercase;letter-spacing:0;line-height:.86}
+h2{font-size:var(--t-h2);text-wrap:balance}
+h2 em,.mani em{font-style:normal;color:var(--purple-brand)}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.sec{position:relative;background:var(--ink);color:var(--bone);scroll-margin-top:72px}
+.sec.bone{background:var(--bone);color:var(--ink)}
+.pad{padding:var(--space) 0}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--mute)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--purple-brand)}
+.bone .eyebrow{color:var(--ink-2)}
+.lead{font-size:var(--t-lead);line-height:1.5;color:var(--mute);max-width:26em}
+.bone .lead{color:var(--ink-2)}
+
+/* ---- Buttons: one solid pill. On hover a purple disc rises through it and the arrow steps. ---- */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;border:0;border-radius:999px;
+  background:var(--bone);color:var(--ink);font:700 16px/1 var(--font-body);white-space:nowrap;cursor:pointer;
+  transition:color .45s var(--e-out),transform .5s var(--e-out),scale .25s var(--e-out)}
+.btn::before{content:"";position:absolute;z-index:-1;left:50%;top:100%;width:150%;aspect-ratio:1;border-radius:50%;background:var(--purple-brand);transform:translate(-50%,0) scale(0);transition:transform .65s var(--e-out)}
+.btn svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--e-out)}
+.btn:active{scale:.97}
+@media (hover:hover){
+  .btn:hover{color:#fff}
+  .btn:hover::before{transform:translate(-50%,-50%) scale(1.25)}
+  .btn:hover svg{transform:translateX(4px)}
+}
+.btn.sm{min-height:44px;padding:0 20px;font-size:15px}
+.btn.lg{min-height:68px;padding:0 38px;font-size:19px}
+.btn.dark{background:var(--ink);color:var(--bone)}
+.tl{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
+.tl::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--e-out)}
+.tl:hover::after{transform:scaleX(1);transform-origin:0 50%}
+.tl svg{width:14px;height:14px;fill:none;stroke:var(--purple);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- Header: open bar over the hero; once you scroll it gathers into a floating glass pill ---- */
+.nav{position:fixed;z-index:50;top:0;left:0;right:0;padding:14px var(--pad);pointer-events:none}
+.nav .bar{pointer-events:auto;max-width:calc(var(--maxw) - 2*var(--pad));margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 0;border:1px solid transparent;border-radius:999px;color:#fff;
+  transition:max-width .9s var(--e-out),padding .9s var(--e-out),background .5s,border-color .5s}
+.nav.pill .bar{max-width:780px;padding:6px 6px 6px 24px;background:rgba(11,11,11,.66);border-color:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.logo svg{height:26px;width:auto;display:block}
+.nav .links{display:flex;gap:4px;margin:0 auto}
+.nav .link{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:15px;font-weight:500}
+.nav .link::after{content:"";position:absolute;left:14px;right:14px;bottom:10px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--e-out)}
+.nav .link:hover::after{transform:scaleX(1);transform-origin:0 50%}
+.nav .acts{display:flex;align-items:center;gap:6px}
+.menu-btn{display:none;background:rgba(255,255,255,.12);color:#fff}
+#menu{position:fixed;z-index:49;inset:0;background:var(--ink);display:grid;align-content:center;gap:6px;padding:96px var(--pad) 40px;
+  opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+#menu.open{opacity:1;visibility:visible;transition:opacity .4s}
+#menu a{font-size:clamp(44px,13vw,72px);padding:6px 0;border-bottom:1px solid var(--rule)}
+
+/* ---- Hero: V3's rotating world, recomposed. The line sits bottom-left at full size. ---- */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;background:#000}
+.world{position:absolute;inset:0;overflow:hidden;background:#000;will-change:transform}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:#000}
+.layer{position:absolute;left:0;top:0;pointer-events:none}
+#stars,#atmo,#grain{width:1920px;height:1080px}
+#grain{opacity:.16;mix-blend-mode:overlay}
+#bigword{will-change:transform}
+#bigword svg{width:100%;height:auto;display:block}
+#earth{width:1920px;height:1080px;overflow:hidden;filter:hue-rotate(-32deg)}
+#earth .plate{position:absolute;display:block}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.hero .scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,11,0) 40%,rgba(11,11,11,.5) 68%,rgba(11,11,11,.92) 92%,var(--ink) 100%)}
+.hero .copy{position:relative;z-index:2;width:100%;padding-bottom:clamp(32px,6vh,72px);will-change:transform}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px clamp(32px,5vw,80px);align-items:end}
+h1{font-size:clamp(54px,min(8.8vw,17vh),152px)}
+h1 .l1{display:block;white-space:nowrap}
+#rot{display:block;position:relative;height:.9em}
+#rot .face{position:absolute;left:0;top:0;white-space:nowrap;transform-origin:50% 55%;backface-visibility:hidden;opacity:0;will-change:transform,opacity}
+.hero .side{display:grid;gap:22px;justify-items:start;max-width:19em;padding-bottom:.5vw}
+.hero .side p{font-size:var(--t-lead);line-height:1.45;color:rgba(255,255,255,.86)}
+.hero .side small{font-size:14px;color:var(--mute)}
+
+/* ---- Statement: one sentence, lit word by word as you scroll through it ---- */
+#statement{height:240vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.mani{font-size:clamp(38px,min(6.5vw,11.5vh),118px);line-height:.9;max-width:14em}
+.mani .mw{display:inline-block;transition:opacity .35s linear}
+.mani-foot{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:clamp(28px,5vh,56px)}
+
+/* ---- Stan Store: pinned. Four product types set as a list of large outlined lines; the one
+   you are on fills in, and the phone beside it shows that product being bought. ---- */
+#store{height:420vh}
+.store-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,96px);align-items:center}
+.store-copy{display:grid;gap:clamp(18px,3vh,34px);padding-top:56px}
+.store-copy h2{font-size:clamp(30px,min(3.4vw,6.4vh),56px)}
+.feat li{display:grid;grid-template-columns:3.4em minmax(0,1fr);align-items:baseline;padding:clamp(8px,1.5vh,16px) 0;border-top:1px solid var(--rule)}
+.feat li:last-child{border-bottom:1px solid var(--rule)}
+.feat .n{font-size:14px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums;transition:color .6s}
+.feat li.on .n{color:var(--purple)}
+.feat b{display:block;font-size:clamp(36px,min(5.4vw,9.4vh),92px);color:rgba(244,242,238,.16);transition:color .7s var(--e-out)}
+.feat li.on b{color:var(--bone)}
+.feat .more{grid-column:2;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .8s var(--e-out),opacity .6s var(--e-out)}
+.feat .more>span{min-height:0;overflow:hidden;font-size:var(--t-lead);color:var(--mute)}
+.feat .more>span::before{content:"";display:block;height:8px}
+.feat li.on .more{grid-template-rows:1fr;opacity:1}
+.stage-ph{position:relative;display:grid;place-items:center;perspective:1600px}
+.stage-ph::before{content:"";position:absolute;inset:2% -12%;border-radius:50%;background:radial-gradient(closest-side,rgba(99,85,255,.6),rgba(99,85,255,0))}
+html.pm .stage-ph::before{animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{scale:1.1;opacity:.75}}
+.stage-ph .iphone{--ph:min(72vh,660px);will-change:transform}
+/* Product cards lift out of the screen, one per step, and hang beside the phone */
+.float{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;min-width:216px;padding:12px 16px 12px 12px;border-radius:20px;background:#fff;color:#0B0B0B;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--font-body);letter-spacing:-.01em;
+  box-shadow:0 0 0 1px rgba(11,11,11,.06),0 0 0 6px rgba(99,85,255,.16),0 28px 56px -14px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(30px) scale(.84);transition:opacity .45s var(--e-out),transform .9s cubic-bezier(.34,1.45,.64,1)}
+.float i{flex:none;width:44px;height:44px;border-radius:13px;background:var(--purple-brand)}
+.float.paid i{border-radius:50%;background:var(--purple-brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M13 22.500l6 6L31 16.500' fill='none' stroke='%23fff' stroke-width='3.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.float div{display:grid;gap:1px}
+.float b{font-size:14.5px;font-weight:600}
+.float small{font-size:12px;color:#8A8A92}
+.float em{margin-left:auto;padding-left:14px;font-style:normal;font-weight:600;font-size:15px}
+.float[data-k="1"]{left:-44px;top:25%}
+.float[data-k="2"]{right:-44px;top:39%}
+.float[data-k="3"]{left:-44px;top:53%}
+.float[data-k="4"]{right:-44px;bottom:15%}
+#store[data-step="1"] .float[data-k="1"],#store[data-step="2"] .float[data-k="2"],#store[data-step="3"] .float[data-k="3"],#store[data-step="4"] .float[data-k="4"]{opacity:1;transform:none}
+html.pm .float,html.pm .fb{animation:bob 5.5s ease-in-out infinite}
+html.pm .float[data-k="2"],html.pm .float[data-k="4"],html.pm .fb.st{animation-delay:-2.7s}
+@keyframes bob{50%{translate:0 -9px}}
+.store-prog{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,3.4vh,36px);display:flex;align-items:center;gap:16px;font-size:13px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.store-prog i{flex:1;height:1px;background:var(--rule);position:relative}
+.store-prog i::after{content:"";position:absolute;inset:-.5px 0;height:2px;background:var(--purple-brand);transform:scaleX(var(--p,0));transform-origin:0 50%}
+#store .ph-item{opacity:.5;transition-duration:.6s;transition-timing-function:var(--e-out)}
+#store[data-step="1"] .ph-item[data-k="1"],#store[data-step="2"] .ph-item[data-k="2"],#store[data-step="3"] .ph-item[data-k="3"]{opacity:1;transform:scale(1.03);background:#fff;border-color:rgba(99,85,255,.55);box-shadow:0 0 0 4px rgba(99,85,255,.12),0 16px 34px -8px rgba(99,85,255,.35)}
+#store[data-step="1"] .ph-item[data-k="1"] i,#store[data-step="2"] .ph-item[data-k="2"] i,#store[data-step="3"] .ph-item[data-k="3"] i{background:var(--purple-brand)}
+#store .sheet{transition:transform .9s var(--e-out)}
+#store[data-step="4"] .sheet{transform:none}
+
+/* ---- Stanley: bone. The phone you can talk to on the left, the three questions on the right. ---- */
+.stan-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,120px);align-items:center}
+.stan-copy{display:grid;gap:26px;justify-items:start}
+.stan-copy h2{font-size:clamp(40px,5.4vw,96px)}
+.stan-ph{position:relative;display:grid;place-items:center;perspective:1600px}
+/* Two messages hang outside the phone at different depths and drift past it as you scroll */
+.fb{position:absolute;z-index:3;max-width:15em;padding:10px 16px;border-radius:22px;color:#fff;font:500 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--font-body);letter-spacing:-.012em;
+  box-shadow:0 24px 48px -16px rgba(11,11,11,.5);margin-top:var(--fy,0px)}
+.fb.me{right:-56px;top:12%;background:var(--purple-brand);border-bottom-right-radius:6px}
+.fb.st{left:-56px;bottom:20%;background:#1F1F22;border-bottom-left-radius:6px}
+.stan-ph .iphone{--ph:min(78vh,680px);will-change:transform;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),inset 0 0 0 2px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.9),0 2px 3px rgba(11,11,11,.3),0 30px 50px -14px rgba(11,11,11,.34),0 70px 110px -30px rgba(11,11,11,.3)}
+
+/* ---- Proof: pinned. The headline and the two numbers hold; the portraits travel sideways. ---- */
+#proof{height:320vh}
+.proof-pin{flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(22px,4vh,48px);padding-top:64px}
+.proof-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px}
+.proof-top h2{font-size:clamp(60px,min(11.5vw,18vh),190px);white-space:nowrap}
+.nums{display:flex;gap:clamp(28px,4vw,72px);padding-bottom:.6vw}
+.stat{display:flex;flex-direction:column-reverse;gap:8px}
+.stat dd{font-size:clamp(36px,4.4vw,76px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat dt{font-size:14px;color:var(--mute)}
+.rail{display:flex;gap:clamp(12px,1.6vw,24px);width:max-content;padding:0 var(--pad);will-change:transform}
+.rail figure{flex:none;width:calc(min(50vh,560px)*.75)}
+.rail .ph{aspect-ratio:3/4;overflow:hidden;background:#1a1a1d}
+.rail img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);transition:filter .9s var(--e-out),transform 1.4s var(--e-out)}
+.rail figure:hover img{filter:none;transform:scale(1.03)}
+.rail figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-size:clamp(20px,2vw,30px)}
+.rail .you .ph{display:grid;align-content:space-between;justify-items:start;padding:clamp(18px,2vw,28px);background:var(--purple-brand);color:#fff}
+.rail .you .d{font-size:clamp(40px,5.2vh,64px)}
+
+/* ---- Why choose Stan: bone. Two numbers at full size, then three ruled rows that invert on hover. ---- */
+.why-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(40px,6vw,88px)}
+.why-head .lead{justify-self:end}
+.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule-ink);border-bottom:1px solid var(--rule-ink)}
+.big2 article{display:grid;gap:10px;padding:clamp(28px,3.4vw,52px) 0}
+.big2 article+article{padding-left:clamp(24px,4vw,64px);border-left:1px solid var(--rule-ink)}
+.big2 .num{font-size:clamp(120px,19vw,310px);line-height:.8;font-variant-numeric:tabular-nums;margin-bottom:clamp(8px,1.4vw,20px)}
+.big2 h3,.rows h3{font-size:clamp(24px,2.5vw,40px)}
+.big2 p{color:var(--ink-2);font-size:var(--t-lead)}
+.rows li{position:relative;isolation:isolate;display:grid;grid-template-columns:3.4em minmax(0,1.25fr) minmax(0,1fr);gap:8px 24px;align-items:center;padding:clamp(22px,2.6vw,36px) 0;border-bottom:1px solid var(--rule-ink);
+  transition:color .5s var(--e-out),padding .7s var(--e-out)}
+.rows li::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:50% 100%;transition:transform .65s var(--e-out)}
+.rows .n{font-size:14px;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums;transition:color .5s}
+.rows p{color:var(--ink-2);font-size:var(--t-lead);transition:color .5s}
+@media (hover:hover){
+  .rows li:hover{color:var(--bone);padding-left:24px;padding-right:24px}
+  .rows li:hover::before{transform:scaleY(1);transform-origin:50% 0}
+  .rows li:hover .n{color:var(--purple)}
+  .rows li:hover p{color:var(--mute)}
+}
+
+/* ---- Questions: ink. Headline holds on the left while the rows scroll. ---- */
+.faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,96px);align-items:start}
+.faq-grid h2{position:sticky;top:120px}
+.faq{counter-reset:q}
+.faq details{overflow:hidden;border-top:1px solid var(--rule);counter-increment:q}
+.faq details:last-child{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:3.4em minmax(0,1fr) 16px;align-items:center;min-height:88px;padding:16px 0;font-size:clamp(18px,1.6vw,24px);font-weight:500;transition:padding .5s var(--e-out)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:counter(q,decimal-leading-zero);font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.faq summary::after{content:"";width:16px;height:16px;background:linear-gradient(var(--purple),var(--purple)) center/100% 2px no-repeat,linear-gradient(var(--purple),var(--purple)) center/2px 100% no-repeat;transition:background-size .5s var(--e-out),rotate .5s var(--e-out)}
+.faq details[open] summary::after{background-size:100% 2px,2px 0%;rotate:180deg}
+.faq details.closing summary::after{background-size:100% 2px,2px 100%;rotate:0deg}
+@media (hover:hover){.faq summary:hover{padding-left:10px}}
+.faq details p{padding:0 40px 30px 3.4em;font-size:var(--t-lead);line-height:1.55;color:var(--mute);max-width:36em}
+
+/* ---- Closing: the one band of solid purple. The line is fitted to the full width. ---- */
+.cta{background:var(--purple-brand);color:#fff;padding:clamp(80px,10vw,160px) 0 clamp(72px,9vw,140px);text-align:center;overflow:hidden}
+.cta h2{font-size:18vw;white-space:nowrap;line-height:.8;text-wrap:nowrap}
+.cta .acts{display:grid;justify-items:center;gap:18px;margin-top:clamp(32px,4vw,64px)}
+.cta small{font-size:14px;color:rgba(255,255,255,.82)}
+.cta .btn::before{background:var(--bone)}
+@media (hover:hover){.cta .btn:hover{color:var(--ink)}}
+
+/* ---- Footer: columns, then the wordmark across the full width, rising as you reach the end ---- */
+.foot{background:var(--ink);color:var(--bone);padding:clamp(56px,7vw,104px) 0 0;scroll-margin-top:72px;overflow:hidden}
+.foot .cols{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:40px 24px}
+.foot .brand{font-size:var(--t-lead);color:var(--mute);max-width:16em}
+.foot h3{font:500 14px/1.3 var(--font-body);text-transform:none;color:var(--mute);margin-bottom:10px}
+.foot li a{display:inline-flex;align-items:center;min-height:40px;font-size:15px}
+.foot li a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(40px,5vw,72px);padding-top:20px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+.foot-mark{margin-top:clamp(32px,4vw,56px);aspect-ratio:501.77/150;overflow:hidden}
+.foot-mark svg{display:block;width:100%;height:auto;will-change:transform}
+
+/* ---- Entrances ---- */
+html.pm .world{animation:in-world 2.6s var(--e-out) backwards}
+html.pm #bigword{animation:in-word 2s var(--e-out) .25s backwards}
+html.pm .hero h1{animation:in-rise 1.4s var(--e-out) .7s backwards}
+html.pm .hero .side{animation:in-rise 1.4s var(--e-out) .95s backwards}
+html.pm .nav{animation:in-nav .35s var(--e-out) backwards}
+@keyframes in-world{from{opacity:0;scale:1.16}}
+@keyframes in-word{from{opacity:0;translate:0 150px}}
+@keyframes in-rise{from{opacity:0;translate:0 48px;filter:blur(14px)}}
+@keyframes in-nav{from{opacity:0;translate:0 -100%}}
+html.pm .rv{opacity:0;transform:translateY(36px);transition:opacity 1.1s var(--e-out) var(--d,0ms),transform 1.3s var(--e-out) var(--d,0ms)}
+html.pm .rv.rv-ph{transform:translateY(90px) scale(.93);transition-duration:1.4s,1.7s}
+html.pm .rv.in{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .03em 0;margin:-.1em -.03em 0}
+.w>span{display:inline-block}
+html.pm .sp .w>span{transform:translateY(112%);transition:transform 1.15s var(--e-out) calc(var(--i)*60ms)}
+html.pm .sp.in .w>span{transform:none}
+
+/* ---- Tablet and phone: nothing is pinned; each section stacks, words first ---- */
+@media (max-width:900px){
+  #store,#proof{height:auto}
+  #store .pin,#proof .pin{position:static;height:auto;display:block;padding:var(--space) 0;overflow:visible}
+  .store-grid,.stan-grid,.faq-grid,.why-head{grid-template-columns:minmax(0,1fr)}
+  .hero .grid{grid-template-columns:minmax(0,1fr)}
+  .hero .side{gap:16px}
+  h1{font-size:clamp(44px,13.6vw,132px)}
+  .store-copy{padding-top:0}
+  .store-copy h2{font-size:var(--t-h2)}
+  .feat b{font-size:clamp(40px,11vw,84px)}
+  .stage-ph{margin-top:56px}
+  .stage-ph .iphone,.stan-ph .iphone{--ph:600px}
+  .store-prog{display:none}
+  .float{min-width:0}
+  .float[data-k="1"],.float[data-k="3"]{left:0;top:-26px}
+  .float[data-k="2"],.float[data-k="4"]{right:0;top:auto;bottom:-26px}
+  .stage-ph{margin-top:72px}
+  .stan-ph{margin-top:40px}
+  .fb.me{right:0;top:-18px}
+  .fb.st{left:0;bottom:-16px}
+  .stan-copy{order:-1}
+  .proof-pin{padding-top:var(--space)}
+  .proof-top{margin-bottom:40px}
+  .rail-wrap{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .rail-wrap::-webkit-scrollbar{display:none}
+  .rail figure{width:min(64vw,340px);scroll-snap-align:center}
+  .rail .you .d{font-size:clamp(36px,9vw,56px)}
+  .why-head .lead{justify-self:start}
+  .faq-grid h2{position:static}
+  .foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot .brand{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .nav .links,.nav .acts .link,.nav .acts .start{display:none}
+  .nav .acts{margin-left:auto}
+  .menu-btn{display:inline-flex}
+  .nav.pill .bar{padding:4px 4px 4px 18px}
+  #statement{height:200vh}
+  .mani{font-size:clamp(38px,11vw,72px)}
+  .big2{grid-template-columns:minmax(0,1fr)}
+  .big2 article+article{padding-left:0;border-left:0;border-top:1px solid var(--rule-ink)}
+  .big2 .num{font-size:clamp(120px,42vw,220px)}
+  .rows li{grid-template-columns:3.4em minmax(0,1fr)}
+  .rows p{grid-column:2}
+  .faq summary{min-height:72px}
+  .faq details p{padding:0 0 26px 3.4em}
+  .stage-ph .iphone,.stan-ph .iphone{--ph:560px}
+  .proof-top h2{font-size:clamp(56px,17vw,120px)}
+  .cta .btn{width:100%;max-width:340px}
+}
+
+/* =====================================================================================
+   V6: the card system. Rounded panels, each holding a small working picture of the product
+   above its words. Colours and type are unchanged; purple light is used as a card ground.
+   ===================================================================================== */
+:root{--r-card:32px;--card:#141416;--card-line:rgba(244,242,238,.09)}
+h2.center{text-align:center;margin-bottom:clamp(40px,5vw,72px)}
+.card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;border-radius:var(--r-card);background:var(--card);border:1px solid var(--card-line);color:var(--bone)}
+.card::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(145,136,255,.16),rgba(145,136,255,0) 60%)}
+@media (hover:hover){.card:hover::after{opacity:1}}
+.card.glow{border-color:rgba(145,136,255,.28);background:radial-gradient(130% 78% at 50% 0%,#7468FF 0%,#5646E8 26%,#2E2690 52%,#17152B 76%,var(--card) 100%)}
+.card.glow::after{background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),rgba(255,255,255,0) 60%)}
+.card .viz{position:relative;flex:1;min-height:clamp(220px,22vw,320px);display:grid;place-items:center;padding:clamp(24px,3vw,44px)}
+.card .txt{position:relative;z-index:2;display:grid;gap:10px;justify-items:start;padding:0 clamp(24px,2.8vw,44px) clamp(26px,2.8vw,44px)}
+.card h3{font-size:clamp(26px,2.5vw,40px)}
+.card p{color:var(--mute);font-size:var(--t-lead)}
+.card .btn{margin-top:10px}
+.card .eyebrow{color:rgba(244,242,238,.8)}
+.card.glow .eyebrow::before{background:#fff}
+
+/* ---- Two products ---- */
+.duo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.card.tall .viz{min-height:clamp(340px,34vw,480px)}
+.card.tall h3{font-size:clamp(38px,4.6vw,76px)}
+/* Stanley: a conversation that writes itself, then starts again */
+.chat{align-content:center;justify-items:start;gap:8px;max-width:440px;width:100%;margin:0 auto;font:500 16px/1.32 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--font-body);letter-spacing:-.012em}
+.cb{max-width:82%;padding:10px 16px;border-radius:22px;box-shadow:0 18px 36px -16px rgba(11,11,11,.55)}
+.cb.me{justify-self:end;background:var(--bone);color:var(--ink);border-bottom-right-radius:6px}
+.cb.st{background:rgba(11,11,11,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border-bottom-left-radius:6px}
+.cb.list{display:grid;gap:8px;width:82%;font-size:15px}
+.cb.list b{font-size:12px;font-weight:600;color:var(--purple)}
+.cb.list span+span{padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}
+html.pm .cb{animation:chat 8s var(--e-out) infinite both}
+html.pm .cb:nth-child(2){animation-delay:.9s}
+html.pm .cb:nth-child(3){animation-delay:1.6s}
+html.pm .cb:nth-child(4){animation-delay:2.6s}
+@keyframes chat{0%{opacity:0;transform:translateY(16px) scale(.94)}7%,84%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-8px)}}
+/* Stan Store: three products as a stack in space; the front one is dealt to the back */
+.stack{perspective:1400px}
+.stack::before{content:"";position:absolute;inset:6% 10%;border-radius:50%;background:radial-gradient(closest-side,rgba(99,85,255,.5),rgba(99,85,255,0))}
+.swap{position:relative;width:min(250px,52vw);aspect-ratio:23/30;margin-right:110px;transform:rotateX(10deg) rotateY(-24deg) rotateZ(3deg);transform-style:preserve-3d}
+.pc{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:12px 8px;align-items:center;padding:12px 12px 14px;border-radius:26px;background:#fff;color:#0B0B0B;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--font-body);letter-spacing:-.01em;
+  box-shadow:0 0 0 1px rgba(11,11,11,.06),0 34px 60px -22px rgba(0,0,0,.7);transition:transform 1.1s var(--e-out),filter .9s var(--e-out)}
+.pc i{grid-column:1/-1;align-self:stretch;border-radius:16px}
+.pc .t1{background:linear-gradient(150deg,#8E84FF,#6355FF 55%,#4033C9)}
+.pc .t2{background:linear-gradient(150deg,#2A2A30,#0B0B0B)}
+.pc .t3{background:linear-gradient(150deg,#F4F2EE,#D9D5CC)}
+.pc div{display:grid;gap:1px;padding-left:4px}
+.pc b{font-size:15px;font-weight:600}
+.pc small{font-size:12px;color:#8A8A92}
+.pc em{padding:6px 12px;border-radius:999px;background:#0B0B0B;color:#fff;font-style:normal;font-weight:600;font-size:13px}
+.pc[data-pos="0"]{transform:translate3d(0,0,0);z-index:3}
+.pc[data-pos="1"]{transform:translate3d(72px,-22px,-90px);z-index:2;filter:brightness(.8)}
+.pc[data-pos="2"]{transform:translate3d(144px,-44px,-180px);z-index:1;filter:brightness(.6)}
+
+/* ---- Why choose Stan: five cards ---- */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.b-fee{grid-column:span 4}.b-try,.b-voice,.b-code,.b-week{grid-column:span 2}
+.count{font-variant-numeric:tabular-nums;line-height:.8}
+/* 0%: a ring of ticks turning slowly behind the number */
+.dialv{overflow:hidden;min-height:clamp(300px,28vw,400px)!important}
+.dialv .count{position:relative;font-size:clamp(130px,17vw,270px);text-shadow:0 20px 60px rgba(11,11,11,.35)}
+.dial{position:absolute;left:50%;top:9%;width:min(86%,700px);aspect-ratio:1;border-radius:50%;translate:-50% 0;
+  background:repeating-conic-gradient(rgba(255,255,255,.7) 0 .5deg,transparent .5deg 5deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 91%,#000 91.500%,#000 97%,transparent 97.500%);mask:radial-gradient(closest-side,transparent 91%,#000 91.500%,#000 97%,transparent 97.500%)}
+.dial.d2{top:21%;width:min(64%,520px);opacity:.45;background:repeating-conic-gradient(rgba(255,255,255,.7) 0 .7deg,transparent .7deg 9deg)}
+html.pm .dial{animation:turn 90s linear infinite}
+html.pm .dial.d2{animation-duration:70s;animation-direction:reverse}
+@keyframes turn{to{rotate:360deg}}
+/* 14 */
+.tryv .count{font-size:clamp(120px,12vw,200px);background:linear-gradient(180deg,var(--bone) 30%,rgba(244,242,238,.25));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* voice note to post */
+.voicev{align-content:center;gap:14px}
+.vpill{display:flex;align-items:center;gap:4px;height:52px;padding:0 20px;border-radius:999px;background:var(--purple-brand);box-shadow:0 18px 36px -14px rgba(99,85,255,.7)}
+.vpill i{width:3px;height:22px;border-radius:2px;background:#fff}
+.vpill i:nth-child(3n){height:30px}.vpill i:nth-child(4n+1){height:12px}
+html.pm .vpill i{animation:eq 1.2s ease-in-out infinite alternate}
+html.pm .vpill i:nth-child(2n){animation-delay:-.4s}html.pm .vpill i:nth-child(3n){animation-delay:-.8s}
+@keyframes eq{to{transform:scaleY(.35)}}
+.post{display:grid;gap:9px;width:min(100%,260px);padding:16px 18px;border-radius:20px;background:#1F1F23;border:1px solid var(--card-line)}
+.post b{font:600 12px/1 var(--font-body);color:var(--purple)}
+.post u{display:block;height:7px;border-radius:4px;background:rgba(244,242,238,.2)}
+/* three steps as pills, lit in turn */
+.pillsv{align-content:center;gap:10px}
+.pillsv span{display:flex;align-items:center;gap:10px;min-width:210px;padding:13px 22px 13px 14px;border-radius:999px;background:#1F1F23;border:1px solid var(--card-line);font-weight:500;font-size:15px}
+.pillsv span::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--purple-brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+html.pm .pillsv span{animation:lit 5.4s var(--e-out) infinite}
+html.pm .pillsv span:nth-child(2){animation-delay:1.8s}
+html.pm .pillsv span:nth-child(3){animation-delay:3.6s}
+@keyframes lit{0%,36%,100%{background:#1F1F23;scale:1}6%,28%{background:#2B2670;scale:1.05}}
+/* the week */
+.wk{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(100%,300px);font-size:12px;font-weight:700;color:var(--mute);text-align:center}
+.wk span{display:grid;gap:8px}
+.wk i{display:block;height:34px;border-radius:10px;background:rgba(244,242,238,.08)}
+.wk i.on{background:var(--purple-brand)}
+.wk i.soft{background:rgba(99,85,255,.38)}
+.wk b{position:absolute;top:18px;bottom:-6px;left:0;width:2px;border-radius:2px;background:var(--bone);box-shadow:0 0 14px rgba(244,242,238,.6)}
+html.pm .wk b{animation:sweep 7s linear infinite}
+@keyframes sweep{to{left:100%}}
+
+/* ---- Portraits, questions and the closing take the same rounded shape ---- */
+.rail .ph{border-radius:24px}
+.rail figcaption{border-top:0;padding-top:4px}
+.sec.bone .faq details,.sec.bone .faq details:last-child{border:0;margin-bottom:10px;padding:0 clamp(16px,2vw,28px);border-radius:24px;background:#fff;box-shadow:0 1px 0 rgba(11,11,11,.04)}
+.sec.bone .faq summary::before,.sec.bone .faq details p{color:var(--ink-2)}
+.sec.bone .faq summary::after{background:linear-gradient(var(--purple-brand),var(--purple-brand)) center/100% 2px no-repeat,linear-gradient(var(--purple-brand),var(--purple-brand)) center/2px 100% no-repeat}
+.sec.bone .faq details[open] summary::after{background-size:100% 2px,2px 0%}
+.sec.bone .faq details.closing summary::after{background-size:100% 2px,2px 100%}
+.cta{background:var(--bone);padding:0 var(--pad) clamp(20px,2.4vw,32px)}
+.cta .wrap{max-width:calc(var(--maxw) - 2*var(--pad));padding:clamp(72px,9vw,140px) clamp(20px,4vw,64px) clamp(64px,8vw,120px);border-radius:clamp(28px,3.4vw,48px);
+  background:radial-gradient(120% 120% at 50% 0%,#7B70FF 0%,var(--purple-brand) 45%,#3F33C4 100%)}
+
+@media (max-width:900px){
+  .duo-grid{grid-template-columns:minmax(0,1fr)}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .b-fee,.b-try,.b-week{grid-column:1/-1}
+  .b-voice,.b-code{grid-column:span 1}
+  .swap{margin-right:100px}
+}
+@media (max-width:640px){
+  :root{--r-card:26px}
+  .b-voice,.b-code{grid-column:1/-1}
+  .card.tall .viz{min-height:360px}
+}
+
+/* =====================================================================================
+   One phone, two products. The Stan Store and Stanley sections are a single pinned scene.
+   ===================================================================================== */
+#store.journey{height:660vh}
+#store.journey .pin{position:sticky;top:0;height:100vh;height:100svh;display:block;padding:0;overflow:hidden;background:var(--ink)}
+.jwrap{position:relative;height:100%;perspective:1600px}
+.jcopy{position:absolute;top:50%;translate:0 -50%;will-change:transform,opacity}
+.jcopy.a{left:var(--pad);width:54%;padding-top:0}
+.jcopy.b{right:var(--pad);width:50%;color:var(--ink);opacity:0;pointer-events:none}
+.jcopy.b .eyebrow,.jcopy.b .lead{color:var(--ink-2)}
+#store.is-b .jcopy.b{pointer-events:auto}
+#store.is-b .jcopy.a{pointer-events:none}
+.rig{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);will-change:transform}
+.rig::before{content:"";position:absolute;z-index:-1;inset:2% -45%;border-radius:50%;background:radial-gradient(closest-side,rgba(99,85,255,.6),rgba(99,85,255,0));transition:opacity .7s}
+html.pm .rig::before{animation:breathe 7s ease-in-out infinite}
+#store.is-b .rig::before{opacity:0}
+.rig .iphone{--ph:min(72vh,660px);z-index:1;isolation:isolate}
+.rig .screen.dark{position:absolute;z-index:10;inset:calc(var(--bezel) + 3px);height:auto;opacity:0}
+#store:not(.is-b) .rig .screen.dark{pointer-events:none}
+.rig .float[data-k="1"],.rig .float[data-k="3"]{left:-150px}
+.rig .float[data-k="2"],.rig .float[data-k="4"]{right:-150px}
+#store.is-b .float{opacity:0!important}
+.rig .fb{opacity:0;white-space:nowrap;max-width:none;transition:opacity .5s}
+.rig .fb.me{right:-170px;top:12%}
+.rig .fb.st{left:-150px;bottom:20%}
+#store.is-b .rig .fb{opacity:1;transition:opacity .7s .35s}
+.janchor{position:absolute;left:0;top:84%;width:1px;height:1px}
+@media (max-width:900px){
+  #store.journey{height:560vh}
+  .jcopy{top:96px;translate:none}
+  .jcopy.a,.jcopy.b{left:var(--pad);right:var(--pad);width:auto}
+  .jcopy.a h2{font-size:clamp(24px,6.4vw,44px)}
+  .jcopy.a{gap:14px}
+  .jcopy.a .feat li{border:0;padding:0}
+  .jcopy.a .feat li:not(.on){display:none}
+  .jcopy.b{gap:14px}
+  .jcopy.b h2{font-size:clamp(36px,10vw,72px)}
+  .jcopy.b .try,.jcopy.b .picks,.jcopy.b>.btn{display:none}
+  .rig{top:calc(50% + 31svh)}
+  .rig .iphone{--ph:min(78svh,640px)}
+  .rig .float[data-k]{top:5%;bottom:auto}
+  .rig .float[data-k="1"],.rig .float[data-k="3"]{left:-34px}
+  .rig .float[data-k="2"],.rig .float[data-k="4"]{right:-34px}
+  .rig .fb{display:none}
+}
+
+/* =====================================================================================
+   The real iPhone. A photographed titanium frame sits over the screens; the store screen is
+   laid out like a Stan Store page and scrolls to the product each step is about.
+   ===================================================================================== */
+.iphone.real{height:var(--ph);width:calc(var(--ph)*1170/2392);padding:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 30px 44px rgba(0,0,0,.45)) drop-shadow(0 70px 90px rgba(0,0,0,.35))}
+.iphone.real::before,.iphone.real::after{display:none}
+.iphone.real .frame{position:absolute;z-index:20;inset:0;width:100%;height:100%;pointer-events:none}
+.scr-wrap{position:absolute;left:5.385%;top:2.51%;width:89.23%;height:94.98%;overflow:hidden;border-radius:14.5%/6.7%;background:#fff}
+.iphone.real .screen,.rig .iphone.real .screen.dark{position:absolute;inset:0;height:auto;border-radius:0;box-shadow:none}
+.iphone.real .screen::after{display:none}
+.iphone.real .sb{height:calc(var(--ph)*.074);padding:calc(var(--ph)*.022) 9% 0 12%}
+/* Stan Store page */
+.store2{background:#fff}
+.st-scroll{flex:none;display:grid;gap:12px;padding:6px 14px 40px;transition:transform 1.1s var(--e-out);will-change:transform}
+#store[data-step="2"] .st-scroll{transform:translateY(calc(var(--ph)*-.215))}
+#store[data-step="3"] .st-scroll,#store[data-step="4"] .st-scroll{transform:translateY(calc(var(--ph)*-.47))}
+.st-top{display:grid;justify-items:center;gap:4px;padding:8px 0 10px;text-align:center}
+.st-top .av{width:84px;height:84px;margin-bottom:8px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:32px;font-weight:600;background:radial-gradient(120% 120% at 30% 20%,#9C93FF,#6355FF 55%,#3A2FB8)}
+.st-top b{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.st-top small{font-size:12.5px;color:#7A7A85}
+.soc{display:flex;gap:10px;margin-top:8px}
+.soc svg{width:22px;height:22px;fill:#7A7A85}
+.st-card{display:grid;gap:10px;padding:12px;border-radius:18px;background:#fff;border:1px solid transparent;box-shadow:0 1px 2px rgba(11,11,11,.06),0 8px 24px rgba(11,11,11,.08);opacity:.5;transition:opacity .6s var(--e-out),transform .8s var(--e-out),box-shadow .6s var(--e-out),border-color .6s}
+.st-row{display:flex;gap:12px;align-items:center}
+.st-row>div{display:grid;gap:2px;min-width:0}
+.th{flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center}
+.th svg{width:26px;height:26px;fill:#fff}
+.th.t1{background:linear-gradient(150deg,#8E84FF,#6355FF 60%,#4033C9)}
+.th.t2{background:linear-gradient(150deg,#2E2E36,#0B0B0B)}
+.th.t3{background:linear-gradient(150deg,#B9B3FF,#8177FF)}
+.st-card b{font-size:15px;font-weight:700;letter-spacing:-.015em}
+.st-card small{font-size:12.5px;line-height:1.3;color:#7A7A85}
+.st-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#7A7A85}
+.st-meta em{font-style:normal;font-weight:700;font-size:15px;color:#0B0B0B}
+.st-cta{display:grid;place-items:center;height:40px;border-radius:12px;background:var(--purple-brand);color:#fff;font-weight:600;font-size:14px;letter-spacing:-.01em}
+.st-days{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.st-days span{display:grid;justify-items:center;gap:1px;padding:6px 0;border-radius:10px;background:#F4F4F7;font-weight:600;font-size:13px}
+.st-days i{font-style:normal;font-weight:500;font-size:10px;color:#7A7A85}
+.st-days .on{background:var(--purple-brand);color:#fff}
+.st-days .on i{color:rgba(255,255,255,.8)}
+#store[data-step="1"] .st-card[data-k="1"],#store[data-step="2"] .st-card[data-k="2"],#store[data-step="3"] .st-card[data-k="3"],#store[data-step="4"] .st-card[data-k="2"]{opacity:1;transform:scale(1.025);border-color:rgba(99,85,255,.5);box-shadow:0 0 0 4px rgba(99,85,255,.12),0 18px 36px -10px rgba(99,85,255,.4)}
+.store2 .sheet{padding:10px 18px calc(var(--ph)*.05);gap:12px;border-radius:28px 28px 0 0}
+.sheet .fld{padding:13px 14px;border-radius:12px;background:#F4F4F7;font-size:14px;color:#7A7A85}
+.sheet .tap{justify-self:center;font-size:11.5px;color:#7A7A85}
+/* Stanley header with his face */
+.iphone.real .hd{gap:3px;padding:2px 0 10px}
+.hd img{width:46px;height:46px;border-radius:50%;margin-bottom:3px}
+.hd b{font-size:14px;font-weight:600;color:#fff}
+.hd small{font-size:11px;color:rgba(255,255,255,.55)}
+
+/* Portraits: hover washes the photo in brand purple instead of returning its colour */
+.rail .ph{position:relative}
+.rail .ph::after{content:"";position:absolute;inset:0;background:#6355FF;mix-blend-mode:color;opacity:0;transition:opacity .6s var(--e-out);pointer-events:none}
+.rail figure:hover img{filter:grayscale(1) contrast(1.06);transform:scale(1.03)}
+.rail figure:hover .ph::after{opacity:1}
+.rail .you .ph::after{display:none}
+
+/* Hero grain: the coarse canvas grain is replaced by fine film grain drawn at screen resolution */
+#grain{display:none}
+.grainfx{position:absolute;inset:-60px;pointer-events:none;opacity:.2;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.400 -.200'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/240px 240px}
+html.pm .grainfx{animation:grain .5s steps(1) infinite}
+@keyframes grain{0%{translate:0 0}25%{translate:-23px 17px}50%{translate:19px -31px}75%{translate:-37px -11px}}
+.hero .grid{grid-template-columns:minmax(0,1fr)}
+.store2 .sb{position:relative;z-index:2;background:linear-gradient(180deg,#fff 78%,rgba(255,255,255,0))}
+#store.is-b .rig::before{animation:none;opacity:0}
+@media (max-width:900px){
+  /* the phone is cropped at the bottom here, so the conversation fills from the top */
+  .rig .thread{align-content:start;-webkit-mask-image:none;mask-image:none;padding-top:14px}
+}
+/* Grain, second pass: sharper (tile drawn at double density) and clearly visible. The blend has to
+   sit on the layer itself: inside an animated parent it would only blend with that parent.
+   .grainfx is hard black-and-white noise overlaid on the lit areas; .hero::before adds faint bright
+   specks so the grain also reads on the black sky. */
+.grainfx{opacity:.8;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.100' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.900 0 0 0 -.450 1.900 0 0 0 -.450 1.900 0 0 0 -.450 0 0 0 0 1'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/150px 150px}
+.hero::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:.14;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.300' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 4 0 0 0 -2.100'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/150px 150px}
+/* Hero headline on one line at every width: "Build your own" and the rolling word side by side.
+   Sized so the longest word ("business") still fits the column. */
+h1{display:flex;align-items:flex-start;gap:.2em;white-space:nowrap;font-size:clamp(28px,min(8.3vw,17vh),152px)}
+h1 .l1{flex:none}
+#rot{flex:1;min-width:0;height:.9em}
+@media (max-width:900px){h1{font-size:clamp(26px,8.3vw,132px)}}
+
+/* =====================================================================================
+   Two-product cards, second pass: each picture is now a full composition (a chat window, a
+   stack of finished product cards) with notifications hanging off it, and the words align.
+   ===================================================================================== */
+.card.tall .viz{min-height:clamp(400px,37vw,540px);padding:clamp(28px,3vw,48px) clamp(20px,3vw,48px) clamp(20px,2vw,32px)}
+.card.tall h3{font-size:clamp(28px,3.9vw,60px);white-space:nowrap}
+.card.tall .txt{gap:12px}
+.card.glow{background:radial-gradient(120% 70% at 50% 0%,#7468FF 0%,#5646E8 30%,#2E2690 58%,#17152B 82%,var(--card) 100%)}
+/* notifications */
+.toast{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;padding:11px 16px 11px 11px;border-radius:20px;background:#fff;color:#0B0B0B;white-space:nowrap;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--font-body);letter-spacing:-.01em;
+  box-shadow:0 0 0 1px rgba(11,11,11,.06),0 26px 50px -14px rgba(0,0,0,.6)}
+.toast.dark{background:rgba(17,17,20,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 26px 50px -14px rgba(0,0,0,.6)}
+.toast div{display:grid;gap:1px}
+.toast b{font-size:14px;font-weight:600}
+.toast small{font-size:12px;color:#8A8A92}
+.toast.dark small{color:rgba(255,255,255,.6)}
+.toast em{margin-left:6px;font-style:normal;font-weight:700;font-size:15px}
+.toast .ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--purple-brand) center/22px no-repeat}
+.ic.paid{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.500l3.200 3.200L16 8' fill='none' stroke='%23fff' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ic.sale{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M11 16V6m0 0-4 4m4-4 4 4' fill='none' stroke='%23fff' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ic.clock{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='11' cy='11' r='6.500' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M11 7.500V11l2.300 1.600' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.toast .wave{display:flex;align-items:center;gap:3px;height:40px;padding:0 13px;border-radius:999px;background:var(--purple-brand)}
+.toast .wave i{width:3px;height:16px;border-radius:2px;background:#fff}
+.toast .wave i:nth-child(3n){height:24px}.toast .wave i:nth-child(4n+1){height:9px}
+html.pm .toast .wave i{animation:eq 1.2s ease-in-out infinite alternate}
+html.pm .toast .wave i:nth-child(2n){animation-delay:-.4s}html.pm .toast .wave i:nth-child(3n){animation-delay:-.8s}
+html.pm .toast{animation:bob 5.500s ease-in-out infinite}
+html.pm .toast.tb{animation-delay:-2.700s}
+/* Stanley: a chat window */
+.chatv{align-content:end}
+.cwin{position:relative;display:flex;flex-direction:column;width:min(100%,430px);border-radius:28px;background:rgba(11,11,11,.5);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.3),0 40px 80px -30px rgba(11,11,11,.8)}
+.chd{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.chd img{width:40px;height:40px;border-radius:50%}
+.chd div{display:grid;gap:1px}
+.chd b{font-size:15px;font-weight:600}
+.chd small{font-size:12px;color:rgba(255,255,255,.6)}
+.live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12px;font-weight:500}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#30FFB4;box-shadow:0 0 0 3px rgba(48,255,180,.2)}
+.cwin .chat{max-width:none;margin:0;padding:16px 16px 12px;font-size:15px;min-height:250px}
+.cwin .cb{box-shadow:none}
+.cwin .cb.st{background:rgba(255,255,255,.1);-webkit-backdrop-filter:none;backdrop-filter:none}
+.cbar{display:flex;align-items:center;justify-content:space-between;margin:0 12px 12px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:14px;color:rgba(255,255,255,.5)}
+.cbar i{width:32px;height:32px;border-radius:50%;background:var(--bone) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 21.500V9.500M9.800 14.200 15 9l5.200 5.200' fill='none' stroke='%230B0B0B' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.chatv .toast.ta{left:clamp(8px,2vw,28px);top:clamp(20px,3vw,44px)}
+.chatv .toast.tb{right:clamp(8px,2vw,28px);bottom:clamp(40px,6vw,96px)}
+/* Stan Store: finished product cards */
+.swap{width:min(268px,56vw);aspect-ratio:268/360;margin-right:120px}
+.pc{grid-template-rows:1fr auto auto;padding:10px 10px 12px;gap:10px 8px;border-radius:26px}
+.pc i{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:18px}
+.pc i::before{content:"";position:absolute;width:150%;aspect-ratio:1;border-radius:50%;left:-25%;top:22%;background:radial-gradient(closest-side,rgba(255,255,255,.22),rgba(255,255,255,0));pointer-events:none}
+.pc i svg{position:relative;width:54px;height:54px;padding:13px;border-radius:50%;fill:#fff;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.pc i u{position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font:600 11px/1 var(--font-body);text-decoration:none;font-style:normal}
+.pc .t3{background:linear-gradient(150deg,#B9B3FF,#8177FF)}
+.pc em{background:#F4F4F7;color:#0B0B0B;font-size:14px;font-weight:700}
+.pcta{grid-column:1/-1;display:grid;place-items:center;height:40px;border-radius:13px;background:var(--purple-brand);color:#fff;font-weight:600;font-size:14px}
+.stack .toast.ta{left:clamp(8px,2vw,28px);top:clamp(24px,4vw,64px)}
+.stack .toast.tb{right:clamp(8px,2vw,28px);bottom:clamp(20px,3vw,48px)}
+@media (max-width:900px){
+  .card.tall h3{font-size:clamp(26px,7.800vw,60px)}
+  .card.tall .viz{min-height:440px}
+  .swap{margin-right:96px}
+}
+@media (max-width:640px){
+  .toast{padding:9px 13px 9px 9px;gap:9px}
+  .toast .ic{width:34px;height:34px}
+  .chatv .toast.ta{top:10px}
+  .chatv .toast.tb{bottom:8px}
+}
+.cwin .chat{display:grid;justify-items:start;align-content:end;gap:8px}
+.chatv{padding-top:clamp(64px,6vw,84px)!important}
+@media (max-width:640px){.chatv .toast.ta{top:12px;left:10px}.chatv .toast.tb{right:6px;bottom:-4px}}
+
+/* =====================================================================================
+   The phone as an object. The rig is a real 3D group: slices behind the frame give the body
+   thickness, the cards hang in front of the glass, the shadow sits behind on the ground.
+   ===================================================================================== */
+.jbg{position:absolute;inset:0;background:var(--bone);clip-path:circle(0 at 50% 50%);will-change:clip-path}
+.rig{transform-style:preserve-3d}
+.rig .iphone.real{isolation:auto;z-index:auto;filter:none;transform-style:preserve-3d}
+.rig .scr-wrap{isolation:isolate;transform:translateZ(.5px)}
+.rig .frame{transform:translateZ(1px)}
+.edge{position:absolute;inset:.35% .7%;border-radius:17.500%/8.600%;
+  background:linear-gradient(90deg,#B4B4BA 0%,#6C6C73 3%,#38383D 9%,#252528 50%,#38383D 91%,#6C6C73 97%,#B4B4BA 100%)}
+.edge.back{background:linear-gradient(135deg,#3A3A3F,#1B1B1E 55%,#2B2B2F)}
+/* glass: a soft diagonal sheen that slides as the phone turns */
+.rig .scr-wrap::after{content:"";position:absolute;z-index:30;inset:0 -60%;pointer-events:none;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.16) 47%,rgba(255,255,255,.05) 53%,rgba(255,255,255,0) 62%);
+  transform:translateX(calc(var(--gl,0)*1.600%))}
+/* ground shadow, and things that float in front of the glass */
+.rig::after{content:"";position:absolute;z-index:-1;inset:8% 2% -7%;border-radius:22%;background:rgba(0,0,0,.6);filter:blur(38px);transform:translateZ(-90px) translateY(5%)}
+.rig::before{transform:translateZ(-140px)}
+.rig .float,.rig .fb{transform-style:flat}
+.rig .float{translate:0 0 46px}
+.rig .fb{translate:0 0 60px}
+html.pm .rig .float,html.pm .rig .fb{animation-name:bob3}
+@keyframes bob3{50%{translate:0 -9px 46px}}
+#store.is-x .rig::before{opacity:0;animation:none}
+
+/* Hero copy back to V3's format: centred, "Build your own" over the rolling word, glass button under it */
+.hero .copy{padding-bottom:clamp(44px,9vh,104px)}
+.hero .grid{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vh,32px);text-align:center}
+h1{display:block;white-space:normal;font-size:clamp(40px,min(7vw,9.6vh),104px);line-height:.84}
+h1 .l1{display:block}
+#rot{display:block;height:1.06em}
+#rot .face{left:50%}
+.btn.glassy{min-height:72px;padding:0 56px;font-size:21px;color:#fff;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.5),0 8px 24px rgba(0,0,0,.25);transition:background .3s,transform .5s var(--e-out),scale .25s var(--e-out)}
+.btn.glassy::before{display:none}
+@media (hover:hover){.btn.glassy:hover{background:rgba(255,255,255,.2);color:#fff}}
+html.pm .hero .btn.glassy{animation:in-rise 1.4s var(--e-out) .95s backwards}
+.hero .scrim{background:radial-gradient(ellipse 50% 40% at 50% 78%,rgba(0,0,0,.6) 0%,rgba(0,0,0,.42) 50%,rgba(0,0,0,0) 100%),linear-gradient(180deg,rgba(11,11,11,0) 74%,var(--ink) 100%)}
+@media (max-width:900px){h1{font-size:clamp(40px,min(7vw,9.6vh),104px)}}
+@media (max-width:760px){
+  .btn.glassy{min-height:56px;padding:0 32px;font-size:17px}
+  .hero .scrim{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.7) 80%,var(--ink) 100%)}
+}
+.eyebrow::before{display:none}
+.cta{background:var(--ink)}
+
+/* =====================================================================================
+   Footer, second pass: a statement and the main action on the left, three link columns on the
+   right, legal on the base line, then the wordmark full-bleed, lit from the top and dissolving
+   into a purple horizon (the hero's wordmark, seen from the other side).
+   ===================================================================================== */
+.foot{position:relative;padding:clamp(72px,9vw,140px) 0 0;overflow:hidden}
+.foot-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px clamp(40px,8vw,140px);align-items:start}
+.foot-lead{display:grid;gap:clamp(24px,3vw,40px);justify-items:start}
+.foot-lead p{font-size:clamp(36px,4.6vw,76px);max-width:9.5em;text-wrap:balance}
+/* Footer statement: always two lines, sized so the longer line fits the column */
+.foot-lead p.two{max-width:none;font-size:clamp(26px,3.6vw,64px)}
+.foot-lead p.two span{display:block;white-space:nowrap}
+@media (max-width:900px){.foot-lead p.two{font-size:min(7.4vw,56px)}}
+.foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;padding-top:8px}
+.foot h3{font:500 13px/1.3 var(--font-body);text-transform:none;color:var(--mute);margin-bottom:14px}
+.foot li a{position:relative;display:inline-flex;align-items:center;min-height:40px;font-size:17px;font-weight:500;color:var(--bone);transition:padding .5s var(--e-out),color .3s}
+.foot li a::before{content:"";position:absolute;left:0;top:50%;width:10px;height:2px;margin-top:-1px;background:var(--purple);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--e-out)}
+@media (hover:hover){.foot li a:hover{padding-left:18px;text-decoration:none}.foot li a:hover::before{transform:scaleX(1)}}
+.foot .base{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px 24px;margin-top:clamp(56px,7vw,112px);padding-top:22px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+.foot .base nav{display:flex;gap:28px}
+.foot .base nav a{display:inline-flex;align-items:center;min-height:44px;transition:color .3s}
+.foot .base nav a:hover{color:var(--bone)}
+.foot .base>span:last-child{justify-self:end}
+.foot-mark{position:relative;margin-top:clamp(28px,4vw,64px);padding:0 var(--pad);aspect-ratio:auto;overflow:visible}
+.foot-mark::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-38%;height:90%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(99,85,255,.5),rgba(99,85,255,.16) 55%,rgba(99,85,255,0))}
+.foot-mark svg{position:relative;display:block;width:100%;height:auto;margin-bottom:-13%}
+@media (max-width:900px){
+  .foot-top{grid-template-columns:minmax(0,1fr)}
+  .foot .cols{display:none}
+}
+@media (max-width:640px){
+  .foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot .base{grid-template-columns:1fr;justify-items:start}
+  .foot .base>span:last-child{justify-self:start}
+  .foot-mark svg{margin-bottom:-11%}
+}
+
+/* =====================================================================================
+   No gradients. Every colour blend, glow and fade added in V4 to V6 is replaced by a flat fill.
+   (Left alone: the hero artwork from V3, the legibility shade behind the hero headline, and the
+   metal and glass shading that makes the phone read as a real object.)
+   ===================================================================================== */
+.card.glow{background:var(--purple-brand);border-color:transparent}
+.card.glow p{color:rgba(255,255,255,.82)}
+.card::after,.card.glow::after,.stack::before,.rig::before,.foot-mark::before,.pc i::before{display:none}
+.cta .wrap{background:none}
+.tryv .count{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--bone)}
+.pc .t1,.th.t1,.st-top .av{background:var(--purple-brand)}
+.pc .t2,.th.t2{background:var(--ink)}
+.pc .t3,.th.t3{background:var(--purple)}
+.store2 .sb{background:#fff}
+.cwin{background:rgba(11,11,11,.62)}
+.foot-mark svg{margin-bottom:0}
+.foot-mark{padding-bottom:var(--pad)}
+
+/* The remaining gradients, removed on request: hero wordmark is solid white (in the markup), the
+   atmosphere glow and vignette are off, the shade behind the headline is one flat tint, and the
+   phone's edge and glass are flat. */
+#atmo,.vignette,.rig .scr-wrap::after{display:none}
+.hero .scrim{background:rgba(0,0,0,.3)}
+.edge{background:#303034}
+.edge.back{background:#1E1E21}
+.thread,.rig .thread{-webkit-mask-image:none;mask-image:none}
+.hero .scrim{background:rgba(0,0,0,.16)}
+
+/* =====================================================================================
+   The Stanley screen is the iMessage UI from getstanley.ai (im.css), in the same silver frame the
+   site uses. The loose bubbles beside the phone take the same blue and grey.
+   ===================================================================================== */
+.scr-wrap{container-type:inline-size}
+.rig .iphone.real .screen.stan-im{display:block;background:#fff;color:#000}
+.rig .fb{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;box-shadow:0 18px 40px -14px rgba(15,15,40,.35)}
+.rig .fb.me{background:#0a7afe;color:#fff}
+.rig .fb.st{background:#e9e9eb;color:#000}
+.edge{background:#B5B5BA}
+.edge.back{background:#8A8A8F}
+@media (max-width:900px){
+  /* the phone is cropped at the bottom here, so the conversation fills from the top */
+  .im-app>.im-msglist{justify-content:flex-start}
+  .im-fade-bot,.im-app>.im-inputbar{display:none}
+}
+.rig .fb{display:none}
+
+/* =====================================================================================
+   The figure-eight loop section, back from V3 (it replaces the word-by-word statement, which
+   carried the same headline).
+   ===================================================================================== */
+#loop{height:200vh;padding:0;overflow-x:clip}
+.duo-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:64px var(--pad) 0;overflow:hidden}
+.duo-pin>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lwrap{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;container-type:inline-size}
+.duo-pin .head{display:grid;justify-items:center;text-align:center;max-width:1040px;margin:0 auto clamp(8px,2vh,28px);will-change:transform,opacity}
+.duo-pin .head h2{font-size:clamp(36px,5.8cqw,88px);line-height:.84}
+.duo{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));transform-origin:50% 50%;will-change:transform,opacity}
+.duo>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.duo.lit>svg{visibility:hidden}
+.half{min-height:clamp(300px,min(46cqw,56vh),620px);display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;padding:48px 24px}
+.half>*{position:relative;z-index:1}
+.half h3{font-size:clamp(24px,3.7cqw,52px);line-height:.84;white-space:nowrap}
+.half .eyebrow{margin:0;color:var(--mute)}
+.half .btn.glassy{min-height:52px;padding:0 28px;font-size:16px;animation:none}
+@media (max-width:760px){
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .duo>svg,.duo-pin>canvas{display:none}
+  #loop{height:auto;padding:var(--space) var(--pad)}
+  .duo-pin{position:static;height:auto;display:block;padding:0;overflow:visible}
+  .duo-pin .head{margin-bottom:clamp(44px,6vw,88px)}
+  .half{min-height:0;padding:56px 24px}
+  .half+.half{border-top:1px solid var(--rule)}
+}
+@media (prefers-reduced-motion:reduce){#loop{height:auto;padding:var(--space) 0}.duo-pin{position:relative;height:auto;display:block;padding:0 var(--pad);overflow:visible}}
+/* The product cards rise through the loop while it is still zooming, as the next section did in V3 */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){#duo{z-index:2;margin-top:-64vh;background:transparent}}
+/* The phone scene stays black the whole way: no light ground opens for Stanley, and the Stanley
+   copy is set in light type on ink. */
+.jbg{display:none}
+.jcopy.b{--ink:#F4F2EE;--ink-2:rgba(244,242,238,.62);--rule-ink:rgba(244,242,238,.2);color:#F4F2EE}
+.jcopy.b .eyebrow,.jcopy.b .lead{color:rgba(244,242,238,.62)}
+.jcopy.b .pick:hover .go{background:rgba(255,255,255,.1)}
+.jcopy.b>.btn{background:#F4F2EE;color:#0B0B0B}
+/* 0% card: both rings sit further out, clear of the number; no soft shadow under the number */
+.dial{top:3%;width:min(98%,900px)}
+.dial.d2{top:9%;width:min(86%,790px)}
+.dialv .count{text-shadow:none}
+
+/* =====================================================================================
+   Hero dive (brought over from the V7 trial): the hero holds for a screen and a half while the
+   view pushes down into the planet and the wordmark and headline lift away. It ends in black,
+   and the loop is already rising into place as it goes dark.
+   ===================================================================================== */
+#hero-scene{height:230vh}
+#hero-scene .hero{position:sticky;top:0}
+.world{transform-origin:50% 62%}
+.hero-fade{position:absolute;z-index:3;inset:0;background:var(--ink);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#hero-scene{height:auto}}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){#loop{position:relative;z-index:2;margin-top:-70vh;background:transparent}}
+
+/* =====================================================================================
+   Be the proof, option 2: two rows of portraits drifting in opposite directions, with the
+   headline and the two numbers on a solid plate in front.
+   ===================================================================================== */
+#proof.proofwall{height:auto;overflow:hidden;padding:clamp(72px,9vw,140px) 0}
+.pw-row{display:flex;gap:clamp(10px,1.2vw,18px);width:max-content;will-change:transform}
+html.pm .pw-row{animation:pw-run 70s linear infinite}
+html.pm .pw-row.rev{animation-direction:reverse}
+.pw-row+.pw-row{margin-top:clamp(10px,1.2vw,18px)}
+@keyframes pw-run{to{transform:translateX(-50%)}}
+.pw-row .ph{position:relative;flex:none;width:clamp(140px,15vw,240px);aspect-ratio:3/4;overflow:hidden;border-radius:clamp(16px,1.8vw,26px);background:#1a1a1d}
+.pw-row img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);transition:transform 1.2s var(--e-out)}
+.pw-row .ph::after{content:"";position:absolute;inset:0;background:#6355FF;mix-blend-mode:color;opacity:0;transition:opacity .6s var(--e-out);pointer-events:none}
+@media (hover:hover){.pw-row .ph:hover::after{opacity:1}.pw-row .ph:hover img{transform:scale(1.04)}}
+.pw-plate{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:clamp(14px,1.8vw,26px);text-align:center;
+  padding:clamp(24px,3vw,52px) clamp(24px,4.4vw,76px);border-radius:clamp(20px,2.4vw,36px);background:var(--ink)}
+.pw-plate h2{font-size:clamp(44px,7.6vw,128px);white-space:nowrap}
+.pw-plate .nums{padding:0;justify-content:center}
+.pw-plate .stat{align-items:center}
+@media (max-width:640px){
+  .pw-plate{width:calc(100% - 2*var(--pad))}
+  .pw-plate .nums{gap:24px}
+  .pw-plate .stat dd{font-size:clamp(28px,8.4vw,44px)}
+}
+.dialv .count{translate:0 12%}
+.live::before{display:none}
+/* Proof wall: square photo corners, no purple wash on hover */
+.pw-row .ph{border-radius:0}
+.pw-row .ph::after{display:none}
+
+/* With the two-product cards gone, the phone scene is what rises through the loop */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  #store.journey{position:relative;z-index:2;margin-top:-64vh}
+  #store.journey .pin{background:transparent}
+}
+/* Proof plate as dark glass, like the glass buttons: the portraits show through, blurred */
+.pw-plate{background:rgba(11,11,11,.52);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.38),0 24px 60px rgba(0,0,0,.45)}
+
+/* Stan Store screen: the same iOS status bar as the Stanley screen (real signal, wifi and battery
+   glyphs from getstanley.ai), fixed over the page so the store scrolls underneath it */
+.store2 .im-statusbar{font-size:3.87cqw;background:#fff}
+.store2 .st-scroll{padding-top:14cqw}
+.st-top .av{width:31cqw;height:31cqw;font-size:12cqw;margin-bottom:10px}
+.st-top b{font-size:6.2cqw;letter-spacing:-.025em}
+/* Header: square corners on the bar and its button */
+.nav .bar,.nav.pill .bar,.nav .btn{border-radius:0}
+
+/* Proof: headline and numbers sit above a single row of portraits */
+.pw-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-bottom:clamp(32px,4.4vw,72px)}
+.pw-head h2{font-size:clamp(60px,min(11.5vw,18vh),190px);white-space:nowrap}
+.pw-row .ph{width:clamp(200px,22vw,360px)}
+/* Why choose Stan: square corners on the cards themselves */
+.bento .card{border-radius:0}
+@media (max-width:640px){.pw-head h2{font-size:clamp(56px,17vw,120px)}}
+/* Proof text keeps the plate's style: centred, same sizes, numbers centred under the headline */
+.pw-head{display:grid;justify-items:center;gap:clamp(14px,1.8vw,26px);text-align:center}
+.pw-head h2{font-size:clamp(44px,7.6vw,128px)}
+.pw-head .nums{padding:0;justify-content:center}
+.pw-head .stat{align-items:center}
+@media (max-width:640px){.pw-head h2{font-size:clamp(44px,7.6vw,128px)}.pw-head .nums{gap:24px}.pw-head .stat dd{font-size:clamp(28px,8.4vw,44px)}}
+.pw-head{justify-content:stretch;grid-template-columns:minmax(0,1fr)}
+
+/* =====================================================================================
+   Stan Store and Stanley copy, one quiet pattern for both: product name, headline at the same
+   size, a plain ruled list in the text face where only the current row is lit and shows its
+   detail under a purple line, then one button. No numbers, no play circles, no extra lines.
+   ===================================================================================== */
+.jcopy.a,.jcopy.b{width:46%;display:grid;gap:clamp(20px,3vh,32px);justify-items:start;padding-top:0}
+.jcopy h2,.jcopy.a h2,.jcopy.b h2{font-size:clamp(40px,min(4.8vw,8.6vh),80px)}
+.jcopy.b .lead,.jcopy.b .try{display:none}
+.jcopy .feat,.jcopy .picks{justify-self:stretch;width:100%;max-width:none;margin:0}
+.jcopy .feat li,.jcopy .pick{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start;padding:clamp(14px,2vh,20px) 0;border-top:1px solid var(--rule);border-bottom:0}
+.jcopy .feat li:last-child,.jcopy .pick:last-child{border-bottom:1px solid var(--rule)}
+.jcopy .feat .n,.jcopy .pick .go{display:none}
+.jcopy .feat b,.jcopy .pick b{font-family:var(--font-body);font-weight:500;font-stretch:normal;text-transform:none;letter-spacing:0;line-height:1.3;font-size:clamp(18px,1.6vw,24px);color:rgba(244,242,238,.42);-webkit-text-stroke:0;transition:color .5s var(--e-out)}
+.jcopy .feat li.on b,.jcopy .pick[aria-selected="true"] b,.jcopy .pick:hover b{color:var(--bone)}
+.jcopy .feat .more{grid-column:1}
+.jcopy .feat .more>span,.jcopy .pick small{font-size:16px;line-height:1.45;color:var(--mute)}
+.jcopy .feat .more>span::before{height:6px}
+.jcopy .pick .t{gap:0}
+.jcopy .pick small{display:grid;grid-template-rows:0fr;overflow:hidden;max-height:0;opacity:0;transition:max-height .7s var(--e-out),opacity .5s var(--e-out),margin .7s var(--e-out)}
+.jcopy .pick[aria-selected="true"] small{max-height:3em;opacity:1;margin-top:6px}
+.jcopy .feat li::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--purple-brand);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--e-out)}
+.jcopy .feat li.on::after{transform:scaleX(1)}
+.jcopy.a>.btn{margin-top:4px}
+@media (max-width:900px){
+  .jcopy.a,.jcopy.b{width:auto;gap:14px}
+  .jcopy h2,.jcopy.a h2,.jcopy.b h2{font-size:clamp(30px,8.4vw,56px)}
+  .jcopy .feat b{font-size:19px}
+  .jcopy.a .feat li{border:0;padding:0}
+  .jcopy.a .feat li::after{display:none}
+  .jcopy.a>.btn{display:none}
+}
+/* The phone scene's own black background was cutting across the loop as it rose; it is clear now,
+   and the loop fades out fully before its pinned screen lets go */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){#store.journey{background:transparent}}
+
+/* Phone scene: Stanley's three rows are scroll steps like the store's four, each the same length.
+   The purple progress bar along the bottom is gone. */
+#store.journey{height:735vh}
+.janchor{top:61%}
+.store-prog{display:none!important}
+.jcopy .pick::after{transition:width .7s var(--e-out)}
+@media (max-width:900px){#store.journey{height:735vh}}
+/* Proof text left-aligned: headline, numbers and their labels all start at the left edge */
+.pw-head{justify-items:start;text-align:left}
+.pw-head .nums{justify-content:flex-start}
+.pw-head .stat{align-items:flex-start}
+/* Every button has square corners */
+.btn,.btn.glassy,.btn.sm,.btn.lg,.btn.dark{border-radius:0}
+/* Button hover, calmer: the purple fill slides up as one flat sheet and the label colour follows it;
+   the button no longer leans toward the pointer */
+.btn{transform:none!important;transition:color .5s cubic-bezier(.22,1,.36,1) .04s,scale .25s var(--e-out)}
+.btn::before{left:0;top:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;transform:translateY(101%);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.btn:hover::before{transform:translateY(0)}}
+.btn svg{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.btn.glassy{transition:background .6s ease,scale .25s var(--e-out)}
+/* Footer wordmark: only the top 60% of the letters shows; the rest runs off the bottom of the page */
+.foot-mark{padding-bottom:0}
+.foot-mark svg{margin-bottom:-18.2%}
+@media (max-width:640px){.foot-mark svg{margin-bottom:-18.2%}}
+/* Footer wordmark: show about three quarters of the letters so the word still reads */
+.foot-mark svg{margin-bottom:-12.7%}
+@media (max-width:640px){.foot-mark svg{margin-bottom:-12.7%}}
+/* Footer wordmark: about 88% of the letters showing, only the feet run off the page */
+.foot-mark svg{margin-bottom:-7.9%}
+@media (max-width:640px){.foot-mark svg{margin-bottom:-7.9%}}
+
+/* Brand icons (from the guidelines' icon set) in the purple squares: the floating product cards and
+   the product thumbnails on the phone */
+.bic{display:block;fill:#fff}
+.float i{display:grid;place-items:center}
+.float i .bic{width:80%;height:80%}
+.float.paid i{border-radius:13px;background:var(--purple-brand)}
+.th .bic{width:74%;height:74%}
+/* Back to rounded: the header bar is a pill again and every button is a pill */
+.nav .bar,.nav.pill .bar{border-radius:999px}
+.btn,.btn.glassy,.btn.sm,.btn.lg,.btn.dark,.nav .btn{border-radius:999px}
+
+/* Under the portraits: who Stan is for. Left-aligned like the heading above the row. */
+.pw-foot{display:grid;gap:clamp(14px,1.6vw,24px);margin-top:clamp(40px,5vw,84px);text-align:left}
+.pw-foot h2{font-size:clamp(44px,7.6vw,128px)}
+.pw-foot p{max-width:32em;font-size:clamp(17px,1.5vw,22px);line-height:1.45;color:rgba(244,242,238,.72)}
+
+/* Dotted globe under the statement: a sphere wider than the page, cropped to its upper part.
+   Flat fills only. Notes are bone pills with a purple initial, pinned to a purple dot on the land. */
+#proof.proofwall{padding-bottom:0}
+.globe{--gd:clamp(680px,118vw,1560px);position:relative;height:calc(var(--gd)*.4);margin-top:clamp(48px,6vw,96px);
+  margin-bottom:clamp(28px,3.4vw,56px);overflow:hidden;border-bottom:1px solid rgba(244,242,238,.1)}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gl-notes{position:absolute;inset:0;pointer-events:none}
+.gl-note{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .5s var(--e-out)}
+.gl-note.on{opacity:1}
+.gl-note i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--purple-brand);
+  box-shadow:0 0 0 5px rgba(99,85,255,.28)}
+.gl-note span{position:absolute;left:0;bottom:16px;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;
+  border-radius:999px;background:var(--bone);color:var(--ink);font:600 13px/1 var(--font-body);white-space:nowrap;
+  transform:translate(-50%,6px);transition:transform .5s var(--e-out)}
+.gl-note.on span{transform:translate(-50%,0)}
+.gl-note span::after{content:"";position:absolute;left:50%;bottom:-4px;width:9px;height:9px;background:var(--bone);
+  transform:translateX(-50%) rotate(45deg);border-radius:1px}
+.gl-note b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--purple-brand);
+  color:#fff;font:700 11px/1 var(--font-body)}
+@media (max-width:640px){.gl-note span{font-size:12px;padding:5px 10px 5px 5px}.gl-note b{width:18px;height:18px;font-size:10px}}
+
+/* Statement line sits on one line wherever it fits; on narrow screens it wraps in balanced lines */
+.pw-foot p{max-width:none;text-wrap:balance}
+@media (min-width:760px){.pw-foot p{white-space:nowrap}}
+
+/* Globe, second pass: a little more of the sphere shows, it can be dragged, and the notes are dark
+   glass pills (like the hero button) on a thin stem, with the amount picked out in white. */
+.globe{height:calc(var(--gd)*.44);cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.globe.drag{cursor:grabbing}
+.gl-note{transition:opacity .6s var(--e-out)}
+.gl-note i{left:-3.5px;top:-3.5px;width:7px;height:7px;box-shadow:0 0 0 4px rgba(99,85,255,.22)}
+html.pm .gl-note.on i::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--purple-brand);
+  animation:gl-ping 2s var(--e-out) infinite}
+@keyframes gl-ping{from{transform:scale(1);opacity:.9}to{transform:scale(4.4);opacity:0}}
+.gl-note span{bottom:22px;gap:9px;padding:6px 14px 6px 6px;background:rgba(22,22,26,.62);color:rgba(244,242,238,.76);
+  font:500 13px/1 var(--font-body);border:1px solid rgba(244,242,238,.16);box-shadow:0 12px 32px rgba(0,0,0,.4);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  transform:translate(-50%,8px);transition:transform .7s var(--e-out)}
+.gl-note span::after{left:50%;bottom:-15px;width:1px;height:14px;background:rgba(244,242,238,.32);transform:none;border-radius:0}
+.gl-note strong{color:#fff;font-weight:700}
+.gl-note b{width:22px;height:22px}
+@media (max-width:640px){.gl-note span{font-size:12px;padding:5px 11px 5px 5px}.gl-note b{width:19px;height:19px}}
+
+/* Dec 9: "Stan is for Entrepreneurs" is its own screen, centred, between the hero and the loop.
+   It takes over the loop's rise into the fading hero; the loop now follows it. The CTA card has no
+   purple plate, so its button goes light to stay visible on ink. */
+.statement{min-height:100vh;display:grid;align-items:center;text-align:center;padding:var(--space) var(--pad)}
+.statement .wrap{display:grid;justify-items:center;gap:clamp(18px,2.4vw,36px)}
+.statement h2{font-size:clamp(44px,12vw,220px);line-height:.84}
+.statement p{max-width:30em;font-size:clamp(17px,1.6vw,24px);line-height:1.45;color:rgba(244,242,238,.72);text-wrap:balance}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  .statement{position:relative;z-index:2;margin-top:-70vh;background:transparent}
+  #loop{margin-top:0}
+}
+.cta .btn.dark{background:var(--bone);color:var(--ink)}
+.cta .btn::before{background:var(--purple-brand)}
+@media (hover:hover){.cta .btn:hover{color:#fff}}
+
+/* Phone scene rows are clickable: pointer, a hover lift in colour, and a visible keyboard focus */
+.jcopy .feat li,.jcopy .pick{cursor:pointer}
+.jcopy .feat li b{transition:color .4s var(--e-out)}
+@media (hover:hover){.jcopy .feat li:hover b{color:var(--bone)}}
+.jcopy .feat li:focus-visible,.jcopy .pick:focus-visible{outline:2px solid var(--purple-brand);outline-offset:4px}
+
+/* Soft purple glow behind the phone (both the store and Stanley screens share this one phone) */
+.rig::after{inset:4% -10% -4%;border-radius:30%;background:rgba(99,85,255,.4);filter:blur(64px)}
+
+/* Liquid glass buttons: a clear pill with a bright rim, a dark inner edge at the top, a bright one at
+   the bottom, a soft drop shadow, and a streak of light that sweeps across on hover. */
+.btn.glassy{color:#fff;background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 42%,rgba(255,255,255,.14));
+  -webkit-backdrop-filter:blur(3px) saturate(1.1);backdrop-filter:blur(3px) saturate(1.1);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -1px 1px rgba(255,255,255,.67),inset 1px 0 .5px rgba(255,255,255,.67),inset -1px 0 .5px rgba(0,0,0,.13),
+    inset 0 9px 12px -8px rgba(0,0,0,.44),inset 0 -9px 9px -7px rgba(255,255,255,.72),inset 5px 0 8px -7px rgba(0,0,0,.42),inset -5px 0 8px -7px rgba(0,0,0,.3),
+    0 1px 1px rgba(0,0,0,.16),0 4px 5px -3px rgba(0,0,0,.22),0 12px 20px -10px rgba(0,0,0,.21);
+  text-shadow:0 1px 2px rgba(0,0,0,.35);transition:scale .25s var(--e-out)}
+.btn.glassy::before{display:block;left:-50%;top:-45%;width:200%;height:190%;border-radius:0;opacity:.5;
+  background:linear-gradient(112deg,rgba(255,255,255,0) 27%,rgba(255,255,255,.01) 32%,rgba(255,255,255,.26) 42%,rgba(255,255,255,.4) 46%,rgba(255,255,255,.09) 53%,rgba(255,255,255,0) 61%);
+  transform:translateX(-62%);transition:transform 1s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+  .btn.glassy:hover{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 42%,rgba(255,255,255,.14));color:#fff}
+  .btn.glassy:hover::before{transform:translateX(62%)}
+}
+
+/* Footer: the links sit on a frosted glass sheet that covers the top of the giant wordmark, so the letters blur through it. */
+.foot{padding-top:clamp(40px,5vw,80px)}
+.foot .wrap{position:relative;z-index:1}
+.foot-glass{border-radius:clamp(22px,2.4vw,36px);padding:clamp(24px,3.6vw,56px);
+  background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.03) 42%,rgba(255,255,255,.1));
+  -webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.3),inset 1px 0 .5px rgba(255,255,255,.34),inset -1px 0 .5px rgba(0,0,0,.14),
+    inset 0 12px 16px -12px rgba(0,0,0,.42),inset 0 -12px 14px -11px rgba(255,255,255,.3),0 24px 60px -24px rgba(0,0,0,.7)}
+.foot .base{margin-top:clamp(32px,4.4vw,64px)}
+.foot-mark{margin-top:-13vw}
+
+/* Phone glow: wider and softer, fading out gradually instead of ending in a visible edge. */
+.rig::after{inset:-18% -70%;border-radius:50%;filter:blur(40px);
+  background:radial-gradient(closest-side,rgba(99,85,255,.3),rgba(99,85,255,.2) 35%,rgba(99,85,255,.09) 62%,rgba(99,85,255,.025) 84%,rgba(99,85,255,0))}
+/* Phone glow, a bit stronger: same size and falloff, about half again as bright. */
+.rig::after{background:radial-gradient(closest-side,rgba(99,85,255,.46),rgba(99,85,255,.31) 35%,rgba(99,85,255,.14) 62%,rgba(99,85,255,.04) 84%,rgba(99,85,255,0))}
+/* Statement section removed: the next section tucks up under the hero again. */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){#loop{margin-top:-70vh}}
+
+/* Every button below the header is glass. These keep the normal button size (the hero one stays large). */
+.btn.glassy.gs{min-height:56px;padding:0 30px;font-size:17px;animation:none}
+.btn.glassy.gs.lg{min-height:64px;padding:0 38px;font-size:19px}
+.cta .btn.glassy{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 42%,rgba(255,255,255,.14));color:#fff}
+.cta .btn.glassy::before{background:linear-gradient(112deg,rgba(255,255,255,0) 27%,rgba(255,255,255,.01) 32%,rgba(255,255,255,.26) 42%,rgba(255,255,255,.4) 46%,rgba(255,255,255,.09) 53%,rgba(255,255,255,0) 61%)}
+/* Proof wall is now the second section: it rises over the hero, and the next section no longer does. */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  .proofwall{position:relative;z-index:2;margin-top:-70vh;background:transparent}
+  #loop{margin-top:0}
+}
+.jcopy.b>.btn.glassy{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 42%,rgba(255,255,255,.14));color:#fff}
+
+/* Glass button hover, "purple tint": no streak sweep or arrow step; the glass fades to a light purple. */
+.btn.glassy::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:rgba(99,85,255,.22);opacity:0;transition:opacity .6s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+  .btn.glassy:hover::before{transform:translateX(-62%)}
+  .btn.glassy:hover svg{transform:none}
+  .btn.glassy:hover::after{opacity:1}
+}
+
+/* Store and Stanley feature lists: no grey dividers between the items (the purple line under the open item stays). */
+.jcopy .feat li,.jcopy .pick,.jcopy .feat li:last-child,.jcopy .pick:last-child{border-top:0;border-bottom:0}
+
+/* Tighter gap between the closing "Build your own." block and the footer (was ~190px at 1280 wide, now ~90px). */
+.cta{padding-bottom:0}
+.cta .wrap{padding-bottom:clamp(32px,4vw,64px)}
+.foot{padding-top:clamp(24px,3vw,48px)}
+
+/* Footer wordmark: dim at rest, hot-core spotlight follows the cursor (hover devices only) */
+.fm-hot{display:none}
+@media (hover:hover){.fm-base{fill:#1c1c1c}.fm-hot{display:block}}
+
+/* Hero globe drawn live (WebGL): no hue shift, that was only for the video plate */
+#earth.gl{filter:none}
+/* Keep the sky smooth and the relief legible under the existing film grain. */
+.hero:has(#earth.gl) .grainfx{opacity:.12}
+.hero:has(#earth.gl)::before{opacity:.035}
+
+/* Dec 20 (Charlie): the products loop follows the hero again and rises over it, early (-178vh): it pins
+   mid-dive and its headline fades up in place (loop.js) as the hero's line clears, with no black stretch; the proof wall
+   now follows the loop and is what rises through it; the phone scene starts after the proof. */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  #loop{margin-top:-178vh;height:240vh}
+  .proofwall{position:relative;z-index:2;margin-top:-64vh;background:transparent}
+  #store.journey{margin-top:0}
+}
+
+/* Dec 20 (Charlie): living grain over the whole site, so the black reads as a surface rather than a flat
+   fill. One fixed layer of fine grey noise in "screen" blend: it lifts only the darks, leaves white,
+   bone and the phone screens as they are, and steps to a new position a few times a second.
+   --sitegrain sets the strength; it holds still for reduced motion. */
+:root{--sitegrain:.09}
+body::after{content:"";position:fixed;inset:-120px;z-index:100;pointer-events:none;opacity:var(--sitegrain);mix-blend-mode:screen;
+  background:url("grain.png") 0 0/128px 128px}   /* a random-noise image (256px, shown at 128px so it stays crisp on Retina): no tile pattern to repeat */
+html.pm body::after{animation:sitegrain .9s steps(1) infinite}
+@keyframes sitegrain{0%{translate:0 0}17%{translate:-61px 37px}33%{translate:43px -79px}50%{translate:-97px -23px}67%{translate:71px 89px}83%{translate:-29px 103px}}
+
+/* Dec 20 (Charlie): a third stat in the proof head; on narrow screens the row wraps instead of overflowing. */
+.pw-head .nums{flex-wrap:wrap;row-gap:20px}
+
+/* Dec 20 (Charlie): the store rows and Stanley conversations now play on a timer, so the scene only
+   needs scroll for the crossing (about one screen) plus a short hold on each side. */
+#store.journey{height:340vh}
+@media (max-width:900px){#store.journey{height:340vh}}
+
+/* Dec 20 (Charlie): product icons in front of the phone-scene labels (the Stan coin and Stanley's head)
+   in place of the purple dot. */
+.eyebrow.ic{display:inline-flex;align-items:center;gap:10px}
+.eyebrow.ic::before{display:none}
+.eyebrow.ic img{width:28px;height:28px;flex:none;display:block}
+
+/* Dec 20 (Charlie): Stanley's label uses his round avatar from the message thread, the same size as the coin. */
+.eyebrow.ic img{border-radius:50%;object-fit:cover}
+
+/* Dec 20 (Charlie): the header's Start free stays white at rest; on hover it turns into the same purple
+   glass as every other button, with no purple sheet sliding up. */
+.nav .btn.start::before{display:none}
+.nav .btn.start{background-color:var(--bone);background-image:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 42%,rgba(255,255,255,.14));
+  -webkit-backdrop-filter:blur(3px) saturate(1.1);backdrop-filter:blur(3px) saturate(1.1);
+  transition:background-color .6s cubic-bezier(.22,1,.36,1),color .5s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1),scale .25s var(--e-out)}
+@media (hover:hover){.nav .btn.start:hover{background-color:rgba(99,85,255,.22);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -1px 1px rgba(255,255,255,.67),inset 1px 0 .5px rgba(255,255,255,.67),inset -1px 0 .5px rgba(0,0,0,.13),
+    inset 0 9px 12px -8px rgba(0,0,0,.44),inset 0 -9px 9px -7px rgba(255,255,255,.72),inset 5px 0 8px -7px rgba(0,0,0,.42),inset -5px 0 8px -7px rgba(0,0,0,.3),
+    0 1px 1px rgba(0,0,0,.16),0 4px 5px -3px rgba(0,0,0,.22),0 12px 20px -10px rgba(0,0,0,.21)}}
+
+/* Dec 20 (Charlie): Products in the header opens a small menu of the two products. Hover or click opens
+   it; a click outside, Escape or choosing one closes it. The panel is near-opaque ink rather than
+   blurred glass, because the header bar's own blur would only let it blur the bar. */
+.prod{position:relative;display:flex}
+.prod-btn{gap:6px;background:none;border:0;color:inherit;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.prod-btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate .4s var(--e-out)}
+.prod-btn::after{display:none}
+.prod-menu{position:absolute;top:calc(100% + 12px);left:50%;width:320px;display:grid;gap:2px;padding:8px;border-radius:22px;
+  background:rgba(16,16,18,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 48px -16px rgba(0,0,0,.6);
+  opacity:0;visibility:hidden;translate:-50% -6px;transition:opacity .3s var(--e-out),translate .4s var(--e-out),visibility 0s .3s}
+.prod-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.prod.open .prod-menu{opacity:1;visibility:visible;translate:-50% 0;transition:opacity .3s var(--e-out),translate .4s var(--e-out),visibility 0s}
+.prod.open .prod-btn svg{rotate:180deg}
+@media (hover:hover){.prod:not(.shut):hover .prod-menu{opacity:1;visibility:visible;translate:-50% 0;transition:opacity .3s var(--e-out),translate .4s var(--e-out),visibility 0s}
+  .prod:not(.shut):hover .prod-btn svg{rotate:180deg}}
+.prod-item{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:14px;padding:10px 12px;border-radius:15px;color:var(--bone);transition:background .3s}
+.prod-item:hover,.prod-item:focus-visible{background:rgba(255,255,255,.07);outline:none}
+.prod-item img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block}
+.prod-item b{display:block;font-size:16px;font-weight:600;line-height:1.2}
+.prod-item small{display:block;font-size:14px;color:var(--mute);line-height:1.3}
+
+/* Dec 20 (Charlie): tap a proof portrait and the reel holds on it. The photo softens behind a light frost,
+   the person's name comes up in purple at the top and a line about them at the bottom. Tap again, tap
+   outside or press Escape to let the reel run on. reel.js adds the .pi overlay and the .on / .held classes. */
+.pw-row .ph{cursor:pointer;outline:none}
+html.pm .pw-row.held{animation-play-state:paused}
+.pw-row .ph img{transition:transform 1.2s var(--e-out),filter .6s var(--e-out)}
+.pw-row .ph.on img{filter:grayscale(1) contrast(1.06) blur(3.5px);transform:scale(1.05)}
+.pi{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(16px,1.6vw,24px);
+  background:linear-gradient(rgba(244,242,238,.62),rgba(244,242,238,.18) 38%,rgba(244,242,238,.18) 62%,rgba(244,242,238,.66));opacity:0;transition:opacity .5s var(--e-out);pointer-events:none}
+.ph.on .pi{opacity:1}
+.pi b{font-family:var(--font-display);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:clamp(28px,2.6vw,44px);line-height:.92;color:var(--purple-brand)}
+.pi p{margin:0;font-size:clamp(14px,1.05vw,17px);line-height:1.4;color:rgba(11,11,11,.82)}
+.pw-row .ph:focus-visible{box-shadow:inset 0 0 0 3px var(--purple)}
+@media (hover:hover){.pw-row .ph.on:hover img{transform:scale(1.05)}}
+@media (max-width:640px){.pi b{font-size:26px}.pi p{font-size:13px}}
+
+/* Dec 20 (Charlie): portrait overlay text centred; the name in the body face, first and last name as written. */
+.pi{align-items:center;text-align:center}
+.pi b{font-family:var(--font-body);font-weight:600;font-stretch:normal;text-transform:none;letter-spacing:-.02em;font-size:clamp(24px,2.1vw,34px);line-height:1.05}
+.pi p{max-width:20em}
+@media (max-width:640px){.pi b{font-size:22px}}
+/* Dec 20 (Charlie): name in ink, the line under it in purple. */
+.pi b{color:var(--ink)}
+.pi p{color:var(--purple-brand);font-weight:600;font-size:clamp(15px,1.15vw,19px)}
+.pi{background:linear-gradient(rgba(244,242,238,.66),rgba(244,242,238,.18) 34%,rgba(244,242,238,.18) 58%,rgba(244,242,238,.9))}
+/* Dec 20 (Charlie): overlay = name (headline face, purple) and Instagram handle at the top; the one-liner
+   and an Instagram follower count at the bottom, in ink. */
+.pi-top,.pi-bot{display:grid;justify-items:center;gap:6px}
+.pi-bot{gap:10px}
+.pi b{font-family:var(--font-display);font-weight:850;font-stretch:62%;text-transform:uppercase;letter-spacing:0;
+  font-size:clamp(28px,2.6vw,44px);line-height:.92;color:var(--purple-brand)}
+.pi-ig{font-size:clamp(14px,1vw,16px);font-weight:500;color:rgba(11,11,11,.72)}
+.pi p{color:var(--ink);font-weight:600}
+.pi-f{display:inline-flex;align-items:center;gap:8px;font-size:clamp(14px,1vw,16px);font-weight:500;color:var(--ink)}
+.pi-f svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
+@media (max-width:640px){.pi b{font-size:26px}.pi-ig,.pi-f{font-size:13px}.pi-f svg{width:16px;height:16px}}
+
+/* Dec 20 (Charlie): the figure-eight keeps its shape on wide, short windows: its width is capped at 2.3x the
+   height of one half, so each loop stays about 1.15:1 instead of stretching sideways. */
+.duo{width:min(100%,calc(clamp(300px,min(46cqw,56vh),620px) * 2.3));margin-inline:auto}
+@media (max-width:760px){.duo{width:auto}}
+
+/* ================= V7 "ecosystem" hero (Charlie, Dec 21). orbit.js drives everything here. =================
+   The scene is 400vh: the hero stays pinned while the world shrinks to a marble and the orbits form. */
+#hero-scene{height:400vh}
+@media (prefers-reduced-motion:reduce){#hero-scene{height:400vh}}
+.world{transform:none!important}
+.eco{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.eco canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#eco-gl{opacity:0}
+#earth{height:1345px;overflow:visible}   /* tall enough to hold the whole plate while it shrinks */
+#eco-rings{z-index:3}
+#ecosystem{position:absolute;top:240vh;left:0;width:1px;height:1px;pointer-events:none}
+#eco-sky{width:1920px;height:1080px;opacity:var(--sky,0)}
+/* Keep the grain at screen resolution, below the orbit canvas and all the type. */
+.world::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url("grain.png") repeat 0 0/256px 256px;
+  mix-blend-mode:screen;opacity:calc(var(--sky,0)*.085);
+  mask-image:radial-gradient(ellipse 77% 58% at 50% 64%,#000 25%,transparent 100%);
+}
+@media(min-resolution:1.5dppx){.world::after{background-size:128px 128px}}
+#stars{opacity:calc(1 - var(--clean,0)*.62)}
+.hero .scrim{opacity:calc(1 - var(--clean,0))}
+/* a product: a 340x260 box whose icon centre (170,110) is the point that rides the orbit. The box is roomy so
+   the icon's glow fades out inside it and is never cut off square. */
+.orb{position:absolute;left:-170px;top:-110px;width:340px;height:260px;transform-origin:170px 110px;z-index:1;opacity:0;color:var(--bone);will-change:transform,opacity}
+.orb.can-click{pointer-events:auto}
+.orb img{position:absolute;left:141px;top:81px;width:58px;height:58px;max-width:none;border-radius:50%;object-fit:cover;
+  box-shadow:0 0 0 1px rgba(255,255,255,.3),0 0 22px rgba(99,85,255,.75),0 0 52px rgba(99,85,255,.3);transition:scale .4s var(--e-out)}
+.orb:hover img,.orb:focus-visible img{scale:1.12}
+.orb span{position:absolute;top:148px;left:170px;transform:translateX(-50%);display:grid;justify-items:center;gap:1px;white-space:nowrap;text-align:center}
+.orb b{font-size:16px;font-weight:600;line-height:1.2}
+.orb small{font-size:13px;color:var(--mute);line-height:1.3}
+.eco-head{position:absolute;z-index:5;left:50%;top:clamp(84px,12.5vh,140px);width:min(1280px,calc(100% - 2*var(--pad)));margin:0;
+  transform:translate(-50%,34px);text-align:center;font-size:clamp(28px,min(4.3vw,7.2vh),66px);line-height:.9;opacity:0;text-wrap:balance}
+.eco-head em{font-style:normal;color:var(--purple-brand)}
+@media (max-width:640px){.orb b{font-size:14px}.orb small{font-size:12px}.orb img{left:147px;top:87px;width:46px;height:46px}.orb span{top:140px}}
+/* the proof wall now simply follows the hero scene */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){.proofwall{margin-top:0;background:var(--ink)}}
+/* the scene's floor eases from the hero's pure black into the page's ink, so the next section meets it cleanly */
+.eco::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(transparent,var(--ink));opacity:var(--end,0);pointer-events:none}
+@media (max-width:640px){.orb small{display:none}}
+/* V7 has no film grain over the page: the black is clean. */
+body::after{display:none}
+.hero::before{opacity:calc(.14*(1 - var(--clean,0)))}   /* the hero's own speckle clears with the rest of its grain as the marble forms */
+/* the icons read as small spheres: a soft sheen top-left, a shaded lower edge, and a shadow that lifts them off the ring */
+.orb i{position:absolute;left:141px;top:81px;width:58px;height:58px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.42),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 50%,rgba(8,5,40,0) 58%,rgba(8,5,40,.5) 100%);
+  box-shadow:inset -5px -7px 12px rgba(8,5,40,.5),inset 2px 3px 5px rgba(255,255,255,.3)}
+.orb img{box-shadow:0 0 0 1px rgba(255,255,255,.3),0 10px 18px rgba(0,0,0,.55),0 0 22px rgba(99,85,255,.75),0 0 52px rgba(99,85,255,.3)}
+.orb:hover i,.orb:focus-visible i{scale:1.12}.orb i{transition:scale .4s var(--e-out)}
+@media (max-width:640px){.orb i{left:147px;top:87px;width:46px;height:46px}}
+/* a customer win: a small line of text that appears above the orbits, tied by a thin line to a dot on the planet */
+.ping{position:absolute;left:0;top:0;z-index:5;opacity:0;white-space:nowrap;padding:5px 12px 5px 24px;border-radius:999px;
+  font-size:14px;font-weight:500;line-height:1.3;color:var(--bone);background:rgba(18,15,44,.72);border:1px solid rgba(190,184,255,.22);will-change:transform,opacity}
+.ping::before{content:"";position:absolute;left:10px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--purple-brand);box-shadow:0 0 8px var(--purple-brand)}
+@media (max-width:640px){.ping{font-size:12px;padding:4px 10px 4px 21px}.ping::before{left:9px}}
+.ping{padding:5px 13px}.ping::before{display:none}   /* no dot before the text */
+@media (max-width:640px){.ping{padding:4px 11px}}
+/* Dec 21 (Charlie): the win label is a small piece of glass: clear, a hairline edge, light catching the top */
+.ping{padding:7px 15px;font-size:13.5px;font-weight:500;letter-spacing:.005em;color:rgba(255,255,255,.94);
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04),0 10px 28px -8px rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);text-shadow:none}
+@media (max-width:640px){.ping{padding:6px 12px;font-size:12px}}
+
+/* ============ Dec 21 (Charlie): THE PROOF, inside the hero scene ============
+   After the ecosystem the marble grows again, "80,000+" takes the top of the screen and the portraits travel
+   round the world: across the front at full size, round the sides and back behind the planet, smaller and
+   dimmer. Tap one and the ring holds on it with the person's card, as the old film strip did. orbit.js places
+   everything; the scene is 200vh longer to make room. */
+#hero-scene{position:relative;height:600vh}
+@media (prefers-reduced-motion:reduce){#hero-scene{height:600vh}}
+#proof{position:absolute;left:0;top:calc(100% - 135vh);width:1px;height:1px;pointer-events:none}
+/* the proof takes a third less scrolling (Dec 21, later): the scene is 533vh, of which the last 133vh is the proof */
+#hero-scene{height:533vh}
+@media (prefers-reduced-motion:reduce){#hero-scene{height:533vh}}
+#proof{top:calc(100% - 118vh)}
+/* ============ Dec 21 (Charlie): THE HAND-OFF: the world travels down into the phone ============
+   The hero scene ends with 70vh in which the strip leaves. Then the page scrolls on to the phone screen as
+   usual, and a copy of the world (.flyer, placed by orbit.js) travels with you and lands on the store's
+   profile picture. */
+#hero-scene{height:603vh}
+@media (prefers-reduced-motion:reduce){#hero-scene{height:603vh}}
+#proof{top:calc(100% - 175vh)}
+.flyer{position:fixed;left:0;top:0;z-index:40;display:none;pointer-events:none;transform-origin:50% 50%;will-change:transform}
+.st-top .av{position:relative;overflow:hidden}
+.st-top .av canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;opacity:0}
+.st-top .av.has-globe{background:#05040f;color:transparent;box-shadow:0 0 0 1.5px rgba(99,85,255,.5),0 0 18px rgba(99,85,255,.45)}
+.st-top .av.has-globe canvas{opacity:1}
+/* Creator carousel and its two totals share the space between the title and the fold. */
+.eco-stats{position:absolute;z-index:5;left:50%;top:max(91px,11.5%);width:95%;text-align:center;opacity:0;visibility:hidden}
+.eco-join{font-size:clamp(32px,min(4.7vw,6.9svh),88px);line-height:.94}
+.eco-join em{color:var(--purple-brand)}
+.proof-totals{position:absolute;z-index:5;left:50%;bottom:6%;width:min(92%,940px,104svh);display:grid;grid-template-columns:1fr 1fr;visibility:hidden}
+.proof-totals::after{content:"";position:absolute;top:8%;left:50%;height:84%;width:1px;background:linear-gradient(transparent,#aba1ff70,transparent)}
+.eco-side{display:flex;align-items:center;flex-direction:column-reverse;justify-content:flex-end;gap:10px}
+.eco-side dd{font-size:min(5.15vw,6.55svh,64px);font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;color:#faf9ff}
+.eco-side dt{font:500 clamp(13px,1.12vw,17px)/1.25 var(--font-body);color:#c5c4d6}
+@media(max-width:700px){
+  .eco-stats{top:max(88px,12%)}
+  .eco-join{font-size:min(7.65vw,5.1svh);text-wrap:balance}
+  .eco-join br{display:none}
+  .proof-totals{width:97%;bottom:8%}
+  .eco-side dd{font-size:min(7.7vw,5.7svh)}
+  .proof-totals dt{font-size:11px;max-width:16ch;text-align:center}
+}
+.od{display:inline-block;height:1em;overflow:hidden;vertical-align:top}
+.od-i{display:block;will-change:transform}
+.od-i i{display:block;height:1em;line-height:1;font-style:normal;text-align:center}
+.od-s{display:inline-block;height:1em;line-height:1;vertical-align:top}
+/* ============ Dec 21 (Charlie): the ecosystem's rings carry what Stan does ============
+   Eight things travel three concentric rings (orbit.js). They share one badge: a dark glass disc with a hairline
+   edge, a purple glow and a white line icon. The three AI tools on the outer ring are app-shaped, a rounded
+   square filled purple, so they read as products of their own. */
+.orb{pointer-events:none}
+.orb-art{position:absolute;inset:0}
+.orb .oi{position:absolute;left:144px;top:84px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;transform:none;gap:0;
+  background:radial-gradient(120% 120% at 30% 18%,rgba(255,255,255,.26),rgba(126,112,255,.3) 42%,rgba(18,14,58,.92) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.2),0 10px 18px rgba(0,0,0,.55),0 0 22px rgba(99,85,255,.7),0 0 50px rgba(99,85,255,.28)}
+.orb .oi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.orb.app .oi{border-radius:16px;background:linear-gradient(150deg,#a89fff 0%,#6c5cff 48%,#4a39e0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 14px rgba(40,24,160,.45),0 10px 18px rgba(0,0,0,.55),0 0 24px rgba(99,85,255,.85),0 0 56px rgba(99,85,255,.34)}
+.orb .ol{position:absolute;top:144px;left:170px;transform:translateX(-50%);white-space:nowrap;text-align:center}
+.orb b{font-size:14.5px;font-weight:600;letter-spacing:-.005em;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+@media (max-width:700px){
+  .orb .oi{left:150px;top:90px;width:40px;height:40px}.orb.app .oi{border-radius:12px}
+  .orb .oi svg{width:19px;height:19px}
+  .orb .ol{top:135px;width:max-content;max-width:clamp(78px,23vw,116px);white-space:normal;text-wrap:balance}
+  .orb .ol b{font-size:12px;white-space:normal}
+}
+/* small marks beside the two side-number labels: the Stan coin for money, an eye for impressions */
+.eco-side dt{display:flex;align-items:center;justify-content:center;gap:8px;max-width:none}
+.eco-side .si{flex:none;width:22px;height:22px;border-radius:50%}
+.eco-side .si.eye{display:grid;place-items:center;color:#fff;background:var(--purple-brand)}
+.eco-side .si.eye svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.eco-side dt{gap:5px;text-align:left}.eco-side .si{width:16px;height:16px}.eco-side .si.eye svg{width:11px;height:11px}}
+/* Dec 21 (Charlie): the glass badges are solid now, so the dotted ring never shows through one */
+.orb .oi{background:radial-gradient(120% 120% at 30% 16%,rgba(255,255,255,.34),rgba(255,255,255,0) 46%),linear-gradient(160deg,#3a3192 0%,#1d1858 52%,#110e3a 100%)}
+.orb b{font-size:15px}
+.eco-side img.si{object-fit:cover}
+/* Only the artwork passes behind the planet. Captions keep full contrast on the lit rim. */
+.orb{z-index:4}
+.orb .oi{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.18),0 8px 16px rgba(0,0,0,.6),0 0 12px rgba(99,85,255,.38)}
+.orb.app .oi{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 14px rgba(40,24,160,.45),0 8px 16px rgba(0,0,0,.6),0 0 14px rgba(99,85,255,.45)}
+.orb .ol{color:var(--bone);text-shadow:0 1px 2px #030315,0 0 3px #030315,0 0 8px #030315}
+.orb .ol b{text-shadow:inherit}
+
+.st-top .av.yoga-avatar{background:#6355FF}
+.st-top .av.yoga-avatar::before{
+  content:"";position:absolute;inset:0;
+  background:url(photos/yoga-world.png) 54% center/cover;
+  filter:grayscale(1) contrast(1.15);mix-blend-mode:luminosity;opacity:.88
+}
