@@ -57,5 +57,9 @@
   function loop(t){if(!visible)return;frame(t);requestAnimationFrame(loop)}
   gear.addEventListener('click',function(){running=!running;sec.classList.toggle('run',running);gear.setAttribute('aria-pressed',running);
     if(running){lastGain=clock-1500}});
-  new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!visible){visible=true;prev=0;requestAnimationFrame(loop)}visible=v}).observe(sec);
+  /* back to the beginning: stopped, track empty, bubbles cleared */
+  function reset(){running=false;clock=0;lastGain=0;prev=0;sec.classList.remove('run');gear.setAttribute('aria-pressed','false');
+    beads.forEach(function(f){f.live=false;f.done=false;f.last=1;f.el.style.setProperty('--o',0)});fx.textContent=''}
+  new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!visible){visible=true;prev=0;requestAnimationFrame(loop)}if(!v&&visible)reset();visible=v}).observe(sec);
+  addEventListener('pageshow',reset);
 })();
