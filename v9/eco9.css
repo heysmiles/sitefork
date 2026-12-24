@@ -1,16 +1,14 @@
 /* V9 (23 Dec, Charlie): the graphic under the hero.
-   The headline is part of the machine: follower bubbles are born from the word "audience" and sink into Stanley;
-   followers ride the rail to Stan Store; each sale rises from the store into the word "business", which swells.
-   The scroll reveals Stanley, the rail and the store; everything else runs on a timer (eco9.js). */
+   Gains fade in from the left and go into Stanley; followers cross one solid arrow to Stan Store;
+   sales appear at the store and fade out above it.
+   The scroll reveals Stanley, the arrow and the store; everything else runs on a timer (eco9.js). */
 #eco9{position:relative;background:linear-gradient(#0b0920,#0d0a26 55%,#0b0920);color:#f4f2ee;overflow:clip;container-type:inline-size;--o-st:1;--d:1;--o-store:1}
 #eco9.e9-live{height:250vh}
 #eco9.e9-live .e9-pin{position:sticky;top:0;height:100svh;display:grid;align-items:center}
 .e9{position:relative;width:min(100% - 2*var(--pad,24px),1180px);margin:0 auto;padding:clamp(72px,9vw,120px) 0}
 #eco9.e9-live .e9{padding:84px 0 28px}
 #eco9-title{margin:0 auto;text-align:center;font-size:clamp(30px,min(5.6cqw,9svh),82px);line-height:1;text-transform:uppercase;text-wrap:balance}
-#eco9-title em{display:inline-block;margin:0 .05em;font-style:normal;color:#6355FF;transition:transform .5s cubic-bezier(.3,1.5,.5,1),color .5s ease,text-shadow .5s ease;will-change:transform}
-#eco9-title em.hit{transform:scale(1.06);color:#8f84ff;text-shadow:0 0 34px rgba(120,105,255,.75);transition-duration:.12s}
-#eco9-title em.emit{transform:scale(1.025);color:#8f84ff;text-shadow:0 0 26px rgba(120,105,255,.6);transition-duration:.12s}
+#eco9-title em{font-style:normal;color:#6355FF}
 .e9-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);align-items:start;margin-top:clamp(64px,min(8cqw,12svh),130px)}
 .e9-node{display:grid;justify-items:center;text-align:center;gap:8px}
 .e9-stanley{opacity:var(--o-st);transform:translateY(calc((1 - var(--o-st))*28px)) scale(calc(.94 + .06*var(--o-st)))}
@@ -23,29 +21,20 @@
 .e9-store .e9-art img.hit{scale:1.1;transition-duration:.08s}
 @keyframes e9float{50%{transform:translateY(-9px) rotate(-1.5deg)}}
 .e9-node h3{margin:0;font-size:clamp(20px,min(4cqw,6.4svh),58px);line-height:1;text-transform:uppercase}
-.e9-node p{margin:0;max-width:20ch;font-size:clamp(12.5px,1.6cqw,22px);line-height:1.35;color:#d9d6ee;text-wrap:balance}
-/* the rail: a glass tube with a slow current; followers ride it as glossy beads that swell as they pass the middle */
-.e9-arrow{height:clamp(96px,min(21cqw,29svh),290px);display:flex;align-items:center;gap:clamp(4px,.8cqw,10px);padding:0 clamp(2px,1cqw,14px)}
-.e9-line{position:relative;flex:1;height:clamp(7px,.85cqw,12px);border-radius:99px;
-  background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(190,182,255,.1) 42%,rgba(8,6,36,.55));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 5px rgba(0,0,0,.5),0 0 0 1px rgba(160,150,255,.26);
-  clip-path:inset(-80px calc((1 - var(--d))*100%) -80px -80px)}
-#eco9.e9-drawn .e9-line{clip-path:none}
-.e9-flow{position:absolute;inset:2px;border-radius:99px;opacity:.5;
-  background:repeating-linear-gradient(90deg,rgba(150,138,255,0) 0,rgba(150,138,255,.75) 18px,rgba(150,138,255,0) 36px);background-size:36px 100%;animation:e9flow 1.2s linear infinite}
-@keyframes e9flow{to{background-position:36px 0}}
-.e9-head{width:clamp(18px,2.4cqw,34px);height:clamp(18px,2.4cqw,34px);flex:none;fill:none;stroke:#9a90ff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:calc((var(--d) - .9)*10);
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));transition:stroke .4s ease,translate .4s cubic-bezier(.3,1.6,.5,1)}
-.e9-head.hit{stroke:#fff;translate:5px 0;transition-duration:.06s}
+.e9-node p{margin:0;max-width:22ch;font-size:clamp(12.5px,1.6cqw,22px);line-height:1.35;color:#d9d6ee;text-wrap:balance}
+/* one solid arrow. It stays quiet; the only light on it is the soft glow each follower carries across */
+.e9-arrow{height:clamp(96px,min(21cqw,29svh),290px);display:flex;align-items:center;padding:0 clamp(2px,1cqw,14px)}
+.e9-shape{position:relative;flex:1;display:flex;align-items:center;--ar:clamp(6px,.8cqw,11px);clip-path:inset(-90px calc((1 - var(--d))*100%) -90px -90px)}
+#eco9.e9-drawn .e9-shape{clip-path:none}
+.e9-line{position:relative;flex:1;height:var(--ar);border-radius:99px 0 0 99px;background:linear-gradient(90deg,rgba(124,112,255,.28),#7c70ff)}
+.e9-head{flex:none;width:calc(var(--ar)*3.1);height:calc(var(--ar)*3.9);margin-left:-1px;background:#7c70ff;clip-path:polygon(0 0,100% 50%,0 100%,0 62.8%,0 37.2%)}
+/* followers: flat profile circles. Each one grows out of Stanley's end, is largest mid-way, and shrinks into the store */
 .e9-line i{position:absolute;left:calc(var(--k,0)*100%);top:50%;width:var(--bs,40px);height:var(--bs,40px);margin:calc(var(--bs,40px)/-2) 0 0 calc(var(--bs,40px)/-2);opacity:var(--o,0);transform:scale(var(--sc,1));will-change:transform,left}
-.e9-line i::before{content:"";position:absolute;right:50%;top:50%;width:calc(var(--bs,40px)*3.2*var(--len,1));height:calc(var(--bs,40px)*.34);margin-top:calc(var(--bs,40px)*-.17);border-radius:99px;
-  background:linear-gradient(90deg,rgba(150,138,255,0),rgba(170,160,255,.75));filter:blur(3px)}
-.e9-line i b{position:absolute;inset:0;border-radius:50%;overflow:hidden;
-  background:radial-gradient(circle at 32% 24%,#fff 0,var(--c1,#b3a9ff) 20%,var(--c2,#6355FF) 62%,#231a86 100%);
-  box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 12px 16px -9px rgba(0,0,0,.85),inset 0 -5px 9px rgba(20,12,90,.55),inset 0 2px 2px rgba(255,255,255,.7)}
-.e9-line i b::before{content:"";position:absolute;left:50%;top:23%;width:34%;height:34%;margin-left:-17%;border-radius:50%;background:rgba(255,255,255,.95)}
-.e9-line i b::after{content:"";position:absolute;left:50%;top:63%;width:72%;height:60%;margin-left:-36%;border-radius:50% 50% 0 0;background:rgba(255,255,255,.95)}
-/* bubbles: gains fall from "audience" into Stanley, sales rise from the store into "business" */
+.e9-line i::before{content:"";position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(closest-side,rgba(150,138,255,.6),rgba(150,138,255,0));opacity:var(--gl,0)}
+.e9-line i b{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--c2,#6355FF);box-shadow:0 0 0 2px #fff}
+.e9-line i b::before{content:"";position:absolute;left:50%;top:23%;width:34%;height:34%;margin-left:-17%;border-radius:50%;background:#fff}
+.e9-line i b::after{content:"";position:absolute;left:50%;top:63%;width:72%;height:60%;margin-left:-36%;border-radius:50% 50% 0 0;background:#fff}
+/* bubbles: gains fade in from the left and go into Stanley; sales appear at the store and fade out above it */
 .e9-fx{position:absolute;inset:0;z-index:5;pointer-events:none}
 .e9-fx b{position:absolute;left:0;top:0;white-space:nowrap;padding:.42em .95em;border-radius:999px;font-weight:700;font-size:clamp(11.5px,1.3cqw,18px);line-height:1.2;opacity:0;will-change:transform,opacity}
 .e9-fx b.g{color:#17152b;background:linear-gradient(180deg,#fff,#e9e6ff);box-shadow:0 10px 20px -8px rgba(0,0,0,.7),inset 0 -2px 3px rgba(60,50,160,.18)}
@@ -58,6 +47,7 @@
  .e9-art{--ah:min(27cqw,17svh)}
  .e9-arrow{height:min(27cqw,17svh);padding:0}
  .e9-line{--bs:24px}
+ .e9-shape{--ar:6px}
  .e9-node{gap:5px}
 }
 .p8n{background:#15122e}
