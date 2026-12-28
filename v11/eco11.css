@@ -44,9 +44,9 @@
 .p11{position:relative;background:#15122e;padding:clamp(26px,3.4vw,50px) 0 clamp(28px,3.6vw,54px)}
 .p11-one{position:relative;display:grid;justify-items:center;gap:clamp(4px,.6vw,10px);padding:0 var(--pad,24px)}
 .p11-big{margin:0;white-space:nowrap;font-size:clamp(38px,min(9.4vw,20vh),144px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
-.p11-cap{margin:clamp(4px,.8vw,12px) 0 0;display:flex;align-items:center;justify-content:center;gap:.32em;font-size:clamp(16px,2.2vw,34px);line-height:1;color:#f4f2ee}
+.p11-cap{margin:clamp(4px,.8vw,12px) 0 0;display:flex;align-items:center;justify-content:center;gap:.15em;font-size:clamp(16px,2.2vw,34px);line-height:1;color:#f4f2ee}
 .p11-cap .d{font-size:1em;line-height:1;letter-spacing:.01em}
-.p11-wm{display:block;height:.9em;width:auto;color:#f4f2ee;translate:0 -.035em}
+.p11-wm{display:block;height:.845em;width:auto;color:#f4f2ee;translate:0 -.004em}
 .od{display:inline-block;height:1em;overflow:hidden;vertical-align:top}
 .od-i{display:block;will-change:transform}
 .od-i i{display:block;height:1em;line-height:1;font-style:normal;text-align:center}

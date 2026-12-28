@@ -51,13 +51,13 @@ function e11graphic(){
 
 /* proof numbers: odometers, as in V7. Each jumps up every two or three seconds; the digits that change roll together.
    NOT live figures: the dollar figure starts a little above $825,000,000 and the views figure from a placeholder total.
-   With spin-up on, each number starts at zero and counts up to its current value when the band first scrolls into view. */
+   With the roll-up on, each number starts in the hundreds of millions and rolls up to its current value when the band first scrolls into view. */
 function e11counter(){
   var gen=window.__g11;
-  var OPT=window.OPT||{},STEPS=4,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var OPT=window.OPT||{spin:true},STEPS=4,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fmt(n){return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   function make(el,pre,v0,lo,hi){
-    if(!el)return null;var g={el:el,v:v0,pre:pre,cols:[],next:0,ready:!OPT.spin};
+    if(!el)return null;var g={el:el,v:v0,pre:pre,from:Math.max(1e8,Math.floor(v0*.5/1e8)*1e8),cols:[],next:0,ready:!OPT.spin};
     var txt=pre+fmt(v0);el.textContent='';
     for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);
       if(ch<'0'||ch>'9'){var sp=document.createElement('span');sp.className='od-s';sp.textContent=ch;el.appendChild(sp);continue}
@@ -75,13 +75,13 @@ function e11counter(){
     moved.forEach(function(o){o.strip.style.transition='transform 640ms cubic-bezier(.3,.7,.2,1)';o.strip.style.transform='translateY(-'+STEPS+'em)'});
   }
   function spinUp(g,delay){
-    /* the number starts at zero and counts up fast to where it stands today, slowing as it arrives;
-       then the reels are rebuilt and it goes back to ticking */
-    var pre=g.pre,to=g.v,D=2400,t0=0,el=g.el;el.textContent=pre+'0';
+    /* the number is already in the hundreds of millions when it comes into view, then rolls up fast to where it
+       stands today, slowing as it arrives; after that the reels are rebuilt and it goes back to ticking */
+    var pre=g.pre,to=g.v,from=g.from,D=2000,t0=0,el=g.el;el.textContent=pre+fmt(from);
     function f(ms){
       if(gen!==window.__g11)return;if(!t0)t0=ms+delay;
-      var x=Math.max(0,Math.min(1,(ms-t0)/D)),e=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;   /* slow away from zero, fast through the middle, slow into the total */
-      if(x<1){el.textContent=pre+fmt(to*e);requestAnimationFrame(f);return}
+      var x=Math.max(0,Math.min(1,(ms-t0)/D)),e=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+      if(x<1){el.textContent=pre+fmt(from+(to-from)*e);requestAnimationFrame(f);return}
       var txt=pre+fmt(to);el.textContent='';g.cols=[];
       for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);
         if(ch<'0'||ch>'9'){var sp=document.createElement('span');sp.className='od-s';sp.textContent=ch;el.appendChild(sp);continue}
@@ -96,7 +96,7 @@ function e11counter(){
           make(document.getElementById('p11-gmv'),'$',Math.floor(825e6+(Date.now()/1000%86400)*10),1000,4800)].filter(Boolean);
   if(still||!window.IntersectionObserver)return;
   var on=false,spun=false,band=document.querySelector('.p11');
-  if(OPT.spin)gs.forEach(function(g){g.el.textContent=g.pre+'0'});
+  if(OPT.spin)gs.forEach(function(g){g.el.textContent=g.pre+fmt(g.from)});
   var io=new IntersectionObserver(function(e){on=e[0].isIntersecting;
     if(on&&OPT.spin&&!spun){spun=true;gs.forEach(function(g,i){spinUp(g,0)})}},{threshold:OPT.spin?.7:.35});io.observe(band);window.__o11.push(io);
   (function loop(){if(gen!==window.__g11)return;var now=performance.now();
