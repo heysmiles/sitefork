@@ -18,12 +18,14 @@
   background:linear-gradient(90deg,rgba(124,112,255,0),rgba(124,112,255,.55) 16%,rgba(124,112,255,.55) 84%,rgba(124,112,255,0))}
 .e11-line::before{opacity:var(--o,1);content:"";position:absolute;top:-1px;bottom:-1px;left:calc(var(--k)*100%);width:34%;translate:-50% 0;border-radius:4px;
   background:linear-gradient(90deg,rgba(190,182,255,0),rgba(190,182,255,.95),rgba(190,182,255,0))}
-.e11-dot{position:absolute;top:50%;left:calc(var(--k)*100%);--ds:clamp(14px,1.9cqw,26px);width:var(--ds);height:var(--ds);margin:calc(var(--ds)/-2) 0 0 calc(var(--ds)/-2);border-radius:50%;overflow:hidden;
-  background:#6355FF;box-shadow:0 0 0 max(1.5px,calc(var(--ds)*.08)) #fff,0 0 calc(var(--ds)*1.1) calc(var(--ds)*.3) rgba(124,112,255,.55),0 0 calc(var(--ds)*3.4) calc(var(--ds)*1) rgba(99,85,255,.26);
+/* the traveller is a simple glowing dot. (A profile-picture version is kept as an option: data-o-dot="profile".) */
+.e11-dot{position:absolute;top:50%;left:calc(var(--k)*100%);--ds:clamp(9px,1.25cqw,17px);width:var(--ds);height:var(--ds);margin:calc(var(--ds)/-2) 0 0 calc(var(--ds)/-2);border-radius:50%;
+  background:#d9d4ff;box-shadow:0 0 0 calc(var(--ds)*.22) rgba(150,138,255,.28),0 0 calc(var(--ds)*1.6) calc(var(--ds)*.5) rgba(124,112,255,.6),0 0 calc(var(--ds)*5) calc(var(--ds)*1.6) rgba(99,85,255,.28);
   scale:var(--s,1);opacity:var(--o,1);will-change:left,opacity}
-/* the dot is a follower: a small profile picture (head and shoulders) */
-.e11-dot::before{content:"";position:absolute;left:50%;top:22%;width:34%;height:34%;margin-left:-17%;border-radius:50%;background:#fff}
-.e11-dot::after{content:"";position:absolute;left:50%;top:63%;width:72%;height:60%;margin-left:-36%;border-radius:50% 50% 0 0;background:#fff}
+[data-o-dot="profile"] .e11-dot{--ds:clamp(14px,1.9cqw,26px);overflow:hidden;background:#6355FF;
+  box-shadow:0 0 0 max(1.5px,calc(var(--ds)*.08)) #fff,0 0 calc(var(--ds)*1.1) calc(var(--ds)*.3) rgba(124,112,255,.55),0 0 calc(var(--ds)*3.4) calc(var(--ds)*1) rgba(99,85,255,.26)}
+[data-o-dot="profile"] .e11-dot::before{content:"";position:absolute;left:50%;top:22%;width:34%;height:34%;margin-left:-17%;border-radius:50%;background:#fff}
+[data-o-dot="profile"] .e11-dot::after{content:"";position:absolute;left:50%;top:63%;width:72%;height:60%;margin-left:-36%;border-radius:50% 50% 0 0;background:#fff}
 /* dollar signs off the coin */
 .e11-art b{position:absolute;left:50%;top:50%;white-space:nowrap;padding:.34em .8em;border-radius:999px;font-family:var(--font-body);font-weight:700;font-size:clamp(11px,1.45cqw,20px);line-height:1.15;
   color:#cfc9ff;background:rgba(124,112,255,.12);border:1px solid rgba(170,160,255,.34);text-shadow:0 0 14px rgba(124,112,255,.75);box-shadow:0 0 22px -6px rgba(124,112,255,.55);opacity:0;pointer-events:none;will-change:transform,opacity}

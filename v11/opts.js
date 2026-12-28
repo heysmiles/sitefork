@@ -3,10 +3,10 @@
    "Hide" removes it for a clean screenshot or recording; moving the pointer into the bottom-right corner, or pressing O, brings it back.
    Choices are also kept in the address bar (?h=simple&dot=glow...) so a set-up can be reopened. */
 (function(){
-  var DEF={h:'simple',dot:'profile',pill:'icon',logo:'std',cap:'grow',div:'one',mos:'caps',spin:'on'};
+  var DEF={h:'simple',dot:'glow',pill:'icon',logo:'std',cap:'grow',div:'one',mos:'caps',spin:'on'};
   var GROUPS=[
     ['h','Headline',[['simple','Simple'],['tools','Stan\u2019s tools'],['tamara','Tamara'],['tamara2','Tamara, short']]],
-    ['dot','Traveller',[['profile','Profile'],['glow','Glow dot']]],
+    ['dot','Traveller',[['glow','Glow dot'],['profile','Profile']]],
     ['pill','Bubbles',[['icon','Icon + text'],['text','Text'],['icononly','Icons'],['money','$ amounts']]],
     ['logo','Art size',[['std','Current'],['small','Smaller']]],
     ['cap','Stanley line',[['grow','Grow your audience'],['makes','Makes content for you']]],
@@ -15,7 +15,7 @@
     ['spin','Roll-up',[['on','On'],['off','Off']]]];
   var O={},q=new URLSearchParams(location.search),k;
   for(k in DEF){O[k]=DEF[k]}
-  try{var sv=JSON.parse(sessionStorage.getItem('v11opts3')||'{}');for(k in DEF){if(sv[k])O[k]=sv[k]}}catch(e){}
+  try{var sv=JSON.parse(sessionStorage.getItem('v11opts4')||'{}');for(k in DEF){if(sv[k])O[k]=sv[k]}}catch(e){}
   for(k in DEF){if(q.get(k))O[k]=q.get(k)}
   if(O.mos==='big')O.mos='init';if(O.mos==='now')O.mos='caps';if(O.h==='current')O.h='simple';
   var eco=document.getElementById('eco11'),band=document.querySelector('.p11');if(!eco||!band)return;
@@ -43,7 +43,7 @@
       L.appendChild(imp);L.appendChild(lc);Rt.appendChild(gmv);Rt.appendChild(cap);one.appendChild(L);one.appendChild(Rt);one.classList.add('p11-two');
     }
     if(window.E11init)window.E11init();
-    try{sessionStorage.setItem('v11opts3',JSON.stringify(O))}catch(e){}
+    try{sessionStorage.setItem('v11opts4',JSON.stringify(O))}catch(e){}
     try{var u=new URLSearchParams(),n=0;for(var k2 in O){if(O[k2]!==DEF[k2]){u.set(k2,O[k2]);n++}}history.replaceState(null,'',location.pathname+(n?'?'+u:'')+location.hash)}catch(e){}
     paint();
   }
