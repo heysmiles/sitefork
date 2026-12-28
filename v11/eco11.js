@@ -33,19 +33,31 @@
   new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!raf){prev=0;raf=requestAnimationFrame(frame)}},{threshold:.15}).observe(sec);
 })();
 
-/* proof numbers: a quick count up the first time they come into view */
+/* proof number: an odometer, as in V7. Every two or three seconds it jumps up by a few thousand dollars; the digits
+   that change roll together and land together. What it shows is NOT a live figure: it starts a little above $825,000,000
+   (the offset depends only on the time of day) and the jumps are for show. Replace with real data before launch. */
 (function(){
-  var els=[].slice.call(document.querySelectorAll('.p11-n'));if(!els.length)return;
+  var el=document.getElementById('p11-gmv');if(!el)return;
+  var STEPS=4,v=Math.floor(825e6+(Date.now()/1000%86400)*10),cols=[],on=false,next=0;   /* always reads $825,xxx,xxx */
+  function fmt(n){return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  var txt='$'+fmt(v);el.textContent='';
+  for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);
+    if(ch<'0'||ch>'9'){var sp=document.createElement('span');sp.className='od-s';sp.textContent=ch;el.appendChild(sp);continue}
+    var col=document.createElement('span'),strip=document.createElement('span');col.className='od';strip.className='od-i';
+    for(var k=0;k<=STEPS;k++){var c=document.createElement('i');c.textContent=ch;strip.appendChild(c)}
+    col.appendChild(strip);el.appendChild(col);cols.push({strip:strip,d:+ch})}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
-  function show(el,v,done){
-    if(el.dataset.kind==='b')el.textContent=done?'1B+':(v<1000?Math.round(v)+'M':'1B+');
-    else el.textContent='$'+Math.round(v)+'M'+(done?'+':'');
+  function roll(nv){
+    var ds=String(nv),moved=[];if(ds.length!==cols.length)return;
+    for(var i=0;i<ds.length;i++){var o=cols[i],n=+ds.charAt(i);if(n===o.d)continue;
+      var cells=o.strip.children;cells[0].textContent=o.d;cells[STEPS].textContent=n;
+      for(var k=1;k<STEPS;k++)cells[k].textContent=(o.d+k*3+i)%10;
+      o.strip.style.transition='none';o.strip.style.transform='translateY(0)';o.d=n;moved.push(o)}
+    v=nv;if(!moved.length)return;void el.offsetWidth;
+    moved.forEach(function(o){o.strip.style.transition='transform 640ms cubic-bezier(.3,.7,.2,1)';o.strip.style.transform='translateY(-'+STEPS+'em)'});
   }
-  function run(el,delay){
-    var to=+el.dataset.to,D=850,t0=0;
-    function f(ms){if(!t0)t0=ms+delay;var x=Math.max(0,Math.min(1,(ms-t0)/D)),e=1-Math.pow(1-x,3);show(el,to*e,x>=1);if(x<1)requestAnimationFrame(f)}
-    show(el,0,false);requestAnimationFrame(f);
-  }
-  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.disconnect();els.forEach(function(el,i){run(el,i*120)})}})},{threshold:.5});
-  els.forEach(function(el){io.observe(el)});
+  new IntersectionObserver(function(e){on=e[0].isIntersecting},{threshold:.2}).observe(el);
+  (function loop(){var now=performance.now();
+    if(on&&!document.hidden&&now>=next){if(next)roll(v+Math.round(1000+Math.random()*3800));next=now+1500+Math.random()*1300}
+    setTimeout(loop,120)})();
 })();
