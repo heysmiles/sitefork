@@ -1,6 +1,6 @@
 /* V11 OPTIONS PANEL (28 Dec, Charlie): switch between the variants from the final review, live, on the page.
    The page starts exactly as V11 was; nothing changes until a switch is flipped. The panel floats bottom right:
-   "Hide" removes it for a clean screenshot or recording, and pressing the O key brings it back.
+   "Hide" removes it for a clean screenshot or recording; moving the pointer into the bottom-right corner, or pressing O, brings it back.
    Choices are also kept in the address bar (?h=simple&dot=glow...) so a set-up can be reopened. */
 (function(){
   var DEF={h:'current',dot:'profile',pill:'money',logo:'std',cap:'grow',div:'one',mos:'now',spin:'off'};
@@ -58,9 +58,14 @@
     if(b.dataset.k){O[b.dataset.k]=b.dataset.v;apply()}
     else if(b.dataset.act==='reset'){for(var k in DEF)O[k]=DEF[k];apply()}
     else if(b.dataset.act==='min'){box.classList.toggle('min');b.textContent=box.classList.contains('min')?'Open':'Minimise'}
-    else if(b.dataset.act==='hide'){box.hidden=true}
+    else if(b.dataset.act==='hide'){show(false)}
     else if(b.dataset.act==='replay'){O.spin='on';apply();band.scrollIntoView({block:'center',behavior:'smooth'})}
   });
-  addEventListener('keydown',function(e){if((e.key==='o'||e.key==='O')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/input|textarea/i.test((e.target.tagName||''))){box.hidden=!box.hidden}});
+  /* bringing it back: the O key only reaches the page after a click inside it, so there is also an invisible
+     hot corner. Move the pointer into the bottom-right corner of the page (or tap there) and the panel returns. */
+  var hot=document.createElement('button');hot.type='button';hot.className='o11-hot';hot.setAttribute('aria-label','Show options');hot.hidden=true;document.body.appendChild(hot);
+  function show(v){box.hidden=!v;hot.hidden=v}
+  hot.addEventListener('mouseenter',function(){show(true)});hot.addEventListener('click',function(){show(true)});
+  addEventListener('keydown',function(e){if((e.key==='o'||e.key==='O')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/input|textarea/i.test((e.target.tagName||''))){show(box.hidden)}});
   apply();
 })();

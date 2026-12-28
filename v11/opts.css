@@ -54,3 +54,5 @@
 .o11 button:focus-visible{outline:2px solid #b9b1ff;outline-offset:1px}
 .o11 header button{border-color:transparent;color:#bdb9d8;padding:4px 7px}
 @media(max-width:520px){.o11-row{grid-template-columns:1fr;gap:3px}}
+.o11-hot{position:fixed;right:0;bottom:0;width:56px;height:56px;z-index:2147483000;opacity:0;border:0;background:none;padding:0;cursor:default}
+.o11-hot[hidden]{display:none}
