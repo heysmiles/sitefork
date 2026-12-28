@@ -16,11 +16,11 @@
 .e11-mid{height:var(--ah);display:flex;align-items:center;padding:0 clamp(0px,1.2cqw,18px)}
 .e11-line{position:relative;flex:1;height:2px;border-radius:2px;--k:.5;
   background:linear-gradient(90deg,rgba(124,112,255,0),rgba(124,112,255,.55) 16%,rgba(124,112,255,.55) 84%,rgba(124,112,255,0))}
-.e11-line::before{content:"";position:absolute;top:-1px;bottom:-1px;left:calc(var(--k)*100%);width:34%;translate:-50% 0;border-radius:4px;
+.e11-line::before{opacity:var(--o,1);content:"";position:absolute;top:-1px;bottom:-1px;left:calc(var(--k)*100%);width:34%;translate:-50% 0;border-radius:4px;
   background:linear-gradient(90deg,rgba(190,182,255,0),rgba(190,182,255,.95),rgba(190,182,255,0))}
 .e11-dot{position:absolute;top:50%;left:calc(var(--k)*100%);--ds:clamp(9px,1.25cqw,17px);width:var(--ds);height:var(--ds);margin:calc(var(--ds)/-2) 0 0 calc(var(--ds)/-2);border-radius:50%;
   background:#d9d4ff;box-shadow:0 0 0 calc(var(--ds)*.22) rgba(150,138,255,.28),0 0 calc(var(--ds)*1.6) calc(var(--ds)*.5) rgba(124,112,255,.6),0 0 calc(var(--ds)*5) calc(var(--ds)*1.6) rgba(99,85,255,.28);
-  scale:var(--s,1);will-change:left}
+  scale:var(--s,1);opacity:var(--o,1);will-change:left,opacity}
 /* dollar signs off the coin */
 .e11-art b{position:absolute;left:50%;top:50%;font-family:var(--font-body);font-weight:700;font-size:clamp(12px,1.7cqw,24px);line-height:1;color:#b9b1ff;text-shadow:0 0 14px rgba(124,112,255,.8);opacity:0;pointer-events:none;will-change:transform,opacity}
 @media(max-width:760px){
@@ -30,7 +30,8 @@
 }
 .p8n{background:#15122e}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#eco11-title{margin:0 auto;text-align:center;font-size:clamp(30px,min(5cqw,9svh),76px);line-height:1;text-transform:uppercase;text-wrap:balance}
+#eco11-title{margin:0 auto;text-align:center;font-size:clamp(26px,min(4.1cqw,8svh),62px);line-height:1;text-transform:uppercase;text-wrap:balance}
 #eco11-title em{font-style:normal;color:#6355FF}
+.e11-kicker{margin:0;text-align:center;font-family:var(--font-display);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:clamp(26px,min(4.1cqw,8svh),62px);line-height:1;letter-spacing:0;color:#f4f2ee}
 .e11-row{margin-top:clamp(52px,8cqw,120px)}
-@media(max-width:760px){#eco11-title{font-size:9.4cqw}.e11-row{margin-top:16cqw}}
+@media(max-width:760px){#eco11-title,.e11-kicker{font-size:8.2cqw}.e11-row{margin-top:16cqw}}

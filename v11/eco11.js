@@ -1,11 +1,11 @@
-/* V11 graphic: one dot travels the line between Stanley and Stan Store and bounces back.
+/* V11 graphic: dots travel one way along the line, from Stanley to Stan Store, one after another.
    When it reaches Stan Store, the coin nudges and a few dollar signs rise off it. */
 (function(){
   var sec=document.getElementById('eco11');if(!sec)return;
   var line=sec.querySelector('.e11-line'),dot=sec.querySelector('.e11-dot'),stan=sec.querySelector('.e11-stanley .e11-art img'),
       coinArt=sec.querySelector('.e11-store .e11-art'),coin=coinArt.querySelector('img');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var GO=1700,HOLD=170,LAP=2*(GO+HOLD),t=0,prev=0,on=false,raf=0,lastPhase=-1;
+  var GO=1900,GAP=260,LAP=GO+GAP,t=0,prev=0,on=false,raf=0,fired=false;
   function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
   function bump(el){el.classList.add('hit');setTimeout(function(){el.classList.remove('hit')},110)}
   function money(){
@@ -24,13 +24,12 @@
   function frame(ms){
     if(!on){raf=0;return}raf=requestAnimationFrame(frame);
     var dt=prev?Math.min(60,ms-prev):0;prev=ms;t=(t+dt)%LAP;
-    var k,phase,sq=1;
-    if(t<GO){k=ease(t/GO);phase=0}
-    else if(t<GO+HOLD){k=1;phase=1;sq=1+.35*Math.sin((t-GO)/HOLD*Math.PI)}
-    else if(t<2*GO+HOLD){k=1-ease((t-GO-HOLD)/GO);phase=2}
-    else{k=0;phase=3;sq=1+.2*Math.sin((t-2*GO-HOLD)/HOLD*Math.PI)}
-    line.style.setProperty('--k',k.toFixed(4));dot.style.setProperty('--s',sq.toFixed(3));
-    if(phase!==lastPhase){if(phase===1){bump(coin);money()}else if(phase===3&&lastPhase!==-1){bump(stan)}lastPhase=phase}
+    /* one direction only: a dot leaves Stanley, crosses to Stan Store, lands, and the next one sets off */
+    var u=Math.min(1,t/GO),k=ease(u),o=Math.min(1,u/.14)*Math.min(1,(1-u)/.07+ (t>=GO?0:0));
+    if(t>=GO)o=0;
+    if(t<dt+1&&dt){fired=false}
+    line.style.setProperty('--k',k.toFixed(4));line.style.setProperty('--o',o.toFixed(3));dot.style.setProperty('--s',(1+.3*Math.max(0,(u-.9)/.1)).toFixed(3));
+    if(u>=.97&&!fired){fired=true;bump(coin);money()}
   }
   new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!raf){prev=0;raf=requestAnimationFrame(frame)}},{threshold:.15}).observe(sec);
 })();
