@@ -51,13 +51,13 @@ function e11graphic(){
 
 /* proof numbers: odometers, as in V7. Each jumps up every two or three seconds; the digits that change roll together.
    NOT live figures: the dollar figure starts a little above $825,000,000 and the views figure from a placeholder total.
-   With ?spin=1 every reel spins fast when the band first scrolls into view and the number lands, left to right. */
+   With spin-up on, each number starts at zero and counts up to its current value when the band first scrolls into view. */
 function e11counter(){
   var gen=window.__g11;
   var OPT=window.OPT||{},STEPS=4,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fmt(n){return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   function make(el,pre,v0,lo,hi){
-    if(!el)return null;var g={el:el,v:v0,cols:[],next:0,ready:!OPT.spin};
+    if(!el)return null;var g={el:el,v:v0,pre:pre,cols:[],next:0,ready:!OPT.spin};
     var txt=pre+fmt(v0);el.textContent='';
     for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);
       if(ch<'0'||ch>'9'){var sp=document.createElement('span');sp.className='od-s';sp.textContent=ch;el.appendChild(sp);continue}
@@ -75,25 +75,30 @@ function e11counter(){
     moved.forEach(function(o){o.strip.style.transition='transform 640ms cubic-bezier(.3,.7,.2,1)';o.strip.style.transform='translateY(-'+STEPS+'em)'});
   }
   function spinUp(g,delay){
-    /* every reel is rebuilt as a long strip of digits ending on its real digit, and all of them run at once;
-       the reels stop one after another from the left, so the number resolves as you finish scrolling */
-    var N=g.cols.length,longest=0;
-    g.cols.forEach(function(o,i){
-      var n=16+i*3,s=o.strip,html='';for(var k=0;k<n;k++)html+='<i>'+((o.d+7*(n-k)+i*3)%10)+'</i>';s.innerHTML=html+'<i>'+o.d+'</i>';
-      s.style.transition='none';s.style.transform='translateY(0)';s.classList.add('spin');
-      var dur=900+i*130;longest=Math.max(longest,dur);
-      setTimeout(function(){void s.offsetWidth;s.style.transition='transform '+dur+'ms cubic-bezier(.16,.62,.14,1)';s.style.transform='translateY(-'+n+'em)';
-        setTimeout(function(){s.classList.remove('spin')},dur*.7)},delay);
-    });
-    setTimeout(function(){g.cols.forEach(function(o){var s=o.strip,html='';for(var k=0;k<=STEPS;k++)html+='<i>'+o.d+'</i>';s.style.transition='none';s.style.transform='translateY(0)';s.innerHTML=html});
-      g.ready=true;g.next=performance.now()+1400},delay+longest+80);
+    /* the number starts at zero and counts up fast to where it stands today, slowing as it arrives;
+       then the reels are rebuilt and it goes back to ticking */
+    var pre=g.pre,to=g.v,D=2400,t0=0,el=g.el;el.textContent=pre+'0';
+    function f(ms){
+      if(gen!==window.__g11)return;if(!t0)t0=ms+delay;
+      var x=Math.max(0,Math.min(1,(ms-t0)/D)),e=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;   /* slow away from zero, fast through the middle, slow into the total */
+      if(x<1){el.textContent=pre+fmt(to*e);requestAnimationFrame(f);return}
+      var txt=pre+fmt(to);el.textContent='';g.cols=[];
+      for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);
+        if(ch<'0'||ch>'9'){var sp=document.createElement('span');sp.className='od-s';sp.textContent=ch;el.appendChild(sp);continue}
+        var col=document.createElement('span'),strip=document.createElement('span');col.className='od';strip.className='od-i';
+        for(var q=0;q<=STEPS;q++){var c=document.createElement('i');c.textContent=ch;strip.appendChild(c)}
+        col.appendChild(strip);el.appendChild(col);g.cols.push({strip:strip,d:+ch})}
+      g.ready=true;g.next=performance.now()+1500;
+    }
+    requestAnimationFrame(f);
   }
   var gs=[make(document.getElementById('p11-imp'),'',1223000000+Math.floor((Date.now()/1000%86400)*90),12000,90000),
           make(document.getElementById('p11-gmv'),'$',Math.floor(825e6+(Date.now()/1000%86400)*10),1000,4800)].filter(Boolean);
   if(still||!window.IntersectionObserver)return;
   var on=false,spun=false,band=document.querySelector('.p11');
+  if(OPT.spin)gs.forEach(function(g){g.el.textContent=g.pre+'0'});
   var io=new IntersectionObserver(function(e){on=e[0].isIntersecting;
-    if(on&&OPT.spin&&!spun){spun=true;gs.forEach(function(g,i){spinUp(g,i*160)})}},{threshold:.35});io.observe(band);window.__o11.push(io);
+    if(on&&OPT.spin&&!spun){spun=true;gs.forEach(function(g,i){spinUp(g,0)})}},{threshold:OPT.spin?.7:.35});io.observe(band);window.__o11.push(io);
   (function loop(){if(gen!==window.__g11)return;var now=performance.now();
     if(on&&!document.hidden)gs.forEach(function(g){if(!g.ready||now<g.next)return;
       if(g.next)roll(g,g.v+Math.round(g.lo+Math.random()*(g.hi-g.lo)));g.next=now+1500+Math.random()*1300});

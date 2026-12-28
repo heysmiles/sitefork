@@ -11,12 +11,13 @@
     ['logo','Art size',[['std','Current'],['small','Smaller']]],
     ['cap','Stanley line',[['grow','Grow your audience'],['makes','Makes content for you']]],
     ['div','Divider',[['one','Made on Stan'],['two','Views + Made on Stan']]],
-    ['mos','Made on Stan',[['now','As is'],['caps','Caps, fixed'],['init','Initial caps'],['typed','Typed'],['big','Big mark']]],
+    ['mos','Made on Stan',[['now','As is'],['caps','Caps, fixed'],['init','Initial caps'],['typed','Typed']]],
     ['spin','Spin-up',[['off','Off'],['on','On']]]];
   var O={},q=new URLSearchParams(location.search),k;
   for(k in DEF){O[k]=DEF[k]}
   try{var sv=JSON.parse(sessionStorage.getItem('v11opts')||'{}');for(k in DEF){if(sv[k])O[k]=sv[k]}}catch(e){}
   for(k in DEF){if(q.get(k))O[k]=q.get(k)}
+  if(O.mos==='big')O.mos='init';
   var eco=document.getElementById('eco11'),band=document.querySelector('.p11');if(!eco||!band)return;
   var ECO0=eco.innerHTML,BAND0=band.innerHTML,R=document.documentElement;
 
@@ -31,13 +32,13 @@
     if(O.cap==='makes')eco.querySelector('.e11-stanley p').textContent='Makes content for you';
     var cap=band.querySelector('.p11-cap'),wm=cap.querySelector('svg').outerHTML;
     if(O.mos==='typed')cap.innerHTML='<span class="d">Made on Stan</span>';
-    else if(O.mos==='init'||O.mos==='big')cap.innerHTML='<span class="mo">Made on</span>'+wm;
+    else if(O.mos==='init')cap.innerHTML='<span class="mo">Made on</span>'+wm;
     if(O.div==='two'){
       var one=band.querySelector('.p11-one'),gmv=document.getElementById('p11-gmv');
       var L=document.createElement('div'),Rt=document.createElement('div');L.className=Rt.className='p11-col';
       var imp=document.createElement('p');imp.className='d p11-big';imp.id='p11-imp';imp.textContent='1,223,000,000';
       var lc=document.createElement('p');lc.className='p11-cap';
-      lc.innerHTML=(O.mos==='init'||O.mos==='big')?'<span class="mo">Views generated</span>':'<span class="d">Views generated</span>';
+      lc.innerHTML=(O.mos==='init')?'<span class="mo">Views generated</span>':'<span class="d">Views generated</span>';
       L.appendChild(imp);L.appendChild(lc);Rt.appendChild(gmv);Rt.appendChild(cap);one.appendChild(L);one.appendChild(Rt);one.classList.add('p11-two');
     }
     if(window.E11init)window.E11init();
