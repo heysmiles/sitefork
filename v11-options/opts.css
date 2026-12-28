@@ -1,0 +1,31 @@
+/* styles for the V11 options (see opts.js) */
+.e11-sub{margin:clamp(10px,1.4cqw,20px) auto 0;text-align:center;font-size:clamp(14px,2.05cqw,28px);line-height:1.3;color:#eceaf6;text-wrap:balance}
+[data-o-h="tamara"] #eco11-title,[data-o-h="tamara2"] #eco11-title,[data-o-h="simple"] #eco11-title{font-size:clamp(28px,min(4.6cqw,8.4svh),68px)}
+/* the simple glowing dot (John: revert to this) */
+[data-o-dot="glow"] .e11-dot{--ds:clamp(9px,1.25cqw,17px);overflow:visible;background:#d9d4ff;
+  box-shadow:0 0 0 calc(var(--ds)*.22) rgba(150,138,255,.28),0 0 calc(var(--ds)*1.6) calc(var(--ds)*.5) rgba(124,112,255,.6),0 0 calc(var(--ds)*5) calc(var(--ds)*1.6) rgba(99,85,255,.28)}
+[data-o-dot="glow"] .e11-dot::before,[data-o-dot="glow"] .e11-dot::after{display:none}
+/* smaller Stanley and Stan Store art */
+[data-o-logo="small"] .e11-row{--ah:clamp(76px,16.5cqw,220px)}
+/* outcome pills */
+.e11-art b{display:inline-flex;align-items:center;gap:.42em}
+.e11-art b svg{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+[data-o-pill="icononly"] .e11-art b{padding:.5em;font-size:clamp(13px,1.8cqw,25px)}
+/* divider: "Made on Stan" settings. caps = all caps + wordmark, optically centred and tight; init = initial caps + wordmark;
+   typed = no wordmark; big = initial caps with a larger wordmark */
+.p11-cap{gap:.15em}
+.p11-cap .mo{font-family:var(--font-body);font-weight:500;font-size:.86em;line-height:1;letter-spacing:0;color:#f4f2ee}
+[data-o-mos="caps"] .p11-wm{height:.845em;translate:0 -.004em}
+[data-o-mos="init"] .p11-wm{height:1.02em;translate:0 -.118em}
+[data-o-mos="init"] .p11-cap{gap:.2em}
+[data-o-mos="big"] .p11-wm{height:1.6em;translate:0 -.325em}
+[data-o-mos="big"] .p11-cap{gap:.26em;margin-top:clamp(8px,1.1vw,16px)}
+[data-o-mos="now"] .p11-cap{gap:.32em}
+/* divider with two numbers: views on the left, Made on Stan on the right */
+.p11-two{grid-template-columns:1fr 1fr;justify-items:center;align-items:start;column-gap:clamp(16px,3vw,56px);max-width:1380px;margin:0 auto}
+.p11-two .p11-col{display:grid;justify-items:center;gap:clamp(4px,.6vw,10px)}
+.p11-two .p11-big{font-size:clamp(20px,min(5.9vw,14vh),88px)}
+.p11-two .p11-cap{font-size:clamp(12px,1.75vw,27px)}
+.p11-two .p11-col+.p11-col{position:relative}
+.p11-two .p11-col+.p11-col::before{content:"";position:absolute;left:calc(clamp(16px,3vw,56px)/-2);top:8%;bottom:8%;width:1px;background:rgba(255,255,255,.1)}
+.od-i.spin{filter:blur(.012em)}
