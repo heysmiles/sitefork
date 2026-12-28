@@ -1,6 +1,8 @@
 /* V11 graphic: dots travel one way along the line, from Stanley to Stan Store, one after another.
    When it reaches Stan Store, the coin nudges and a few dollar signs rise off it. */
-(function(){
+window.__g11=0;window.__o11=[];
+function e11graphic(){
+  var gen=window.__g11;
   var sec=document.getElementById('eco11');if(!sec)return;
   var line=sec.querySelector('.e11-line'),dot=sec.querySelector('.e11-dot'),stan=sec.querySelector('.e11-stanley .e11-art img'),
       coinArt=sec.querySelector('.e11-store .e11-art'),coin=coinArt.querySelector('img');
@@ -9,13 +11,22 @@
   function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
   function bump(el){el.classList.add('hit');setTimeout(function(){el.classList.remove('hit')},110)}
   var AMT=['+$29','+$149','+$49','+$79','+$19','+$299'],ai=0;
+  var OPT=window.OPT||{},IC={mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.6"/><path d="m4 7.5 8 6 8-6"/></svg>',
+    cal:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.6"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.3 15 2 2 3.6-3.8"/></svg>',
+    usd:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.3c-.5-1-1.5-1.5-2.8-1.5-1.7 0-2.9.8-2.9 2.1 0 3 5.9 1.3 5.9 4.3 0 1.3-1.3 2.1-3 2.1-1.4 0-2.6-.6-3.1-1.7M12 6v1.8M12 16.3V18"/></svg>'},
+    SALE=['+$149','+$79','+$299','+$49'],si=0;
+  /* left = email captured, middle = a sale, right = client booked */
+  function pill(s){
+    var m=OPT.pill||'money';if(m==='money')return AMT[ai++%AMT.length];
+    var amt=s===0?SALE[si++%SALE.length]:'',t=s<0?'Email captured':s>0?'Client booked':amt,ic=s<0?IC.mail:s>0?IC.cal:IC.usd;
+    if(m==='text')return t;if(m==='icononly')return ic;return ic+'<span>'+(s===0?amt+' sale':t)+'</span>'}
   function money(){
     /* three small pills, each with a sale amount, pop off the top of the coin in a fan (left, middle, right),
        a beat apart, drift up and fade */
     var h=coinArt.offsetHeight;
     [-1,0,1].forEach(function(s,n){
-      var b=document.createElement('b');b.textContent=AMT[ai++%AMT.length];coinArt.appendChild(b);
-      var jx=(Math.random()-.5)*.08,x0=h*s*.16,y0=-h*(.36-Math.abs(s)*.05),x1=h*(s*.5+jx),y1=-h*((s?.62:.76)+Math.random()*.05);
+      var b=document.createElement('b');b.innerHTML=pill(s);coinArt.appendChild(b);
+      var jx=(Math.random()-.5)*.08,x0=h*s*.16,y0=-h*(.36-Math.abs(s)*.05),x1=h*(s*((OPT.pill==='text'||OPT.pill==='icon')?.78:.5)+jx),y1=-h*((s?.62:.76)+Math.random()*.05);
       var an=b.animate([{transform:'translate(-50%,-50%) translate('+x0+'px,'+y0+'px) scale(.6)',opacity:0},
         {transform:'translate(-50%,-50%) translate('+(x0+(x1-x0)*.45)+'px,'+(y0+(y1-y0)*.45)+'px) scale(1)',opacity:1,offset:.26},
         {transform:'translate(-50%,-50%) translate('+(x0+(x1-x0)*.82)+'px,'+(y0+(y1-y0)*.82)+'px) scale(1)',opacity:.9,offset:.68},
@@ -25,6 +36,7 @@
     });
   }
   function frame(ms){
+    if(gen!==window.__g11)return;
     if(!on){raf=0;return}raf=requestAnimationFrame(frame);
     var dt=prev?Math.min(60,ms-prev):0;prev=ms;t=(t+dt)%LAP;
     /* one direction only: a dot leaves Stanley, crosses to Stan Store, lands, and the next one sets off */
@@ -34,34 +46,59 @@
     line.style.setProperty('--k',k.toFixed(4));line.style.setProperty('--o',o.toFixed(3));dot.style.setProperty('--s',(1+.3*Math.max(0,(u-.9)/.1)).toFixed(3));
     if(u>=.97&&!fired){fired=true;bump(coin);money()}
   }
-  new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!raf){prev=0;raf=requestAnimationFrame(frame)}},{threshold:.15}).observe(sec);
-})();
+  var io=new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!raf){prev=0;raf=requestAnimationFrame(frame)}},{threshold:.15});io.observe(sec);window.__o11.push(io);
+}
 
-/* proof number: an odometer, as in V7. Every two or three seconds it jumps up by a few thousand dollars; the digits
-   that change roll together and land together. What it shows is NOT a live figure: it starts a little above $825,000,000
-   (the offset depends only on the time of day) and the jumps are for show. Replace with real data before launch. */
-(function(){
-  var el=document.getElementById('p11-gmv');if(!el)return;
-  var STEPS=4,v=Math.floor(825e6+(Date.now()/1000%86400)*10),cols=[],on=false,next=0;   /* always reads $825,xxx,xxx */
+/* proof numbers: odometers, as in V7. Each jumps up every two or three seconds; the digits that change roll together.
+   NOT live figures: the dollar figure starts a little above $825,000,000 and the views figure from a placeholder total.
+   With ?spin=1 every reel spins fast when the band first scrolls into view and the number lands, left to right. */
+function e11counter(){
+  var gen=window.__g11;
+  var OPT=window.OPT||{},STEPS=4,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fmt(n){return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
-  var txt='$'+fmt(v);el.textContent='';
-  for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);
-    if(ch<'0'||ch>'9'){var sp=document.createElement('span');sp.className='od-s';sp.textContent=ch;el.appendChild(sp);continue}
-    var col=document.createElement('span'),strip=document.createElement('span');col.className='od';strip.className='od-i';
-    for(var k=0;k<=STEPS;k++){var c=document.createElement('i');c.textContent=ch;strip.appendChild(c)}
-    col.appendChild(strip);el.appendChild(col);cols.push({strip:strip,d:+ch})}
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
-  function roll(nv){
-    var ds=String(nv),moved=[];if(ds.length!==cols.length)return;
-    for(var i=0;i<ds.length;i++){var o=cols[i],n=+ds.charAt(i);if(n===o.d)continue;
+  function make(el,pre,v0,lo,hi){
+    if(!el)return null;var g={el:el,v:v0,cols:[],next:0,ready:!OPT.spin};
+    var txt=pre+fmt(v0);el.textContent='';
+    for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);
+      if(ch<'0'||ch>'9'){var sp=document.createElement('span');sp.className='od-s';sp.textContent=ch;el.appendChild(sp);continue}
+      var col=document.createElement('span'),strip=document.createElement('span');col.className='od';strip.className='od-i';
+      for(var k=0;k<=STEPS;k++){var c=document.createElement('i');c.textContent=ch;strip.appendChild(c)}
+      col.appendChild(strip);el.appendChild(col);g.cols.push({strip:strip,d:+ch})}
+    g.lo=lo;g.hi=hi;return g}
+  function roll(g,nv){
+    var ds=String(nv),moved=[];if(ds.length!==g.cols.length)return;
+    for(var i=0;i<ds.length;i++){var o=g.cols[i],n=+ds.charAt(i);if(n===o.d)continue;
       var cells=o.strip.children;cells[0].textContent=o.d;cells[STEPS].textContent=n;
       for(var k=1;k<STEPS;k++)cells[k].textContent=(o.d+k*3+i)%10;
       o.strip.style.transition='none';o.strip.style.transform='translateY(0)';o.d=n;moved.push(o)}
-    v=nv;if(!moved.length)return;void el.offsetWidth;
+    g.v=nv;if(!moved.length)return;void g.el.offsetWidth;
     moved.forEach(function(o){o.strip.style.transition='transform 640ms cubic-bezier(.3,.7,.2,1)';o.strip.style.transform='translateY(-'+STEPS+'em)'});
   }
-  new IntersectionObserver(function(e){on=e[0].isIntersecting},{threshold:.2}).observe(el);
-  (function loop(){var now=performance.now();
-    if(on&&!document.hidden&&now>=next){if(next)roll(v+Math.round(1000+Math.random()*3800));next=now+1500+Math.random()*1300}
+  function spinUp(g,delay){
+    /* every reel is rebuilt as a long strip of digits ending on its real digit, and all of them run at once;
+       the reels stop one after another from the left, so the number resolves as you finish scrolling */
+    var N=g.cols.length,longest=0;
+    g.cols.forEach(function(o,i){
+      var n=16+i*3,s=o.strip,html='';for(var k=0;k<n;k++)html+='<i>'+((o.d+7*(n-k)+i*3)%10)+'</i>';s.innerHTML=html+'<i>'+o.d+'</i>';
+      s.style.transition='none';s.style.transform='translateY(0)';s.classList.add('spin');
+      var dur=900+i*130;longest=Math.max(longest,dur);
+      setTimeout(function(){void s.offsetWidth;s.style.transition='transform '+dur+'ms cubic-bezier(.16,.62,.14,1)';s.style.transform='translateY(-'+n+'em)';
+        setTimeout(function(){s.classList.remove('spin')},dur*.7)},delay);
+    });
+    setTimeout(function(){g.cols.forEach(function(o){var s=o.strip,html='';for(var k=0;k<=STEPS;k++)html+='<i>'+o.d+'</i>';s.style.transition='none';s.style.transform='translateY(0)';s.innerHTML=html});
+      g.ready=true;g.next=performance.now()+1400},delay+longest+80);
+  }
+  var gs=[make(document.getElementById('p11-imp'),'',1223000000+Math.floor((Date.now()/1000%86400)*90),12000,90000),
+          make(document.getElementById('p11-gmv'),'$',Math.floor(825e6+(Date.now()/1000%86400)*10),1000,4800)].filter(Boolean);
+  if(still||!window.IntersectionObserver)return;
+  var on=false,spun=false,band=document.querySelector('.p11');
+  var io=new IntersectionObserver(function(e){on=e[0].isIntersecting;
+    if(on&&OPT.spin&&!spun){spun=true;gs.forEach(function(g,i){spinUp(g,i*160)})}},{threshold:.35});io.observe(band);window.__o11.push(io);
+  (function loop(){if(gen!==window.__g11)return;var now=performance.now();
+    if(on&&!document.hidden)gs.forEach(function(g){if(!g.ready||now<g.next)return;
+      if(g.next)roll(g,g.v+Math.round(g.lo+Math.random()*(g.hi-g.lo)));g.next=now+1500+Math.random()*1300});
     setTimeout(loop,120)})();
-})();
+}
+/* (re)start both parts; opts.js calls this again whenever an option changes */
+window.E11init=function(){window.__g11++;window.__o11.forEach(function(o){o.disconnect()});window.__o11=[];e11graphic();e11counter()};
+if(!document.querySelector('script[src^="opts.js"]'))window.E11init();
