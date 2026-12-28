@@ -7,31 +7,31 @@ function e11graphic(){
   var line=sec.querySelector('.e11-line'),dot=sec.querySelector('.e11-dot'),stan=sec.querySelector('.e11-stanley .e11-art img'),
       coinArt=sec.querySelector('.e11-store .e11-art'),coin=coinArt.querySelector('img');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var GO=1900,GAP=700,LAP=GO+GAP,t=0,prev=0,on=false,raf=0,fired=false;
+  var GO=1900,GAP=1900,LAP=GO+GAP,t=0,prev=0,on=false,raf=0,fired=false;
   function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
   function bump(el){el.classList.add('hit');setTimeout(function(){el.classList.remove('hit')},110)}
   var AMT=['+$29','+$149','+$49','+$79','+$19','+$299'],ai=0;
   var OPT=window.OPT||{},IC={mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.6"/><path d="m4 7.5 8 6 8-6"/></svg>',
     cal:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.6"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.3 15 2 2 3.6-3.8"/></svg>',
     usd:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.3c-.5-1-1.5-1.5-2.8-1.5-1.7 0-2.9.8-2.9 2.1 0 3 5.9 1.3 5.9 4.3 0 1.3-1.3 2.1-3 2.1-1.4 0-2.6-.6-3.1-1.7M12 6v1.8M12 16.3V18"/></svg>'},
-    SALE=['+$149','+$79','+$299','+$49'],si=0;
+    SALE=['$149','$199'],si=0;
   /* left = email captured, middle = a sale, right = client booked */
   function pill(s){
     var m=OPT.pill||'icon';if(m==='money')return AMT[ai++%AMT.length];
     var amt=s===0?SALE[si++%SALE.length]:'',t=s<0?'Email captured':s>0?'Client booked':amt,ic=s<0?IC.mail:s>0?IC.cal:IC.usd;
-    if(m==='text')return t;if(m==='icononly')return ic;return ic+'<span>'+(s===0?amt+' sale':t)+'</span>'}
+    if(m==='text')return t;if(m==='icononly')return ic;return ic+'<span>'+t+'</span>'}
   function money(){
     /* three small pills, each with a sale amount, pop off the top of the coin in a fan (left, middle, right),
-       a beat apart; each fades in slowly, holds so it can be read, then fades as the next dot arrives */
+       one at a time, three quarters of a second apart; each fades in, holds so it can be read, and lasts the same 2.7 seconds */
     var h=coinArt.offsetHeight;
-    [-1,0,1].forEach(function(s,n){
+    [0,-1,1].forEach(function(s,n){   /* the sale first, then the email, then the booking */
       var b=document.createElement('b');b.innerHTML=pill(s);coinArt.appendChild(b);
       var jx=(Math.random()-.5)*.08,x0=h*s*.16,y0=-h*(.36-Math.abs(s)*.05),x1=h*(s*(((OPT.pill||'icon')==='text'||(OPT.pill||'icon')==='icon')?.78:.5)+jx),y1=-h*((s?.62:.76)+Math.random()*.05);
       var an=b.animate([{transform:'translate(-50%,-50%) translate('+x0+'px,'+y0+'px) scale(.6)',opacity:0},
-        {transform:'translate(-50%,-50%) translate('+(x0+(x1-x0)*.45)+'px,'+(y0+(y1-y0)*.45)+'px) scale(1)',opacity:1,offset:.36},
+        {transform:'translate(-50%,-50%) translate('+(x0+(x1-x0)*.45)+'px,'+(y0+(y1-y0)*.45)+'px) scale(1)',opacity:1,offset:.3},
         {transform:'translate(-50%,-50%) translate('+(x0+(x1-x0)*.82)+'px,'+(y0+(y1-y0)*.82)+'px) scale(1)',opacity:1,offset:.8},
         {transform:'translate(-50%,-50%) translate('+x1+'px,'+y1+'px) scale(.96)',opacity:0}],
-        {duration:2900,delay:[170,0,340][n],easing:'cubic-bezier(.25,.6,.3,1)',fill:'both'});
+        {duration:2700,delay:n*750,easing:'cubic-bezier(.25,.6,.3,1)',fill:'both'});
       an.onfinish=function(){b.remove()};
     });
   }
