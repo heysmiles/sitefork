@@ -8,18 +8,17 @@
   var GO=1900,GAP=260,LAP=GO+GAP,t=0,prev=0,on=false,raf=0,fired=false;
   function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
   function bump(el){el.classList.add('hit');setTimeout(function(){el.classList.remove('hit')},110)}
+  var AMT=['+$29','+$149','+$49','+$79','+$19','+$299'],ai=0;
   function money(){
-    var h=coinArt.offsetHeight,n=3+Math.floor(Math.random()*2);
-    for(var i=0;i<n;i++)(function(i){
-      var b=document.createElement('b');b.textContent='$';coinArt.appendChild(b);
-      var a=(-90+(i-(n-1)/2)*34+(Math.random()*14-7))*Math.PI/180,r0=h*.34,r1=h*(.62+Math.random()*.16),
-          x0=Math.cos(a)*r0,y0=Math.sin(a)*r0,x1=Math.cos(a)*r1,y1=Math.sin(a)*r1-h*.06;
-      var an=b.animate([{transform:'translate(-50%,-50%) translate('+x0+'px,'+y0+'px) scale(.5)',opacity:0},
-        {transform:'translate(-50%,-50%) translate('+(x0+(x1-x0)*.45)+'px,'+(y0+(y1-y0)*.45)+'px) scale(1)',opacity:1,offset:.3},
-        {transform:'translate(-50%,-50%) translate('+x1+'px,'+y1+'px) scale(.9)',opacity:0}],
-        {duration:1100+Math.random()*250,delay:i*70,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});
-      an.onfinish=function(){b.remove()};
-    })(i);
+    /* one small pill with a sale amount leaves the top of the coin, drifts up and fades */
+    var h=coinArt.offsetHeight,b=document.createElement('b');b.textContent=AMT[ai%AMT.length];coinArt.appendChild(b);
+    var side=(ai%2?1:-1)*(.10+Math.random()*.10),x0=h*side*.5,y0=-h*.36,x1=h*side*1.5,y1=-h*(.72+Math.random()*.08);ai++;
+    var an=b.animate([{transform:'translate(-50%,-50%) translate('+x0+'px,'+y0+'px) scale(.7)',opacity:0},
+      {transform:'translate(-50%,-50%) translate('+(x0+(x1-x0)*.4)+'px,'+(y0+(y1-y0)*.4)+'px) scale(1)',opacity:1,offset:.28},
+      {transform:'translate(-50%,-50%) translate('+(x0+(x1-x0)*.8)+'px,'+(y0+(y1-y0)*.8)+'px) scale(1)',opacity:.9,offset:.7},
+      {transform:'translate(-50%,-50%) translate('+x1+'px,'+y1+'px) scale(.96)',opacity:0}],
+      {duration:1900,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});
+    an.onfinish=function(){b.remove()};
   }
   function frame(ms){
     if(!on){raf=0;return}raf=requestAnimationFrame(frame);
