@@ -32,3 +32,20 @@
   }
   new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!raf){prev=0;raf=requestAnimationFrame(frame)}},{threshold:.15}).observe(sec);
 })();
+
+/* proof numbers: a quick count up the first time they come into view */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.p11-n'));if(!els.length)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
+  function show(el,v,done){
+    if(el.dataset.kind==='b')el.textContent=done?'1B+':(v<1000?Math.round(v)+'M':'1B+');
+    else el.textContent='$'+Math.round(v)+'M'+(done?'+':'');
+  }
+  function run(el,delay){
+    var to=+el.dataset.to,D=850,t0=0;
+    function f(ms){if(!t0)t0=ms+delay;var x=Math.max(0,Math.min(1,(ms-t0)/D)),e=1-Math.pow(1-x,3);show(el,to*e,x>=1);if(x<1)requestAnimationFrame(f)}
+    show(el,0,false);requestAnimationFrame(f);
+  }
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.disconnect();els.forEach(function(el,i){run(el,i*120)})}})},{threshold:.5});
+  els.forEach(function(el){io.observe(el)});
+})();

@@ -39,3 +39,9 @@
 .e11-kicker{margin:0;text-align:center;font-family:var(--font-display);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:clamp(26px,min(4.1cqw,8svh),62px);line-height:1;letter-spacing:0;color:#f4f2ee}
 .e11-row{margin-top:clamp(52px,8cqw,120px)}
 @media(max-width:760px){#eco11-title,.e11-kicker{font-size:8.2cqw}.e11-row{margin-top:16cqw}}
+/* proof: two numbers only, each sitting under its product (1B+ under Stanley, $825M+ under Stan Store), no labels */
+.p11{padding:clamp(40px,6.5vw,96px) 0 clamp(44px,7vw,104px)}
+.p11-row{width:min(100% - 2*var(--pad,24px),1180px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr) minmax(0,1fr);align-items:center}
+.p11-n{margin:0;text-align:center;white-space:nowrap;font-size:clamp(40px,min(9.2vw,17vh),136px);line-height:.9;color:#fff;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 16px rgba(145,136,255,.11),0 0 46px rgba(99,85,255,.09),0 0 90px rgba(99,85,255,.05)}
+@media(max-width:760px){.p11-row{grid-template-columns:minmax(0,1fr) minmax(0,.5fr) minmax(0,1fr)}.p11-n{font-size:11.5vw}}
