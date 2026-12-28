@@ -14,18 +14,21 @@ function e11graphic(){
   var OPT=window.OPT||{},IC={mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.6"/><path d="m4 7.5 8 6 8-6"/></svg>',
     cal:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.6"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.3 15 2 2 3.6-3.8"/></svg>',
     usd:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.3c-.5-1-1.5-1.5-2.8-1.5-1.7 0-2.9.8-2.9 2.1 0 3 5.9 1.3 5.9 4.3 0 1.3-1.3 2.1-3 2.1-1.4 0-2.6-.6-3.1-1.7M12 6v1.8M12 16.3V18"/></svg>'},
-    SALE=['$149','$199'],si=0;
-  /* left = email captured, middle = a sale, right = client booked */
-  function pill(s){
+    SALE=['$149','$299','$79'],land=0;
+  IC.dm='<svg viewBox="0 0 24 24"><path d="M20.5 3.5 3.6 10.2c-.6.2-.6 1 0 1.2l6.2 2.2 2.2 6.2c.2.6 1 .6 1.2 0z"/><path d="m9.8 13.6 4.7-4.7"/></svg>';
+  var OTHER=[{t:'Email captured',ic:IC.mail},{t:'Client booked',ic:IC.cal},{t:'DM sent',ic:IC.dm}],
+      SLOTS=[[0,-1,1],[-1,1,0],[1,0,-1]];   /* 0 = top middle, -1 = left, 1 = right */
+  /* what one bubble shows, by option: icon + text (the sale is just its amount), text only, icons only, or dollar amounts */
+  function pill(it){
     var m=OPT.pill||'icon';if(m==='money')return AMT[ai++%AMT.length];
-    var amt=s===0?SALE[si++%SALE.length]:'',t=s<0?'Email captured':s>0?'Client booked':amt,ic=s<0?IC.mail:s>0?IC.cal:IC.usd;
-    if(m==='text')return t;if(m==='icononly')return ic;return ic+'<span>'+t+'</span>'}
+    if(m==='text')return it.t;if(m==='icononly')return it.ic||IC.usd;return (it.ic||'')+'<span>'+it.t+'</span>'}
   function money(){
-    /* three small pills, each with a sale amount, pop off the top of the coin in a fan (left, middle, right),
-       one at a time, three quarters of a second apart; each fades in, holds so it can be read, and lasts the same 2.7 seconds */
-    var h=coinArt.offsetHeight;
-    [0,-1,1].forEach(function(s,n){   /* the sale first, then the email, then the booking */
-      var b=document.createElement('b');b.innerHTML=pill(s);coinArt.appendChild(b);
+    /* each landing: a sale and two other outcomes, one at a time, three quarters of a second apart. The sale amount,
+       the pair of outcomes and where each one sits all rotate from landing to landing, so no two look the same.
+       Each bubble fades in, holds so it can be read, and lasts the same 2.7 seconds. */
+    var h=coinArt.offsetHeight,L=land++,items=[{t:SALE[L%3],ic:''},OTHER[L%3],OTHER[(L+1)%3]],slots=SLOTS[L%3];
+    items.forEach(function(it,n){
+      var s=slots[n],b=document.createElement('b');b.innerHTML=pill(it);coinArt.appendChild(b);
       var jx=(Math.random()-.5)*.08,x0=h*s*.16,y0=-h*(.36-Math.abs(s)*.05),x1=h*(s*(((OPT.pill||'icon')==='text'||(OPT.pill||'icon')==='icon')?.78:.5)+jx),y1=-h*((s?.62:.76)+Math.random()*.05);
       var an=b.animate([{transform:'translate(-50%,-50%) translate('+x0+'px,'+y0+'px) scale(.6)',opacity:0},
         {transform:'translate(-50%,-50%) translate('+(x0+(x1-x0)*.45)+'px,'+(y0+(y1-y0)*.45)+'px) scale(1)',opacity:1,offset:.3},
